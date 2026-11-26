@@ -5,20 +5,21 @@
 existing methods, and then interpret them. The discussion should say what the
 results mean for each research question.}
 
-This chapter reports the experiments in the order in which they were run,
-because later experiments were planned on the basis of earlier outcomes. After
-the setup (\cref{sec:setup}) and the validation of the evaluation code
-(\cref{sec:metric-validation}), the two preliminary gates are reported: the
-choice of the video encoder (\cref{sec:g1}) and the test of predictive surprise
-as a fixation cue (\cref{sec:g2}). The main results on DHF1K, the transfer to
-eight further test sets, qualitative examples and the computational cost follow
-in \cref{sec:results}, the ablations in \cref{sec:ablation}, and the five
-extensions tested after the main evaluation in \cref{sec:extensions}. The chapter
-ends with a discussion organised by research question (\cref{sec:discussion})
-and an assessment of the threats to validity (\cref{sec:threats}). Unless stated
-otherwise, every number in this chapter was produced by the code and evaluator
-described in \cref{ch:methodology}, and every test set was scored once per
-reported model.
+This chapter is organised by research question. After the setup
+(\cref{sec:setup}) and the validation of the evaluation code
+(\cref{sec:metric-validation}), \cref{sec:development} reports the three
+decisions that fixed the model: the choice of the video encoder, whether to
+adapt it, and its size. The comparison with SalFoM on DHF1K, which answers the
+first research question, follows in \cref{sec:results}, the tests of predictive
+surprise (RQ2) in \cref{sec:g2}, and the computational cost and the two ways of
+reducing it (RQ3) in \cref{sec:cost}. The chapter ends with a discussion
+organised by research question (\cref{sec:discussion}) and an assessment of the
+threats to validity (\cref{sec:threats}). Later experiments were planned on the
+basis of earlier outcomes, so the text states when an experiment followed the
+main evaluation or the first draft of the thesis. Unless stated otherwise,
+every number in this chapter was produced by the code and evaluator described
+in \cref{ch:methodology}, and the test set was scored once per reported
+model.
 
 %----------------------------------------------------------------------------
 \section{Experimental Setup}\label{sec:setup}
@@ -46,24 +47,20 @@ triggered.
   \end{tabular}
 \end{table}
 
-\subsection{Implementation Details}
-
 The settings of \cref{tab:hyper} were used throughout. Training one
 three-epoch DHF1K model took about 15 minutes of training time with the
 \acrshort{ViT}-L encoder (4.7 minutes per epoch of 4,320 clips) and about 31 minutes with
 \acrshort{ViT}-g (9.9 minutes per epoch), plus the holdout evaluation after each epoch.
-\acrshort{ViT}-g fitted in 10\,GB of \acrshort{GPU} memory at a batch size of eight. In total, the
-experiments of this chapter comprise 56 DHF1K training runs and 128
-fine-tuning runs on the other datasets (including the 16 runs with audio
-features and the 3 with sound-source maps).
-The DHF1K runs are 13 for the gates, the main program and its first
-ablations, 7 for the \acrshort{ViT}-g, 600-video and 32-frame experiments, 14
-for the first follow-up (eight further ablation seeds and six causal models),
-6 for the learning curve over the number of training videos and 16 for the
-extensions (\cref{sec:extensions}), the last three of which each trained three
-decoders on one stream of encoder features. Holdout
-lists, configuration files and the log of every decision are part of the
-code accompanying the thesis.
+\acrshort{ViT}-g fitted in 10\,GB of \acrshort{GPU} memory at a batch size of eight. The
+results of this chapter rest on 28 DHF1K training runs: 3 for gate G1, 3 for
+the main \acrshort{ViT}-L models, 3 for their adaptation with \acrshort{LoRA},
+3 for the \acrshort{ViT}-g models, 3 for training on all 600 training videos, 3
+for the sparser stride, 6 for the causal models, 1 for the predictability gate
+and 3 for the decoder state, each of which trained three decoders on one stream
+of encoder features. Further runs of the project, for questions outside the
+scope of this thesis (\cref{sec:scope}), are recorded in the research log.
+Holdout lists, configuration files and the log of every decision are part of
+the code accompanying the thesis.
 
 %----------------------------------------------------------------------------
 \section{Validation of the Evaluator}\label{sec:metric-validation}
@@ -112,7 +109,16 @@ chosen in the same way, its validation scores are optimistic, which would
 favour SalFoM in the comparisons of this chapter.
 
 %----------------------------------------------------------------------------
-\section{Selection of the Video Encoder (Gate G1)}\label{sec:g1}
+\section{Development of the Model}\label{sec:development}
+
+Three decisions fixed the model whose accuracy the first research question
+concerns, each by a rule written before its experiment and each taken on the
+holdout (\cref{tab:rules}): the encoder family (gate G1), whether the encoder
+is adapted to the saliency data (\acrshort{LoRA}), and the size of the encoder
+(\acrshort{ViT}-g). The first also fixed the training schedule of every later
+run.
+
+\subsection{Choice of the Video Encoder (Gate G1)}\label{sec:g1}
 
 The proposal had chosen \acrshort{V-JEPA}~2.1~\cite{murlabadia2026vjepa21}, which extends
 the \acrshort{V-JEPA}~2 objective with a loss on the visible tokens and with
@@ -170,196 +176,51 @@ of the main program was shortened to three epochs (\cref{sec:training}).
   for all three encoders}\label{fig:g1}
 \end{figure}
 
-%----------------------------------------------------------------------------
-\section{Predictive Surprise as a Fixation Cue (Gate G2)}\label{sec:g2}
-
-Gate G2 tested the hypothesis that motivated the original proposal: that the
-error of \acrshort{V-JEPA}~2's pretrained predictor indicates where people look
-(\cref{sec:surprise}). No training is involved; the prediction-error maps and
-the reference maps were scored directly against the fixations of the 60 holdout
-videos, on 1,720 frames at about 4 sampled frames per second and on 7,904
-frames at about 15. The gate was scored twice. Its first run, on which the
-decision about the surprise module was taken, used the untrained mask token
-that the model-loading library selects by default. After this error had been
-found, every map was recomputed with the trained token and the gate was scored
-again by its own rule (\cref{sec:surprise}). \Cref{tab:g2} gives both readouts,
-together with the masked-tube error, which was added in the second follow-up
-and is not part of the gate.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Gate G2: zero-shot fixation prediction by prediction-error maps and
-  reference maps on the DHF1K holdout (60 videos), at about 4 and 15 sampled
-  frames per second. The masked-tube error is not part of the gate. Intervals
-  are given in \cref{tab:app-g2,tab:app-g2-t0}}\label{tab:g2}
-  \begin{tabular}{@{}lcccc@{}}
-    \toprule
-    & \multicolumn{2}{c}{\textbf{\acrshort{NSS}}$\uparrow$} & \multicolumn{2}{c}{\textbf{\acrshort{CC}}$\uparrow$} \\
-    \cmidrule(lr){2-3}\cmidrule(l){4-5}
-    \textbf{Map} & 4\,fps & 15\,fps & 4\,fps & 15\,fps \\
-    \midrule
-    \multicolumn{5}{@{}l}{\emph{Prediction error, trained mask token}} \\
-    Raw surprise, \cref{eq:surprise}          & $-0.665$ & $-0.877$ & $-0.129$ & $-0.168$ \\
-    Contextual surprise (true $-$ other past) & $-0.239$ & $-0.660$ & $-0.045$ & $-0.127$ \\
-    Masked-tube error                         & $-0.958$ & $-0.942$ & $-0.186$ & $-0.182$ \\
-    \midrule
-    \multicolumn{5}{@{}l}{\emph{Prediction error, untrained mask token (first run of the gate)}} \\
-    Raw surprise                              & $-0.190$ & $-0.502$ & $-0.043$ & $-0.099$ \\
-    Contextual surprise                       & $0.116$ & $-0.366$ & $0.018$ & $-0.072$ \\
-    Masked-tube error                         & $-0.858$ & $-0.819$ & $-0.170$ & $-0.161$ \\
-    \midrule
-    \multicolumn{5}{@{}l}{\emph{Reference maps}} \\
-    Token atypicality                         & $0.454$ & $0.650$ & $0.081$ & $0.123$ \\
-    Frame difference                          & $0.810$ & $0.803$ & $0.149$ & $0.148$ \\
-    Empirical centre prior                    & $1.464$ & $1.479$ & $0.289$ & $0.292$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-The outcome does not depend on the mask token (\cref{tab:g2}). With the trained
-token, neither surprise variant beat token atypicality or frame difference at
-either frame rate, and both were \emph{anti}-correlated with fixations. The
-\acrshort{NSS} of the raw error is $-0.665$ [$-0.763$, $-0.566$] at 4\,fps and
-$-0.877$ [$-0.958$, $-0.796$] at 15\,fps, and that of the contextual variant is
-$-0.239$ [$-0.373$, $-0.107$] and $-0.660$ [$-0.770$, $-0.548$]. A negative
-\acrshort{NSS} means that observers looked on average at regions that the
-predictor found \emph{easier} than average to predict. The information gain of
-the gate, which compares an equal mixture of a map and the centre prior with
-the prior alone, was negative for every map. The gate therefore fails with the
-trained token as it had failed in its first run, and the decision not to train
-the surprise module stands. In the first run the raw error was also negative
-at both rates ($-0.190$ [$-0.332$, $-0.045$] and $-0.502$ [$-0.620$,
-$-0.385$]); the contextual variant was negative at 15\,fps ($-0.366$ [$-0.505$,
-$-0.225$]) and could not be distinguished from zero at 4\,fps ($+0.116$
-[$-0.043$, $+0.275$]). For both tokens, every paired difference between a
-prediction-error map and frame difference or token atypicality lies below zero
-at both rates (\cref{tab:app-g2,tab:app-g2-t0}).
-
-Correcting the mask token made the anti-correlation stronger, not weaker: every
-score of a prediction-error map in \cref{tab:g2} is lower with the trained
-token. The masked-tube error, which follows the mask geometry of pre-training
-(\cref{sec:surprise}), is the most negative map of the table, with an
-\acrshort{NSS} of $-0.958$ [$-1.046$, $-0.873$] at 4\,fps and $-0.942$
-[$-1.026$, $-0.858$] at 15\,fps for the trained token.
-
-These are comparisons of stand-alone maps, and a stand-alone score can be
-negative merely because a map is low at the centre of the frame, where
-fixations concentrate. The second analysis therefore asks whether a
-prediction-error map adds information when it is combined with the centre
-prior, frame difference and token atypicality (\cref{eq:incremental}).
-\Cref{tab:g2-incremental} reports it.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Incremental information $U$ of the prediction-error maps in bits
-  per fixation, with 95\,\% bootstrap intervals
-  over the 60 holdout videos, and the fitted weight of the error map in the
-  two halves of the cross-fitting. An interval above zero is read as
-  incremental information (\cref{tab:rules}); the two primary comparisons are
-  marked $^{\star}$. The last block gives, for scale, the loss when one simple
-  cue is removed from the model of the first row, and the gain of the two
-  simple cues together over the centre prior}\label{tab:g2-incremental}
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lcccc@{}}
-    \toprule
-    & \multicolumn{2}{c}{\textbf{4\,fps}} & \multicolumn{2}{c}{\textbf{15\,fps}} \\
-    \cmidrule(lr){2-3}\cmidrule(l){4-5}
-    \textbf{Error map} & $U$ & \textbf{Weight} & $U$ & \textbf{Weight} \\
-    \midrule
-    \multicolumn{5}{@{}l}{\emph{Trained mask token}} \\[3pt]
-    Raw surprise$^{\star}$ & \dci{+0.0693}{+0.0346, +0.1065} & $-$0.34 / $-$0.40 & \dci{+0.0902}{+0.0559, +0.1263} & $-$0.36 / $-$0.45 \\[5pt]
-    Contextual surprise & \dci{+0.0125}{$-$0.0035, +0.0296} & $-$0.13 / $-$0.16 & \dci{+0.0421}{+0.0184, +0.0675} & $-$0.24 / $-$0.27 \\[5pt]
-    Masked-tube error$^{\star}$ & \dci{+0.0619}{+0.0320, +0.0926} & $-$0.34 / $-$0.41 & \dci{+0.0561}{+0.0280, +0.0844} & $-$0.31 / $-$0.35 \\[5pt]
-    \midrule
-    \multicolumn{5}{@{}l}{\emph{Untrained mask token}} \\[3pt]
-    Raw surprise & \dci{+0.0072}{$-$0.0027, +0.0176} & $-$0.13 / $-$0.12 & \dci{+0.0470}{+0.0209, +0.0739} & $-$0.28 / $-$0.34 \\[5pt]
-    Contextual surprise & \dci{$-$0.0041}{$-$0.0103, +0.0016} & $-$0.02 / +0.08 & \dci{+0.0197}{$-$0.0003, +0.0402} & $-$0.15 / $-$0.17 \\[5pt]
-    Masked-tube error & \dci{+0.0524}{+0.0220, +0.0848} & $-$0.35 / $-$0.43 & \dci{+0.0447}{+0.0184, +0.0728} & $-$0.31 / $-$0.36 \\[5pt]
-    \midrule
-    \multicolumn{5}{@{}l}{\emph{For scale}} \\[3pt]
-    Without frame difference & \dci{+0.1190}{+0.0769, +0.1675} & & \dci{+0.0935}{+0.0575, +0.1335} & \\[5pt]
-    Without token atypicality & \dci{+0.1845}{+0.1013, +0.2730} & & \dci{+0.1552}{+0.0867, +0.2282} & \\[5pt]
-    Simple cues over the prior & \dci{+0.3300}{+0.2210, +0.4479} & & \dci{+0.3137}{+0.2149, +0.4211} & \\[5pt]
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Both primary comparisons are read as incremental information by the rule of
-\cref{tab:rules}. At 4\,fps and with the trained token, the raw surprise adds
-$+0.0693$ [$+0.0346$, $+0.1065$] bits per fixation to the three simple cues,
-and the masked-tube error adds $+0.0619$ [$+0.0320$, $+0.0926$]. In both, the
-fitted weight of the error map is negative in both halves of the
-cross-fitting: a cell whose error lies one standard deviation above the mean
-of its frame receives about 30\,\% less probability, other cues being equal.
-The prediction error therefore carries information about fixations beyond the
-centre bias, motion and atypicality, but of the opposite sign to the
-hypothesis: observers look less often where the error is high. The amount is
-modest. The two simple cues together gain $0.3300$ [$0.2210$, $0.4479$] bits
-over the centre prior, nearly five times as much, and removing frame
-difference or token atypicality from the model that contains the raw surprise
-costs $0.1190$ and $0.1845$ bits.
-
-The other comparisons of \cref{tab:g2-incremental} carry no decision and
-received no correction for multiplicity. They agree in sign: wherever the
-interval of $U$ lies above zero, the weight is negative in both halves. With
-the trained token, all three maps add information at 15\,fps, and the
-contextual variant is inconclusive at 4\,fps. With the untrained token, the
-masked-tube error adds information at both rates and the raw surprise at
-15\,fps; the raw surprise at 4\,fps and the contextual variant at 15\,fps are
-inconclusive, and the contextual variant at 4\,fps is negligible (its 90\,\%
-interval, $[-0.0093, +0.0007]$, lies within $\pm0.01$ bits).
-
-Two explanations of the first negative result can now be set aside. The first
-is the untrained mask token, since the trained token gives lower scores. The
-second was offered in the first draft of this thesis. The masks of
-\acrshort{V-JEPA}~2's pre-training span the whole clip in
-time\footnote{\texttt{temporal\_scale: [1.0, 1.0]} in the released
-pre-training configuration files of the official repository.}, so the predictor
-was trained to fill in masked scene content and never to extrapolate into the
-future. Predicting the second half of a clip from the first is a query that it
-never saw, and its error was therefore thought to mix surprise with the cost
-of an unfamiliar task. The masked-tube error poses a query of the kind seen in
-pre-training, and it is anti-correlated with fixations at least as strongly as
-the forecasting error. The form of the query thus does not explain the sign,
-with the reservation that this readout hides a smaller share of the clip than
-pre-training did.
-
-A preliminary diagnostic, run before the gate on eleven clips without gaze data
-(ten Kinetics validation clips~\cite{carreira2017quo} and one animated film
-trailer), gives a partial picture of what the error measures. It used the
-untrained mask token and was not repeated with the trained one. When the true
-past of a clip was replaced by another clip's past, the mean prediction error
-rose in every clip (from 0.644 to 0.731 at about 4\,fps), so the predictor does
-use the context. Yet the spatial pattern of the error correlated at
-$r\approx0.60$ with token atypicality and at $r\approx0.62$ with the error map
-computed from the \emph{wrong} past, and negatively with a central Gaussian
-($r\approx-0.11$). On these clips, much of the error thus reflected how unusual
-each target region is, whatever the past, and it was lower at the centre of
-the frame. The incremental analysis shows that this is not the whole account:
-with the centre prior and token atypicality in the model, the error still
-carries information about fixations, so it is more than a proxy for
-atypicality or for the centre bias as the model of \cref{eq:loglinear}
-represents them. What the error measures that draws gaze away was not
-established. Within these limits, the evidence of this section does not support
-reading the error of \acrshort{V-JEPA}~2's predictor as the expectation-violation
-signal that the Bayesian surprise account~\cite{itti2009bayesian} associates
-with attended regions. Whether a predictor trained to forecast, or a surprise
-measured as a change of belief rather than as an error in feature space, would
-behave differently was not tested.
-
-%----------------------------------------------------------------------------
-\section{Results}\label{sec:results}
-
-\subsection{Quantitative Results on DHF1K}\label{sec:main-results}
+\subsection{Adaptation of the Encoder}\label{sec:lora-results}
 
 The main program trained the frozen-encoder model (labelled B1 in the research
-log) with three seeds. The \acrshort{LoRA} variant lost to it in all three seeds
-(\cref{sec:ablation}), so the frozen model became the main model. After the
-\acrshort{ViT}-g encoder passed its own gate, the same recipe was repeated with \acrshort{ViT}-g.
-\Cref{tab:dhf1k} reports all four configurations on the DHF1K validation set,
-next to SalFoM scored by the same evaluator and to published validation results
-of other methods.
+log) with the \acrshort{ViT}-L encoder and three seeds. Its adaptation with
+\acrshort{LoRA} (\cref{sec:lora}) was expected to help, because adapting a
+pretrained encoder to the target task usually improves on frozen features, and
+\acrshort{LoRA} does so while training only a small fraction of the parameters
+that full fine-tuning would change~\cite{hu2022lora}. Here it did not. Each
+\acrshort{LoRA} model started from the frozen model of the same seed and lost
+to it on the holdout in all three seeds (\acrshort{CC} 0.5743, 0.5791 and
+0.5739 against 0.5772, 0.5801 and 0.5776; mean $-0.0025$), and its best epoch
+was always the first. The rule of \cref{tab:rules} therefore rejected the
+adaptation, and the frozen model became the main model.
+With only 540 training videos, adapting 1.6 million encoder parameters appears
+to add more variance than signal; the same early overfitting that limits the
+decoder (\cref{fig:g1}) would act on the adapted encoder as well. A second,
+compatible explanation is that adaptation degrades features that already suit
+the task. Kumar et al.~\cite{kumar2022fine} showed that fine-tuning can distort
+good pretrained features, although the harm they measured was clearest under
+distribution shift, whereas the holdout here comes from the training
+distribution; the explanation therefore remains a hypothesis. Full fine-tuning,
+as done by SalFoM, was not tested.
+
+\subsection{Scale of the Encoder}\label{sec:scale}
+
+The same recipe was then repeated with the \acrshort{ViT}-g encoder, under a
+gate fixed in advance: a holdout \acrshort{CC} of at least 0.5833, the
+\acrshort{ViT}-L three-seed mean plus 0.005 (\cref{tab:rules}). With seed 0,
+\acrshort{ViT}-g reached 0.5866, 0.0083 above the \acrshort{ViT}-L mean, and was
+adopted. Replacing \acrshort{ViT}-L by \acrshort{ViT}-g, with every other setting
+unchanged, raised holdout \acrshort{CC} for all three seeds (0.5866, 0.5867 and
+0.5829 against 0.5772, 0.5801 and 0.5776) and validation \acrshort{CC} by 0.017
+for single models (\cref{tab:dhf1k-boot}). Both sizes are reported in the
+comparisons that follow: \acrshort{ViT}-g as the more accurate model, and
+\acrshort{ViT}-L because its encoder has the size of SalFoM's.
+
+%----------------------------------------------------------------------------
+\section{Comparison with SalFoM on DHF1K (RQ1)}\label{sec:results}
+
+\subsection{Quantitative Results}\label{sec:main-results}
+
+With the decisions of \cref{sec:development}, four configurations were scored
+on the DHF1K validation set: a single model (seed 0) and a three-seed ensemble
+with each encoder. \Cref{tab:dhf1k} reports them next to SalFoM, scored by the
+same evaluator, and to published validation results of other methods.
 
 \begin{table}[htbp]
   \centering
@@ -517,15 +378,22 @@ validation videos through the same export, which reproduced their validation
 scores to within $10^{-4}$ \acrshort{CC}. The scores on the test set are computed by the
 dataset authors on request and were not available when this thesis was
 written, so no test-set result is claimed.
+Models trained on all 600 DHF1K training videos instead of 540 were also
+scored on the validation set, under a rule fixed in advance
+(\cref{tab:rules}), to decide whether they should replace the 540-video models
+for the submission. They did not: the \acrshort{CC} of their \acrshort{ViT}-g
+ensemble was not measurably different ($+0.0015$ [$-0.0006$, $+0.0037$]), and
+other metrics moved in both directions (\cref{tab:app-600}). This use of the
+validation set is recorded with every other in \cref{tab:val-ledger}.
 
-\subsection{Causal Prediction on DHF1K}\label{sec:causal}
+\subsection{Causal Prediction}\label{sec:causal}
 
 The comparison above leaves one difference between the two models: SURGE-D
 sees frames after the predicted one and SalFoM does not. The causal variant of
 \cref{sec:formulation} removes this difference. It was trained with the
 \acrshort{ViT}-g recipe for three seeds and tested under the causal-control rule of
-\cref{tab:rules}, which was written before it was run. After the component
-ablations, the same procedure was repeated with the \acrshort{ViT}-L encoder, the size of
+\cref{tab:rules}, which was written before it was run. Afterwards, the same
+procedure was repeated with the \acrshort{ViT}-L encoder, the size of
 SalFoM's. For all six models the best holdout epoch was the second of three, and
 for both encoders the holdout selected a blur of $\sigma=8$ for the seed-0 model,
 which seeds 1 and 2 also use, and for the ensemble.
@@ -608,155 +476,27 @@ up is efficiency, because it needs one forward pass per output frame
   \end{tabularx}
 \end{table}
 
-\subsection{Generalisation to Other Datasets}\label{sec:transfer}
+\subsection{Ensembles and Output Blur}\label{sec:ensembles}
 
-\paragraph{UCF Sports.} UCF Sports differs from DHF1K in two ways: its gaze was
-recorded during an action-recognition task~\cite{mathe2015actions}, and it is
-small (103 training videos). Without any UCF training, the DHF1K model reached
-a \acrshort{CC} of 0.608 (\cref{tab:ucf}), well below the fine-tuned models, which confirms
-that the task-driven gaze of this dataset differs from free viewing. After
-fine-tuning, the \acrshort{ViT}-g ensemble reached \acrshort{CC} 0.735 and the
-best \acrshort{NSS}, \acrshort{SIM} and \acrshort{AUC-J} of the SURGE-D models.
+Averaging three seeds raised validation
+\acrshort{CC} by 0.007 for \acrshort{ViT}-L and by 0.003 for \acrshort{ViT}-g (\cref{tab:dhf1k}); the stronger
+encoder leaves less variance for the ensemble to remove. In paired comparisons
+with the seed-0 model, both gains have intervals above zero ($+0.0074$
+[$+0.0050$, $+0.0099$] and $+0.0025$ [$+0.0002$, $+0.0049$]), and \acrshort{NSS}, \acrshort{KLD} and
+\acrshort{AUC-J} improved as well, but \acrshort{sAUC} fell slightly for both encoders ($-0.0022$
+and $-0.0029$, intervals below zero; \cref{tab:app-ens}). \Cref{fig:sigma} shows
+that the optimal blur is broad: holdout \acrshort{CC} varied by at most 0.003 between
+$\sigma=0$ and $\sigma=12$ for every configuration. The \acrshort{ViT}-L ensemble preferred
+less blur than its single model (8 against 12 pixels), consistent with the
+smoothing that averaging already provides.
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
   \centering
-  \caption{Results on the UCF Sports test set (47 videos, 2,929 frames). Published
-  results were computed with other evaluation code}\label{tab:ucf}
-  \small
-  \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{@{}lcccccc@{}}
-    \toprule
-    \textbf{Model} & \textbf{\acrshort{CC}}$\uparrow$ & \textbf{\acrshort{NSS}}$\uparrow$ & \textbf{\acrshort{SIM}}$\uparrow$
-      & \textbf{\acrshort{KLD}}$\downarrow$ & \textbf{\acrshort{AUC-J}}$\uparrow$ & \textbf{\acrshort{sAUC}}$\uparrow$ \\
-    \midrule
-    SURGE-D \acrshort{ViT}-L, zero-shot                & 0.6077 & 3.128 & 0.5033 & 1.113 & 0.9223 & 0.7453 \\
-    SURGE-D \acrshort{ViT}-L, fine-tuned               & 0.7252 & 3.916 & 0.5799 & 0.773 & 0.9406 & 0.8089 \\
-    SURGE-D \acrshort{ViT}-L, 3-seed ensemble          & 0.7331 & 4.028 & 0.5833 & 0.749 & 0.9430 & 0.8153 \\
-    SURGE-D \acrshort{ViT}-g, fine-tuned               & 0.7305 & 4.061 & 0.5831 & 0.747 & 0.9442 & 0.8145 \\
-    SURGE-D \acrshort{ViT}-g, 3-seed ensemble          & 0.7350 & 4.085 & 0.5857 & \textbf{0.736} & \textbf{0.9449} & \textbf{0.8173} \\
-    \midrule
-    \multicolumn{7}{@{}l}{\emph{Published (\cite{girmaji2025minimalistic}; SalFoM from~\cite{moradi2024salfom})}} \\
-    ViNet-E~\cite{girmaji2025minimalistic}   & \textbf{0.744} & \textbf{4.156} & \textbf{0.587} & -- & 0.941 & -- \\
-    ViNet-A~\cite{girmaji2025minimalistic}   & 0.734 & 4.108 & 0.586 & -- & 0.940 & -- \\
-    THTD-Net~\cite{moradi2024transformer}    & 0.711 & 3.840 & 0.565 & -- & 0.933 & -- \\
-    TMFI-Net~\cite{zhou2023transformer}      & 0.707 & 3.863 & 0.565 & -- & 0.936 & -- \\
-    SalFoM~\cite{moradi2024salfom}           & 0.631 & 3.543 & 0.516 & -- & 0.928 & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-On UCF Sports the encoder made a smaller difference than on DHF1K: the \acrshort{ViT}-g
-ensemble was not significantly better than the \acrshort{ViT}-L ensemble
-($\Delta$\acrshort{CC} $+0.0019$ $[-0.0071, +0.0125]$), whereas the three-seed \acrshort{ViT}-L
-ensemble was significantly better than its single member ($+0.0080$
-$[+0.0039, +0.0123]$). Against published results, SURGE-D clearly exceeds
-SalFoM (by about 0.10 \acrshort{CC}) and TMFI-Net, and it ties ViNet-A
-($+0.001$). Its \acrshort{CC} is 0.009 below that of ViNet-E, which is a tie
-under the rule of \cref{tab:rules}; its \acrshort{NSS} and \acrshort{SIM} are
-also below those of ViNet-E, and its \acrshort{AUC-J} is above. SURGE-D is
-therefore competitive on UCF Sports but not ahead of the
-best published model. Both ViNet variants use encoders pretrained for action
-recognition or action localisation~\cite{girmaji2025minimalistic}, which may
-suit the task-driven gaze of this dataset.
-
-\paragraph{Audio-visual datasets.} \Cref{tab:av} reports the six datasets of the
-STAViS benchmark~\cite{tsiami2020stavis}, as fold means. The DHF1K model already
-transferred reasonably without any training (zero-shot row), and fine-tuning
-improved every dataset, most of all Coutrot2 ($+0.17$ \acrshort{CC}), whose meetings
-differ most from DHF1K. With \acrshort{ViT}-g, the ensemble was significantly better than
-the \acrshort{ViT}-L ensemble on DIEM, Coutrot1, ETMD and AVAD (paired bootstrap over the
-pooled test videos), not significantly different on Coutrot2, and tied on SumMe.
-
-\begin{table}[htbp]
-  \centering
-  \caption{\acrshort{CC} on the six audio-visual datasets (fold means; DIEM has one split).
-  The lower block lists the best peer-reviewed results whose tables could be
-  verified, computed with other evaluation code. Visual-only: ViNet-E, or ViNet-A
-  on Coutrot2~\cite{girmaji2025minimalistic}; on SumMe, which those models do not
-  report, the visual-only variant of the relevance-guided fusion model AVRSP of
-  Yu et al.~\cite{yu2026relevance}. Audio-visual: AVRSP~\cite{yu2026relevance} on
-  DIEM and Coutrot2, DiffSal~\cite{xiong2024diffsal} on the other four}\label{tab:av}
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lcccccc@{}}
-    \toprule
-    \textbf{Model} & \textbf{DIEM} & \textbf{Coutrot1} & \textbf{Coutrot2} & \textbf{ETMD}
-      & \textbf{AVAD} & \textbf{SumMe} \\
-    \midrule
-    SURGE-D \acrshort{ViT}-L, zero-shot       & 0.675 & 0.600 & 0.645 & 0.588 & 0.692 & 0.551 \\
-    SURGE-D \acrshort{ViT}-L, fine-tuned      & 0.706 & 0.632 & 0.816 & 0.662 & 0.718 & 0.581 \\
-    SURGE-D \acrshort{ViT}-L, 3-seed ensemble & 0.714 & 0.641 & 0.807 & 0.670 & 0.729 & \textbf{0.593} \\
-    SURGE-D \acrshort{ViT}-g, fine-tuned      & 0.714 & 0.648 & 0.820 & 0.672 & 0.731 & 0.586 \\
-    SURGE-D \acrshort{ViT}-g, 3-seed ensemble & \textbf{0.729} & \textbf{0.657} & 0.819 & \textbf{0.676} & \textbf{0.740} & 0.590 \\
-    \midrule
-    Best visual-only (published)   & 0.701 & 0.614 & \textbf{0.862} & 0.632 & 0.729 & 0.494 \\
-    Best audio-visual (published)  & 0.685 & 0.638 & 0.837 & 0.652 & 0.738 & 0.572 \\
-    \midrule
-    \acrshort{ViT}-g ens.\ $-$ best visual-only  & $+0.028$ & $+0.043$ & $-0.043$ & $+0.044$ & $+0.011$ & $+0.096$ \\
-    \acrshort{ViT}-g ens.\ $-$ best audio-visual & $+0.044$ & $+0.019$ & $-0.018$ & $+0.024$ & $+0.002$ & $+0.018$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Against the best peer-reviewed results that could be verified, the \acrshort{CC} of the
-\acrshort{ViT}-g ensemble is higher by more than the tie margin on four datasets (DIEM,
-Coutrot1, ETMD and SumMe, by 0.018 to 0.028 over the best result on each). It
-ties on AVAD, where it is $+0.002$ above the best audio-visual model, and it is
-lower on Coutrot2. The other metrics broadly agree with
-\acrshort{CC}: the ensemble's \acrshort{NSS} (DIEM 2.88, Coutrot1 3.30, ETMD 3.69, AVAD 4.31, SumMe
-3.26) is above the published values of both reference models on these five
-datasets, while \acrshort{SIM} is lower than DiffSal's on Coutrot1 and AVAD.
-
-These comparisons have three limits. First, they cross evaluation code, and
-published evaluations of the same model on these data disagree by a few
-hundredths: STAViS on Coutrot2, for example, is reported at a \acrshort{CC} of
-0.734~\cite{xiong2024diffsal} and of 0.652~\cite{girmaji2025minimalistic}. Margins
-of 0.02 to 0.03 are therefore within the noise of such comparisons, and the tie
-margin of 0.01 is smaller than that noise. Second, they are restricted to
-peer-reviewed results. Results that had not appeared in peer-reviewed venues
-when this thesis was written are not included, and some of them are higher than
-the peer-reviewed results on several of these datasets; against them, the
-margins on Coutrot1 and ETMD would also be ties. Third, they are restricted to
-results whose tables could be accessed: further recent
-audio-visual models, among them TM2SP~\cite{li2025tm2sp},
-FOSal~\cite{yu2026fosal} and the model of Mao et al.~\cite{mao2026audio}, could
-not be checked and are therefore not represented. For AVRSP, as for SalFoM in
-\cref{tab:ucf}, the publisher's version could not be accessed, and the numbers
-were taken from the authors' openly available version of the cited paper. The
-table should consequently not be read as establishing a state of the art on
-these datasets. Coutrot2 is discussed in \cref{sec:discussion}.
-
-\paragraph{Hollywood-2 with the Vig gaze data.} \Cref{tab:hollywood} reports the
-884 test clips of Hollywood-2 with the gaze of Vig et al.~\cite{vig2012space}
-(257,733 scored frames). These numbers are not comparable with published
-Hollywood-2 results (\cref{sec:dataset}). With this many test clips, small
-differences are resolved precisely: \acrshort{ViT}-g was better than \acrshort{ViT}-L on all six
-metrics as a single model ($\Delta$\acrshort{CC} $+0.0046$ $[+0.0032, +0.0060]$) and on
-five as an ensemble ($+0.0041$ $[+0.0030, +0.0052]$). Ensembling raised \acrshort{CC}, \acrshort{KLD},
-\acrshort{AUC-J} and \acrshort{sAUC} but significantly \emph{lowered} \acrshort{NSS} and \acrshort{SIM}, for both encoders.
-With at most five observers per frame, the ground truth is sparse, and the
-averaging of three members smooths the peaks that \acrshort{NSS} and \acrshort{SIM} reward.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Results on Hollywood-2 with the gaze of Vig et al.\ (884 test clips).
-  Not comparable with published Hollywood-2 results, which use other ground
-  truth}\label{tab:hollywood}
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lcccccc@{}}
-    \toprule
-    \textbf{Model} & \textbf{\acrshort{CC}}$\uparrow$ & \textbf{\acrshort{NSS}}$\uparrow$ & \textbf{\acrshort{SIM}}$\uparrow$
-      & \textbf{\acrshort{KLD}}$\downarrow$ & \textbf{\acrshort{AUC-J}}$\uparrow$ & \textbf{\acrshort{sAUC}}$\uparrow$ \\
-    \midrule
-    SURGE-D \acrshort{ViT}-L, zero-shot        & 0.632 & 3.595 & 0.503 & 1.061 & 0.951 & 0.780 \\
-    SURGE-D \acrshort{ViT}-L, fine-tuned       & 0.6798 & 3.898 & 0.5178 & 0.925 & 0.9564 & 0.8167 \\
-    SURGE-D \acrshort{ViT}-L, 3-seed ensemble  & 0.6841 & 3.875 & 0.5073 & 0.918 & 0.9574 & 0.8192 \\
-    SURGE-D \acrshort{ViT}-g, fine-tuned       & 0.6844 & \textbf{3.933} & \textbf{0.5214} & 0.917 & 0.9569 & 0.8180 \\
-    SURGE-D \acrshort{ViT}-g, 3-seed ensemble  & \textbf{0.6882} & 3.907 & 0.5104 & \textbf{0.911} & \textbf{0.9577} & \textbf{0.8199} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+  \includegraphics[width=0.62\textwidth]{sigma.pdf}
+  \caption{Holdout \acrshort{CC} as a function of the Gaussian blur applied to the output,
+  for single models and three-seed ensembles. The selected values are 12 (\acrshort{ViT}-L
+  single) and 8 (others)}\label{fig:sigma}
+\end{figure}
 
 \subsection{Qualitative Results}\label{sec:qualitative}
 
@@ -789,9 +529,230 @@ In a panel discussion, the observers' fixations concentrate on one person on
 the right, while SURGE-D spreads its prediction over several faces at the
 table. In conversation scenes, gaze is drawn to the faces of the people who are
 speaking~\cite{coutrot2014how}, which a model that sees only the image cannot
-determine; the same limitation reappears on Coutrot2 below.
+determine.
 
-\subsection{Computational Cost}\label{sec:cost}
+%----------------------------------------------------------------------------
+\section{Predictive Surprise as a Fixation Cue (RQ2)}\label{sec:g2}
+
+The tests of this section address the second research question. The first,
+gate G2, was run before the main program, together with gate G1, and its
+outcome removed the surprise branch from the model (\cref{sec:architecture}).
+The incremental-information analysis and the masked-tube readout were added in
+the second follow-up to the first draft, and the predictability-gated decoder
+was tested after the main evaluation.
+
+\subsection{Stand-Alone Maps (Gate G2)}\label{sec:g2-gate}
+
+Gate G2 tested the hypothesis that motivated the original proposal: that the
+error of \acrshort{V-JEPA}~2's pretrained predictor indicates where people look
+(\cref{sec:surprise}). No training is involved; the prediction-error maps and
+the reference maps were scored directly against the fixations of the 60 holdout
+videos, on 1,720 frames at about 4 sampled frames per second and on 7,904
+frames at about 15. The gate was scored twice. Its first run, on which the
+decision about the surprise module was taken, used the untrained mask token
+that the model-loading library selects by default. After this error had been
+found, every map was recomputed with the trained token and the gate was scored
+again by its own rule (\cref{sec:surprise}). \Cref{tab:g2} gives both readouts,
+together with the masked-tube error, which was added in the second follow-up
+and is not part of the gate.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Gate G2: zero-shot fixation prediction by prediction-error maps and
+  reference maps on the DHF1K holdout (60 videos), at about 4 and 15 sampled
+  frames per second. The masked-tube error is not part of the gate. Intervals
+  are given in \cref{tab:app-g2,tab:app-g2-t0}}\label{tab:g2}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{\acrshort{NSS}}$\uparrow$} & \multicolumn{2}{c}{\textbf{\acrshort{CC}}$\uparrow$} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    \textbf{Map} & 4\,fps & 15\,fps & 4\,fps & 15\,fps \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Prediction error, trained mask token}} \\
+    Raw surprise, \cref{eq:surprise}          & $-0.665$ & $-0.877$ & $-0.129$ & $-0.168$ \\
+    Contextual surprise (true $-$ other past) & $-0.239$ & $-0.660$ & $-0.045$ & $-0.127$ \\
+    Masked-tube error                         & $-0.958$ & $-0.942$ & $-0.186$ & $-0.182$ \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Prediction error, untrained mask token (first run of the gate)}} \\
+    Raw surprise                              & $-0.190$ & $-0.502$ & $-0.043$ & $-0.099$ \\
+    Contextual surprise                       & $0.116$ & $-0.366$ & $0.018$ & $-0.072$ \\
+    Masked-tube error                         & $-0.858$ & $-0.819$ & $-0.170$ & $-0.161$ \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Reference maps}} \\
+    Token atypicality                         & $0.454$ & $0.650$ & $0.081$ & $0.123$ \\
+    Frame difference                          & $0.810$ & $0.803$ & $0.149$ & $0.148$ \\
+    Empirical centre prior                    & $1.464$ & $1.479$ & $0.289$ & $0.292$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The outcome does not depend on the mask token (\cref{tab:g2}). With the trained
+token, neither surprise variant beat token atypicality or frame difference at
+either frame rate, and both were \emph{anti}-correlated with fixations. The
+\acrshort{NSS} of the raw error is $-0.665$ [$-0.763$, $-0.566$] at 4\,fps and
+$-0.877$ [$-0.958$, $-0.796$] at 15\,fps, and that of the contextual variant is
+$-0.239$ [$-0.373$, $-0.107$] and $-0.660$ [$-0.770$, $-0.548$]. A negative
+\acrshort{NSS} means that observers looked on average at regions that the
+predictor found \emph{easier} than average to predict. The information gain of
+the gate, which compares an equal mixture of a map and the centre prior with
+the prior alone, was negative for every map. The gate therefore fails with the
+trained token as it had failed in its first run, and the decision not to train
+the surprise module stands. In the first run the raw error was also negative
+at both rates ($-0.190$ [$-0.332$, $-0.045$] and $-0.502$ [$-0.620$,
+$-0.385$]); the contextual variant was negative at 15\,fps ($-0.366$ [$-0.505$,
+$-0.225$]) and could not be distinguished from zero at 4\,fps ($+0.116$
+[$-0.043$, $+0.275$]). For both tokens, every paired difference between a
+prediction-error map and frame difference or token atypicality lies below zero
+at both rates (\cref{tab:app-g2,tab:app-g2-t0}).
+
+Correcting the mask token made the anti-correlation stronger, not weaker: every
+score of a prediction-error map in \cref{tab:g2} is lower with the trained
+token. The masked-tube error, which follows the mask geometry of pre-training
+(\cref{sec:surprise}), is the most negative map of the table, with an
+\acrshort{NSS} of $-0.958$ [$-1.046$, $-0.873$] at 4\,fps and $-0.942$
+[$-1.026$, $-0.858$] at 15\,fps for the trained token.
+
+\subsection{Incremental Information}\label{sec:g2-incremental}
+
+These are comparisons of stand-alone maps, and a stand-alone score can be
+negative merely because a map is low at the centre of the frame, where
+fixations concentrate. The second analysis therefore asks whether a
+prediction-error map adds information when it is combined with the centre
+prior, frame difference and token atypicality (\cref{eq:incremental}).
+\Cref{tab:g2-incremental} reports it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Incremental information $U$ of the prediction-error maps in bits
+  per fixation, with 95\,\% bootstrap intervals
+  over the 60 holdout videos, and the fitted weight of the error map in the
+  two halves of the cross-fitting. An interval above zero is read as
+  incremental information (\cref{tab:rules}); the two primary comparisons are
+  marked $^{\star}$. The last block gives, for scale, the loss when one simple
+  cue is removed from the model of the first row, and the gain of the two
+  simple cues together over the centre prior}\label{tab:g2-incremental}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{4\,fps}} & \multicolumn{2}{c}{\textbf{15\,fps}} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    \textbf{Error map} & $U$ & \textbf{Weight} & $U$ & \textbf{Weight} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Trained mask token}} \\[3pt]
+    Raw surprise$^{\star}$ & \dci{+0.0693}{+0.0346, +0.1065} & $-$0.34 / $-$0.40 & \dci{+0.0902}{+0.0559, +0.1263} & $-$0.36 / $-$0.45 \\[5pt]
+    Contextual surprise & \dci{+0.0125}{$-$0.0035, +0.0296} & $-$0.13 / $-$0.16 & \dci{+0.0421}{+0.0184, +0.0675} & $-$0.24 / $-$0.27 \\[5pt]
+    Masked-tube error$^{\star}$ & \dci{+0.0619}{+0.0320, +0.0926} & $-$0.34 / $-$0.41 & \dci{+0.0561}{+0.0280, +0.0844} & $-$0.31 / $-$0.35 \\[5pt]
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Untrained mask token}} \\[3pt]
+    Raw surprise & \dci{+0.0072}{$-$0.0027, +0.0176} & $-$0.13 / $-$0.12 & \dci{+0.0470}{+0.0209, +0.0739} & $-$0.28 / $-$0.34 \\[5pt]
+    Contextual surprise & \dci{$-$0.0041}{$-$0.0103, +0.0016} & $-$0.02 / +0.08 & \dci{+0.0197}{$-$0.0003, +0.0402} & $-$0.15 / $-$0.17 \\[5pt]
+    Masked-tube error & \dci{+0.0524}{+0.0220, +0.0848} & $-$0.35 / $-$0.43 & \dci{+0.0447}{+0.0184, +0.0728} & $-$0.31 / $-$0.36 \\[5pt]
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{For scale}} \\[3pt]
+    Without frame difference & \dci{+0.1190}{+0.0769, +0.1675} & & \dci{+0.0935}{+0.0575, +0.1335} & \\[5pt]
+    Without token atypicality & \dci{+0.1845}{+0.1013, +0.2730} & & \dci{+0.1552}{+0.0867, +0.2282} & \\[5pt]
+    Simple cues over the prior & \dci{+0.3300}{+0.2210, +0.4479} & & \dci{+0.3137}{+0.2149, +0.4211} & \\[5pt]
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Both primary comparisons are read as incremental information by the rule of
+\cref{tab:rules}. At 4\,fps and with the trained token, the raw surprise adds
+$+0.0693$ [$+0.0346$, $+0.1065$] bits per fixation to the three simple cues,
+and the masked-tube error adds $+0.0619$ [$+0.0320$, $+0.0926$]. In both, the
+fitted weight of the error map is negative in both halves of the
+cross-fitting: a cell whose error lies one standard deviation above the mean
+of its frame receives about 30\,\% less probability, other cues being equal.
+The prediction error therefore carries information about fixations beyond the
+centre bias, motion and atypicality, but of the opposite sign to the
+hypothesis: observers look less often where the error is high. The amount is
+modest. The two simple cues together gain $0.3300$ [$0.2210$, $0.4479$] bits
+over the centre prior, nearly five times as much, and removing frame
+difference or token atypicality from the model that contains the raw surprise
+costs $0.1190$ and $0.1845$ bits.
+
+The other comparisons of \cref{tab:g2-incremental} carry no decision and
+received no correction for multiplicity. They agree in sign: wherever the
+interval of $U$ lies above zero, the weight is negative in both halves. With
+the trained token, all three maps add information at 15\,fps, and the
+contextual variant is inconclusive at 4\,fps. With the untrained token, the
+masked-tube error adds information at both rates and the raw surprise at
+15\,fps; the raw surprise at 4\,fps and the contextual variant at 15\,fps are
+inconclusive, and the contextual variant at 4\,fps is negligible (its 90\,\%
+interval, $[-0.0093, +0.0007]$, lies within $\pm0.01$ bits).
+
+\subsection{What the Error Measures}\label{sec:g2-measures}
+
+Two explanations of the first negative result can now be set aside. The first
+is the untrained mask token, since the trained token gives lower scores. The
+second was offered in the first draft of this thesis. The masks of
+\acrshort{V-JEPA}~2's pre-training span the whole clip in
+time\footnote{\texttt{temporal\_scale: [1.0, 1.0]} in the released
+pre-training configuration files of the official repository.}, so the predictor
+was trained to fill in masked scene content and never to extrapolate into the
+future. Predicting the second half of a clip from the first is a query that it
+never saw, and its error was therefore thought to mix surprise with the cost
+of an unfamiliar task. The masked-tube error poses a query of the kind seen in
+pre-training, and it is anti-correlated with fixations at least as strongly as
+the forecasting error. The form of the query thus does not explain the sign,
+with the reservation that this readout hides a smaller share of the clip than
+pre-training did.
+
+A preliminary diagnostic, run before the gate on eleven clips without gaze data
+(ten Kinetics validation clips~\cite{carreira2017quo} and one animated film
+trailer), gives a partial picture of what the error measures. It used the
+untrained mask token and was not repeated with the trained one. When the true
+past of a clip was replaced by another clip's past, the mean prediction error
+rose in every clip (from 0.644 to 0.731 at about 4\,fps), so the predictor does
+use the context. Yet the spatial pattern of the error correlated at
+$r\approx0.60$ with token atypicality and at $r\approx0.62$ with the error map
+computed from the \emph{wrong} past, and negatively with a central Gaussian
+($r\approx-0.11$). On these clips, much of the error thus reflected how unusual
+each target region is, whatever the past, and it was lower at the centre of
+the frame. The incremental analysis shows that this is not the whole account:
+with the centre prior and token atypicality in the model, the error still
+carries information about fixations, so it is more than a proxy for
+atypicality or for the centre bias as the model of \cref{eq:loglinear}
+represents them. What the error measures that draws gaze away was not
+established. Within these limits, the evidence of this section does not support
+reading the error of \acrshort{V-JEPA}~2's predictor as the expectation-violation
+signal that the Bayesian surprise account~\cite{itti2009bayesian} associates
+with attended regions. Whether a predictor trained to forecast, or a surprise
+measured as a change of belief rather than as an error in feature space, would
+behave differently was not tested.
+
+\subsection{The Error as an Input to the Decoder}\label{sec:g2-decoder}
+
+The analyses above compare the error with fixations outside the model. After
+the main evaluation, the predictability-gated decoder of \cref{sec:pgate} asked
+whether the decoder, which already sees the encoder's features, can use the
+error. It was trained with the \acrshort{ViT}-g encoder and seed 0, under the
+screen of \cref{tab:rules-ext}. Because of the readout, the gated model trained
+about four times more slowly than SURGE-D, at 39 to 40 minutes per epoch
+against about 10. Its holdout \acrshort{CC} after the three epochs was
+0.5639, 0.5857 and 0.5836, against 0.5658, 0.5866 and 0.5844 for SURGE-D with
+the same seed. The best epoch, 0.5857, fell short of the screen of 0.5896 and
+was 0.0009 below SURGE-D, so seeds 1 and 2 were not run and the gate was not
+adopted. Scored with its own error maps, with maps rotated by $180^{\circ}$ and
+with zero maps, the trained model reached the same holdout \acrshort{CC} within
+0.0001 (0.5857, 0.5856 and 0.5856): the decoder had learned to ignore the
+error. The error adds information to frame difference and token atypicality
+(\cref{sec:g2-incremental}). One reading of the outcome is that the decoder can
+already obtain that information from the encoder's features; another is that
+three epochs on 540 videos were too few for the modulation to learn to use it.
+The experiment does not distinguish the two.
+
+%----------------------------------------------------------------------------
+\section{Computational Cost (RQ3)}\label{sec:cost}
+
+This section answers the third research question. It reports the operations
+and the measured time of SURGE-D and SalFoM, offline and causally, and then the
+two changes that each halve the offline computation per output frame: a
+sparser temporal stride and a decoder state carried from one window to the
+next. The methods of measurement are described in \cref{sec:cost-method}.
+
+\subsection{Operations and Measured Time}\label{sec:cost-offline}
 
 \Cref{tab:cost} reports the parameters and operations of SURGE-D, counted with
 the PyTorch FLOP counter on one $16\times256\times256$ clip. Because one
@@ -825,18 +786,11 @@ window~\cite{moradi2024salfom}. Counting the encoder alone, SalFoM therefore
 needs about 25 times the computation per output frame of SURGE-D with
 \acrshort{ViT}-L, and about 9 times that of SURGE-D with \acrshort{ViT}-g.
 
-Operation counts leave out memory traffic and the efficiency of an
-implementation, so the released SalFoM model and SURGE-D were also timed on the
-same \acrshort{GPU}. Before the measurement, it was fixed that the statement of
-an efficiency advantage would be withdrawn if SalFoM needed less than twice the
-time per output frame of offline SURGE-D with \acrshort{ViT}-g at either batch
-size. Each model ran 10 warm-up and 50 timed forward passes in bfloat16 on
-random input of its own size, already on the \acrshort{GPU}, so that frame
-decoding, resizing and the final blur are excluded for every model. The
-measurement was made three times. During the first two runs, short commands
-were started on the same machine; during the third, none was, and
-\cref{tab:timing} reports it. The medians of the three runs differ by at most
-5.1\,\%.
+The released SalFoM model and SURGE-D were also timed on the same \acrshort{GPU}
+(\cref{sec:cost-method}). The measurement was made three times. During the
+first two runs, short commands were started on the same machine; during the
+third, none was, and \cref{tab:timing} reports it. The medians of the three
+runs differ by at most 5.1\,\%.
 
 \begin{table}[htbp]
   \centering
@@ -871,7 +825,7 @@ measured. Peak memory at batch 8 was 14.2\,GB for SalFoM, against 3.9 and
 8.2\,GB for SURGE-D with \acrshort{ViT}-L and \acrshort{ViT}-g. Offline, both
 SURGE-D models run faster than real time on this \acrshort{GPU}.
 
-The saving exists only in offline prediction, where one pass serves sixteen
+\paragraph{Causal prediction.} The saving exists only in offline prediction, where one pass serves sixteen
 frames. A causal model, which may not see later frames, needs one pass per
 output frame, so its cost per output frame is the cost per clip in
 \cref{tab:cost}: 1.82 \acrshort{TFLOPs} with \acrshort{ViT}-L, about two thirds
@@ -883,410 +837,30 @@ to 0.73 times. Run one after another, the three models of the causal
 0.75 to 1.17 times its time. These causal comparisons are descriptive; the
 criterion concerned the offline model only.
 
-%----------------------------------------------------------------------------
-\section{Ablation Study}\label{sec:ablation}
+\subsection{A Sparser Temporal Stride}\label{sec:stride}
 
-\Cref{tab:ablation} collects the ablations. Each was evaluated on the holdout
-under the rules of \cref{tab:rules}. The four component ablations were first
-run with seed 0 and, in the follow-up to the first draft, repeated with seeds 1
-and 2; each run is compared with the frozen \acrshort{ViT}-L model of the same seed
-trained with the same three-epoch schedule. For the comparison, the holdout
-scores of all fifteen models were recomputed with the evaluator of the thesis
-and reproduced the values recorded during training.
+The stride of four (\cref{sec:stride-method}) was first tested with the
+\acrshort{ViT}-L encoder and seed 0 in the first round of experiments, where it
+reached exactly the single-seed threshold of \cref{tab:rules} ($+0.0031$
+\acrshort{CC}). In the follow-up to the first draft it was repeated with seeds
+1 and 2 and assessed with the three-seed rule. Each run was compared on the
+holdout with the frozen \acrshort{ViT}-L model of the same seed, trained with the
+same three-epoch schedule, and the holdout scores of these models were
+recomputed with the evaluator of the thesis, which reproduced the values
+recorded during training. The stride raised holdout \acrshort{CC} with all three
+seeds (0.5803, 0.5838 and 0.5795 against 0.5772, 0.5801 and 0.5776, that is,
+by $+0.0031$, $+0.0037$ and $+0.0020$), but the mean of $+0.0029$
+[$-0.0009$, $+0.0068$] lies below the margin and its interval includes zero, so
+the outcome is inconclusive. Outside the three outcomes of the rule, its
+90\,\% interval ($-0.0003$ to $+0.0062$) excludes a loss as large as the
+margin: the cheaper stride was at least not measurably worse. It was tested
+only with \acrshort{ViT}-L.
 
-\begin{table}[htbp]
-  \centering
-  \caption{Ablations on the DHF1K holdout (60 videos) unless marked
-  \enquote{val}. $\Delta$\acrshort{CC} is relative to the reference in each block;
-  for the components, it is the mean over three seeds of the difference to the
-  reference of the same seed, with its 95\,\% interval from a bootstrap over
-  seeds and videos}\label{tab:ablation}
-  \footnotesize
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\centering}p{3.5cm}>{\centering}p{2.6cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
-    \toprule
-    \textbf{Variant} & \textbf{\acrshort{CC}} & $\Delta$\textbf{\acrshort{CC}} & \textbf{Outcome under the rule} \\
-    \midrule
-    \multicolumn{4}{@{}l}{\emph{Components (\acrshort{ViT}-L, seeds 0 / 1 / 2; reference \acrshort{CC} 0.5772 / 0.5801 / 0.5776)}} \\
-    Without centre prior                 & 0.5772\,/\,0.5792\,/\,0.5754 & \dci{$-0.0010$}{$-$0.0026, +0.0005} & equivalent \\[4pt]
-    Without auxiliary heads              & 0.5757\,/\,0.5790\,/\,0.5773 & \dci{$-0.0010$}{$-$0.0023, +0.0003} & equivalent \\[4pt]
-    With SALICON co-training             & 0.5801\,/\,0.5801\,/\,0.5775 & \dci{$+0.0009$}{$-$0.0039, +0.0058} & inconclusive \\[4pt]
-    Stride 4 ($\approx$7.5\,fps, 2\,s window) & 0.5803\,/\,0.5838\,/\,0.5795 & \dci{$+0.0029$}{$-$0.0009, +0.0068} & inconclusive \\
-    \midrule
-    \multicolumn{4}{@{}l}{\emph{Encoder adaptation (\acrshort{ViT}-L, three seeds)}} \\
-    \acrshort{LoRA}, seed 0 / 1 / 2 & 0.5743\,/\,0.5791\,/\,0.5739 & $-0.0029$ / $-0.0010$ / $-0.0037$ & rejected (lost~3~of~3) \\
-    \midrule
-    \multicolumn{4}{@{}l}{\emph{Encoder scale (seed 0; gate 0.5833)}} \\
-    \acrshort{ViT}-g instead of \acrshort{ViT}-L                 & 0.5866 & $+0.0083$ vs \acrshort{ViT}-L mean & adopted \\
-    \midrule
-    \multicolumn{4}{@{}l}{\emph{Clip length (\acrshort{ViT}-g, seed 0; gate 0.5904)}} \\
-    32 frames instead of 16                & 0.5902 & $+0.0036$ vs seed~0 & not pursued (gate missed by 0.0002) \\
-    \midrule
-    \multicolumn{4}{@{}l}{\emph{Training data (\acrshort{ViT}-g, val, three-seed ensembles)}} \\
-    600 instead of 540 training videos (val) & 0.6044 & \dci{$+0.0015$}{$-$0.0006, +0.0037} & not adopted \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\subsection{Decoder State Across Windows}\label{sec:state-results}
 
-\paragraph{Encoder adaptation.} \acrshort{LoRA} was expected to help, because adapting a
-pretrained encoder to the target task usually improves on frozen features, and
-\acrshort{LoRA} does so while training only a small fraction of the parameters that full
-fine-tuning would change~\cite{hu2022lora}. Here it did not. Each \acrshort{LoRA} model
-started from the frozen model of the same seed and lost to it on the holdout in
-all three seeds (mean $-0.0025$ \acrshort{CC}), and its best epoch was always the first.
-With only 540 training videos, adapting 1.6 million encoder parameters appears
-to add more variance than signal; the same early overfitting that limits the
-decoder (\cref{fig:g1}) would act on the adapted encoder as well. A second,
-compatible explanation is that adaptation degrades features that already suit
-the task. Kumar et al.~\cite{kumar2022fine} showed that fine-tuning can distort
-good pretrained features, although the harm they measured was clearest under
-distribution shift, whereas the holdout here comes from the training
-distribution; the explanation therefore remains a hypothesis. Full fine-tuning,
-as done by SalFoM, was not tested.
-
-\paragraph{Components.} With one seed, a difference of the size of the
-threshold cannot be told apart from seed variation, so the four component
-ablations were repeated with two further seeds and assessed with the
-three-seed rule of \cref{tab:rules}. Removing the learned centre prior or the
-auxiliary heads was equivalent to keeping them: the seed-averaged change in
-holdout \acrshort{CC} was $-0.0010$ in both cases, and its 90\,\% interval lies within
-$\pm0.003$. The centre prior's lack of effect suggests that the encoder
-features and the convolutional decoder can already represent the centre bias,
-for instance through the image borders, which the squashed input keeps at
-fixed positions; the explicit prior then adds nothing that can be measured.
-Co-training on 10,000 static SALICON images per epoch was inconclusive: its gain
-of $+0.0028$ with seed 0 did not recur with seeds 1 and 2, and its 95\,\%
-interval includes zero ($-0.0039$ to $+0.0058$) while its 90\,\% interval
-extends beyond the margin ($-0.0031$ to $+0.0049$).
-The static images, which helped \acrshort{CNN}-era models~\cite{wang2018revisiting},
-thus brought no measurable benefit here, although a small effect in either
-direction cannot be ruled out. A stride of four, which halves the cost per
-output frame, had reached exactly the single-seed threshold ($+0.0031$). It
-raised holdout \acrshort{CC} with all three seeds ($+0.0031$, $+0.0037$ and $+0.0020$),
-but the mean of $+0.0029$ lies below the margin and its interval includes zero,
-so this outcome is inconclusive as well. Outside the three outcomes of the
-rule, its 90\,\% interval ($-0.0003$ to $+0.0062$) excludes a loss as large as
-the margin: the cheaper stride was at least not measurably worse.
-
-\paragraph{Encoder scale.} Replacing \acrshort{ViT}-L by \acrshort{ViT}-g, with every other setting
-unchanged, raised holdout \acrshort{CC} for all three seeds (0.5866, 0.5867 and 0.5829
-against 0.5772, 0.5801 and 0.5776) and validation \acrshort{CC} by 0.017 for single models
-(\cref{tab:dhf1k-boot}). Scale was the largest single improvement found after
-the choice of encoder family.
-
-\paragraph{Temporal context and training data.} Doubling the clip to 32 frames
-(about 2.1\,s) reached a holdout \acrshort{CC} of 0.5902, 0.0002 below its gate, so it was
-not pursued; unlike the 16-frame runs, it was still improving at its last
-epoch, so a longer schedule might change this conclusion, but that would be a
-new experiment. With one seed and an unfinished learning curve, this result is
-inconclusive rather than negative. Training on all 600 DHF1K training videos
-instead of 540 did not change validation \acrshort{CC} ($+0.0015$ [$-0.0006$, $+0.0037$]
-for the ensembles), but it moved other metrics in both directions
-(\cref{tab:app-600}): for the ensembles, \acrshort{SIM} fell slightly; for seed 0, \acrshort{NSS} and \acrshort{SIM}
-rose and \acrshort{sAUC} fell. Neither more context nor 11\,\% more videos improved \acrshort{CC}
-measurably, but the clip-length test was not conclusive.
-
-\paragraph{Training-set size.}\label{sec:learning-curve} The decoder overfits
-within three epochs (\cref{fig:g1}), and no addition to it brought an
-established gain. Both observations would follow if the 540 training videos,
-rather than the model, limited accuracy. Adding the 60 holdout videos to the
-training set could not test this: the step is small, and it leaves no holdout
-on which to select the epoch. A learning curve was therefore measured in the
-second follow-up, under a rule written before the runs (\cref{tab:rules}). The
-frozen \acrshort{ViT}-L model was
-trained on random subsets of 270 and of 135 of the 540 training videos, with
-three seeds. For each seed the subsets were drawn anew, the smaller one from
-within the larger. The number of clips sampled per video in each epoch was
-raised from 8 to 16 and to 32, so that every model took the same 1,620
-optimisation steps, and all other settings were those of the main model. The
-models were scored on the 60-video holdout in the same way as the three-seed
-ablations, and each was compared with the 540-video model of the same seed.
-
-\Cref{fig:learning-curve,tab:learning-curve} give the result. Holdout
-\acrshort{CC} fell with every halving of the training set, in every seed: from
-0.5783 with 540 videos to 0.5729 with 270 and 0.5645 with 135 (means over
-seeds); \acrshort{NSS}, \acrshort{SIM} and \acrshort{KLD} moved in the same
-direction. Under the rule, the primary comparison is nevertheless inconclusive.
-Halving the training set from 540 to 270 videos cost 0.0054 \acrshort{CC} on
-average, which is more than the margin, but the 95\,\% interval of the
-difference includes zero ($-0.0112$ to $+0.0011$). The second halving, from 270
-to 135 videos, was an effect ($-0.0084$ [$-0.0164$, $-0.0004$]), as was the
-difference between the two ends of the curve ($-0.0138$). The hypothesis that
-the amount of training data limits accuracy at 540 videos is therefore neither
-established nor refuted. Equivalence, the outcome that would have refuted it,
-is not supported either, because the 90\,\% interval of the primary difference
-($-0.0101$ to $-0.0001$) extends well beyond the margin.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.62\textwidth]{learning_curve.pdf}
-  \caption{Holdout \acrshort{CC} of the frozen \acrshort{ViT}-L model against
-  the number of training videos. Thin lines are the three seeds, whose subsets
-  are nested, and the thick line with the printed values is their
-  mean}\label{fig:learning-curve}
-\end{figure}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Learning curve over the number of training videos (frozen
-  \acrshort{ViT}-L, DHF1K holdout, seeds 0 / 1 / 2). The last four columns of the
-  upper part are means over the seeds. The differences in the lower part are
-  paired by seed and video, their intervals come from the bootstrap over seeds
-  and videos, and the outcomes follow the three-seed rule of \cref{tab:rules}
-  with its margin of 0.003}\label{tab:learning-curve}
-  \footnotesize
-  \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{@{}lccccc@{}}
-    \toprule
-    \textbf{Training videos} & \textbf{\acrshort{CC} per seed} & \textbf{\acrshort{CC}}
-      & \textbf{\acrshort{NSS}} & \textbf{\acrshort{SIM}} & \textbf{\acrshort{KLD}} \\
-    \midrule
-    540 & 0.5772\,/\,0.5801\,/\,0.5776 & 0.5783 & 3.323 & 0.445 & 1.227 \\
-    270 & 0.5686\,/\,0.5762\,/\,0.5739 & 0.5729 & 3.286 & 0.442 & 1.238 \\
-    135 & 0.5606\,/\,0.5639\,/\,0.5690 & 0.5645 & 3.227 & 0.425 & 1.263 \\
-    \bottomrule
-  \end{tabular}
-
-  \vspace{8pt}
-  \begin{tabular}{@{}lcccl@{}}
-    \toprule
-    \textbf{Comparison} & $\Delta$\textbf{\acrshort{CC}}
-      & \textbf{95\,\% interval} & \textbf{90\,\% interval} & \textbf{Outcome} \\
-    \midrule
-    270 $-$ 540 (primary) & $-0.0054$
-      & [$-0.0112$, $+0.0011$] & [$-0.0101$, $-0.0001$] & inconclusive \\
-    135 $-$ 270 & $-0.0084$
-      & [$-0.0164$, $-0.0004$] & [$-0.0150$, $-0.0018$] & effect \\
-    135 $-$ 540 & $-0.0138$
-      & [$-0.0238$, $-0.0048$] & [$-0.0219$, $-0.0063$] & effect \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Two further observations are descriptive and carry no outcome under the rule.
-First, on the logarithmic axis of \cref{fig:learning-curve} the curve flattens
-only gradually. The step from 270 to 540 videos brought about two thirds of
-the gain of the step from 135 to 270, and its size, 0.005 \acrshort{CC}, is
-larger than the change produced by any decoder component (at most 0.003) and
-of the same order as the gain from replacing \acrshort{ViT}-L by
-\acrshort{ViT}-g on the same holdout ($+0.007$ on average over the three
-seeds). Second, the gap between training and holdout accuracy widened as the
-training set shrank: the
-\acrshort{CC} on the training clips during the last epoch rose from 0.683 with
-540 videos to 0.702 with 270 and 0.718 with 135, while the holdout
-\acrshort{CC} fell. Both observations are what a model limited by its training
-data would show, but neither establishes it.
-
-The limits of this test were written down with its rule. It used three seeds
-and one encoder. Every model took the same number of optimisation steps, so
-each video of a smaller subset was sampled more often. The holdout that scores
-the models also selected the epoch of each run, in the same way for every
-subset size. In addition, the curve ends at 540 videos because DHF1K offers no
-further annotated training videos apart from the 60 of the holdout, so whether
-more data than the present training set would help cannot be read from it.
-
-\paragraph{Ensembles and output blur.} Averaging three seeds raised validation
-\acrshort{CC} by 0.007 for \acrshort{ViT}-L and by 0.003 for \acrshort{ViT}-g (\cref{tab:dhf1k}); the stronger
-encoder leaves less variance for the ensemble to remove. In paired comparisons
-with the seed-0 model, both gains have intervals above zero ($+0.0074$
-[$+0.0050$, $+0.0099$] and $+0.0025$ [$+0.0002$, $+0.0049$]), and \acrshort{NSS}, \acrshort{KLD} and
-\acrshort{AUC-J} improved as well, but \acrshort{sAUC} fell slightly for both encoders ($-0.0022$
-and $-0.0029$, intervals below zero; \cref{tab:app-ens}). \Cref{fig:sigma} shows
-that the optimal blur is broad: holdout \acrshort{CC} varied by at most 0.003 between
-$\sigma=0$ and $\sigma=12$ for every configuration. The \acrshort{ViT}-L ensemble preferred
-less blur than its single model (8 against 12 pixels), consistent with the
-smoothing that averaging already provides.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.62\textwidth]{sigma.pdf}
-  \caption{Holdout \acrshort{CC} as a function of the Gaussian blur applied to the output,
-  for single models and three-seed ensembles. The selected values are 12 (\acrshort{ViT}-L
-  single) and 8 (others)}\label{fig:sigma}
-\end{figure}
-
-\paragraph{Audio.}\label{sec:audio} The audio fusion module of
-\cref{sec:audio-fusion} was trained on every fold of the six audio-visual
-datasets with the same recipe as the visual fine-tuning (\acrshort{ViT}-L, seed 0).
-\Cref{tab:audio} shows that it did not improve the visual model on any dataset:
-the largest change was $+0.001$ \acrshort{CC}, far below the threshold of $+0.010$. The
-control is informative nonetheless. On Coutrot2, scoring the trained model with
-the wrong soundtrack cost 0.018 \acrshort{CC}, so the model had learned to use the audio
-there, but with the correct soundtrack it only matched the visual model, which
-already finds the faces in these meeting scenes from the image alone. With five
-test videos per fold, this observation is suggestive rather than conclusive.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Audio fusion on the audio-visual datasets (\acrshort{ViT}-L, fold-mean \acrshort{CC}). The
-  rule requires audio $-$ visual $\geq+0.010$ and matched $-$ rotated
-  $\geq+0.005$}\label{tab:audio}
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lccccc@{}}
-    \toprule
-    \textbf{Dataset} & \textbf{Visual} & \textbf{Audio, matched} & \textbf{Audio, rotated}
-      & \textbf{Audio $-$ visual} & \textbf{Matched $-$ rotated} \\
-    \midrule
-    DIEM     & 0.706 & 0.706 & 0.706 & $+0.0008$ & $+0.0002$ \\
-    Coutrot1 & 0.632 & 0.633 & 0.630 & $+0.0010$ & $+0.0031$ \\
-    Coutrot2 & 0.816 & 0.816 & 0.797 & $-0.0003$ & $+0.0183$ \\
-    ETMD     & 0.662 & 0.661 & 0.661 & $-0.0014$ & $-0.0001$ \\
-    AVAD     & 0.718 & 0.718 & 0.717 & $+0.0002$ & $+0.0013$ \\
-    SumMe    & 0.581 & 0.579 & 0.580 & $-0.0021$ & $-0.0011$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-%----------------------------------------------------------------------------
-\section{Extensions of SURGE-D}\label{sec:extensions}
-
-After the main evaluation, five extensions of SURGE-D were tested. Four were
-designed to add information that the frozen encoder might lack
-(\cref{sec:second-encoder,sec:speaker-maps,sec:pgate,sec:ssl-maps}); the fifth
-lets the decoder carry its temporal context from one window to the next, so
-that windows need not overlap (\cref{sec:state}). Each was
-a candidate component of the final model under a rule written before its runs
-(\cref{tab:rules-ext}). \Cref{tab:extensions} summarises the outcomes. None met its
-rule, so the final model remains SURGE-D as described in
-\cref{sec:architecture} and evaluated in \cref{sec:results}.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Extensions tested after the main evaluation. $\Delta$\acrshort{CC} is
-  relative to SURGE-D \acrshort{ViT}-g with the same seed on the DHF1K holdout, or
-  to its fine-tuned fold models on Coutrot2, with 95\,\% intervals unless stated
-  otherwise}\label{tab:extensions}
-  \footnotesize
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.0cm}>{\raggedright}X>{\centering}p{3.1cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
-    \toprule
-    \textbf{Extension} & \textbf{Data and seeds} & $\Delta$\textbf{\acrshort{CC}} & \textbf{Outcome under the rule} \\
-    \midrule
-    Second encoder, DINOv2-L & DHF1K holdout, seeds 0--2
-      & \dci{$+0.0041$}{$-$0.0007, +0.0094} & inconclusive; not continued \\[4pt]
-    Second encoder, \acrshort{UMT}-L & DHF1K holdout, seeds 0--2
-      & \dci{$+0.0047$}{$-$0.0001, +0.0103} & inconclusive \\[4pt]
-    \acrshort{UMT}-L, second look & DHF1K holdout, seeds 0--5; 97.5\,\% interval
-      & \dci{$+0.0038$}{$-$0.0009, +0.0093} & not adopted \\[4pt]
-    Speaker maps & Coutrot2, one video, before any training
-      & --- & dropped: faces 12--15 pixels wide \\[4pt]
-    Predictability gate & DHF1K holdout, seed 0
-      & $-0.0009$ & screen not passed (0.5857 against 0.5896) \\[4pt]
-    Sound-source maps & Coutrot2, three folds, seed 0
-      & \dci{$+0.0017$}{+0.0001, +0.0036} & not adopted; other datasets not run \\[4pt]
-    Decoder state & DHF1K holdout, seeds 0--2, windows not overlapping
-      & \dci{$+0.0044$}{$-$0.0009, +0.0098} & inconclusive; not adopted \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-\paragraph{Second frozen encoder.} Both experts passed the seed-0 screen, with
-holdout \acrshort{CC} of 0.5907 (DINOv2-L) and 0.5906 (\acrshort{UMT}-L) against
-0.5866 for SURGE-D and a threshold of 0.5896. With seeds 1 and 2
-(\cref{tab:second-encoder}), every per-seed difference was positive and both
-mean gains exceeded the margin of 0.003, but neither 95\,\% interval lay above
-zero, so both outcomes were inconclusive\footnote{The lower bound for
-\acrshort{UMT}-L, $-0.0001$, lies within the Monte Carlo error of the bootstrap,
-which moved it between $-0.0001$ and $+0.0001$ across resampling seeds. The
-outcome as first computed was kept, and the second look used 100,000
-resamples.}. The second look, decided after this outcome and fixed before its
-runs, continued with \acrshort{UMT}-L, the candidate with the larger gain, and
-added seeds 3--5 of both models. Over six seeds, \acrshort{UMT}-L raised holdout
-\acrshort{CC} in every seed, by $+0.0040$, $+0.0070$, $+0.0033$, $+0.0038$,
-$+0.0017$ and $+0.0032$, a mean of $+0.0038$, but its 97.5\,\% interval
-($-0.0009$ to $+0.0093$) includes zero. The expert was therefore not adopted,
-and there was no further look. The other metrics moved in the same direction
-without establishing a gain (97.5\,\% intervals: \acrshort{NSS} $+0.031$
-[$-0.001$, $+0.068$], \acrshort{SIM} $+0.004$ [$-0.000$, $+0.008$], \acrshort{KLD}
-$-0.006$ [$-0.018$, $+0.006$]). The gain is consistent in sign, but it is
-comparable to the differences between seeds of SURGE-D itself (0.5829 to
-0.5881), and a 60-video holdout cannot separate it from zero. It would also
-come at the price of a second encoder of 0.3 billion parameters run on every
-clip.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Holdout \acrshort{CC} of SURGE-D \acrshort{ViT}-g with and without a
-  second frozen encoder (DHF1K holdout, every fifth frame, no blur). Seeds 3--5
-  belong to the second look, which continued only with
-  \acrshort{UMT}-L}\label{tab:second-encoder}
-  \footnotesize
-  \setlength{\tabcolsep}{4.5pt}
-  \begin{tabular}{@{}lcccccccc@{}}
-    \toprule
-    & \multicolumn{6}{c}{\textbf{Seed}} & \multicolumn{2}{c}{\textbf{Mean}} \\
-    \cmidrule(lr){2-7}\cmidrule(l){8-9}
-    \textbf{Model} & 0 & 1 & 2 & 3 & 4 & 5 & 0--2 & 0--5 \\
-    \midrule
-    SURGE-D \acrshort{ViT}-g & 0.5866 & 0.5867 & 0.5829 & 0.5856 & 0.5865 & 0.5881 & 0.5854 & 0.5861 \\
-    + DINOv2-L          & 0.5907 & 0.5932 & 0.5845 & --- & --- & --- & 0.5895 & --- \\
-    + \acrshort{UMT}-L  & 0.5906 & 0.5938 & 0.5861 & 0.5894 & 0.5882 & 0.5913 & 0.5902 & 0.5899 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\paragraph{Speaker maps.} The speaker maps were checked on one video before any
-model was trained with them. The released frames of all six audio-visual
-datasets are $256\times340$ pixels, so faces are only about 12 to 15 pixels
-wide. On the first video of Coutrot2, 35\,s of four people in a meeting,
-Light-ASD marked speech in 1\,\% of the face frames and split the four
-participants into 21 face tracks. Maps built from such detections would have
-been face maps, and the test could not have separated speaking from the mere
-presence of faces, so the extension was dropped before training.
-
-\paragraph{Predictability gate.} Because of the readout, the gated model
-trained about four times more slowly than SURGE-D, at 39 to 40 minutes per
-epoch against about 10. Its holdout \acrshort{CC} after the three epochs was
-0.5639, 0.5857 and 0.5836, against 0.5658, 0.5866 and 0.5844 for SURGE-D with
-the same seed. The best epoch, 0.5857, fell short of the screen of 0.5896 and
-was 0.0009 below SURGE-D, so seeds 1 and 2 were not run and the gate was not
-adopted. Scored with its own error maps, with maps rotated by $180^{\circ}$ and
-with zero maps, the trained model reached the same holdout \acrshort{CC} within
-0.0001 (0.5857, 0.5856 and 0.5856): the decoder had learned to ignore the
-error. The error adds information to frame difference and token atypicality
-(\cref{sec:g2}). One reading of the outcome is that the decoder can already
-obtain that information from the encoder's features; another is that three
-epochs on 540 videos were too few for the modulation to learn to use it. The
-experiment does not distinguish the two.
-
-\paragraph{Sound-source localisation maps.} Inspected on Coutrot2 before
-training, without gaze data, the maps mostly marked the people at the table.
-Computed with the soundtrack of another conversation, they correlated at 0.96
-with the maps of the matched soundtrack after standardisation, and their peaks
-fell in the same cell in 53\,\% of the frames, so the sound mainly moved the
-peak from one person to another. \Cref{tab:ssl} gives the first stage of the
-test. With matched maps, the fold-mean \acrshort{CC} rose by 0.0017 over the
-visual fold models (95\,\% interval over the 15 test videos $+0.0001$ to
-$+0.0036$), and matched maps beat maps from the wrong soundtrack by 0.0007
-($-0.0002$ to $+0.0021$). Both differences are far below the thresholds of
-0.010 and 0.005, so the maps were not adopted and the other datasets were not
-run. Most of the small gain remained with the wrong soundtrack (rotated $-$
-visual $+0.0010$), so it does not come from the sound; the visual part of the
-localisation model, which marks people, is the more likely source. Whereas the
-model with audio fusion lost 0.018 \acrshort{CC} on Coutrot2 when given the wrong
-soundtrack (\cref{tab:audio}), this model hardly depended on the sound at all.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Sound-source maps on Coutrot2, first stage of the test
-  (\acrshort{ViT}-g, seed 0, means over three folds of five test videos).
-  \enquote{Visual} is the fine-tuned \acrshort{ViT}-g model of \cref{tab:av};
-  \enquote{rotated} uses maps computed from the soundtrack of the next test video
-  of the fold}\label{tab:ssl}
-  \footnotesize
-  \begin{tabular}{@{}lcccccc@{}}
-    \toprule
-    \textbf{Model} & \textbf{\acrshort{CC}}\,$\uparrow$ & \textbf{\acrshort{NSS}}\,$\uparrow$
-      & \textbf{\acrshort{SIM}}\,$\uparrow$ & \textbf{\acrshort{KLD}}\,$\downarrow$
-      & \textbf{\acrshort{AUC-J}}\,$\uparrow$ & \textbf{\acrshort{sAUC}}\,$\uparrow$ \\
-    \midrule
-    Visual               & 0.8203 & 6.659 & 0.600 & 0.688 & 0.966 & 0.757 \\
-    Maps, matched sound  & 0.8220 & 6.677 & 0.601 & 0.686 & 0.966 & 0.759 \\
-    Maps, rotated sound  & 0.8213 & 6.669 & 0.601 & 0.687 & 0.966 & 0.758 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\paragraph{Decoder state across windows.} Without overlapping windows, the
+The decoder state of \cref{sec:state} was tested after the main evaluation,
+with the \acrshort{ViT}-g encoder and the rule of \cref{tab:rules-ext}. Without
+overlapping windows, the
 first positions of each window lose accuracy. Scored on windows that do not
 overlap and keep all sixteen positions, SURGE-D of seed 0 lost 0.0063
 \acrshort{CC} against its standard inference ($-0.0090$ to $-0.0038$), and its
@@ -1298,7 +872,7 @@ trained decoders. The decoder with the state reached a mean holdout
 \acrshort{CC} of 0.5898 without overlapping windows, against 0.5854 for SURGE-D
 with them, a difference of $+0.0044$ (95\,\% interval $-0.0009$ to $+0.0098$,
 90\,\% interval $+0.0001$ to $+0.0089$). Under the rule this is inconclusive,
-so the extension was not adopted. Against the standard decoder trained in the
+so the state was not adopted. Against the standard decoder trained in the
 same runs and scored with overlapping windows, the difference was $+0.0051$
 ($+0.0022$ to $+0.0083$), an effect, and nearly the same in every seed
 ($+0.0050$, $+0.0051$ and $+0.0052$). The loss on all positions does not
@@ -1360,20 +934,32 @@ width ($-0.0007$; 90\,\% interval $-0.0051$ to $+0.0036$). Within a run, the
 spread between seeds nearly vanished, but the comparison within the runs had
 been specified as secondary, so it did not decide the outcome.
 
-\paragraph{What the extensions show.} The first four extensions supplied
-information that the frozen encoder was thought to lack: a different
-pre-training, the speaking status of people, the encoder's own prediction error
-and the location of the sound. One could not be built from the released data,
-two were not used by the trained decoder, and one gave a gain that was
-consistent in sign over six seeds but could not be told apart from zero.
-Together with the ablations of \cref{sec:ablation}, they show that, with the
-data available for training and evaluation, SURGE-D is hard to improve by
-changing what its decoder receives. The fifth changed how the decoder uses
-time rather than what it receives. It was the only extension with an effect in
-a comparison fixed in advance: within the same runs, the decoder with the state
-was more accurate than the standard decoder, at half the encoder computation
-per output frame. Its rule, which compared it with the separately trained
-SURGE-D, was not met.
+\Cref{tab:cost-reduction} brings the two changes together. Each halves the
+offline computation per output frame, each raised holdout \acrshort{CC} in every
+seed, and neither outcome was decided under its rule. They were tested with
+different encoders, and whether the two savings combine, to a quarter of the
+cost, was not tested.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The two changes that halve the offline computation per output frame,
+  each compared on the DHF1K holdout with the model that it would replace (same
+  encoder, three seeds). Operations per output frame from \cref{tab:cost},
+  divided by 32 instead of 16 output frames per pass}\label{tab:cost-reduction}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright}Xcccc@{}}
+    \toprule
+    \textbf{Change} & \textbf{\acrshort{TFLOPs} per frame} & $\Delta$\textbf{\acrshort{CC}} [95\,\%]
+      & \textbf{90\,\% interval} & \textbf{Outcome} \\
+    \midrule
+    Stride 4, \acrshort{ViT}-L & 0.057 instead of 0.114 & \dci{+0.0029}{$-$0.0009, +0.0068}
+      & [$-$0.0003, +0.0062] & inconclusive \\[4pt]
+    Decoder state, \acrshort{ViT}-g & 0.164 instead of 0.328 & \dci{+0.0044}{$-$0.0009, +0.0098}
+      & [+0.0001, +0.0089] & inconclusive \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 %----------------------------------------------------------------------------
 \section{Discussion}\label{sec:discussion}
@@ -1382,7 +968,7 @@ This section interprets the results in terms of the research questions of
 \cref{sec:questions}.
 
 \paragraph{RQ1: Can a frozen self-supervised video encoder with a light decoder
-predict fixations better than the strongest foundation-model approach?} On
+predict fixations better than the closest foundation-model approach?} On
 DHF1K, yes for the larger encoder, also under an identical protocol, with
 qualifications. With \acrshort{ViT}-g, every seed and
 the three-seed ensemble were more accurate than SalFoM, whose 300-million-parameter
@@ -1426,74 +1012,13 @@ not the information that surprise-driven attention predicts. This is a
 statement about one released predictor and two ways of reading it out, not a
 refutation of surprise-based accounts of attention~\cite{itti2009bayesian}.
 What the error measures that draws gaze away was not established, and a
-predictor trained to forecast could behave differently. The extension of
-\cref{sec:pgate} asked the question once more, inside the model: given the error
-for every clip, through a modulation that could weight it either way, the
-decoder learned to ignore it (\cref{sec:extensions}). Whatever the error adds to
-the simple cues, the trained decoder did not use it.
+predictor trained to forecast could behave differently. The predictability-gated
+decoder (\cref{sec:pgate}) asked the question once more, inside the model: given
+the error for every clip, through a modulation that could weight it either way,
+the decoder learned to ignore it (\cref{sec:g2-decoder}). Whatever the error adds
+to the simple cues, the trained decoder did not use it.
 
-\paragraph{RQ3: Which design factors matter when the encoder is frozen?} The
-encoder dominates: its pre-training (\acrshort{V-JEPA}~2 over \acrshort{V-JEPA}~2.1 and \acrshort{UMT}-L) and its
-scale (\acrshort{ViT}-g over \acrshort{ViT}-L) produced the only gains that were large relative to
-seed noise on DHF1K, although the comparison of pre-training rests on one seed
-per encoder, and \acrshort{V-JEPA}~2.1, which trailed narrowly, was used below its training
-resolution. Seed ensembles added a smaller gain in \acrshort{CC}, with intervals above zero
-for both encoders, at a slight cost in \acrshort{sAUC}. With three seeds, removing the learned
-centre prior or deep supervision was equivalent to keeping them, within
-$\pm0.003$ \acrshort{CC}, and \acrshort{LoRA} lost to the frozen encoder in every seed. Static-image
-co-training, 32-frame clips and 11\,\% more training videos produced no gain
-that could be established; for static images and longer clips, the evidence is
-inconclusive rather than negative. A sparser temporal stride, at half the cost
-per output frame, improved holdout \acrshort{CC} with all three seeds without reaching
-the margin. Of the extensions tested after the main evaluation, a second frozen
-encoder came closest to a gain: with \acrshort{UMT}-L it raised holdout \acrshort{CC} in
-all six seeds, by $+0.0038$ on average, but the gain could not be told apart
-from zero on the 60-video holdout, and the predictor's error as a decoder input
-brought nothing. A decoder that carries its state from one window to the next
-was 0.005 more accurate than the standard decoder of the same runs, but its
-gain over the separately trained SURGE-D could not be established. One explanation for the rest is that, with a strong frozen encoder, the small
-number of training videos limits further progress: the decoder overfits within
-three epochs (\cref{fig:g1}), and the additions that would increase its
-effective capacity do not help, whereas better features do; the one addition of
-information that moved accuracy consistently was the one that added the
-features of another encoder. The learning curve
-of \cref{sec:learning-curve} tested this explanation and left it open. Holdout
-\acrshort{CC} rose with each doubling of the training set in every seed, by
-0.008 from 135 to 270 videos, which is an effect under the rule, and by 0.005
-from 270 to 540 videos, where the interval includes zero. The amount of data
-matters between 135 and 270 videos; whether it still limits the model at 540
-is neither established nor refuted.
-
-\paragraph{RQ4: How well does the approach transfer, and does audio help?} The
-model transferred well after brief fine-tuning, within the limits of comparisons
-across evaluation code. Fine-tuned for three epochs, its ensemble reached a
-higher \acrshort{CC} than the best peer-reviewed results that could be verified on four of
-the six audio-visual datasets, tied on AVAD and was lower on Coutrot2. These
-margins are of the order of the disagreements between published evaluations of
-the same models, and the comparison depends on its restriction to peer-reviewed
-results. The model was competitive on UCF Sports, where action-oriented encoders
-retain an edge. The one clear failure, Coutrot2, has a plausible account: in
-recordings of conversations, observers look at the person who is speaking,
-which an image-only model cannot determine, as the last row of
-\cref{fig:qualitative} also illustrates. The audio experiment, with one seed and
-the \acrshort{ViT}-L encoder, shows that adding the soundtrack in a simple way does not
-resolve this. The fusion module
-learned to depend on the audio on Coutrot2, but it did not improve on the visual
-model. This agrees with the observations of Jain et al.~\cite{jain2021vinet} and
-Agrawal et al.~\cite{agrawal2022does}, who found that deep audio-visual saliency
-models tend to become insensitive to their audio input and that none of a range
-of audio modules and fusion techniques improved on visual-only models across
-ten datasets. Two spatial forms of the soundtrack were then tried as extensions
-(\cref{sec:extensions}). Sound-source maps, which mark where the sound comes
-from, did not help on Coutrot2 and hardly depended on the sound: in these
-scenes they marked the people at the table more than the person who spoke.
-Maps of the active speaker could not be built at all, because the faces in the
-released frames are only 12 to 15 pixels wide. Exploiting sound on these
-datasets therefore probably requires speaker-level information that the
-released data do not support, such as the videos at their original
-resolution.
-
-\paragraph{RQ5: How much computation does the approach need, and can it be
+\paragraph{RQ3: How much computation does the approach need, and can it be
 reduced without a loss of accuracy?} Offline, SURGE-D is cheap because one
 forward pass serves sixteen output frames, not because its encoder is frozen or
 small: the \acrshort{ViT}-g encoder has more than three times the parameters of
@@ -1517,51 +1042,47 @@ the cost, was not tested.
 
 \paragraph{Relation to the original proposal.} The final model differs from the
 proposed one in three respects, each decided by a test whose rule was written
-in advance: the
-encoder is \acrshort{V-JEPA}~2 rather than \acrshort{V-JEPA}~2.1, it is frozen rather than adapted with
-\acrshort{LoRA}, and the surprise branch that gave the project its name is absent.
-The second follow-up did not overturn the last decision: the predictor's error
-carries information about fixations, but with the opposite sign to the one on
-which the branch was premised, and a decoder given the error as an input
-learned to ignore it. The
-proposal's ranking of what drives performance, which placed the encoder first,
-was confirmed. Its expectation that \acrshort{LoRA} would help, based on results with much
-larger training sets, was not. The five extensions tested after the
-main evaluation, aimed at improving the model beyond the proposal, left it
-unchanged, because none met the rule written for it. Finally, the fifth
-research question, on computational cost, was added after the results were
-known; only the timing against SalFoM had a criterion fixed in advance, and
-the rules for the stride and the decoder state judged accuracy alone.
+in advance: the encoder is \acrshort{V-JEPA}~2 rather than \acrshort{V-JEPA}~2.1,
+it is frozen rather than adapted with \acrshort{LoRA}, and the surprise branch
+that gave the project its name is absent. The second follow-up did not
+overturn the last decision: the predictor's error carries information about
+fixations, but with the opposite sign to the one on which the branch was
+premised, and a decoder given the error as an input learned to ignore it. The
+proposal's expectation that \acrshort{LoRA} would help, based on results with
+much larger training sets, was not confirmed. The two candidate components
+reported here that were tested after the main evaluation, the error as a
+decoder input and the decoder state, left the model unchanged, because neither
+met the rule written for it. Finally, the third research question, on
+computational cost, was added after the results were known; only the timing
+against SalFoM had a criterion fixed in advance, and the rules for the stride
+and the decoder state judged accuracy alone.
 
 %----------------------------------------------------------------------------
 \section{Threats to Validity}\label{sec:threats}
 
-\paragraph{Internal validity.} All selection used holdout data, every test set
+\paragraph{Internal validity.} All selection used holdout data, the test set
 was scored once per reported model, and the decision rules were written in
-advance in a dated log kept with the code, with the one exception of the tie
-margin for published results (\cref{sec:design}); this protects against
-selection bias. The log is an internal record rather than an external
+advance in a dated log kept with the code (\cref{sec:design}); this protects
+against selection bias. The log is an internal record rather than an external
 registration, and the DHF1K validation set, although never used to select a
 reported model or setting, informed two decisions about the official test
 submission (\cref{tab:val-ledger}). Several residual weaknesses remain. The
 thresholds of the rules (for example the margin of 0.005 in the gates) were
 chosen by judgement, partly before any seed variation had been measured, rather
-than derived formally, and the tie margin of 0.01 for published results was
-fixed only after the first such comparison had been seen. Many design choices
-were fixed without a test (\cref{sec:design}). On the audio-visual datasets, the
-best epoch and the output blur were selected on one to six holdout videos per
-fold. The extensions were screened with one seed against a threshold 0.003
-above the model of the same seed (0.003 below it for the decoder state, whose
-aim was equivalence), and the sound-source maps were tested first
-on the 15 videos of one dataset; screens of this kind can discard a real gain
-smaller than the differences between seeds. The second look at the second
-encoder was decided after an inconclusive first look; its stricter level bounds
-the combined rate of false positives, and both looks are reported. The rule of
-the decoder state compared it with separately trained models, whose spread over
+than derived formally. Many design choices were fixed without a test
+(\cref{sec:design}). The two candidate components tested after the main
+evaluation were screened with one seed against a threshold set relative to the
+model of the same seed (0.003 above it for the predictability gate, 0.003 below
+it for the decoder state, whose aim was equivalence); screens of this kind can
+discard a real gain smaller than the differences between seeds. The rule of the
+decoder state compared it with separately trained models, whose spread over
 three seeds made an outcome of equivalence unreachable; the comparison within
 the same runs, which found an effect, had been specified as secondary, and the
 analysis that locates the remaining gap in the first window of each video was
-added after the result. Finally, the SalFoM baseline was run by a program that is not part of the
+added after the result. The third research question was formulated after its
+results were known, so the readings of the stride and the decoder state as not
+measurably less accurate lie outside the rules under which they were tested.
+Finally, the SalFoM baseline was run by a program that is not part of the
 code of this thesis, and how its released weights were selected is not
 documented; if they were selected on the DHF1K validation set, the baseline's
 scores on that set are optimistic, which would make the reported differences
@@ -1569,30 +1090,33 @@ conservative (\cref{sec:metric-validation}).
 
 \paragraph{Construct validity.} The six metrics capture different aspects of a
 saliency map~\cite{bylinskii2019metrics} and did not always agree; ensembles,
-for instance, improved \acrshort{CC} but lowered \acrshort{NSS} and \acrshort{SIM} on the sparse Hollywood-2
-(Vig gaze) data. The use of one map for all metrics, with the blur chosen by \acrshort{CC},
-favours \acrshort{CC} slightly over the other metrics, and the choice of blur matters for
-the baseline as well: SalFoM's \acrshort{CC} rose by 0.010 when its maps were blurred. The
-prediction error is a distance in the predictor's feature space rather than a
-change of belief, so it is one of several possible measures of surprise, and
-the masked-tube readout matches pre-training in the shape of its masks but
-hides a smaller share of the clip. The
-Hollywood-2 (Vig gaze) maps rest on at most five observers per frame, and their
-reliability was not measured. The shuffled \acrshort{AUC} depends on how its negatives are
-drawn and is comparable only within this thesis.
+for instance, improved \acrshort{CC} but lowered \acrshort{sAUC}
+(\cref{sec:ensembles}). The use of one map for all metrics, with the blur chosen
+by \acrshort{CC}, favours \acrshort{CC} slightly over the other metrics, and the
+choice of blur matters for the baseline as well: SalFoM's \acrshort{CC} rose by
+0.010 when its maps were blurred. The prediction error is a distance in the
+predictor's feature space rather than a change of belief, so it is one of
+several possible measures of surprise, and the masked-tube readout matches
+pre-training in the shape of its masks but hides a smaller share of the clip.
+Operation counts leave out memory traffic, and measured times reflect the
+implementations as well as the designs, which is why the ratios of time between
+SalFoM and SURGE-D exceed those of operations (\cref{sec:cost-offline}). The
+shuffled \acrshort{AUC} depends on how its negatives are drawn and is comparable
+only within this thesis.
 
-\paragraph{External validity and comparability.} Comparisons with published
-numbers cross evaluation code and, in places, protocol details, such as the
-handling of frames without fixations or the exact fold composition. Published
-evaluations of the same model disagree by a few hundredths of \acrshort{CC}, and the
-comparisons are restricted to peer-reviewed results, which on the audio-visual
-datasets leaves out some higher results. Only one baseline, SalFoM, was re-scored
-under the protocol of this thesis. SURGE-D's offline predictions use about
-0.27\,s or more of future context, which causal models do not have. On DHF1K, the
+\paragraph{External validity and comparability.} All results concern one
+free-viewing benchmark, DHF1K, and one re-scored baseline, SalFoM; how the model
+and the comparison behave under other viewing tasks and content is not
+established by this thesis. Comparisons with published numbers cross evaluation
+code and, in places, protocol details, and published evaluations of the same
+model disagree by a few hundredths of \acrshort{CC} (\cref{sec:main-results}),
+so they serve as context only. SURGE-D's offline predictions use about 0.27\,s
+or more of future context, which causal models do not have; on DHF1K, the
 causal control (\cref{sec:causal}) showed that this context adds no measurable
-accuracy, but the control was not repeated on the other datasets. The DHF1K
-test-set result and the standard Hollywood-2 ground truth were not available.
-Finally, the pre-training data of \acrshort{V-JEPA}~2 include large
-collections of internet video, and DHF1K is drawn from YouTube; an overlap
-between pre-training and test videos cannot be ruled out. The same is true for
-every method that relies on a large pretrained video encoder, including SalFoM.
+accuracy. The DHF1K test-set result was not available. The analyses of
+predictive surprise concern one released predictor and the 60 videos of the
+holdout, and the times were measured on one graphics card. Finally, the
+pre-training data of \acrshort{V-JEPA}~2 include large collections of internet
+video, and DHF1K is drawn from YouTube; an overlap between pre-training and test
+videos cannot be ruled out. The same is true for every method that relies on a
+large pretrained video encoder, including SalFoM.

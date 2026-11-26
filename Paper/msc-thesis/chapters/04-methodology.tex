@@ -11,11 +11,12 @@ decision rule before the experiment that it governs
 (\cref{sec:design}), and formalises the prediction task
 (\cref{sec:formulation}). It then describes the eye-tracking data and their
 preparation (\cref{sec:dataset}), the proposed model, SURGE-D, as it is
-implemented (\cref{sec:architecture}), the components that were implemented
-and tested but not retained, among them five extensions tested after the main
-evaluation (\cref{sec:optional}), the training and inference
-procedures (\cref{sec:training,sec:inference}), and the evaluation metrics
-and statistical analysis (\cref{sec:evaluation-metrics}). The chapter closes
+implemented (\cref{sec:architecture}), the variants that were implemented and
+tested but not retained, among them the readouts of predictive surprise and two
+ways of reducing the computation per output frame (\cref{sec:optional}), the
+training and inference procedures (\cref{sec:training,sec:inference}), and the
+evaluation metrics, the measurement of computational cost and the statistical
+analysis (\cref{sec:evaluation-metrics}). The chapter closes
 with the ethical considerations of the work (\cref{sec:ethics}). Every
 equation in this chapter corresponds to code in the accompanying repository;
 where the implementation departs from the original research proposal, the
@@ -32,8 +33,8 @@ results in \cref{ch:experiments} may be read.
 \paragraph{Pre-registered decision rules.} The original proposal contained
 several components whose value was uncertain: the choice of video
 encoder, a \enquote{surprise} signal derived from the encoder's predictor,
-parameter-efficient adaptation of the encoder, static-image co-training, and
-others. Rather than include all of them and report the final configuration,
+parameter-efficient adaptation of the encoder, and others. Rather than include
+all of them and report the final configuration,
 each component was treated as a hypothesis with an explicit test. Before
 each experiment was run, its decision rule (the quantity to be measured,
 the data on which it is measured, and the threshold that decides the
@@ -50,39 +51,35 @@ loss weights, the squashing of the input and the learning rates
 
 \paragraph{Separation of selection and testing.} All model selection
 (the best training epoch, the output blur, every gate in \cref{tab:rules})
-was performed on internal holdout sets carved out of the training data.
-Each test set was scored once per reported model, after all of that model's
-settings had been fixed. For DHF1K, whose official test annotations are
+was performed on an internal holdout carved out of the training data. The
+test set was scored once per reported model, after all of that model's
+settings had been fixed. Because the official test annotations of DHF1K are
 withheld by the dataset authors, the 100-video validation set serves as the
 test set. No reported model or setting was selected on it. It did inform two
 decisions about the predictions prepared for the official test set; these are
 listed with every other use of the set in \cref{tab:val-ledger}.
 
-\paragraph{Extensions after the main evaluation.} Once the main model had been
-evaluated, four extensions were tested to find out whether information that
-the frozen encoder might lack would improve it further: a second frozen
-encoder with different pre-training, the speaking status of the people in
-view, the predictor's error as an input to the decoder, and maps of where the
-sound comes from
-(\cref{sec:second-encoder,sec:speaker-maps,sec:pgate,sec:ssl-maps}). A fifth
-extension let the decoder carry its temporal context from one window to the
-next, so that windows need not overlap (\cref{sec:state}). Each
-was planned as a candidate component of the final model, and its rule
-(\cref{tab:rules-ext}) fixed before its runs what would make it one.
-The extensions tested on DHF1K were first screened with one seed against the
-model of the same seed and received further seeds only if they passed the
-screen. The audio-visual extensions followed the rule of the audio experiment,
-applied first to the dataset on which they were expected to matter most. The
-final model includes an extension only if its rule was met
-(\cref{sec:extensions}).
+\paragraph{Candidate components after the main evaluation.} Once the main
+model had been evaluated, further candidate components were tested, each under
+a rule fixed before its runs that stated what would make it part of the final
+model. Two of them bear on the research questions of this thesis and are
+reported here (\cref{tab:rules-ext}); the others concern questions outside its
+scope (\cref{sec:scope}). The first gives the decoder the predictor's error as
+an input, to find out whether the model can use what the error carries about
+fixations (\cref{sec:pgate}). The second lets the decoder carry its temporal
+context from one window to the next, so that windows need not overlap and each
+forward pass serves twice as many output frames (\cref{sec:state}). Both were
+first screened with one seed against the model of the same seed and received
+further seeds only if they passed the screen. The final model includes such a
+component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
 
 \begin{table}[htbp]
   \centering
   \caption{Decision rules, each written before the experiment that it
-  governs, except the one marked $^{\ast}$ (see text). Rules marked $^{\dagger}$
-  were written in a follow-up after the first draft of this thesis and rules
-  marked $^{\ddagger}$ in a second follow-up, in each case before the runs they
-  govern; the rules of the extensions are listed in \cref{tab:rules-ext}.
+  governs. Rules marked $^{\dagger}$ were written in a follow-up after the first
+  draft of this thesis and rules marked $^{\ddagger}$ in a second follow-up, in
+  each case before the runs they govern; the rules of the candidate components
+  tested after the main evaluation are listed in \cref{tab:rules-ext}.
   Holdout \acrshort{CC} is measured on the internal 60-video DHF1K
   holdout unless stated otherwise; outcomes are reported in
   \cref{ch:experiments}}\label{tab:rules}
@@ -109,13 +106,6 @@ final model includes an extension only if its rule was met
     Training on 600 videos & Replaces the 540-video models if the ensemble's
       $\Delta$\acrshort{CC} interval is above zero and it is worse on at most two of six
       metrics \\
-    32-frame clips & Pursued if the holdout \acrshort{CC} is at least $0.5904$ (the
-      16-frame three-seed mean plus $0.005$) \\
-    Audio fusion & \enquote{Helps} on a dataset only if the fold-mean
-      $\Delta$\acrshort{CC} is at least $+0.010$ and matched audio beats rotated audio by
-      at least $0.005$ \\
-    Published results$^{\ast}$ & Comparisons with numbers from other evaluation code
-      treat margins below $0.01$ \acrshort{CC} as ties \\
     Baseline blur$^{\dagger}$ & A claim over SalFoM stands only if it also holds
       against SalFoM's maps with the blur of the same grid that is best for SalFoM
       on the test set \\
@@ -125,11 +115,6 @@ final model includes an extension only if its rule was met
     Ablations, three seeds$^{\dagger}$ & An effect if the 95\,\% interval of the
       seed-averaged $\Delta$\acrshort{CC} excludes zero and $|\Delta\mathrm{CC}|\geq0.003$;
       equivalence if the 90\,\% interval lies within $\pm0.003$; otherwise
-      inconclusive \\
-    Training-set size$^{\ddagger}$ & With 135, 270 and 540 training videos and
-      three seeds, accuracy at 540 videos is limited by the amount of data if
-      halving it is an effect with a negative sign, and is not if halving it is
-      equivalent, both as defined for the three-seed ablations; otherwise
       inconclusive \\
     Incremental information$^{\ddagger}$ & A prediction-error map adds
       information to the centre prior, frame difference and token atypicality if
@@ -146,32 +131,20 @@ final model includes an extension only if its rule was met
 
 \begin{table}[htbp]
   \centering
-  \caption{Decision rules of the extensions tested after the main evaluation,
-  each written before the runs that it governs. The three-seed rule is that of
-  the ablations in \cref{tab:rules}; outcomes are reported in
-  \cref{sec:extensions}}\label{tab:rules-ext}
+  \caption{Decision rules of the two candidate components tested after the main
+  evaluation that are reported in this thesis, each written before the runs
+  that it governs. The three-seed rule is that of the ablations in
+  \cref{tab:rules}; outcomes are reported in
+  \cref{sec:g2-decoder,sec:state-results}}\label{tab:rules-ext}
   \small
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.3cm}>{\raggedright\arraybackslash}X@{}}
     \toprule
-    \textbf{Extension} & \textbf{Rule} \\
+    \textbf{Component} & \textbf{Rule} \\
     \midrule
-    Second encoder & Seeds 1 and 2 only if the seed-0 holdout \acrshort{CC} is
-      at least $0.5896$ (the \acrshort{ViT}-g model of seed 0 plus $0.003$); adopted if the
-      three-seed rule finds an effect. Second look, seeds 3--5 of the candidate
-      with the larger gain: adopted if the six-seed mean $\Delta$\acrshort{CC} is at least
-      $+0.003$ and its 97.5\,\% interval lies above zero \\
-    Speaker maps & Help on a dataset if the fold-mean $\Delta$\acrshort{CC} over the
-      visual model is at least $+0.010$ and speaker maps beat face maps by at
-      least $0.005$; adopted if they help on Coutrot2 and lower no other dataset
-      by more than $0.005$ \\
     Predictability gate & Seeds 1 and 2 only if the seed-0 holdout \acrshort{CC}
-      is at least $0.5896$; adopted if the three-seed rule finds an effect both
-      over SURGE-D and over the same models given error maps rotated by
-      $180^{\circ}$ \\
-    Sound-source maps & The rule of the audio fusion, first on Coutrot2
-      alone; the other datasets are run only if it is met there, and the maps are
-      adopted if, in addition, no other dataset loses more than $0.005$ fold-mean
-      \acrshort{CC} \\
+      is at least $0.5896$ (the \acrshort{ViT}-g model of seed 0 plus $0.003$);
+      adopted if the three-seed rule finds an effect both over SURGE-D and over
+      the same models given error maps rotated by $180^{\circ}$ \\
     Decoder state & Seeds 1 and 2 only if the seed-0 holdout \acrshort{CC} without
       overlapping windows is at least $0.5836$ (the \acrshort{ViT}-g model of seed 0
       minus $0.003$); succeeds, so that the state can replace overlapping windows,
@@ -181,20 +154,13 @@ final model includes an extension only if its rule was met
   \end{tabularx}
 \end{table}
 
-The rule for published results (marked $^{\ast}$) differs from the others in one
-respect. The rule written before the first audio-visual experiment required only
-a higher fold-mean \acrshort{CC} than the published value, and noted that cross-paper
-numbers disagree by a few hundredths. The tie margin of $0.01$ was introduced
-when the first audio-visual results were interpreted and was then applied
-unchanged to every later comparison with published numbers.
-
 \paragraph{Unit of analysis.} Saliency metrics are computed per frame and
 averaged within each video; the video is the unit of analysis, and
 uncertainty is estimated by resampling videos (\cref{sec:statistics}).
 The margins of the early rules ($0.003$ for single-seed ablations and $0.005$
 for gate G1) were set by judgement before any seed variation had been measured.
 The seed-to-seed spread later observed for the main model, about $0.003$ \acrshort{CC},
-informed the margins of the later gates for \acrshort{ViT}-g and for 32-frame clips.
+informed the margin of the later gate for \acrshort{ViT}-g.
 
 %----------------------------------------------------------------------------
 \section{Problem Formulation}\label{sec:formulation}
@@ -219,9 +185,7 @@ training objective and the distribution-based metrics well defined.
 The model sees a temporal window rather than a single frame. A clip of
 $T=16$ frames is sampled with a stride of $s=2$, so that the sampled indices
 are $n_k=n_0+ks$ for $k=0,\dots,T-1$; at the 30\,frames-per-second rate of
-DHF1K the clip spans 31 original frames, or about one second. The stride is
-defined in frames, so on datasets with other frame rates the clip covers a
-correspondingly different duration. Indices that fall outside the video are
+DHF1K the clip spans 31 original frames, or about one second. Indices that fall outside the video are
 clamped to its first or last frame. The model
 predicts maps for all $T$ sampled frames but only the central $T/2$
 positions,
@@ -248,99 +212,51 @@ only. The causal variant sees no frame after the predicted one, as in SalFoM,
 but it needs one forward pass for every output frame.
 
 %----------------------------------------------------------------------------
-\section{Datasets}\label{sec:dataset}
+\section{Dataset}\label{sec:dataset}
 
 \subsection{Data Collection}
 
-No new eye-tracking data were collected. The study uses ten public datasets,
-summarised in \cref{tab:datasets}. All were read from their original
-distributions; the splits and holdout lists used here are provided with the
-code.
+No new eye-tracking data were collected. All models were trained and evaluated
+on DHF1K~\cite{wang2018revisiting,wang2021revisiting}, the largest
+free-viewing benchmark for video saliency (\cref{sec:datasets}): 1,000 YouTube
+videos at $640\times360$ pixels and 30 frames per second, each watched by 17
+observers without a task. DHF1K is the benchmark on which SalFoM reports its
+main results, and its official validation annotations, together with SalFoM's
+released weights, allow both models to be scored by the same evaluator on the
+same videos. The data were read from their original distribution; the split
+and holdout lists used here are provided with the code. \Cref{tab:datasets}
+summarises how the parts of the dataset were used.
 
 \begin{table}[htbp]
   \centering
-  \caption{Eye-tracking datasets used in this thesis. \enquote{Holdout}
-  is the internal selection set drawn from the training part; the test part
-  is scored once per model}\label{tab:datasets}
+  \caption{Parts of DHF1K and their use in this thesis. The holdout is drawn
+  from the official training videos; the official validation set serves as the
+  test set and is scored once per reported model}\label{tab:datasets}
   \small
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.6cm}>{\raggedright}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.6cm}>{\raggedright}p{1.4cm}>{\raggedright\arraybackslash}X@{}}
     \toprule
-    \textbf{Dataset} & \textbf{Content and viewing condition}
-      & \textbf{Split used (train / holdout / test)} \\
+    \textbf{Part} & \textbf{Videos} & \textbf{Use} \\
     \midrule
-    DHF1K~\cite{wang2018revisiting,wang2021revisiting} & 1,000 YouTube
-      videos, $640\times360$ at 30\,fps, free viewing, 17 observers; official
-      split 600 / 100 / 300 (test labels withheld)
-      & 540 / 60 / 100 (official validation set as test) \\
-    UCF Sports~\cite{rodriguez2008action,mathe2015actions} & 150 sports
-      videos; gaze recorded during action recognition; standard split
-      103 / 47 & 93 / 10 / 47 \\
-    Hollywood-2~\cite{marszalek2009actions} with the gaze of Vig et
-      al.~\cite{vig2012space} & 1,707 movie clips (823 / 884); four observers
-      who watched every clip plus a pooled fifth observer, recorded during
-      action recognition & 741 / 82 / 884 \\
-    DIEM~\cite{mital2011clustering} & 84 videos of many genres; audio
-      present & one standard split, 64 training and 17 test videos \\
-    Coutrot1~\cite{coutrot2014how} & 60 clips in four
-      visual categories & \multirow{5}{=}{three folds each, every listed test
-      video tested once~\cite{tsiami2020stavis} (SumMe: 23 of 25); holdout =
-      10\,\% of each training fold (1--4 videos)} \\
-    Coutrot2~\cite{coutrot2015efficient} & 15 clips of four
-      people in a meeting & \\
-    ETMD~\cite{koutras2015perceptually,tsiami2019behaviorally} & 12 clips
-      from six Hollywood movies & \\
-    AVAD~\cite{min2016fixation} & 45 short audio-visual clips & \\
-    SumMe~\cite{gygli2014creating,tsiami2019behaviorally} & 25 user-made
-      videos & \\
-    SALICON~\cite{jiang2015salicon} & 10,000 static training images
-      & co-training ablation only \\
+    Training & 540 & training of the decoder \\
+    Holdout & 60 & all model selection; the analyses of predictive surprise \\
+    Official validation set & 100 & test set of this thesis (videos 601--700,
+      60,273 frames) \\
+    Official test set & 300 & annotations withheld; predictions prepared, scores
+      not available \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-DHF1K~\cite{wang2018revisiting,wang2021revisiting} is the primary benchmark.
-Its 600 training videos were split once, with a fixed random seed, into 540
-training videos and a 60-video holdout used for all model selection. The
-official validation set (videos 601--700, 60,273 frames) is the test set of
-this thesis. Predictions for the 300 official test videos were generated with
-the final model and packaged in the format required by the dataset authors;
-their scores were not available when this thesis was written and are not
-reported.
-
-UCF Sports~\cite{rodriguez2008action} and Hollywood-2~\cite{marszalek2009actions}
-are action-recognition datasets for which Mathe and
-Sminchisescu~\cite{mathe2015actions} recorded the gaze of observers performing
-action recognition. For UCF Sports the standard 103/47 split was used, with
-ten training videos held out. The Mathe and Sminchisescu ground truth for
-Hollywood-2 could not be obtained during the project; instead, the
-independently recorded and openly licensed gaze data of Vig, Dorr and
-Cox~\cite{vig2012space} were used\footnote{Figshare item 93951, released under
-the CC~BY licence; every file was checked against its published checksum.}.
-These data come from fewer observers and cover whole clips rather than the
-shot-segmented clips used in the saliency literature, so results on them are
-reported under the separate name \enquote{Hollywood-2 (Vig gaze)} and are not
-compared with published Hollywood-2 numbers.
-
-The six audio-visual datasets (DIEM~\cite{mital2011clustering},
-Coutrot1~\cite{coutrot2014how}, Coutrot2~\cite{coutrot2015efficient},
-ETMD~\cite{koutras2015perceptually}, AVAD~\cite{min2016fixation} and
-SumMe~\cite{gygli2014creating}) were used in the preprocessed form and with
-the fold lists released by Tsiami et al.~\cite{tsiami2020stavis}, whose
-protocol has become the standard for these data: DIEM has one fixed split,
-which uses 81 of its 84 videos, and each of the other five datasets has three
-folds in which every listed test video appears in exactly one test set. In
-SumMe, 23 of the 25 videos are test videos; the other two appear only in
-training lists. The gaze data for ETMD and SumMe were
-recorded by Tsiami et al.~\cite{tsiami2019behaviorally}. SURGE-D is a
-visual model; the soundtracks were used only in the audio experiment of
-\cref{sec:audio-fusion}. SALICON~\cite{jiang2015salicon}, a dataset of static
-images with mouse-tracking saliency, was used only in the static co-training
-ablation.
+The 600 official training videos were split once, with a fixed random seed,
+into 540 training videos and a 60-video holdout used for all model selection.
+The official validation set is the test set of this thesis. Predictions for
+the 300 official test videos were generated with the final model and packaged
+in the format required by the dataset authors; their scores were not available
+when this thesis was written and are not reported.
 
 \subsection{Preprocessing}
 
-\paragraph{Frames.} Frames were read as distributed (DHF1K, UCF Sports and the
-STAViS releases) or decoded once with OpenCV (Hollywood-2, 487,556 frames).
+\paragraph{Frames.} Frames were read as distributed.
 For the model, every frame is resized to $256\times256$ pixels with area
 interpolation, which changes the aspect ratio of 16:9 video, and normalised
 with the ImageNet channel means and standard deviations~\cite{deng2009imagenet}.
@@ -355,34 +271,8 @@ are counted on the same grid. The resulting pair $(Y_t,F_t)$ is used by the
 loss (\cref{sec:training}). Evaluation, in contrast, always takes place at
 the native resolution of the ground truth (\cref{sec:evaluation-metrics}).
 
-\paragraph{Frames without fixations.} In the STAViS releases and in the
-Hollywood-2 (Vig gaze) maps, some frames have no recorded fixation, for
-example during blinks. These frames are excluded from scoring. DHF1K and UCF
-Sports contain no such frames.
-
-\paragraph{Hollywood-2 (Vig gaze) maps.} The Vig gaze recordings provide raw
-1000\,Hz samples with confidence values and saccade annotations. A frame $f$
-of a clip with frame rate $r$ was taken to cover the interval
-$[(f-1)/r,\,f/r)$. For each observer and frame, the samples with confidence
-1.0 that do not fall inside an annotated saccade were collected. If any
-remained, the observer contributed one fixation point, the median of those
-samples, rounded and clipped to the frame. The binary fixation map thus has
-at most five points per frame. The density map is this binary map blurred
-with a Gaussian of $\sigma=20$\,pixels, following the DHF1K
-recipe~\cite{wang2018revisiting}. Of the 487,556 frames, 99.8\,\% received at
-least one point, with 4.53 points per frame on average. For model selection,
-82 of the 823 training clips were held out with a fixed seed.
-
-\paragraph{Audio features.} For the audio experiment only, each soundtrack of
-the STAViS release was mixed to mono and resampled to 16\,kHz, and the frozen
-Audio Spectrogram Transformer~\cite{gong2021ast} fine-tuned on
-AudioSet~\cite{gemmeke2017audio} was applied to consecutive 10.24\,s
-chunks\footnote{Checkpoint \texttt{MIT/ast-finetuned-audioset-10-10-0.4593},
-BSD-3-Clause licence.}. Averaging the patch tokens over the twelve frequency
-rows of the patch grid gives one 768-dimensional vector per time column, that
-is, roughly one every 0.1\,s. The feature of video frame $k$ (centred at time
-$(k-\tfrac12)/r$) is the mean of the columns whose centres lie within
-$\pm0.5$\,s of that time. Videos without a soundtrack receive zero features.
+\paragraph{Frames without fixations.} Every DHF1K frame has at least one
+recorded fixation, so no frame is excluded from scoring.
 
 %----------------------------------------------------------------------------
 \section{Proposed Architecture}\label{sec:architecture}
@@ -458,7 +348,7 @@ abstraction~\cite{lin2017feature,ranftl2021vision}. The encoder is frozen: its
 weights are not updated and no gradient is propagated into it. Freezing was
 the outcome of an experiment rather than an assumption; the alternative,
 low-rank adaptation of the encoder, is described in \cref{sec:lora} and
-evaluated in \cref{ch:experiments}.
+evaluated in \cref{sec:lora-results}.
 
 \subsection{Three-Dimensional Simple Feature Pyramid}
 
@@ -557,16 +447,21 @@ frames (\cref{sec:inference}). The measured cost is reported in
 \cref{sec:cost}.
 
 %----------------------------------------------------------------------------
-\section{Components Evaluated but Not Retained}\label{sec:optional}
+\section{Variants Evaluated but Not Retained}\label{sec:optional}
 
-The components of this section were implemented, tested under the rules of
-\cref{tab:rules,tab:rules-ext}, and not retained. The first four belong to the original
-proposal and the first round of experiments
-(\cref{sec:surprise,sec:lora,sec:audio-fusion,sec:static}); the last five are
-the extensions tested after the main evaluation
-(\cref{sec:second-encoder,sec:speaker-maps,sec:pgate,sec:ssl-maps,sec:state}). They are
-described here because their negative results are part of the contribution of
-the thesis.
+The variants of this section were implemented, tested under the rules of
+\cref{tab:rules,tab:rules-ext}, and not retained in the final model. The first
+two concern the predictor's error (RQ2): its readout as a fixation cue
+(\cref{sec:surprise}) and its use as an input to the decoder
+(\cref{sec:pgate}). The third adapts the encoder instead of freezing it
+(\cref{sec:lora}), and the last two reduce the computation per output frame
+(RQ3; \cref{sec:stride-method,sec:state}). Predictive surprise and the
+adaptation of the encoder belong to the original proposal, and the stride was
+first tested in the same, first round of experiments; the error
+as a decoder input and the decoder state were tested after the main
+evaluation. The variants are described here because their
+outcomes, negative or inconclusive, are part of the answers to the research
+questions.
 
 \subsection{Predictive Surprise from the V-JEPA~2 Predictor}\label{sec:surprise}
 
@@ -600,8 +495,8 @@ of $\sigma=16$\,pixels and scored on the first frame of each target tubelet of
 the 60 holdout videos, at about 4 and 15 frames per second. A decoder module
 that injects the surprise map through zero-initialised feature-wise
 modulation was implemented; following the outcome of the gate, it was not
-made part of the main model, and it was trained only in two of the later
-extensions (\cref{sec:pgate,sec:ssl-maps}).
+made part of the main model, and the only model of this thesis in which it was
+trained is the predictability-gated decoder of \cref{sec:pgate}.
 
 \paragraph{The mask token of the predictor.} The predictor marks every
 position that it has to predict with a learned \emph{mask token}, the
@@ -677,96 +572,13 @@ fitted weights being held fixed. \Cref{tab:rules} gives the rule by which $U$
 is read. The primary comparisons, fixed in advance, are the raw surprise and
 the masked-tube error at about 4\,fps, both with the trained mask token.
 
-\subsection{Low-Rank Adaptation of the Encoder}\label{sec:lora}
-
-Low-rank adaptation (\acrshort{LoRA})~\cite{hu2022lora} fine-tunes a frozen linear layer
-$W\in\mathbb{R}^{d_{\mathrm{out}}\times d_{\mathrm{in}}}$ by adding a trainable
-low-rank update,
-\begin{equation}
-  W'x = Wx + \frac{\alpha}{r}BAx, \qquad A\in\mathbb{R}^{r\times d_{\mathrm{in}}},\;
-  B\in\mathbb{R}^{d_{\mathrm{out}}\times r},
-  \label{eq:lora}
-\end{equation}
-with $B$ initialised to zero so that training starts from the frozen model.
-\acrshort{LoRA} with $r=\alpha=16$ was applied to the query, key, value and output
-projections of the last twelve blocks of \acrshort{ViT}-L (48 layers, 1.57 million
-parameters). Each \acrshort{LoRA} model was initialised from the frozen model of the same
-seed and trained for three epochs with learning rates of $10^{-4}$ for the
-\acrshort{LoRA} weights and $10^{-5}$ for the decoder.
-
-\subsection{Audio Fusion}\label{sec:audio-fusion}
-
-To test whether the soundtrack helps on the audio-visual datasets, an audio
-fusion module was added to three pyramid levels ($P_8$, $P_{16a}$,
-$P_{16b}$). For each tubelet, the audio vector $a$ (the mean of the features of
-its two frames) is embedded as $e=\mathrm{GELU}(W_p\,\mathrm{LN}(a))\in\mathbb{R}^{256}$.
-A pyramid level $F$ is then modulated as
-\begin{equation}
-  \tilde F = F\odot(1+\gamma) + \beta + W_r\big(F\odot s\big), \qquad
-  s(x)=\mathrm{sigmoid}\!\left(\frac{\langle W_q F(x),\,W_k e\rangle}{\sqrt{256}}\right),
-  \label{eq:audio}
-\end{equation}
-where $(\gamma,\beta)=W_f e$ is a feature-wise linear modulation
-(\acrshort{FiLM})~\cite{perez2018film}, $s(x)$ is an audio-visual correspondence map at
-each position $x$, and $W_r$ is a $1\times1\times1$ convolution. Because $W_f$
-and $W_r$ are initialised to zero, the module is exactly the visual model at
-the start of training. As a control, the trained model was also scored with
-the audio of each test video replaced by that of another test video
-(\enquote{rotated audio}); a model that uses sound should do better with the
-matched soundtrack.
-
-\subsection{Static-Image Co-Training}\label{sec:static}
-
-Training on static images helped early video saliency
-models~\cite{wang2018revisiting}. To test whether it still helps on top of a
-video foundation encoder, the 10,000 SALICON training
-images~\cite{jiang2015salicon} were added to each training epoch, each image
-repeated over the 16 input frames, with the same loss.
-
-\subsection{A Second Frozen Encoder}\label{sec:second-encoder}
-
-\acrshort{V-JEPA}~2 learns by predicting the representations of masked video,
-without images, text or labels. Encoders trained in other ways may represent
-what it does not, and that could matter for saliency. The first extension
-therefore adds a second frozen encoder, the \emph{expert}, to SURGE-D. The
-expert's four taps pass through a feature pyramid of the same design as the
-main one, are resampled trilinearly to the $8\times16\times16$ token grid of
-\acrshort{V-JEPA}~2, and are fused into each of the four pyramid levels $P$ of
-the main encoder as
-\begin{equation}
-  P \leftarrow P + \gamma\odot\sigma\big(W[P;P_e]\big)\odot P_e,
-  \label{eq:expert}
-\end{equation}
-where $P_e$ is the corresponding level of the expert, $[\cdot\,;\cdot]$ denotes
-concatenation over channels, $W$ is a $1\times1\times1$ convolution, $\sigma$
-the logistic function and $\gamma$ a per-channel scale initialised to zero, so
-that training starts from a model equivalent to SURGE-D. Two experts were
-tried, both tapped after layers 6, 12, 18 and 24 and both run at
-$224\times224$ pixels: DINOv2-L/14~\cite{oquab2024dinov2}, an image encoder
-trained by self-distillation, applied to each frame, with the features of the
-two frames of each tubelet averaged; and the \acrshort{UMT}-L encoder of gate
-G1~\cite{li2023unmasked}, trained by masked video modelling under an
-image--text teacher and run on the 16 frames of the clip.
-
-\subsection{Speaker Maps}\label{sec:speaker-maps}
-
-In conversations, observers look at the person who is speaking, which an
-image-only model cannot determine (\cref{sec:transfer}). The second extension
-was to give the decoder a map of the active speaker. Light-ASD~\cite{liao2023light},
-an active speaker detector, would score each face track of a video for speech
-from the faces and the soundtrack, and the map of a frame would be the sum,
-over its faces, of a Gaussian of the face box weighted by the speaking
-probability. The same map without the speaking scores, a face map, was planned
-as the control. A check before any training showed that the frames of the
-released audio-visual datasets are too small for this (\cref{sec:extensions}),
-and the extension was dropped.
-
 \subsection{Predictability-Gated Decoder}\label{sec:pgate}
 
 Gate G2 compared the predictor's error with fixations directly, and the
 analysis of incremental information combined it with simple cues
 (\cref{sec:surprise}). Neither shows whether the decoder, which already sees
-the encoder's features, can use the error. The third extension therefore gives
+the encoder's features, can use the error. This variant, tested after the main
+evaluation, therefore gives
 the decoder the masked-tube error of \cref{sec:surprise}, computed with the
 trained mask token for every clip, in training and in inference. The error of
 each token is standardised over the tokens of its tubelet, giving $\tilde e$,
@@ -787,31 +599,34 @@ by $180^{\circ}$, which keeps its statistics but misaligns it with the frame,
 and with zero maps. The readout adds four passes of the encoder over three
 quarters of the tokens and four passes of the predictor to every clip.
 
-\subsection{Sound-Source Localisation Maps}\label{sec:ssl-maps}
+\subsection{Low-Rank Adaptation of the Encoder}\label{sec:lora}
 
-The audio fusion module of \cref{sec:audio-fusion} gives the decoder a global
-description of the soundtrack, from which it must work out where the sound
-comes from. The fourth extension supplies that location directly, as STAViS
-did with a sound localisation branch trained for the
-purpose~\cite{tsiami2020stavis}. The maps come from
-EZ-VSL~\cite{mo2022localizing}, a self-supervised sound-source localisation
-model, through its released checkpoint trained on
-VGG-Sound~\cite{chen2020vggsound}; the model was re-implemented from its
-released code and kept frozen. The map of a frame is the cosine similarity
-between the visual feature at each of $7\times7$ positions, computed from the
-frame at $224\times224$ pixels, and the embedding of the 3\,s of audio centred
-on the frame (a log spectrogram, with one audio embedding every 0.1\,s). The
-sampling rate that the checkpoint expects is not stated in its paper, so it was
-chosen without gaze data: the middle frame of each of the 233 videos with sound
-was matched with its own soundtrack against those of all other videos, and
-44.1\,kHz gave the best separation, an area under the curve of 0.736 against
-0.657 at 16\,kHz. The released soundtracks are sampled at 22.05\,kHz, so the
-maps receive no sound above 11\,kHz. Each map is standardised over its
-positions, resized to the $16\times16$ token grid and averaged over the two
-frames of each tubelet, and it enters the decoder through the modulation of
-\cref{eq:modulation}, with an availability channel that marks videos with
-sound. The control is that of the audio fusion: each test video is also scored
-with maps computed from the soundtrack of the next test video of its fold.
+Low-rank adaptation (\acrshort{LoRA})~\cite{hu2022lora} fine-tunes a frozen linear layer
+$W\in\mathbb{R}^{d_{\mathrm{out}}\times d_{\mathrm{in}}}$ by adding a trainable
+low-rank update,
+\begin{equation}
+  W'x = Wx + \frac{\alpha}{r}BAx, \qquad A\in\mathbb{R}^{r\times d_{\mathrm{in}}},\;
+  B\in\mathbb{R}^{d_{\mathrm{out}}\times r},
+  \label{eq:lora}
+\end{equation}
+with $B$ initialised to zero so that training starts from the frozen model.
+\acrshort{LoRA} with $r=\alpha=16$ was applied to the query, key, value and output
+projections of the last twelve blocks of \acrshort{ViT}-L (48 layers, 1.57 million
+parameters). Each \acrshort{LoRA} model was initialised from the frozen model of the same
+seed and trained for three epochs with learning rates of $10^{-4}$ for the
+\acrshort{LoRA} weights and $10^{-5}$ for the decoder.
+
+\subsection{A Sparser Temporal Stride}\label{sec:stride-method}
+
+The simplest way to obtain more output frames from one forward pass is to
+sample the clip more sparsely. With a stride of $s=4$ instead of $s=2$, the
+sixteen sampled frames span about two seconds of DHF1K video instead of one,
+and the hop of \cref{alg:inference}, $(T/2)\,s$, doubles to 32 original
+frames, so that one pass serves 32 output frames and the computation per
+output frame halves. The number of input frames, and therefore the cost of a
+forward pass, is unchanged. The price is temporal resolution: the encoder sees
+every fourth frame, about 7.5 per second, and the three frames between two
+sampled positions receive interpolated maps.
 
 \subsection{Decoder State Across Windows}\label{sec:state}
 
@@ -820,8 +635,9 @@ central eight sampled positions, and consecutive windows overlap by half. The
 outer positions are discarded because they lack context on one side: neither
 the encoder nor the decoder sees frames beyond the window, and the decoder's
 temporal convolutions read zeros there. Every output frame therefore costs one
-sixteenth of a forward pass rather than one thirty-second. The fifth extension
-gives the decoder a memory of the previous window, so that all sixteen
+sixteenth of a forward pass rather than one thirty-second. This variant,
+tested after the main evaluation, gives the decoder a memory of the previous
+window, so that all sixteen
 positions can be used and windows need not overlap. It follows the stream
 buffer of MoViNets~\cite{kondratyuk2021movinets}: at a window's first time
 step, each of the six temporal convolutions of the decoder (\cref{eq:r21})
@@ -898,22 +714,9 @@ training \acrshort{CC} kept rising. The schedule for all later runs was therefor
 before any of them started, at three epochs, with the checkpoint chosen by
 holdout \acrshort{CC} after each epoch (computed on every fifth frame).
 
-\paragraph{Fine-tuning on other datasets.} For UCF Sports, the six
-audio-visual datasets and Hollywood-2 (Vig gaze), each model was initialised
-from the DHF1K model and trained for three further epochs with a learning rate
-of $10^{-4}$ ($3\times10^{-4}$ for the prior). The number of clips per training
-video was set so that an epoch contained about 1,500 clips (16 clips per video
-for UCF Sports). Each fold of the audio-visual datasets was trained and
-selected on its own holdout and its test videos were scored once. These
-holdouts are small: one video per fold for Coutrot2 and ETMD, two for SumMe,
-three for AVAD, four for Coutrot1 and six for the single DIEM split, so the
-selected epoch and blur are noisy on these datasets.
-
 \paragraph{Seeds and ensembles.} The main models were trained with three seeds
 (0, 1 and 2). A three-seed ensemble averages the members' probability maps
-before post-processing. On the fine-tuning datasets, ensemble member $k$ is
-fine-tuned from the DHF1K model of seed $k$. \Cref{tab:hyper} summarises the
-settings.
+before post-processing. \Cref{tab:hyper} summarises the settings.
 
 \begin{table}[htbp]
   \centering
@@ -929,10 +732,9 @@ settings.
     Output & $64\times64$ per frame, central 8 of 16 sampled frames \\
     Loss weights & \acrshort{KL} 1, \acrshort{CC} 1, \acrshort{NSS} 0.1, auxiliary 0.25 \\
     Optimiser & AdamW, weight decay 0.01 (prior: 0) \\
-    Learning rate (DHF1K) & $3\times10^{-4}$ (prior $10^{-3}$), warm-up 0.25 epoch, cosine \\
-    Learning rate (fine-tuning) & $10^{-4}$ (prior $3\times10^{-4}$) \\
+    Learning rate & $3\times10^{-4}$ (prior $10^{-3}$), warm-up 0.25 epoch, cosine \\
     Epochs, batch size & 3, 8 \\
-    Clips per video and epoch & 8 (DHF1K); about 1,500 clips per epoch elsewhere \\
+    Clips per video and epoch & 8 \\
     Augmentation & horizontal flip ($p=0.5$) \\
     Precision & bfloat16 autocast, gradient clipping at 1.0 \\
     Selection & best epoch by holdout \acrshort{CC} \\
@@ -986,7 +788,7 @@ one window per output frame, ending at that frame; because this costs one
 forward pass per frame, it is scored on every tenth frame (\cref{sec:causal}).
 
 %----------------------------------------------------------------------------
-\section{Evaluation Metrics and Statistical Analysis}\label{sec:evaluation-metrics}
+\section{Evaluation Metrics, Computational Cost and Statistical Analysis}\label{sec:evaluation-metrics}
 
 \subsection{Metrics}
 
@@ -1026,14 +828,38 @@ $\hat P=P/\sum P$ and $\hat Q=Q/\sum Q$.
 \end{itemize}
 
 Each metric is averaged over the frames of a video and then over the videos
-of the test set; on the audio-visual datasets, the dataset score is the mean
-over its folds. The shuffled \acrshort{AUC} depends on the sampling of negatives, so its
+of the test set. The shuffled \acrshort{AUC} depends on the sampling of negatives, so its
 values are compared only within this thesis.
 
 \paragraph{Validation of the evaluator.} The metrics were implemented
 independently of any existing saliency code. Before any model of this thesis
 was scored, the evaluator was checked against reference code by re-scoring a
 fixed set of saliency maps (\cref{sec:metric-validation}).
+
+\subsection{Computational Cost}\label{sec:cost-method}
+
+The third research question concerns the computation per output frame.
+Operations were counted with the PyTorch FLOP counter on one clip, with a
+multiply--add pair counted as two operations and the products with the
+attention matrices included, and divided by the number of output frames that
+one pass serves: sixteen for SURGE-D with the overlapping windows of
+\cref{alg:inference}, one for the causal variant, and thirty-two for the
+sparser stride and the decoder state (\cref{sec:stride-method,sec:state}).
+SalFoM runs its encoder once for every output frame~\cite{moradi2024salfom};
+its \acrshort{UMT}-L encoder was counted in the same way on one
+$16\times224\times224$ clip, with a re-implementation loaded from the released
+checkpoint.
+
+Operation counts leave out memory traffic and the efficiency of an
+implementation, so the released SalFoM model and SURGE-D were also timed on the
+same \acrshort{GPU}. Each model ran 10 warm-up and 50 timed forward passes in
+bfloat16 on random input of its own size, already on the \acrshort{GPU}, so
+that frame decoding, resizing and the final blur are excluded for every model.
+The median time per pass, at batch sizes of one and eight, was divided by the
+number of output frames that the pass serves. Before the measurement, it was
+fixed that the statement of an efficiency advantage would be withdrawn if
+SalFoM needed less than twice the time per output frame of offline SURGE-D with
+\acrshort{ViT}-g at either batch size (\cref{tab:rules}).
 
 \subsection{Statistical Analysis}\label{sec:statistics}
 
@@ -1044,29 +870,20 @@ difference $\bar d$ is reported with a 95\,\% percentile interval obtained
 from 10,000 resamples of the $V$ videos with replacement. A model is said to
 be better on a metric only if the interval excludes zero. The bootstrap
 treats videos as the independent units and therefore accounts for the strong
-correlation between frames of the same video. On the audio-visual datasets,
-the test videos of all folds are pooled for this purpose, which is possible
-because each video is tested exactly once. In the component ablations with
-three seeds (\cref{tab:rules}), each variant is compared on the holdout with the
+correlation between frames of the same video. In the comparisons with three
+seeds (\cref{tab:rules}), each variant is compared on the holdout with the
 reference model of the same seed. The per-video differences are averaged over
 videos and seeds, and the intervals come from a two-level bootstrap that first
 resamples the three seeds and then the videos, drawing the same videos for
-every seed because the comparison is paired. The learning curve over the number
-of training videos (\cref{sec:learning-curve}) is analysed in the same way;
-its training subsets are drawn separately for each seed, so the resampling of
-seeds also covers the choice of subset. The decoders of the decoder state
+every seed because the comparison is paired. The decoders of the decoder state
 (\cref{sec:state}) are compared in the same way, both with SURGE-D of the same
 seed and with one another within a run. With three seeds, the
 seed level of this bootstrap is coarse, and its intervals are approximate.
-The second look at the second encoder (\cref{tab:rules-ext}) pools six seeds in the
-same bootstrap, with 100,000 resamples and a 97.5\,\% interval, so that the two
-looks at the same question together keep the rate of false positives below
-$0.05+0.025=0.075$ (Bonferroni).
 
 Published results of other methods were computed with other evaluation code
-and, sometimes, other protocol details. They cannot enter a paired test. They
-are reported side by side with the results of this thesis, and margins below
-$0.01$ \acrshort{CC} are treated as ties (\cref{tab:rules}).
+and, sometimes, other protocol details. They cannot enter a paired test, so
+they are reported side by side with the results of this thesis for context
+only, and none of the research questions is answered from them.
 
 %----------------------------------------------------------------------------
 \section{Ethical Considerations}\label{sec:ethics}
@@ -1075,9 +892,9 @@ The thesis uses only eye-tracking data that were collected and released by
 other research groups under their own ethical procedures; no human
 participants were recruited, and no personal data beyond the anonymised gaze
 recordings and the public video content of these datasets were processed. The
-licences of the data and models were respected: the Vig gaze data and the
-\acrshort{V-JEPA}~2 checkpoints carry permissive licences, and the benchmark videos were
-used for research only, as their distributors require.
+licences of the data and models were respected: the \acrshort{V-JEPA}~2
+checkpoints carry a permissive licence, and the benchmark videos were used for
+research only, as their distributors require.
 
 Saliency prediction has dual-use potential. Models of where people look can
 improve video compression, accessibility and the evaluation of user

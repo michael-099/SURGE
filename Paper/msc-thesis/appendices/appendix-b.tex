@@ -20,8 +20,8 @@ result with the folder it was read from.
     \toprule
     \textrm{\textbf{File}} & \textbf{Content} \\
     \midrule
-    surge/backbones.py & frozen encoders (\acrshort{V-JEPA}~2 \acrshort{ViT}-L and \acrshort{ViT}-g, \acrshort{V-JEPA}~2.1, \acrshort{UMT}-L, DINOv2-L) and their taps; predictor error for gate G2 and the batched masked-tube readout of the predictability gate \\
-    surge/model.py & feature pyramid, (2+1)D decoder, auxiliary heads, centre prior, surprise and audio modules, second-encoder fusion, stream buffer of the decoder state \\
+    surge/backbones.py & frozen encoders (\acrshort{V-JEPA}~2 \acrshort{ViT}-L and \acrshort{ViT}-g, \acrshort{V-JEPA}~2.1, \acrshort{UMT}-L) and their taps; predictor error for gate G2 and the batched masked-tube readout of the predictability gate \\
+    surge/model.py & feature pyramid, (2+1)D decoder, auxiliary heads, centre prior, modulation by the predictor's error, stream buffer of the decoder state \\
     surge/data.py & dataset readers, clip sampling, pairs of adjacent windows, targets, inference windows \\
     surge/losses.py & training loss (\cref{eq:loss}) \\
     surge/metrics.py & \acrshort{CC}, \acrshort{NSS}, \acrshort{SIM}, \acrshort{KLD}, \acrshort{AUC-J} and \acrshort{sAUC} \\
@@ -32,22 +32,16 @@ result with the folder it was read from.
     scripts/tune\_sigma.py & selection of the output blur on the holdout \\
     scripts/compare.py & paired bootstrap over videos \\
     scripts/g2\_surprise.py & gate G2 \\
-    scripts/prep\_hollywood\_gaze.py & Hollywood-2 (Vig gaze) maps \\
-    scripts/prep\_stavis\_audio.py & audio features for the audio experiment \\
     scripts/thesis\_qualitative.py & qualitative examples and cost measurements \\
     scripts/g2\_intervals.py & bootstrap intervals of gate G2 \\
-    scripts/ablation\_seeds.py & component ablations with three seeds \\
+    scripts/ablation\_seeds.py & comparisons with three seeds \\
     scripts/review\_tables.py & numbers of the checks added after the first draft \\
     scripts/g2\_maps.py & prediction-error maps with both mask tokens, the masked-tube readout and the checks of the visible-token encoder (\cref{sec:surprise}) \\
     scripts/g2\_incremental.py & incremental information (\cref{eq:incremental}) and the re-scored gate G2 \\
-    scripts/make\_lc\_splits.py, scripts/learning\_curve.py & training subsets and analysis of the learning curve (\cref{sec:learning-curve}) \\
     scripts/time\_inference.py & measured inference time of SalFoM and SURGE-D (\cref{sec:cost}) \\
     scripts/count\_umt\_flops.py & operation count of SalFoM's encoder (\cref{sec:cost}) \\
     scripts/queue\_review\_a.sh to \_e.sh & the runs of the checks added after the first draft, in order \\
-    scripts/asd\_speaker.py & feasibility check of the speaker maps (\cref{sec:speaker-maps}) \\
-    scripts/ssl\_maps.py & sound-source localisation maps and the choice of the audio sampling rate (\cref{sec:ssl-maps}) \\
-    scripts/summarize\_ssl.py & outcome of the sound-source maps under their rule \\
-    scripts/queue\_14a.sh, \_14a2.sh, \_14d.sh, \_14e.sh, \_14f.sh & the runs of the extensions (\cref{sec:extensions}), in order \\
+    scripts/queue\_14e.sh & the runs of the predictability-gated decoder (\cref{sec:g2-decoder}) \\
     scripts/train\_multi.py & several decoders trained together on one stream of encoder features; pairs of adjacent windows for the decoder state (\cref{sec:state}) \\
     scripts/probe\_eval.py & inference with windows that do not overlap, with or without the buffer, and accuracy by position in the window (\cref{fig:state}) \\
     scripts/inv\_summary.py, scripts/p1\_first\_window.py & tests of the decoder state under its rule; the analysis without the first window of each video \\
@@ -87,13 +81,13 @@ of all 60 videos had finished. No rule, margin, primary comparison or line of
 the analysis programs was changed afterwards, and the four videos are part of
 the full analysis.
 
-\paragraph{Rules and analyses added after results.} The tie margin of 0.01
-for comparisons with published numbers was fixed after the first such
-comparison had been seen (\cref{sec:design}). The bootstrap intervals of the
-first run of gate G2 were specified and computed after its outcome was known.
-The comparison of each ensemble with its seed-0 member (\cref{tab:app-ens}) was
-added after the scores that it uses. None of the three decided a model or a
-setting.
+\paragraph{Analyses and a question added after results.} The bootstrap
+intervals of the first run of gate G2 were specified and computed after its
+outcome was known, and the comparison of each ensemble with its seed-0 member
+(\cref{tab:app-ens}) was added after the scores that it uses. Neither decided a
+model or a setting. The third research question, on computational cost, was
+formulated after the results on which it draws; of its criteria, only the one
+for the measured time was fixed in advance (\cref{sec:discussion}).
 
 \paragraph{The operation count of SalFoM's encoder.} The first draft gave 1.90
 \acrshort{TFLOPs} for SalFoM's encoder. That count omitted the products with the
@@ -112,30 +106,17 @@ under the same rule, which it met, and the third run is reported
 (\cref{tab:timing}). The criterion was applied to all three runs, and their
 medians differ by at most 5.1\,\%.
 
-\paragraph{The second look at the second encoder.} The rule of the second
-encoder provided for one test over three seeds. After that test was
-inconclusive for both candidates, a second look with three more seeds was
-added for \acrshort{UMT}-L, the candidate with the larger gain, with its own rule
-written before its runs at a stricter level (\cref{sec:statistics}). Before
-those runs, it was also noted that the lower bound of the first look for
-\acrshort{UMT}-L, $-0.0001$, lies within the Monte Carlo error of the bootstrap,
-and the second look was therefore fixed at 100,000 resamples with
-\acrshort{UMT}-L as its only candidate. The outcome of the first look as
-computed was kept, and both looks are reported (\cref{sec:extensions}).
-
 \paragraph{The decoder state.} Before its rule was written, the buffer was run
 at test time on two holdout videos to check the code; those scores were not
 used. The analysis of the remaining gap without the first window of each video
-(\cref{sec:extensions}) was added after the scores by position had been seen,
-and it is descriptive. That the primary comparison, with separately trained
-models, could not have found equivalence at the spread between seeds was
-noticed only after the result; the rule was applied unchanged.
+(\cref{sec:state-results}) was added after the scores by position had been
+seen, and it is descriptive. That the primary comparison, with separately
+trained models, could not have found equivalence at the spread between seeds
+was noticed only after the result; the rule was applied unchanged.
 
-\paragraph{Extensions that were not completed.} The predictability gate and
-the sound-source maps stopped at the first stage of their rules, an outcome
-that the rules provided for. The speaker maps were dropped after a feasibility
-check that their rule did not foresee; the check used no gaze data, and no
-model was trained with the maps, so no result of theirs was computed.
+\paragraph{A component that was not completed.} The predictability gate
+stopped at the first stage of its rule, an outcome that the rule provided
+for.
 
 \paragraph{Uses of the validation set.} The DHF1K validation set is the test
 set of this thesis. \Cref{tab:val-ledger} lists every use of it, including
@@ -183,14 +164,12 @@ trained with the same command, in which \verb|vjepa2_l| replaces \verb|vjepa2_g|
 For the comparison of \cref{sec:main-results}, SalFoM's saved maps
 are blurred by passing \verb|--sigma| together with \verb|--maps|.
 
-The analyses of the second follow-up (the learning curve of
-\cref{sec:learning-curve}, the prediction-error maps and their incremental
-information in \cref{sec:g2}, and the measured times of \cref{sec:cost}) are
-run with:
+The analyses of the second follow-up (the prediction-error maps and their
+incremental information in \cref{sec:g2}, and the measured times of
+\cref{sec:cost}) are run with:
 
 \begin{small}
 \begin{verbatim}
-bash scripts/queue_review_d.sh      # six training runs and their analysis
 python scripts/g2_maps.py --out runs/g2/maps
 python scripts/g2_incremental.py --out runs/review/g2_incremental.json
 python -I scripts/time_inference.py --out runs/review/timing_run3.json
@@ -200,46 +179,27 @@ python -I scripts/time_inference.py --out runs/review/timing_run3.json
 \noindent The last command needs SalFoM's released code and weights, which are
 not part of the repository of the thesis.
 
-The extensions of \cref{sec:extensions} are run, in the order of the research
-log, with the queues below; each writes the per-video holdout scores that the
-tests read. The second-encoder tests, the decision on the sound-source maps and
-the tests of the decoder state then follow from:
+The two candidate components tested after the main evaluation are run with the
+queues below; each writes the per-video holdout scores that the tests read. The
+tests of the decoder state then follow from the last two commands:
 
 \begin{small}
 \begin{verbatim}
-bash scripts/queue_14a.sh && bash scripts/queue_14a2.sh   # seeds 0-2
-bash scripts/queue_14d.sh                                 # seeds 3-5
 bash scripts/queue_14e.sh                                 # gate
-python -I scripts/ssl_maps.py --ckpt <EZ-VSL checkpoint> --rate 44100
-bash scripts/queue_14f.sh                                 # sound maps
 bash scripts/queue_16p1.sh                                # decoder state
-python scripts/ablation_seeds.py --ref vitg_s0,vitg_s1,vitg_s2 \
-    --variant dinov2_l=xp_dinov2_l_s0,xp_dinov2_l_s1,xp_dinov2_l_s2 \
-    --variant umt_l=xp_umt_l_s0,xp_umt_l_s1,xp_umt_l_s2 \
-    --out runs/review/expert_seeds_14a.json
-R=vitg_s0,vitg_s1,vitg_s2,vitg_s3,vitg_s4,vitg_s5
-U=xp_umt_l_s0,xp_umt_l_s1,xp_umt_l_s2
-U=$U,xp_umt_l_s3,xp_umt_l_s4,xp_umt_l_s5
-python scripts/ablation_seeds.py --ref $R --variant umt_l=$U \
-    --level 97.5 --n 100000 --seed 0 --out runs/review/expert_seeds_14d.json
-python scripts/summarize_ssl.py --stage 1
 python scripts/inv_summary.py --part p1
 python -I scripts/p1_first_window.py .
 \end{verbatim}
 \end{small}
-
-\noindent The EZ-VSL checkpoint is the one its authors released for
-VGG-Sound; it is read with tensor-only loading and is not part of the
-repository.
 
 \section{Forward Pass of the Decoder}
 
 The listing below is the forward method of the decoder in
 \texttt{surge/model.py}, which implements \cref{eq:fpn,eq:decoder,eq:output}
 (the softmax over pixels is applied in the loss and at inference). The three
-branches used only by the second encoder, the audio fusion and the modulation
-of \cref{eq:modulation} are abbreviated; none of them is part of the final
-model.
+abbreviated branches are used only by variants that are not part of the final
+model: the modulation of \cref{eq:modulation} and two modules of experiments
+outside the scope of this thesis (\cref{sec:scope}).
 
 \begin{footnotesize}
 \begin{verbatim}

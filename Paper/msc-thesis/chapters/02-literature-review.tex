@@ -35,9 +35,7 @@ therefore be segmented before they can be analysed. Salvucci and
 Goldberg~\cite{salvucci2000identifying} organised the algorithms used for this
 purpose by the criterion they apply, chiefly the velocity of the gaze or the
 spatial dispersion of consecutive samples, and compared how they differ in
-accuracy and robustness. The construction of the
-Hollywood-2 ground truth in this thesis (\cref{sec:dataset}) relies on such a
-segmentation, provided with the recordings.
+accuracy and robustness.
 
 Saliency datasets summarise the fixations of many observers on each image or
 video frame in two forms~\cite{lemeur2013methods}. A \emph{fixation map} marks
@@ -101,9 +99,8 @@ fixations. Borji and Itti~\cite{borji2014defending} revisited Yarbus's classic
 demonstration that eye movements depend on the question put to the observer and
 showed that the task can be decoded from eye-movement features above chance.
 Eye-tracking data recorded under a task, such as the action-recognition task of
-two datasets used in this thesis (\cref{sec:datasets}), therefore measure a
-different quantity from free-viewing data, and a model trained on one need not
-transfer to the other.
+two widely used video datasets (\cref{sec:datasets}), therefore measure a
+different quantity from the free-viewing data used in this thesis.
 
 \subsection{Attention in Dynamic Scenes}
 
@@ -139,8 +136,7 @@ centrally, and is influenced by viewing strategy at scene onsets. The second is
 the strong attraction of \emph{faces}, particularly of people who speak: in
 recordings of conversations, observers look mostly at faces, and especially at
 talking faces, and the original soundtrack makes them follow the turn-taking of
-the speakers more closely~\cite{coutrot2014how}. Sound thus influences gaze even
-when it carries no spatial information~\cite{coutrot2012influence}.
+the speakers more closely~\cite{coutrot2014how}.
 
 \subsection{Surprise and Prediction}
 
@@ -393,23 +389,24 @@ adapters insert small bottleneck layers into a frozen
 network~\cite{houlsby2019parameter}, and \acrshort{LoRA}~\cite{hu2022lora} adds trainable
 low-rank updates to the weight matrices of a frozen transformer, matching full
 fine-tuning on language tasks while training a small fraction of the
-parameters. Conditioning information, such as an audio signal, can be injected
-into a network through feature-wise linear modulation (\acrshort{FiLM}), which scales and
-shifts intermediate features as a function of the conditioning
+parameters. Additional inputs can be injected into a network through
+feature-wise linear modulation (\acrshort{FiLM}), which scales and shifts
+intermediate features as a function of a conditioning
 input~\cite{perez2018film}. Finally, averaging the predictions of several
 independently trained models, a deep ensemble, is a simple way of improving
-accuracy and calibration~\cite{lakshminarayanan2017simple}. Each of these
-techniques is evaluated in this thesis.
+accuracy and calibration~\cite{lakshminarayanan2017simple}. Low-rank
+adaptation, the modulation of features by an additional input and deep
+ensembles are all used in this thesis.
 
 %----------------------------------------------------------------------------
 \section{Eye-Tracking Datasets for Video}\label{sec:datasets}
 
-\Cref{tab:lit-datasets} lists the video eye-tracking datasets relevant to this
-thesis. They differ in size, content and, importantly, viewing task.
+\Cref{tab:lit-datasets} lists widely used video eye-tracking datasets. They
+differ in size, content and, importantly, viewing task.
 
 \begin{table}[htbp]
   \centering
-  \caption{Video eye-tracking datasets relevant to this thesis}\label{tab:lit-datasets}
+  \caption{Widely used video eye-tracking datasets}\label{tab:lit-datasets}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.5cm}>{\raggedright}p{1.6cm}>{\raggedright}p{2.4cm}>{\raggedright\arraybackslash}X@{}}
     \toprule
@@ -419,13 +416,6 @@ thesis. They differ in size, content and, importantly, viewing task.
     LEDOV~\cite{jiang2018deepvs} & 538 & 32 & varied videos, free viewing \\
     Hollywood-2~\cite{marszalek2009actions,mathe2015actions} & 1,707 & 19 & movie clips; most viewers performed action recognition \\
     UCF Sports~\cite{rodriguez2008action,mathe2015actions} & 150 & 19 & sports videos; same protocol as Hollywood-2 \\
-    Hollywood-2, Vig et al.~\cite{vig2012space} & 1,707 & 4 + 1 pooled & independent recording during action recognition \\
-    DIEM~\cite{mital2011clustering} & 84 & 42 & advertisements, trailers, documentaries; audio on \\
-    Coutrot1~\cite{coutrot2014how} & 60 & 72 & four visual categories: one or several moving objects, landscapes, faces \\
-    Coutrot2~\cite{coutrot2015efficient} & 15 & 40 & four people in a meeting \\
-    ETMD~\cite{koutras2015perceptually,tsiami2019behaviorally} & 12 & 10 & clips from Hollywood movies \\
-    AVAD~\cite{min2016fixation} & 45 & 16 & short audio-visual scenes \\
-    SumMe~\cite{gygli2014creating,tsiami2019behaviorally} & 25 & 10 & user-made videos \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -437,23 +427,16 @@ the dataset authors on request. Hollywood-2 and UCF Sports are action
 recognition datasets~\cite{marszalek2009actions,rodriguez2008action} for which
 Mathe and Sminchisescu~\cite{mathe2015actions} recorded the gaze of 19 observers,
 most of whom were asked to recognise the action; their ground truth is therefore
-task-driven and concentrated on the actors. Vig et al.~\cite{vig2012space}
-independently recorded gaze on Hollywood-2 during action recognition and
-released the raw recordings openly. The six audio-visual datasets of the
-lower part of \cref{tab:lit-datasets} were assembled into a common benchmark by
-Tsiami et al.~\cite{tsiami2020stavis}; the viewer counts in the table follow
-their description and that of later work~\cite{xiong2024diffsal}. Fixation maps
-in all these datasets are converted into continuous density maps by Gaussian
-smoothing, and the binary fixation maps are kept for location-based metrics.
+task-driven and concentrated on the actors. Fixation maps in all these datasets
+are converted into continuous density maps by Gaussian smoothing, and the
+binary fixation maps are kept for location-based metrics.
 
-The differences in task are central to interpreting results across datasets.
-Free viewing (DHF1K, DIEM) captures where people look spontaneously; the action
-recognition task (Hollywood-2, UCF Sports) concentrates gaze on the actors and
-their movements; and in conversations (Coutrot2) gaze follows the speaker.
 Because the viewing task changes where people
-look~\cite{castelhano2009viewing,smith2013attentional}, a model trained on one
-condition need not transfer to another, which is why results on these datasets
-are usually obtained after fine-tuning on each.
+look~\cite{castelhano2009viewing,smith2013attentional}, results on free-viewing
+and on task-driven data measure different things, and results on the
+task-driven datasets are usually obtained after fine-tuning on each. This
+thesis works with DHF1K, the free-viewing benchmark on which SalFoM, the model
+that it is compared with, reports its main results (\cref{sec:related-vfm}).
 
 %----------------------------------------------------------------------------
 \section{Evaluation Metrics}\label{sec:metrics}

@@ -73,7 +73,7 @@ The third consideration is methodological. Published comparisons in video
 saliency rely mostly on numbers copied from other papers, computed with
 different evaluation code and sometimes on different data splits, and they
 rarely report uncertainty. Small reported gains are therefore hard to interpret.
-A study that re-scores its main baseline with the same validated evaluator,
+A study that re-scores its main baseline with the same evaluator,
 quantifies uncertainty and fixes its decision rules in advance can give answers
 that are more reliable, including negative answers.
 
@@ -90,15 +90,19 @@ encoders, which they adapt to small saliency datasets, at a high computational
 cost per output frame. It is not known whether this adaptation is necessary, or
 whether the representations of a self-supervised video encoder trained by
 feature prediction are sufficient on their own, with only a light decoder
-trained on gaze data. Nor is it known whether the prediction errors of such an
-encoder's predictor, which offer a learned measure of surprise, carry
-information about where people look. Finally, because comparisons in the field
-are rarely made under a common evaluation protocol with uncertainty estimates,
-it is unclear which design choices, beyond the encoder, still matter once a
-strong encoder is used. This thesis addresses these questions with a frozen
-\acrshort{V-JEPA}~2 encoder~\cite{murlabadia2026vjepa21}, a purpose-built decoder, and an
-evaluation on nine eye-tracking test sets whose decision rules were fixed in
-advance in a dated log.
+trained on gaze data. Because comparisons in the field are rarely made under a
+common evaluation protocol with uncertainty estimates, the question can be
+answered reliably only against a baseline that is scored under the same
+protocol. Nor is it known whether the prediction errors of such an encoder's
+predictor, which offer a learned measure of surprise, carry information about
+where people look. Finally, the cost of the foundation-model approach comes
+from running its encoder once for every output frame; how much computation a
+frozen encoder with a decoder that serves many frames per pass needs instead,
+and whether that cost can be reduced further without a loss of accuracy, are
+open questions. This thesis addresses these questions with a frozen
+\acrshort{V-JEPA}~2 encoder~\cite{murlabadia2026vjepa21}, a purpose-built
+decoder, and an evaluation on DHF1K whose decision rules were fixed in advance
+in a dated log.
 
 %----------------------------------------------------------------------------
 \section{Research Questions}\label{sec:questions}
@@ -115,14 +119,15 @@ This study answers the following research questions:
   \item Does the prediction error of the encoder's pretrained latent predictor
     (\enquote{predictive surprise}) carry information about where people look,
     beyond that carried by simple appearance and motion cues?
-  \item Which design factors determine accuracy when the encoder is frozen?
-  \item How well does the approach transfer to eye-tracking datasets with other
-    content and viewing tasks, and does adding the soundtrack improve it on
-    audio-visual datasets?
   \item How much computation does the approach need per output frame compared
     with SalFoM, and can that cost be reduced further without a loss of
     accuracy?
 \end{enumerate}
+The first question concerns accuracy, the second the hypothesis that gave the
+proposed model its name (\cref{sec:architecture}), and the third efficiency.
+The third question was formulated after the experiments on which it draws had
+been run; of its criteria, only the one for the measured time was fixed in
+advance (\cref{sec:discussion}).
 
 %----------------------------------------------------------------------------
 \section{Objectives}\label{sec:objectives}
@@ -134,8 +139,9 @@ specific and follow from the problem statement.}
 
 The general objective of this study is to design, implement and rigorously
 evaluate a video saliency prediction model built on a frozen self-supervised
-video encoder, and to test whether the encoder's own prediction error is a
-useful cue for human attention.
+video encoder, to test whether the encoder's own prediction error is a useful
+cue for human attention, and to measure the computation that the approach
+needs.
 
 \subsection{Specific Objectives}
 
@@ -143,18 +149,20 @@ To achieve the general objective, the study will:
 \begin{itemize}
   \item review the literature on visual attention, video saliency prediction and
     self-supervised video representation learning;
-  \item prepare the eye-tracking datasets and an evaluation protocol whose metric
-    implementation is validated against reference code, including a new
-    ground truth for Hollywood-2 from openly licensed gaze recordings;
+  \item prepare the DHF1K data and an evaluation protocol whose metric
+    implementation is checked against reference code;
   \item design and implement a decoder that turns the intermediate features of a
     frozen \acrshort{V-JEPA}~2 encoder into saliency maps for many frames per forward pass;
+  \item select the encoder, and decide whether to adapt it, under decision rules
+    fixed before each experiment;
+  \item compare the final models with SalFoM, re-scored under the same protocol,
+    both offline and with past frames only, using paired statistical
+    comparisons;
   \item test the predictive surprise of the \acrshort{V-JEPA}~2 predictor as a fixation
-    cue against simple reference cues;
-  \item compare encoders and design choices under decision rules fixed before
-    each experiment;
-  \item evaluate the final models on DHF1K and eight further test sets, with
-    paired statistical comparisons where the data allow; and
-  \item measure the computational cost of the approach.
+    cue against simple reference cues, on its own and as an input to the
+    decoder; and
+  \item measure the computational cost of the approach per output frame and
+    test two ways of reducing it.
 \end{itemize}
 
 %----------------------------------------------------------------------------
@@ -174,10 +182,9 @@ proceedings without digital object identifiers, against the indexes of those
 proceedings; works available only as preprints were excluded.
 
 \subsection{Data Collection}
-No new gaze data were recorded. The study uses public eye-tracking datasets:
-DHF1K, UCF Sports, Hollywood-2 with the gaze recordings of Vig et al., the six
-audio-visual datasets of the STAViS benchmark, and SALICON for one ablation
-(\cref{sec:dataset}).
+No new gaze data were recorded. The study uses the public DHF1K eye-tracking
+dataset~\cite{wang2018revisiting,wang2021revisiting}, the largest free-viewing
+benchmark for video saliency (\cref{sec:dataset}).
 
 \subsection{Tools and Techniques}
 The model was implemented in Python with PyTorch~\cite{paszke2019pytorch}; the
@@ -187,10 +194,12 @@ workstation with one NVIDIA RTX A5000 graphics card (\cref{sec:setup}).
 
 \subsection{Evaluation}
 Models were evaluated with six standard saliency metrics~\cite{bylinskii2019metrics},
-computed by an evaluator validated against reference code. Differences between
+computed by an evaluator checked against reference code. Differences between
 models were tested with a paired bootstrap over videos, and every component
-that was tested was governed by a rule written before the corresponding
-experiment, with one stated exception (\cref{sec:design}).
+that was tested was accepted or rejected by a rule written before the
+corresponding experiment (\cref{sec:design}). The computation per output frame
+was counted in floating-point operations and measured in time, for SURGE-D and
+for SalFoM, on the same graphics card (\cref{sec:cost-method}).
 
 %----------------------------------------------------------------------------
 \section{Scope and Limitations}\label{sec:scope}
@@ -199,26 +208,32 @@ experiment, with one stated exception (\cref{sec:design}).
 
 \paragraph{Scope.} The study covers offline (non-causal) saliency prediction for
 video, in which the map of a frame may depend on the frames around it; a causal
-variant, which sees only past frames, is evaluated on DHF1K as a control. The main
-model is visual; the soundtrack is examined in separate experiments. The
-encoders are frozen \acrshort{V-JEPA}~2 models in two sizes; \acrshort{V-JEPA}~2.1 and \acrshort{UMT}-L are
-included in the encoder comparison. Evaluation covers nine test sets: DHF1K,
-UCF Sports, Hollywood-2 with the Vig gaze data, and six audio-visual datasets.
-After the main evaluation, five extensions of the model were tested: a second
-frozen encoder, maps of the active speaker, the predictor's error as an input
-to the decoder, sound-source localisation maps, and a decoder state carried
-from one window to the next.
+variant, which sees only past frames, is evaluated as a control. The model is
+visual and does not use the soundtrack. The encoders are frozen
+\acrshort{V-JEPA}~2 models in two sizes; \acrshort{V-JEPA}~2.1 and
+\acrshort{UMT}-L are included in the comparison that selected the encoder. All
+models are trained and evaluated on DHF1K, the benchmark on which the comparison
+with SalFoM is made under an identical protocol; predictive surprise is
+examined on an internal holdout drawn from its training videos, and the
+computational cost is counted in operations and measured on one graphics card.
+Of the candidate components tested after the main evaluation, two bear on the
+research questions and are reported: the predictor's error as an input to the
+decoder, and a decoder state carried from one window to the next. The project
+also evaluated the model on further eye-tracking datasets and tested further
+design variations; these experiments address questions outside the three
+research questions and are not reported in this thesis, but they are recorded,
+with their decision rules, in the research log that accompanies the code.
 
 \paragraph{Limitations.} The DHF1K test-set annotations are withheld by the
 dataset authors; predictions for the test set were prepared, but their scores
 were not available when the thesis was written, so DHF1K results are reported on
-the official validation set. The standard Hollywood-2 ground truth could not be
-obtained, so the Hollywood-2 results use other gaze data and are not comparable
-with published numbers. Full fine-tuning of the encoder, other foundation
-encoders as the main encoder and efficient causal (streaming) prediction were
-outside the scope of the study; the causal variant was evaluated only on DHF1K, on every tenth frame,
-and the encoder comparison, the clip-length test, the audio experiments and the
-screening stage of the extensions used a single training seed because of the
+the official validation set. The results concern one free-viewing benchmark and
+one re-scored baseline, so they do not show how the model or the comparison
+behaves under other viewing tasks or content. Full fine-tuning of the encoder,
+other foundation encoders as the main encoder and efficient causal (streaming)
+prediction were outside the scope of the study; the causal variant was
+evaluated on every tenth frame, and the encoder comparison and the screening
+stage of the two later experiments used a single training seed because of the
 available computing resources.
 
 %----------------------------------------------------------------------------
@@ -239,38 +254,28 @@ The main contributions of this thesis are:
     SalFoM's maps receive the blur that suits them best and when SURGE-D is
     restricted, like SalFoM, to past frames. With the \acrshort{ViT}-L encoder, the size of
     SalFoM's, the ensemble remains better under both conditions, but single
-    models are not reliably better. In offline prediction, SalFoM's
-    per-frame design needs about nine times the encoder computation per
-    output frame of SURGE-D with \acrshort{ViT}-g and, as released, more than
-    twenty times its measured time.
+    models are not reliably better.
   \item \textbf{A negative result on predictive surprise}: the error of the
     pretrained \acrshort{V-JEPA}~2 predictor is anti-correlated with fixations, both
     when it forecasts the second half of a clip and when it fills in masked
     tubes as in pre-training. Combined with frame difference, token
     atypicality and the centre bias, the error adds a modest amount of
     information about fixations, but with a negative weight: observers tend to
-    look away from regions that the predictor finds hard to predict.
-  \item \textbf{Controlled evidence on what matters} once the encoder is frozen:
-    the encoder's pre-training and scale produce the only large gains, seed
-    ensembles a small one. Over three seeds, the learned centre prior and deep
-    supervision are equivalent to their absence within 0.003 \acrshort{CC}, while
-    low-rank adaptation, static-image co-training, longer clips, more training
-    videos and a simple audio fusion produce no gain that could be established.
-    Four extensions designed to add information that the encoder might lack
-    did not yield a component worth adopting either: a second frozen encoder
-    raised holdout \acrshort{CC} in all six seeds, by 0.0038 on average, without an
-    established gain; a decoder given the predictor's error ignored it;
-    sound-source maps hardly depended on the sound; and maps of the active
-    speaker could not be built from the released frames. A fifth, a decoder
-    state carried from one window to the next, halves the encoder computation
-    per output frame and is more accurate than overlapping windows within the
-    same training runs, but its gain over the separately trained model could
-    not be established.
-  \item \textbf{A transparent evaluation} across nine test sets with a validated
-    evaluator, decision rules written in advance in a dated log, paired
-    statistics and a new,
-    openly reproducible Hollywood-2 ground truth from the gaze recordings of Vig
-    et al., with the code, splits and decision log provided with the thesis.
+    look away from regions that the predictor finds hard to predict. A decoder
+    given the error as an input learned to ignore it.
+  \item \textbf{An analysis of computational cost}: in offline prediction,
+    SalFoM's per-frame design needs about nine times the encoder computation
+    per output frame of SURGE-D with \acrshort{ViT}-g and, as released, more
+    than twenty times its measured time. The saving comes from serving sixteen
+    output frames per forward pass, not from freezing the encoder, and it is
+    lost in causal prediction. A sparser temporal stride and a decoder state
+    carried from one window to the next each halve the offline computation
+    again; neither was measurably less accurate than the model it would
+    replace, although both outcomes were inconclusive under their rules.
+  \item \textbf{A transparent evaluation} with an evaluator checked against
+    reference code, decision rules written in advance in a dated log, paired
+    statistics against a re-scored baseline and a record of every use of the
+    test set, with the code, splits and decision log provided with the thesis.
 \end{itemize}
 
 %----------------------------------------------------------------------------
@@ -280,5 +285,6 @@ The rest of this thesis is organized as follows.
 \Cref{ch:literature} reviews the background concepts and techniques.
 \Cref{ch:related} discusses related work and identifies the research gap.
 \Cref{ch:methodology} presents the proposed approach and the evaluation protocol.
-\Cref{ch:experiments} describes the experiments and discusses the results.
+\Cref{ch:experiments} reports the experiments, organised by research question,
+and discusses the results.
 \Cref{ch:conclusion} concludes the thesis and outlines future work.

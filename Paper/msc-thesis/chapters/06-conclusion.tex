@@ -9,20 +9,21 @@ each research question briefly. Do not introduce new results here.}
 
 This thesis asked whether the representations of a self-supervised video
 encoder trained by feature prediction are sufficient for video saliency
-prediction without adapting the encoder, and whether the encoder's own
-prediction error indicates where people look. To answer these questions, it
-developed SURGE-D, which combines a frozen \acrshort{V-JEPA}~2 encoder with a light decoder
-that reads four intermediate layers, rebuilds a multi-scale pyramid, decodes it
-with factorised spatio-temporal convolutions and predicts saliency maps for
-sixteen frames per forward pass. Each component that was tested was evaluated
-under a rule written in a dated log before the corresponding experiment, all
-models were scored once on their test sets by a single evaluator validated
-against reference code, and differences were assessed with paired statistics.
-After the main evaluation, four extensions that could supply information the
-frozen encoder might lack, and a fifth that lets the decoder carry its state
-from one window to the next, were tested in the same way. None was adopted, so
-the final model is the SURGE-D evaluated throughout the thesis. The answers to
-the research questions are as follows.
+prediction without adapting the encoder, whether the encoder's own prediction
+error indicates where people look, and how much computation such an approach
+needs. To answer these questions, it developed SURGE-D, which combines a frozen
+\acrshort{V-JEPA}~2 encoder with a light decoder that reads four intermediate
+layers, rebuilds a multi-scale pyramid, decodes it with factorised
+spatio-temporal convolutions and predicts saliency maps for sixteen frames per
+forward pass. Each component that was tested was evaluated under a rule written
+in a dated log before the corresponding experiment, all models were scored once
+on the test set by a single evaluator checked against reference code, and
+differences were assessed with paired statistics. Two candidate components
+tested after the main evaluation, one giving the decoder the predictor's error
+and one letting it carry its state from one window to the next, were evaluated
+in the same way; neither was adopted, and the final model is the SURGE-D
+evaluated throughout the thesis. The answers to the research questions are as
+follows.
 
 \paragraph{RQ1.} With the larger encoder, yes. On the DHF1K validation set, the
 frozen \acrshort{V-JEPA}~2 \acrshort{ViT}-g model reached a correlation coefficient of 0.600 as a
@@ -37,8 +38,10 @@ future context. With the \acrshort{ViT}-L encoder, the size of SalFoM's, only th
 ensemble was reliably better, offline and under the identical protocol, where
 its margin was 0.017. The gain comes from the \acrshort{V-JEPA}~2 encoder rather
 than from freezing as such, because a frozen \acrshort{UMT}-L encoder with the same
-decoder scored below SalFoM. These are validation-set results; the official
-test-set evaluation was pending when the thesis was written.
+decoder scored below SalFoM, and adapting the encoder was not needed: low-rank
+adaptation, the one form of adaptation that was tested, lowered holdout accuracy
+in every seed. These are validation-set results; the official test-set
+evaluation was pending when the thesis was written.
 
 \paragraph{RQ2.} The prediction error of the released \acrshort{V-JEPA}~2 predictor
 carries information about where people look, but not in the way that the
@@ -55,47 +58,7 @@ own, rotated or zero error maps, its holdout \acrshort{CC} was the same within
 0.0001. The finding concerns one released predictor and a few ways of reading
 it out; it does not refute surprise-based accounts of attention.
 
-\paragraph{RQ3.} With a frozen encoder, the encoder itself dominated. Its
-pre-training (\acrshort{V-JEPA}~2 over \acrshort{V-JEPA}~2.1 and
-\acrshort{UMT}-L) and its scale (\acrshort{ViT}-g over \acrshort{ViT}-L)
-produced the only large gains, and seed ensembles a small one. Over three
-seeds, removing the learned centre prior or deep supervision was equivalent to
-keeping them, within $\pm0.003$ \acrshort{CC}, and low-rank adaptation of the encoder lost
-in every seed. Static-image co-training, 32-frame clips and 11\,\% more training
-videos produced no gain that could be established, and a sparser temporal
-stride, which halves the cost per output frame, improved with every seed
-without reaching the margin. A second frozen encoder raised holdout \acrshort{CC}
-in all six seeds, by 0.0038 on average with \acrshort{UMT}-L, but the gain
-could not be told apart from zero on the 60-video holdout, so it was not
-adopted. A decoder that carries its temporal context from one window to the
-next made windows that do not overlap usable, at half the encoder computation
-per output frame: within the same training runs it was 0.005 more accurate than
-the standard decoder with overlapping windows, an effect, but its gain of 0.004
-over the separately trained SURGE-D could not be established under its rule.
-Whether the amount of training data, rather than
-the capacity of the decoder, limits further progress was tested with a learning
-curve and remains open: holdout \acrshort{CC} rose with every doubling of the
-training set between 135 and 540 videos, but the last doubling, a gain of
-0.005, was inconclusive under its rule.
-
-\paragraph{RQ4.} The approach transferred well after brief fine-tuning, within
-the limits of comparisons across evaluation code. It was competitive with the
-best published results on UCF Sports. On the audio-visual datasets, its ensemble
-reached a higher correlation than the best peer-reviewed results that could be
-verified on four of the six datasets, tied on a fifth and was lower on the
-sixth. These margins are of the same order as the disagreements between
-published evaluations of the same models, and the comparison is limited to
-peer-reviewed results, so it does not establish a state of the art. Its clear
-failure was on recordings of
-conversations, where gaze follows the speaker, which an image-only model cannot
-identify. Adding the soundtrack through a simple fusion module did not improve
-any dataset, in line with earlier findings that audio-visual saliency models
-tend not to exploit the audio. Sound-source maps from a localisation model did
-not help on conversations either and hardly depended on the sound, and maps of
-the active speaker could not be built from the released frames, in which faces
-are only 12 to 15 pixels wide.
-
-\paragraph{RQ5.} Because one forward pass serves sixteen output frames,
+\paragraph{RQ3.} Because one forward pass serves sixteen output frames,
 offline SURGE-D with \acrshort{ViT}-g needs about a ninth of SalFoM's encoder
 computation per output frame and, as released, less than a twentieth of its
 time, which meets the criterion fixed before the timing by a wide margin. The
@@ -115,33 +78,25 @@ and whether the two savings combine was not tested.
 The thesis makes four contributions. First, it presents SURGE-D, a video
 saliency model with a frozen self-supervised encoder and a 7-million-parameter
 multi-frame decoder, which was more accurate than a fine-tuned foundation-model
-approach on the DHF1K validation set, both offline, at a fraction of its encoder
-computation, and as a causal model under an identical evaluation protocol.
-Second, it reports a negative result, tested under rules written in advance:
-the error of the released \acrshort{V-JEPA}~2 predictor is anti-correlated with
-fixations and, combined with simple motion and appearance cues, adds
-information only with a negative weight, so it does not behave as a surprise
-signal that attracts gaze. Along the way, it shows that the predictor of a
-widely used model-loading library reads by default a mask token that
-pre-training never updated. Third, it provides controlled evidence about
-which design choices matter
-once the encoder is frozen: the encoder's pre-training and scale dominate,
-while two components commonly included in saliency models, a learned centre
-prior and deep supervision, are equivalent to their absence over three seeds,
-and the low-rank adaptation of the encoder that was tested did not help. Of
-four extensions designed to supply information that the encoder might lack,
-three were tested under rules written in advance (a second frozen encoder, the
-predictor's error as a decoder input and sound-source maps) and none could be
-adopted, while the fourth, maps of the active speaker, could not be built from
-the released data; with the data available, the frozen-encoder model is hard
-to improve. A fifth extension, a decoder state carried from one window to the
-next, halves the encoder computation per output frame and was more accurate
-than overlapping windows within the same training runs, although its rule
-against the separately trained model was not met. Fourth, it
-contributes an evaluation methodology, with a validated evaluator, decision
-rules fixed in advance, paired statistics and a reproducible ground truth for
-Hollywood-2 built from openly licensed gaze recordings, that makes its positive
-and negative findings verifiable.
+approach on the DHF1K validation set, both offline and as a causal model under
+an identical evaluation protocol. Second, it reports a negative result, tested
+under rules written in advance: the error of the released \acrshort{V-JEPA}~2
+predictor is anti-correlated with fixations and, combined with simple motion and
+appearance cues, adds information only with a negative weight, so it does not
+behave as a surprise signal that attracts gaze, and a decoder given the error
+as an input learned to ignore it. Along the way, it shows that the predictor of
+a widely used model-loading library reads by default a mask token that
+pre-training never updated. Third, it analyses the computation that the
+approach needs: because one forward pass serves sixteen output frames, the
+model needs about a ninth of the encoder computation per output frame of the
+fine-tuned approach although its encoder is larger; the saving is lost in
+causal prediction; and a sparser temporal stride and a decoder state carried
+across windows each halve the offline cost again, neither measurably less
+accurate than the model it would replace, although both outcomes were
+inconclusive under their rules. Fourth, it contributes an evaluation
+methodology, with an evaluator checked against reference code, decision rules
+fixed in advance and paired statistics against a re-scored baseline, that makes
+its positive and negative findings verifiable.
 
 %----------------------------------------------------------------------------
 \section{Future Work}\label{sec:future}
@@ -152,53 +107,34 @@ from them.}
 The limitations of the study point to several directions for future work.
 
 \paragraph{Completing the evaluation.} The DHF1K test-set scores of the
-prepared predictions and an evaluation on the standard Hollywood-2 ground truth
-would place the results on the benchmarks' official footing. Both depend on the
-dataset authors and were pending when the thesis was written.
+prepared predictions would place the results on the benchmark's official
+footing. They depend on the dataset authors and were pending when the thesis
+was written. The comparison rests on one re-scored baseline, SalFoM; re-scoring
+further published models under the same protocol would strengthen it.
 
-\paragraph{Strengthening the ablations.} With three seeds, two of the four
-component ablations remained inconclusive. A temporal stride of four, which
-halves the cost per output frame, improved holdout \acrshort{CC} with every seed without
-reaching the margin, and is the most useful one to settle, with more seeds or on
-a larger evaluation set; static-image co-training is the other. The encoder
-comparison and the clip-length test used one seed each, and the 32-frame model
-was still improving at the end of its schedule, so it merits a longer training
-run under a new rule written in advance. The learning curve ended at the 540
-training videos that DHF1K provides, and its last step was inconclusive; more
-seeds, or training videos from a second dataset, would show whether the amount
-of data limits progress. Among the additions, the second encoder is the one
-most worth settling: with \acrshort{UMT}-L it raised holdout \acrshort{CC} in all six
-seeds, yet a 60-video holdout could not establish the gain. A larger
-evaluation set, for instance cross-validation over the 600 DHF1K training
-videos, together with a measurement of its cost, would decide whether a second
-encoder is worth running.
-
-\paragraph{Settling the decoder state.} The decoder state was more accurate
-than overlapping windows within the same training runs, at half the encoder
-computation per output frame, but its rule compared it with separately trained
-models, whose spread over three seeds left the outcome open. A test decided by
-comparisons within the same runs, written in advance, would settle whether
-windows that do not overlap, with a state, can replace overlapping ones.
-With a stride of four as well, which was not tried, the cost would fall to a
-quarter. The computation it saves could pay for a larger input or a larger
-encoder, and
-because the state is carried forward, the same decoder could serve streaming
-prediction with a delay of at most one window, at one thirty-second of a
-forward pass per output frame instead of the one pass per frame of the causal
-variant.
+\paragraph{Settling the cheaper configurations.} A temporal stride of four and
+a decoder state carried across windows each halved the offline computation per
+output frame and raised holdout \acrshort{CC} in every seed, but neither
+outcome was decided under its rule. The stride was tested only with
+\acrshort{ViT}-L and three seeds; more seeds, or a larger evaluation set such as
+cross-validation over the 600 DHF1K training videos, would settle it. The
+decoder state was more accurate than overlapping windows within the same
+training runs, but its rule compared it with separately trained models, whose
+spread over three seeds left the outcome open. A test decided by comparisons
+within the same runs, written in advance, would settle whether windows that do
+not overlap, with a state, can replace overlapping ones. With a stride of four
+as well, which was not tried, the cost would fall to a quarter. The computation
+it saves could pay for a larger input or a larger encoder, and because the
+state is carried forward, the same decoder could serve streaming prediction with
+a delay of at most one window, at one thirty-second of a forward pass per output
+frame instead of the one pass per frame of the causal variant.
 
 \paragraph{Adapting the stronger encoder.} Low-rank adaptation was tested only
-with \acrshort{ViT}-L, and full fine-tuning not at all. Whether adaptation helps the larger
-\acrshort{ViT}-g encoder, or helps once more training data are available, remains open.
-The \acrshort{V-JEPA}~2.1 encoder should also be compared at the resolution at which it
-was trained.
-
-\paragraph{Speaker-aware audio-visual prediction.} The failure on conversations
-calls for models that determine who is speaking. Neither a global audio
-embedding nor sound-source maps did so here, and active speaker detection
-could not work on faces 12 to 15 pixels wide. Videos at their original
-resolution, in which faces are large enough for active speaker detection, would
-allow the speaker maps of \cref{sec:speaker-maps} to be tested as planned.
+with \acrshort{ViT}-L, and full fine-tuning not at all. Whether adaptation helps
+the larger \acrshort{ViT}-g encoder, or helps once more training data are
+available, remains open. The encoder comparison of gate G1 used one seed per
+encoder, and the \acrshort{V-JEPA}~2.1 encoder should also be compared at the
+resolution at which it was trained.
 
 \paragraph{Efficient causal prediction.} A causal model needs one forward pass
 per output frame, so the saving that SURGE-D gains from predicting sixteen
@@ -207,7 +143,16 @@ needs nearly twice SalFoM's encoder computation per output frame, and the
 causal \acrshort{ViT}-L model, which needs about two thirds of it, was reliably more
 accurate only as a three-seed ensemble. Cheaper causal designs, for instance
 with shorter windows or windows that forecast several frames ahead, remain to be
-tested, as does causal prediction on datasets other than DHF1K.
+tested, as does causal prediction on other datasets.
+
+\paragraph{Other viewing conditions.} The comparison with SalFoM under an
+identical protocol was made on free viewing only. Whether the advantage of the
+frozen encoder holds under task-driven gaze, such as that recorded during
+action recognition, where SalFoM's authors attribute the weaker results of
+their model to the task and to overfitting on a small training set
+(\cref{sec:related-vfm}), would require re-scoring SalFoM on such data. Scenes in which gaze follows the person who speaks, a characteristic
+failure of SURGE-D on DHF1K (\cref{sec:qualitative}), call for models that
+determine who is speaking.
 
 \paragraph{Revisiting surprise.} The error of the released predictor carries
 information about fixations with the opposite sign to the hypothesis, and what

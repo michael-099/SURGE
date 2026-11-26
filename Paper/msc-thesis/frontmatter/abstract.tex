@@ -10,45 +10,37 @@ to content design. Recent video saliency models draw their accuracy from large
 pretrained encoders, which they fine-tune on small eye-tracking datasets and run
 once for every output frame. This thesis asks whether a self-supervised video
 encoder trained by feature prediction, \acrshort{V-JEPA}~2, suffices without adaptation,
-and whether the error of its pretrained predictor, a learned measure of
-surprise, indicates where people look.
+whether the error of its pretrained predictor, a learned measure of
+surprise, indicates where people look, and how much computation the approach
+needs.
 
 The proposed model, SURGE-D, combines the frozen encoder with a
 7.4-million-parameter decoder that decodes a multi-scale pyramid of four
 intermediate layers with factorised spatio-temporal convolutions and predicts
-maps for sixteen frames per forward pass. Design choices were decided
-by rules written in advance, and each model was scored once per test set by a
-validated evaluator. The evaluation covers DHF1K, UCF Sports, Hollywood-2 with openly
-licensed gaze recordings, and six audio-visual datasets.
+maps for sixteen frames per forward pass. Every tested component was decided by
+a rule written in advance. The models were compared with SalFoM, the closest
+foundation-model approach, whose released model was scored by the same
+evaluator on the DHF1K validation set.
 
-On the DHF1K validation set, a three-seed \acrshort{ViT}-g ensemble reached
-a correlation of 0.603, against 0.564 for SalFoM, the closest
-foundation-model approach, scored by the same evaluator. It was better on all
-six metrics, with intervals excluding zero, and remained better
-when SalFoM's maps were given their best blur. A causal variant
-that, like SalFoM, sees no future frames was as accurate as the offline model
-and beat SalFoM on the same frames by 0.029 in correlation. With an encoder of
-SalFoM's size, only the ensemble was reliably better, offline and causally.
-Offline, the model needs about a ninth of SalFoM's encoder computation per
-output frame and under a twentieth of its measured time; the causal
-variant needs nearly twice the computation but less time. After brief
-fine-tuning, it was competitive on UCF Sports and exceeded the best verified
-peer-reviewed results on four of six audio-visual datasets, by margins within
-the spread of published evaluations, but failed on conversations, where gaze
-follows the speaker. The predictor's error was anti-correlated with fixations
-and, combined with simple cues, added a little information with a negative
-weight. Encoder pre-training and scale produced
-the only large gains; over three seeds, a learned centre prior and deep
-supervision were equivalent to their absence within 0.003 in correlation, and
-no other addition, from encoder adaptation and a second encoder to the
-predictor's error and audio, brought an established gain. A decoder state
-across windows halved the computation per output frame; its 0.005 gain was
-shown only within its training runs. The thesis contributes a frozen-encoder
-saliency model, a
-negative result on predictive surprise, controlled evidence on design choices
-and a transparent evaluation protocol.
+A three-seed \acrshort{ViT}-g ensemble reached a correlation of 0.603, against
+0.564 for SalFoM. It was better on all six metrics, with intervals excluding
+zero, and remained better when SalFoM's maps were given their best blur. A
+causal variant that, like SalFoM, sees no future frames was as accurate as the
+offline model and beat SalFoM on the same frames by 0.029 in correlation. With
+an encoder of SalFoM's size, only the ensemble was reliably better, offline and
+causally. The predictor's error was anti-correlated with fixations and,
+combined with simple cues, added a little information with a negative weight; a
+decoder given the error as an input learned to ignore it. Offline, the model
+needs about a ninth of SalFoM's encoder computation per output frame and under
+a twentieth of its measured time; the causal variant needs nearly twice the
+computation but less time. A sparser temporal stride and a decoder state
+carried across windows each halved the offline computation again; neither was
+measurably less accurate, but both outcomes were inconclusive under their
+rules. The thesis contributes a frozen-encoder saliency model, a negative
+result on predictive surprise, an analysis of computational cost and a
+transparent evaluation protocol.
 
 \medskip
 \noindent\textbf{Keywords:} video saliency prediction, eye fixations,
 self-supervised learning, joint-embedding predictive architecture, frozen
-encoder, predictive surprise
+encoder, predictive surprise, computational cost

@@ -12,9 +12,8 @@ before it meets eye-tracking data. This chapter follows that development, from
 recurrent models built on image features (\cref{sec:related-a}), through
 three-dimensional convolutional encoders (\cref{sec:related-3d}) and
 transformers (\cref{sec:related-b}), to models that build on video foundation
-encoders (\cref{sec:related-vfm}). Audio-visual models, which add the
-soundtrack, are reviewed separately (\cref{sec:related-av}), as is the small
-body of work that treats prediction error as a cue for attention
+encoders (\cref{sec:related-vfm}). The small body of work that treats
+prediction error as a cue for attention is reviewed separately
 (\cref{sec:related-surprise}). The chapter closes with a summary and the research
 gap that this thesis addresses (\cref{sec:gap}).
 
@@ -69,8 +68,7 @@ supervises intermediate \enquote{conspicuity} maps at several levels of
 abstraction and adds domain adaptation through gradient reversal and
 dataset-specific priors. ViNet~\cite{jain2021vinet} decodes features from
 several levels of an action-recognition encoder with trilinear upsampling and
-three-dimensional convolutions; it is causal, runs in real time and, despite
-using no audio, outperformed audio-visual models on six audio-visual datasets.
+three-dimensional convolutions; it is causal and runs in real time.
 
 Later work in this family focused on efficiency and on the choice of encoder.
 TinyHD~\cite{hu2023tinyhd} combines several simple heterogeneous decoders with
@@ -109,7 +107,9 @@ with a single-branch one. UniST~\cite{xiong2025unist} uses one saliency-aware
 transformer for both video saliency prediction and video salient object
 detection, and TM2SP~\cite{li2025tm2sp} combines a Video Swin
 encoder~\cite{liu2022video} with a multi-level spatio-temporal feature pyramid
-guided by a pretrained image saliency encoder.
+guided by a pretrained image saliency encoder. A different formulation,
+DiffSal~\cite{xiong2024diffsal}, treats prediction as conditional generation
+with a diffusion model conditioned on audio-visual features.
 
 These models raised the published DHF1K test correlation from about 0.52 to
 about 0.55~\cite{moradi2024salfom}. They remain, however, trained end to end,
@@ -148,42 +148,6 @@ consulted. Second, the sliding-window design runs the large encoder once for
 every output frame, which makes inference expensive.
 
 %----------------------------------------------------------------------------
-\section{Audio-Visual Saliency Models}\label{sec:related-av}
-
-Because most videos have sound, and sound influences where people
-look~\cite{coutrot2012influence,coutrot2014how}, a separate line of work fuses
-the soundtrack with the frames. STAViS~\cite{tsiami2020stavis} combined a
-spatio-temporal visual saliency network with auditory features, learned to
-localise sound sources, and fused the two saliencies; it also introduced the
-protocol, with three folds per dataset, under which six audio-visual datasets
-are now evaluated. CASP-Net~\cite{xiong2023casp} addresses the temporal
-inconsistency between the two modalities with a consistency-aware predictive
-coding module, and DiffSal~\cite{xiong2024diffsal} formulates prediction as
-conditional generation with a diffusion model conditioned on audio-visual
-features. Models based on implicit neural representations map space--time
-coordinates to saliency values and fuse the modalities
-parametrically~\cite{zhu2024discrete,zhang2025audio}, and the relevance-guided
-fusion of Yu et al.~\cite{yu2026relevance} adjusts how much audio is retained
-according to its semantic relevance to the visual content.
-
-Whether these models actually use the audio is disputed. Jain et
-al.~\cite{jain2021vinet} found that an audio-augmented variant of ViNet became
-agnostic to its audio input after training and observed the same behaviour in
-an earlier audio-visual model. Agrawal et al.~\cite{agrawal2022does} examined a
-range of audio modules and fusion techniques on ten datasets and found that none
-improved on visual-only models. On several audio-visual datasets, visual-only
-models such as ViNet-E report results that equal or exceed those of
-audio-visual models~\cite{girmaji2025minimalistic}.
-
-Two neighbouring tasks supply the kind of spatial audio information that these
-models must otherwise learn from a few hundred videos. Self-supervised
-sound-source localisation learns from unlabelled video which image regions
-correspond to the soundtrack~\cite{mo2022localizing}, and active speaker
-detection decides which visible face is speaking~\cite{liao2023light}. Both are
-trained on far larger collections than the saliency datasets, and both are used
-in the extensions of this thesis (\cref{sec:speaker-maps,sec:ssl-maps}).
-
-%----------------------------------------------------------------------------
 \section{Prediction Error as an Attention Signal}\label{sec:related-surprise}
 
 The idea that attention is drawn to what violates expectation has a long
@@ -203,9 +167,9 @@ representations of masked regions from the visible ones. Such a predictor
 offers, in principle, a learned and high-level analogue of surprise: its error
 indicates which parts of a scene the model could not anticipate. In the
 literature reviewed for this thesis, the error of such a learned latent
-predictor has not been evaluated against human fixations. CASP-Net uses
-predictive coding in a different sense, to align audio and visual
-features~\cite{xiong2023casp}.
+predictor has not been evaluated against human fixations. The audio-visual
+saliency model CASP-Net~\cite{xiong2023casp} uses predictive coding in a
+different sense, to align its audio and visual features.
 
 %----------------------------------------------------------------------------
 \section{Summary and Research Gap}\label{sec:gap}
@@ -239,10 +203,6 @@ emerge from the review.
       & four video datasets & trained on few videos; large \\
     SalFoM~\cite{moradi2024salfom} & fine-tuned \acrshort{UMT}-L, heterogeneous decoder & DHF1K test, Hollywood-2, UCF
       & full fine-tuning; one encoder pass per output frame \\
-    STAViS~\cite{tsiami2020stavis} & visual saliency with sound localisation and fusion & six \acrshort{AV} datasets
-      & audio benefit later disputed~\cite{agrawal2022does} \\
-    DiffSal~\cite{xiong2024diffsal} & audio-visual conditional diffusion & six \acrshort{AV} datasets
-      & iterative generation; audio-dependent design \\
     Itti and Baldi~\cite{itti2009bayesian} & Bayesian surprise of low-level features & gaze in video
       & hand-crafted features, no learned predictor \\
     \bottomrule
@@ -259,7 +219,9 @@ have been adapted to the saliency data. Encoders trained with a
 feature-prediction objective, such as \acrshort{V-JEPA}~\cite{bardes2024revisiting}, whose
 authors report that its features perform well without adapting the model's
 parameters, have not been evaluated for this task in the peer-reviewed studies
-whose full texts could be consulted.
+whose full texts could be consulted. The foundation-model approach, moreover,
+runs its encoder once for every output frame, so that its accuracy comes at a
+high computational cost per frame (\cref{sec:related-vfm}).
 
 Second, the evaluation practice of the field makes small differences hard to
 interpret. DHF1K results are reported on the validation or the test set,
@@ -275,9 +237,10 @@ modern self-supervised video model.
 
 This thesis addresses these gaps. It evaluates a frozen \acrshort{V-JEPA}~2 encoder with a
 light decoder that predicts many frames per pass, compares it with SalFoM, the
-closest foundation-model approach, under one validated evaluator with
-paired statistics, tests the encoder's own predictor as a source of attention
-cues, and examines which design choices still matter once the encoder is fixed.
+closest foundation-model approach, under one evaluator with paired statistics,
+tests the encoder's own predictor as a source of attention cues, and measures
+the computation that the approach needs per output frame against that of
+SalFoM.
 It resembles SalFoM in building on a video foundation encoder and shares its
 multi-scale decoder design with much of the field; it differs in keeping the
 encoder frozen, in the objective with which that encoder was trained, in the
