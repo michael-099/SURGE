@@ -1052,10 +1052,11 @@ proposal's expectation that \acrshort{LoRA} would help, based on results with
 much larger training sets, was not confirmed. The two candidate components
 reported here that were tested after the main evaluation, the error as a
 decoder input and the decoder state, left the model unchanged, because neither
-met the rule written for it. Finally, the third research question, on
-computational cost, was added after the results were known; only the timing
-against SalFoM had a criterion fixed in advance, and the rules for the stride
-and the decoder state judged accuracy alone.
+met the rule written for it. Finally, the third research question goes back to
+the proposal, which estimated the computation per output frame in advance and
+expected that predicting sixteen frames per forward pass would make the model
+about ten times cheaper in this respect than a sliding window of the kind that
+SalFoM uses.
 
 %----------------------------------------------------------------------------
 \section{Threats to Validity}\label{sec:threats}
@@ -1079,9 +1080,10 @@ decoder state compared it with separately trained models, whose spread over
 three seeds made an outcome of equivalence unreachable; the comparison within
 the same runs, which found an effect, had been specified as secondary, and the
 analysis that locates the remaining gap in the first window of each video was
-added after the result. The third research question was formulated after its
-results were known, so the readings of the stride and the decoder state as not
-measurably less accurate lie outside the rules under which they were tested.
+added after the result. The rules for the stride and the decoder state looked
+for an effect or for equivalence, and neither tested whether a loss of accuracy
+could be excluded, so the readings of both as not measurably less accurate lie
+outside the rules under which they were tested.
 Finally, the SalFoM baseline was run by a program that is not part of the
 code of this thesis, and how its released weights were selected is not
 documented; if they were selected on the DHF1K validation set, the baseline's
