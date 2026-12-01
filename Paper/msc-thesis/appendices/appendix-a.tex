@@ -51,19 +51,23 @@ first model.
   \end{tabular}
 \end{table}
 
-\section{Checks Added After the First Draft}\label{app:checks}
+\section{Checks of the Comparison and Tests of Predictive Surprise}\label{app:checks}
 
-The checks of this section were specified in the research log (section 12)
-before they were run (\cref{tab:rules}, rules marked $^{\dagger}$).
+The checks of this section that concern SalFoM were specified in the research log
+(section 12), and those that concern TMFI-Net in its section 17, before
+they were run (\cref{tab:rules}, rules marked $^{\dagger}$ and $^{\S}$).
 \Cref{tab:app-boot-best} repeats the comparison of \cref{tab:app-boot} against
 SalFoM with the blur that is best for SalFoM on the validation set
-($\sigma=16$), an upper bound for the baseline. \Cref{tab:val-ledger} lists every
+($\sigma=16$), an upper bound for the baseline, and
+\cref{tab:app-tmfi,tab:app-tmfi-causal} give the comparisons with TMFI-Net at its
+best blur ($\sigma=12$), offline and causal. \Cref{tab:val-ledger} lists every
 use of the DHF1K validation set, the test set of this thesis.
 \Cref{tab:app-causal,tab:app-causal-offline} give all six metrics for the
 causal models of \cref{sec:causal}, against SalFoM and against the offline
 models. \Cref{tab:app-600} gives all six metrics for the models
 trained on 600 instead of 540 DHF1K videos, and
-\cref{tab:app-g2,tab:app-g2-t0} the intervals of gate G2 with the untrained
+\cref{tab:app-g2,tab:app-g2-t0} the scores and intervals of the prediction-error
+maps with the untrained
 and the trained mask token. \Cref{tab:app-g2-single} gives, for comparison with
 \cref{tab:g2-incremental}, the information that each cue adds on its own to
 the centre prior. \Cref{tab:app-ens}, a descriptive comparison that was added
@@ -92,6 +96,64 @@ three-seed ensemble with its seed-0 member.
 
 \begin{table}[htbp]
   \centering
+  \caption{Paired bootstrap differences between SURGE-D and TMFI-Net with its
+  best blur ($\sigma=12$) on DHF1K validation, all six metrics (100 videos, 10,000
+  resamples). For \acrshort{KLD}, negative differences favour SURGE-D}\label{tab:app-tmfi}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Seed 0} & \textbf{Seed 1} & \textbf{Seed 2} & \textbf{Ensemble} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{SURGE-D \acrshort{ViT}-g}} \\[2pt]
+    \acrshort{CC} & \dci{+0.0487}{+0.0351, +0.0632} & \dci{+0.0432}{+0.0296, +0.0574} & \dci{+0.0441}{+0.0297, +0.0591} & \dci{+0.0513}{+0.0376, +0.0657} \\[5pt]
+    \acrshort{NSS} & \dci{+0.3194}{+0.2316, +0.4137} & \dci{+0.2894}{+0.2029, +0.3819} & \dci{+0.3348}{+0.2406, +0.4351} & \dci{+0.3487}{+0.2601, +0.4439} \\[5pt]
+    \acrshort{SIM} & \dci{+0.0548}{+0.0461, +0.0640} & \dci{+0.0475}{+0.0388, +0.0566} & \dci{+0.0666}{+0.0569, +0.0770} & \dci{+0.0591}{+0.0504, +0.0685} \\[5pt]
+    \acrshort{KLD} & \dci{$-$0.1724}{$-$0.2169, $-$0.1318} & \dci{$-$0.1618}{$-$0.2075, $-$0.1192} & \dci{$-$0.1483}{$-$0.1976, $-$0.1024} & \dci{$-$0.1823}{$-$0.2281, $-$0.1405} \\[5pt]
+    \acrshort{AUC-J} & \dci{+0.0102}{+0.0066, +0.0148} & \dci{+0.0093}{+0.0055, +0.0140} & \dci{+0.0094}{+0.0056, +0.0142} & \dci{+0.0108}{+0.0071, +0.0154} \\[5pt]
+    \acrshort{sAUC} & \dci{+0.0265}{+0.0175, +0.0360} & \dci{+0.0189}{+0.0100, +0.0283} & \dci{+0.0172}{+0.0077, +0.0272} & \dci{+0.0236}{+0.0146, +0.0333} \\[5pt]
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{SURGE-D \acrshort{ViT}-L}} \\[2pt]
+    \acrshort{CC} & \dci{+0.0320}{+0.0188, +0.0465} & \dci{+0.0288}{+0.0158, +0.0427} & \dci{+0.0356}{+0.0219, +0.0504} & \dci{+0.0394}{+0.0262, +0.0536} \\[5pt]
+    \acrshort{NSS} & \dci{+0.2115}{+0.1280, +0.3047} & \dci{+0.1698}{+0.0888, +0.2588} & \dci{+0.2338}{+0.1468, +0.3288} & \dci{+0.2800}{+0.1951, +0.3728} \\[5pt]
+    \acrshort{SIM} & \dci{+0.0509}{+0.0421, +0.0602} & \dci{+0.0299}{+0.0218, +0.0383} & \dci{+0.0455}{+0.0364, +0.0554} & \dci{+0.0503}{+0.0417, +0.0595} \\[5pt]
+    \acrshort{KLD} & \dci{$-$0.1201}{$-$0.1663, $-$0.0783} & \dci{$-$0.1221}{$-$0.1655, $-$0.0824} & \dci{$-$0.1422}{$-$0.1887, $-$0.1000} & \dci{$-$0.1555}{$-$0.2005, $-$0.1147} \\[5pt]
+    \acrshort{AUC-J} & \dci{+0.0077}{+0.0041, +0.0124} & \dci{+0.0072}{+0.0035, +0.0117} & \dci{+0.0085}{+0.0048, +0.0132} & \dci{+0.0096}{+0.0061, +0.0142} \\[5pt]
+    \acrshort{sAUC} & \dci{+0.0191}{+0.0101, +0.0288} & \dci{+0.0122}{+0.0029, +0.0219} & \dci{+0.0168}{+0.0073, +0.0270} & \dci{+0.0169}{+0.0078, +0.0268} \\[5pt]
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Paired bootstrap differences between causal SURGE-D and TMFI-Net with
+  its best blur ($\sigma=12$) on DHF1K validation, every tenth frame, all six
+  metrics (100 videos, 10,000 resamples)}\label{tab:app-tmfi-causal}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Seed 0} & \textbf{Seed 1} & \textbf{Seed 2} & \textbf{Ensemble} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-g}} \\[2pt]
+    \acrshort{CC} & \dci{+0.0474}{+0.0336, +0.0622} & \dci{+0.0409}{+0.0269, +0.0555} & \dci{+0.0421}{+0.0280, +0.0572} & \dci{+0.0517}{+0.0380, +0.0662} \\[5pt]
+    \acrshort{NSS} & \dci{+0.3058}{+0.2178, +0.3994} & \dci{+0.2891}{+0.2015, +0.3810} & \dci{+0.2951}{+0.2067, +0.3910} & \dci{+0.3427}{+0.2568, +0.4350} \\[5pt]
+    \acrshort{SIM} & \dci{+0.0585}{+0.0495, +0.0679} & \dci{+0.0452}{+0.0365, +0.0544} & \dci{+0.0601}{+0.0509, +0.0701} & \dci{+0.0583}{+0.0496, +0.0676} \\[5pt]
+    \acrshort{KLD} & \dci{$-$0.1753}{$-$0.2217, $-$0.1333} & \dci{$-$0.1620}{$-$0.2084, $-$0.1202} & \dci{$-$0.1507}{$-$0.1993, $-$0.1067} & \dci{$-$0.1896}{$-$0.2357, $-$0.1481} \\[5pt]
+    \acrshort{AUC-J} & \dci{+0.0108}{+0.0070, +0.0155} & \dci{+0.0107}{+0.0069, +0.0154} & \dci{+0.0097}{+0.0058, +0.0145} & \dci{+0.0119}{+0.0081, +0.0166} \\[5pt]
+    \acrshort{sAUC} & \dci{+0.0200}{+0.0109, +0.0295} & \dci{+0.0212}{+0.0123, +0.0308} & \dci{+0.0137}{+0.0040, +0.0235} & \dci{+0.0221}{+0.0132, +0.0315} \\[5pt]
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-L}} \\[2pt]
+    \acrshort{CC} & \dci{+0.0338}{+0.0208, +0.0479} & \dci{+0.0263}{+0.0130, +0.0404} & \dci{+0.0288}{+0.0152, +0.0437} & \dci{+0.0396}{+0.0266, +0.0538} \\[5pt]
+    \acrshort{NSS} & \dci{+0.2272}{+0.1447, +0.3165} & \dci{+0.1930}{+0.1092, +0.2832} & \dci{+0.2273}{+0.1406, +0.3218} & \dci{+0.2715}{+0.1890, +0.3617} \\[5pt]
+    \acrshort{SIM} & \dci{+0.0527}{+0.0437, +0.0620} & \dci{+0.0350}{+0.0262, +0.0443} & \dci{+0.0522}{+0.0426, +0.0627} & \dci{+0.0511}{+0.0422, +0.0605} \\[5pt]
+    \acrshort{KLD} & \dci{$-$0.1333}{$-$0.1798, $-$0.0917} & \dci{$-$0.1228}{$-$0.1689, $-$0.0811} & \dci{$-$0.1102}{$-$0.1592, $-$0.0655} & \dci{$-$0.1563}{$-$0.2025, $-$0.1156} \\[5pt]
+    \acrshort{AUC-J} & \dci{+0.0085}{+0.0048, +0.0133} & \dci{+0.0082}{+0.0044, +0.0128} & \dci{+0.0072}{+0.0034, +0.0120} & \dci{+0.0099}{+0.0062, +0.0146} \\[5pt]
+    \acrshort{sAUC} & \dci{+0.0164}{+0.0077, +0.0257} & \dci{+0.0126}{+0.0033, +0.0224} & \dci{+0.0091}{$-$0.0006, +0.0192} & \dci{+0.0171}{+0.0082, +0.0266} \\[5pt]
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
   \caption{Every use of the DHF1K validation set, the test set of this thesis.
   No reported model or setting was selected on it}\label{tab:val-ledger}
   \footnotesize
@@ -101,6 +163,9 @@ three-seed ensemble with its seed-0 member.
     \midrule
     SalFoM, released & evaluator validation (\cref{sec:metric-validation}); baseline & none \\
     SalFoM, blur grid ($\sigma$ from 0 to 24) & upper bound for the baseline & none \\
+    TMFI-Net, released & reproduction check (\cref{sec:main-results}); baseline & none \\
+    TMFI-Net, blur grid ($\sigma$ from 0 to 24) & upper bound for the baseline & none \\
+    TMFI-Net, released and best blur, every tenth frame & causal control & none \\
     SURGE-D \acrshort{ViT}-L, seed 0 and ensemble & RQ1 & which maps were first prepared for the official test set \\
     SURGE-D \acrshort{ViT}-g, seed 0 and ensemble & RQ1, including the comparison of encoder sizes & which maps were prepared for the official test set, replacing the \acrshort{ViT}-L maps \\
     SURGE-D \acrshort{ViT}-g on 600 videos, seed 0 and ensemble & test-set submission (\cref{sec:main-results}) & whether these models replace the 540-video models for the official test set (they did not) \\
@@ -206,7 +271,7 @@ three-seed ensemble with its seed-0 member.
 
 \begin{table}[htbp]
   \centering
-  \caption{Gate G2 with the untrained mask token, as in its first run, with
+  \caption{Stand-alone scores with the untrained mask token, as first computed, with
   95\,\% bootstrap intervals over the 60 holdout videos, computed from the
   stored per-video scores. The masked-tube error was added in the second
   follow-up. The reference maps do not depend on the mask token. The lower
@@ -238,7 +303,7 @@ three-seed ensemble with its seed-0 member.
 
 \begin{table}[htbp]
   \centering
-  \caption{Gate G2 re-scored with the trained mask token, with 95\,\%
+  \caption{Stand-alone scores with the trained mask token, with 95\,\%
   bootstrap intervals over the 60 holdout videos. The reference maps are those
   of \cref{tab:app-g2}. The lower block gives paired differences}\label{tab:app-g2-t0}
   \footnotesize

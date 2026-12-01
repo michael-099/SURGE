@@ -1,0 +1,268 @@
+{
+ "device": "NVIDIA RTX A5000",
+ "torch": "2.14.1+cu130",
+ "autocast": "bfloat16",
+ "warm_up": 10,
+ "timed": 50,
+ "models": {
+  "tmfi": {
+   "repo": "D:\\Research\\baselines\\TMFI-Net",
+   "parameters": 54128539,
+   "backbone_parameters": 49508886,
+   "weights": "random (the time does not depend on the weights)",
+   "input": [
+    3,
+    32,
+    224,
+    384
+   ],
+   "maps_per_pass": 1,
+   "batch": {
+    "1": {
+     "median_ms": 92.25040000092122,
+     "q1_ms": 92.05430000110937,
+     "q3_ms": 92.63430000282824,
+     "peak_mem_gb": 1.405874252319336,
+     "passes": 50,
+     "output_shape": [
+      1,
+      224,
+      384
+     ],
+     "ms_per_output_frame": 92.25040000092122,
+     "encoder": {
+      "median_ms": 83.83895000224584,
+      "q1_ms": 83.57859999887296,
+      "q3_ms": 84.16277499782154,
+      "peak_mem_gb": 1.405874252319336,
+      "passes": 50
+     }
+    },
+    "8": {
+     "median_ms": 684.0677500003949,
+     "q1_ms": 680.0090000033379,
+     "q3_ms": 685.8515750009246,
+     "peak_mem_gb": 8.324806213378906,
+     "passes": 50,
+     "output_shape": [
+      8,
+      224,
+      384
+     ],
+     "ms_per_output_frame": 85.50846875004936,
+     "encoder": {
+      "median_ms": 628.7649000005331,
+      "q1_ms": 626.1439749960118,
+      "q3_ms": 631.1907749968668,
+      "peak_mem_gb": 8.324806213378906,
+      "passes": 50
+     }
+    }
+   }
+  },
+  "surge_l": {
+   "run": "runs/main_b1_s0",
+   "backbone": "vjepa2_l",
+   "parameters": 332964012,
+   "decoder_parameters": 6992684,
+   "input": [
+    16,
+    3,
+    256,
+    256
+   ],
+   "maps_per_pass": 16,
+   "batch": {
+    "1": {
+     "median_ms": 81.27020000029006,
+     "q1_ms": 77.76332500179706,
+     "q3_ms": 118.42187499678403,
+     "peak_mem_gb": 2.256314277648926,
+     "passes": 50,
+     "output_shape": [
+      1,
+      16,
+      64,
+      64
+     ],
+     "ms_per_output_frame": 5.079387500018129,
+     "ms_per_output_frame_causal": 81.27020000029006,
+     "encoder": {
+      "median_ms": 70.2351500003715,
+      "q1_ms": 68.72665000082634,
+      "q3_ms": 72.12017500205548,
+      "peak_mem_gb": 2.138108253479004,
+      "passes": 50
+     }
+    },
+    "8": {
+     "median_ms": 399.23259999704896,
+     "q1_ms": 398.037300001306,
+     "q3_ms": 400.6768999988708,
+     "peak_mem_gb": 4.019634246826172,
+     "passes": 50,
+     "output_shape": [
+      8,
+      16,
+      64,
+      64
+     ],
+     "ms_per_output_frame": 3.119004687476945,
+     "ms_per_output_frame_causal": 49.90407499963112,
+     "encoder": {
+      "median_ms": 349.7124499954225,
+      "q1_ms": 349.08515000097395,
+      "q3_ms": 350.4267249991244,
+      "peak_mem_gb": 3.201308250427246,
+      "passes": 50
+     }
+    }
+   }
+  },
+  "surge_g": {
+   "run": "runs/vitg_s0",
+   "backbone": "vjepa2_g",
+   "parameters": 1041941164,
+   "decoder_parameters": 7385900,
+   "input": [
+    16,
+    3,
+    256,
+    256
+   ],
+   "maps_per_pass": 16,
+   "batch": {
+    "1": {
+     "median_ms": 164.052249998349,
+     "q1_ms": 161.77839999909338,
+     "q3_ms": 171.06409999723837,
+     "peak_mem_gb": 6.317906379699707,
+     "passes": 50,
+     "output_shape": [
+      1,
+      16,
+      64,
+      64
+     ],
+     "ms_per_output_frame": 10.253265624896812,
+     "ms_per_output_frame_causal": 164.052249998349,
+     "encoder": {
+      "median_ms": 152.6440499947057,
+      "q1_ms": 151.94812499794352,
+      "q3_ms": 153.47022500463936,
+      "peak_mem_gb": 6.317906379699707,
+      "passes": 50
+     }
+    },
+    "8": {
+     "median_ms": 978.3960499989917,
+     "q1_ms": 972.0186250015104,
+     "q3_ms": 981.2104000047839,
+     "peak_mem_gb": 8.384614944458008,
+     "passes": 50,
+     "output_shape": [
+      8,
+      16,
+      64,
+      64
+     ],
+     "ms_per_output_frame": 7.643719140617122,
+     "ms_per_output_frame_causal": 122.29950624987396,
+     "encoder": {
+      "median_ms": 928.4781000023941,
+      "q1_ms": 927.4657500027388,
+      "q3_ms": 929.2748750012834,
+      "peak_mem_gb": 8.384614944458008,
+      "passes": 50
+     }
+    }
+   }
+  },
+  "salfom": {
+   "parameters": 402945443,
+   "missing_keys": 0,
+   "unexpected_keys": 0,
+   "input": [
+    3,
+    16,
+    224,
+    224
+   ],
+   "maps_per_pass": 1,
+   "batch": {
+    "1": {
+     "median_ms": 234.8528000038641,
+     "q1_ms": 233.99487499955285,
+     "q3_ms": 235.46369999894523,
+     "peak_mem_gb": 3.752272605895996,
+     "passes": 50,
+     "output_shape": [
+      1,
+      224,
+      224
+     ],
+     "ms_per_output_frame": 234.8528000038641,
+     "encoder": {
+      "median_ms": 215.69425000052433,
+      "q1_ms": 215.2581000009377,
+      "q3_ms": 215.9174249991338,
+      "peak_mem_gb": 3.752272605895996,
+      "passes": 50
+     }
+    },
+    "8": {
+     "median_ms": 1652.3965499982296,
+     "q1_ms": 1649.693125002159,
+     "q3_ms": 1653.1583750002028,
+     "peak_mem_gb": 14.37072467803955,
+     "passes": 50,
+     "output_shape": [
+      8,
+      224,
+      224
+     ],
+     "ms_per_output_frame": 206.5495687497787,
+     "encoder": {
+      "median_ms": 1597.4228000013682,
+      "q1_ms": 1596.3529000000563,
+      "q3_ms": 1598.5095750002074,
+      "peak_mem_gb": 14.37072467803955,
+      "passes": 50
+     }
+    }
+   }
+  }
+ },
+ "ratios": {
+  "1": {
+   "salfom/surge_l_offline": 46.23644091005577,
+   "surge_l_causal/salfom": 0.34604739649241095,
+   "salfom/surge_g_offline": 22.90517076175208,
+   "surge_g_causal/salfom": 0.6985322295312204
+  },
+  "8": {
+   "salfom/surge_l_offline": 66.22291065450842,
+   "surge_l_causal/salfom": 0.2416082265467552,
+   "salfom/surge_g_offline": 27.022129535374678,
+   "surge_g_causal/salfom": 0.5921072940996155
+  }
+ },
+ "offline_statement_refuted": false,
+ "offline_statement_batches_measured": 2,
+ "ratios_tmfi": {
+  "1": {
+   "tmfi/surge_l_offline": 18.16171733316113,
+   "surge_l_causal/tmfi": 0.880973957830844,
+   "tmfi/surge_g_offline": 8.997172547341435,
+   "surge_g_causal/tmfi": 1.7783364624620681
+  },
+  "8": {
+   "tmfi/surge_l_offline": 27.41530626528801,
+   "surge_l_causal/tmfi": 0.5836155848551822,
+   "tmfi/surge_g_offline": 11.186762252379902,
+   "surge_g_causal/tmfi": 1.430261914844585
+  }
+ },
+ "offline_statement_refuted_tmfi": false,
+ "offline_statement_batches_measured_tmfi": 2
+}

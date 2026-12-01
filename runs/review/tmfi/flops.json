@@ -1,0 +1,31 @@
+{
+ "model": "TMFI-Net (released definition, random weights)",
+ "repo": "D:\\Research\\baselines\\TMFI-Net",
+ "parameters": 54128539,
+ "backbone_parameters": 49508886,
+ "weights": null,
+ "input_BCTHW": [
+  1,
+  3,
+  32,
+  224,
+  384
+ ],
+ "output_shape": [
+  1,
+  224,
+  384
+ ],
+ "maps_per_pass": 1,
+ "tflops_per_pass": 0.715339935744,
+ "tflops_per_output_frame": 0.715339935744,
+ "backbone_tflops_per_pass": 0.600779784192,
+ "decoder_tflops_per_pass": 0.114560151552,
+ "tflops_by_op": {
+  "aten.convolution": 0.116145598464,
+  "aten.addmm": 0.47827648512,
+  "aten.bmm": 0.111405170688,
+  "aten.mm": 0.009512681472
+ },
+ "torch": "2.14.1+cu130"
+}

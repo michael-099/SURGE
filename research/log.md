@@ -1793,3 +1793,94 @@ the encoder passes. Against the separately trained `runs/vitg_s*`, the +0.004 li
 within ±0.003. Both cross-run comparisons have 90 % intervals about ±0.0044 wide, so this test could not have
 returned "equivalent". The residual early-position deficit of S lies in each video's first window (post hoc). P1b,
 registered as conditional on this outcome, has not run.
+
+## 17. A second re-scored baseline: TMFI-Net (rules written 2026-11-26 17:20, before any TMFI-Net map, count or timing)
+**Question.** Do the statements of RQ1 (accuracy) and RQ3 (cost), so far made against SalFoM alone, also hold
+against TMFI-Net (Zhou et al., IEEE TCSVT 2023), whose code is public and whose published DHF1K val CC is 0.554
+(NSS 3.201)?
+**Model as released.** `D:/Research/baselines/TMFI-Net` (github.com/wusonghe/TMFI-Net, commit cfe49c5): Video Swin-S
+backbone and a multi-scale decoder; 32 frames at 224×384 in, one map out, for the last frame of the clip (frames
+i−31…i, the first frame repeated before the start of the video); the map is resized to the frame size, blurred with an
+11×11 Gaussian and saved min–max normalised as an 8-bit PNG (`test_DHF1K.py`). Weights are read with
+`weights_only=True`. The released DHF1K weights are on Baidu Pan only, which needs an account; 17B waits for them.
+
+**17A. Cost (RQ3).**
+- Operations: PyTorch FLOP counter (two operations per multiply–add; Swin's attention products are explicit matrix
+  products and are counted), one 32×224×384 clip on the CPU, for the whole model and the backbone alone. One map per
+  pass, so per output frame = per pass. Weights do not change the count.
+- Time: the protocol of 13D (`scripts/time_inference.py`: bf16 autocast, random input on the GPU, 10 warm-up and 50
+  timed passes, median, batch 1 and 8), with SURGE-D ViT-L and ViT-g and SalFoM timed in the same session. TMFI-Net
+  with random weights (the time does not depend on them).
+- Criterion (that of 13D for SalFoM): the statement that offline SURGE-D needs less time per output frame than
+  TMFI-Net is made only if TMFI-Net's median time per output frame is at least twice that of offline SURGE-D with
+  ViT-g at both batch sizes; otherwise it is withdrawn for TMFI-Net. Operation ratios, and the causal variants against
+  TMFI-Net, are descriptive.
+
+**17B. Accuracy (RQ1), once the released weights are available.**
+- Maps: `test_DHF1K.py` reproduced (same transform, padding, resize, blur, normalisation and PNG) on DHF1K val
+  (601–700, all frames). Check: val CC within ±0.01 of the published 0.554 (this evaluator matched TMFI-Net's CC code
+  to 0.0003 in section 1); a larger gap is reported and explained before any comparison is read.
+- Blur (rule of 12C): σ ∈ {0, 4, 8, 12, 16, 24} native pixels on top of the released maps (σ 0 = as released), scored
+  with CC, NSS, SIM and KLD; all six metrics at σ 0 and at the σ with the best val CC. That σ is selected on the test
+  set, so it is an upper bound for TMFI-Net.
+- Offline comparison (rule of 12C): paired bootstrap over the 100 videos (10,000 resamples) of each SURGE-D val
+  result (ViT-L and ViT-g, seeds 0–2 and the three-seed ensembles) against TMFI-Net at its best σ, six metrics.
+  "Better than TMFI-Net" stands for a model only if its ΔCC interval lies above 0.
+- Identical protocol (rule of 12D): TMFI-Net is causal, like causal SURGE-D (frames f−30…f); both scored on every
+  10th frame of val. Primary: the causal ViT-g ensemble against TMFI-Net at its best σ; "better under an identical
+  protocol" if the ΔCC interval lies above 0, "not shown" otherwise. Secondary: the causal single models and the
+  causal ViT-L ensemble.
+- The outcome is reported either way; if TMFI-Net is not beaten, RQ1 is answered "better than SalFoM, not shown
+  against TMFI-Net".
+
+### 17A results (2026-11-26; `runs/review/tmfi/flops.json`, `runs/review/tmfi/timing.json`)
+Operations per output frame (TFLOPs): TMFI-Net 0.715 (backbone 0.601, decoder 0.115; attention products 0.111
+included); SURGE-D offline ViT-L 0.114, ViT-g 0.328; causal ViT-L 1.822, ViT-g 5.255; SalFoM encoder 2.866.
+TMFI-Net has 54.1 M parameters (backbone 49.5 M).
+
+| ms per output frame (median) | B = 1 | B = 8 |
+|---|---|---|
+| TMFI-Net | 92.25 | 85.51 |
+| SalFoM (same session) | 234.85 | 206.55 |
+| SURGE-D ViT-L offline / causal | 5.08 / 81.3 | 3.12 / 49.9 |
+| SURGE-D ViT-g offline / causal | 10.25 / 164.1 | 7.64 / 122.3 |
+
+**Criterion met:** TMFI-Net / offline SURGE-D ViT-g = 9.00 (B = 1) and 11.19 (B = 8), both ≥ 2; the statement that
+offline SURGE-D needs less time per output frame than TMFI-Net stands. Descriptive: TMFI-Net / offline ViT-L 18.2 and
+27.4; operations, TMFI-Net / offline ViT-g 2.18 and / ViT-L 6.28. Causal against TMFI-Net: ViT-L 2.55× the operations
+but 0.88× and 0.58× the time; ViT-g 7.35× the operations and 1.78× and 1.43× the time.
+The 0.88× (B = 1) does not establish a difference: ViT-L IQR 77.8–118.4 ms, TMFI-Net 92.3 ms. SalFoM / offline ViT-g in
+this session 22.9 and 27.0 (13D: 21.9–26.4).
+The map script (`scripts/tmfi_net.py maps`) was smoke-tested with random weights on video 0670 (241 maps, 40 s;
+scores not computed); the full val set takes about 3 h at fp32.
+
+### 17B weights (2026-11-27)
+The authors' Baidu share (README link) holds one file, `TMFI-Net/best_DHF1K.pth`, 246,169,661 bytes; Baidu's listing
+gives its hash, unscrambled, as f40c0ebfc0d108779653eeadf031a10f. Downloading it there needs an account. The same
+file name is linked on Google Drive from the README of the fork github.com/suayder/TMFI-Net (also posted in the
+repository's issue #9). That copy, `D:/Research/baselines/weights/tmfi/best_DHF1K.pth` (MD5
+ee0fa6ab39598942361342d849d8cd7c), has the same size to the byte, and the MD5 of the JSON list of its 4 MiB block
+MD5s equals Baidu's hash (the form Baidu records for files uploaded in several blocks; whole-file MD5 and 15 other
+block forms do not match), so the copy is the authors' file. It loads strictly into the released model (386
+tensors, weights_only).
+
+### 17B results (2026-11-27, `scripts/queue_17b.sh`; `runs/review/tmfi/`, maps in `D:/Research/baselines/tmfi_val/maps`)
+Maps: 100 videos, 60,273 frames, 2.8 h on the GPU (fp32, batch 8).
+**Reproduction check passed:** val CC as released 0.5492 (published 0.554; gap −0.0048, within ±0.01). Other metrics
+against the published values: NSS 3.177 (3.201), SIM 0.406 (0.428; this evaluator's SIM is 0.022 below TMFI-Net's
+code, section 1), AUC-J 0.918 (0.924; 0.003 below here); KLD 1.349, sAUC 0.740.
+Blur grid, val CC: σ 0 → 0.5492, 4 → 0.5499, 8 → 0.5511, **12 → 0.5516**, 16 → 0.5503, 24 → 0.5404; σ 12 (NSS
+3.137, SIM 0.398, KLD 1.343, AUC-J 0.921, sAUC 0.744) is the upper bound. It is below SalFoM's (σ 16, 0.5741): TMFI-Net
+is the weaker of the two re-scored baselines.
+SURGE-D − TMFI-Net(σ 12), ΔCC, all frames:
+- ViT-L: s0 +0.0320 [+0.0188, +0.0465], s1 +0.0288 [+0.0158, +0.0427], s2 +0.0356 [+0.0219, +0.0504]; ensemble
+  +0.0394 [+0.0262, +0.0536].
+- ViT-g: s0 +0.0487 [+0.0351, +0.0632], s1 +0.0432 [+0.0296, +0.0574], s2 +0.0441 [+0.0297, +0.0591]; ensemble
+  +0.0513 [+0.0376, +0.0657].
+- Reading (rule above): "better than TMFI-Net" stands for every model, on all six metrics (every interval excludes
+  0), including the ViT-L single models that do not beat SalFoM at its best σ (12C).
+Identical protocol, every 10th frame (TMFI-Net σ 12: CC 0.5504): **primary, causal ViT-g ensemble − TMFI-Net ΔCC
++0.0517 [+0.0380, +0.0662]: better under an identical protocol**, on all six metrics. Secondary: causal ViT-g s0
++0.0474, s1 +0.0409, s2 +0.0421; causal ViT-L ensemble +0.0396, s0 +0.0338, s1 +0.0263, s2 +0.0288; every ΔCC
+interval above 0; all six metrics significant except causal ViT-L s2 on sAUC (+0.0091 [−0.0006, +0.0192]).
+RQ1: the statement made against SalFoM also holds against TMFI-Net, offline and under an identical protocol.

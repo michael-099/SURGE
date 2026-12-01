@@ -51,15 +51,17 @@ attention~\cite{itti2009bayesian}.
 
 \guide{Explain what motivated you to carry out this work.}
 
-Three considerations motivated this work. The first is practical.
+Three considerations motivated this work. The first is practical. Recent models
+obtain their accuracy by fine-tuning a large video encoder on a few hundred
+training videos and running it once for every output frame.
 SalFoM~\cite{moradi2024salfom}, the first video saliency model built on a video
-foundation encoder, which reported the best DHF1K test results among the methods
-it compared with, fine-tunes a 300-million-parameter encoder on a few hundred
-training videos and runs it once for every output frame. Fine-tuning
-so large a model on so little data risks overfitting, which its authors offer as
-an explanation for its weaker results on a small dataset, and the per-frame
-design makes inference expensive. A frozen encoder with a decoder that predicts
-many frames at once would avoid both problems, if its features are good enough.
+foundation encoder, fine-tunes a 300-million-parameter encoder in this way, and
+PredJSal~\cite{chaldaiopoulos2026predjsal} fine-tunes one of a billion
+parameters. Fine-tuning so large a model on so little data risks overfitting,
+which SalFoM's authors offer as an explanation for its weaker results on a small
+dataset, and the per-frame design makes inference expensive. A frozen encoder
+with a decoder that predicts many frames at once would avoid both problems, if
+its features are good enough.
 
 The second consideration is scientific. The idea that attention is drawn to the
 unexpected has strong support from computational models built on hand-crafted
@@ -73,7 +75,7 @@ The third consideration is methodological. Published comparisons in video
 saliency rely mostly on numbers copied from other papers, computed with
 different evaluation code and sometimes on different data splits, and they
 rarely report uncertainty. Small reported gains are therefore hard to interpret.
-A study that re-scores its main baseline with the same evaluator,
+A study that re-scores its baselines with the same evaluator,
 quantifies uncertainty and fixes its decision rules in advance can give answers
 that are more reliable, including negative answers.
 
@@ -92,11 +94,11 @@ whether the representations of a self-supervised video encoder trained by
 feature prediction are sufficient on their own, with only a light decoder
 trained on gaze data. Because comparisons in the field are rarely made under a
 common evaluation protocol with uncertainty estimates, the question can be
-answered reliably only against a baseline that is scored under the same
-protocol. Nor is it known whether the prediction errors of such an encoder's
+answered reliably only against published models that are scored again under the
+same protocol. Nor is it known whether the prediction errors of such an encoder's
 predictor, which offer a learned measure of surprise, carry information about
-where people look. Finally, the cost of the foundation-model approach comes
-from running its encoder once for every output frame; how much computation a
+where people look. Finally, the cost of recent models comes
+from running their encoder once for every output frame; how much computation a
 frozen encoder with a decoder that serves many frames per pass needs instead,
 and whether that cost can be reduced further without a loss of accuracy, are
 open questions. This thesis addresses these questions with a frozen
@@ -114,14 +116,14 @@ This study answers the following research questions:
 \begin{enumerate}[label=\textbf{RQ\arabic*.},leftmargin=*]
   \item Can a frozen self-supervised video encoder of the \acrshort{V-JEPA} family, combined
     with a lightweight spatio-temporal decoder, predict human fixations in video
-    more accurately than the closest foundation-model approach, SalFoM, when both
-    are evaluated under an identical protocol?
+    more accurately than published video saliency models that are re-scored
+    under an identical evaluation protocol?
   \item Does the prediction error of the encoder's pretrained latent predictor
     (\enquote{predictive surprise}) carry information about where people look,
     beyond that carried by simple appearance and motion cues?
   \item How much computation does the approach need per output frame compared
-    with SalFoM, and can that cost be reduced further without a loss of
-    accuracy?
+    with the re-scored models, and can that cost be reduced further without a
+    loss of accuracy?
 \end{enumerate}
 The first question concerns accuracy, the second the hypothesis that gave the
 proposed model its name (\cref{sec:architecture}), and the third the
@@ -154,9 +156,9 @@ To achieve the general objective, the study will:
     frozen \acrshort{V-JEPA}~2 encoder into saliency maps for many frames per forward pass;
   \item select the encoder, and decide whether to adapt it, under decision rules
     fixed before each experiment;
-  \item compare the final models with SalFoM, re-scored under the same protocol,
-    both offline and with past frames only, using paired statistical
-    comparisons;
+  \item compare the final models with two published models, SalFoM and TMFI-Net,
+    re-scored under the same protocol, both offline and with past frames only,
+    using paired statistical comparisons;
   \item test the predictive surprise of the \acrshort{V-JEPA}~2 predictor as a fixation
     cue against simple reference cues, on its own and as an input to the
     decoder; and
@@ -198,7 +200,7 @@ models were tested with a paired bootstrap over videos, and every component
 that was tested was accepted or rejected by a rule written before the
 corresponding experiment (\cref{sec:design}). The computation per output frame
 was counted in floating-point operations and measured in time, for SURGE-D and
-for SalFoM, on the same graphics card (\cref{sec:cost-method}).
+for the re-scored models, on the same graphics card (\cref{sec:cost-method}).
 
 %----------------------------------------------------------------------------
 \section{Scope and Limitations}\label{sec:scope}
@@ -212,7 +214,7 @@ visual and does not use the soundtrack. The encoders are frozen
 \acrshort{V-JEPA}~2 models in two sizes; \acrshort{V-JEPA}~2.1 and
 \acrshort{UMT}-L are included in the comparison that selected the encoder. All
 models are trained and evaluated on DHF1K, the benchmark on which the comparison
-with SalFoM is made under an identical protocol; predictive surprise is
+with the re-scored models is made under an identical protocol; predictive surprise is
 examined on an internal holdout drawn from its training videos, and the
 computational cost is counted in operations and measured on one graphics card.
 Of the candidate components tested after the main evaluation, two bear on the
@@ -227,8 +229,11 @@ with their decision rules, in the research log that accompanies the code.
 dataset authors; predictions for the test set were prepared, but their scores
 were not available when the thesis was written, so DHF1K results are reported on
 the official validation set. The results concern one free-viewing benchmark and
-one re-scored baseline, so they do not show how the model or the comparison
-behaves under other viewing tasks or content. Full fine-tuning of the encoder,
+two re-scored baselines, so they do not show how the model or the comparison
+behaves under other viewing tasks or content, and they do not establish that the
+model is the most accurate published one: PredJSal~\cite{chaldaiopoulos2026predjsal},
+which could not be re-scored, reports higher DHF1K scores with its own evaluation
+code. Full fine-tuning of the encoder,
 other foundation encoders as the main encoder and efficient causal (streaming)
 prediction were outside the scope of the study; the causal variant was
 evaluated on every tenth frame, and the encoder comparison and the screening
@@ -248,12 +253,13 @@ The main contributions of this thesis are:
     convolutions and predicts maps for sixteen frames per forward pass. With
     7.4 million trained parameters, its three-seed \acrshort{ViT}-g ensemble reaches a
     correlation coefficient of 0.603 on the DHF1K validation set, against 0.564
-    for SalFoM scored by the same evaluator, and is better on all six metrics
-    with paired bootstrap intervals that exclude zero. It remains better when
-    SalFoM's maps receive the blur that suits them best and when SURGE-D is
-    restricted, like SalFoM, to past frames. With the \acrshort{ViT}-L encoder, the size of
-    SalFoM's, the ensemble remains better under both conditions, but single
-    models are not reliably better.
+    for SalFoM and 0.549 for TMFI-Net scored by the same evaluator, and is better
+    than both on all six metrics with paired bootstrap intervals that exclude
+    zero. It remains better when the baselines' maps receive the blur that suits
+    them best and when SURGE-D is restricted, like the baselines, to past frames.
+    With the \acrshort{ViT}-L encoder, the size of SalFoM's, every model is more
+    accurate than TMFI-Net, but only the ensemble is reliably more accurate than
+    SalFoM.
   \item \textbf{A negative result on predictive surprise}: the error of the
     pretrained \acrshort{V-JEPA}~2 predictor is anti-correlated with fixations, both
     when it forecasts the second half of a clip and when it fills in masked
@@ -263,17 +269,18 @@ The main contributions of this thesis are:
     look away from regions that the predictor finds hard to predict. A decoder
     given the error as an input learned to ignore it.
   \item \textbf{An analysis of computational cost}: in offline prediction,
-    SalFoM's per-frame design needs about nine times the encoder computation
-    per output frame of SURGE-D with \acrshort{ViT}-g and, as released, more
-    than twenty times its measured time. The saving comes from serving sixteen
-    output frames per forward pass, not from freezing the encoder, and it is
+    SalFoM needs about nine times the encoder computation per output frame of
+    SURGE-D with \acrshort{ViT}-g and, as released, more than twenty times its
+    measured time; TMFI-Net needs about twice the operations and nine to eleven
+    times the time. The saving comes from serving sixteen output frames per
+    forward pass, not from freezing the encoder, and it is
     lost in causal prediction. A sparser temporal stride and a decoder state
     carried from one window to the next each halve the offline computation
     again; neither was measurably less accurate than the model it would
     replace, although both outcomes were inconclusive under their rules.
   \item \textbf{A transparent evaluation} with an evaluator checked against
     reference code, decision rules written in advance in a dated log, paired
-    statistics against a re-scored baseline and a record of every use of the
+    statistics against two re-scored baselines and a record of every use of the
     test set, with the code, splits and decision log provided with the thesis.
 \end{itemize}
 

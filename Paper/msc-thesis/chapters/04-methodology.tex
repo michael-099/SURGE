@@ -15,8 +15,8 @@ implemented (\cref{sec:architecture}), the variants that were implemented and
 tested but not retained, among them the readouts of predictive surprise and two
 ways of reducing the computation per output frame (\cref{sec:optional}), the
 training and inference procedures (\cref{sec:training,sec:inference}), and the
-evaluation metrics, the measurement of computational cost and the statistical
-analysis (\cref{sec:evaluation-metrics}). The chapter closes
+evaluation metrics, the re-scored baselines, the measurement of computational
+cost and the statistical analysis (\cref{sec:evaluation-metrics}). The chapter closes
 with the ethical considerations of the work (\cref{sec:ethics}). Every
 equation in this chapter corresponds to code in the accompanying repository;
 where the implementation departs from the original research proposal, the
@@ -50,7 +50,7 @@ loss weights, the squashing of the input and the learning rates
 (\cref{tab:hyper}), were not governed by a rule.
 
 \paragraph{Separation of selection and testing.} All model selection
-(the best training epoch, the output blur, every gate in \cref{tab:rules})
+(the best training epoch, the output blur, every design decision of \cref{tab:rules})
 was performed on an internal holdout carved out of the training data. The
 test set was scored once per reported model, after all of that model's
 settings had been fixed. Because the official test annotations of DHF1K are
@@ -77,7 +77,8 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
   \centering
   \caption{Decision rules, each written before the experiment that it
   governs. Rules marked $^{\dagger}$ were written in a follow-up after the first
-  draft of this thesis and rules marked $^{\ddagger}$ in a second follow-up, in
+  draft of this thesis, rules marked $^{\ddagger}$ in a second follow-up, and
+  rules marked $^{\S}$ when TMFI-Net was added as a second baseline, in
   each case before the runs they govern; the rules of the candidate components
   tested after the main evaluation are listed in \cref{tab:rules-ext}.
   Holdout \acrshort{CC} is measured on the internal 60-video DHF1K
@@ -90,9 +91,9 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
     \midrule
     Evaluator validity & Re-scoring the same maps with an independent
       evaluator must agree within $0.002$ (\acrshort{CC}, \acrshort{SIM}) and $0.01$ (\acrshort{NSS}, \acrshort{KLD}) \\
-    Backbone (gate G1) & Highest holdout \acrshort{CC} wins; the proposal's choice,
+    Choice of the encoder & Highest holdout \acrshort{CC} wins; the proposal's choice,
       \acrshort{V-JEPA}~2.1, is kept if within $0.005$ \acrshort{CC} of the winner \\
-    Surprise (gate G2) & Enabled only if a surprise map beats both token
+    Predictive surprise & Made part of the model only if a surprise map beats both token
       atypicality and frame difference on \acrshort{NSS} and has positive information
       gain over the centre prior \\
     \acrshort{LoRA} adaptation & Adopted if the three-seed mean holdout gain is at least
@@ -125,6 +126,13 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
       per output frame than SalFoM is withdrawn if SalFoM's measured time per
       output frame is less than twice that of SURGE-D with \acrshort{ViT}-g at a
       batch size of one or of eight \\
+    TMFI-Net, validity$^{\S}$ & If the re-scored validation \acrshort{CC} of
+      TMFI-Net differs from the published 0.554 by more than $0.01$, the gap is
+      explained before any comparison is read \\
+    TMFI-Net, accuracy$^{\S}$ & The rules of the baseline blur and of the
+      causal control, applied to TMFI-Net with its own best blur; the primary
+      test of the identical protocol is the causal \acrshort{ViT}-g ensemble \\
+    TMFI-Net, time$^{\S}$ & The rule of the measured time, applied to TMFI-Net \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -141,7 +149,7 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
     \toprule
     \textbf{Component} & \textbf{Rule} \\
     \midrule
-    Predictability gate & Seeds 1 and 2 only if the seed-0 holdout \acrshort{CC}
+    Predictability modulation & Seeds 1 and 2 only if the seed-0 holdout \acrshort{CC}
       is at least $0.5896$ (the \acrshort{ViT}-g model of seed 0 plus $0.003$);
       adopted if the three-seed rule finds an effect both over SURGE-D and over
       the same models given error maps rotated by $180^{\circ}$ \\
@@ -158,9 +166,9 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
 averaged within each video; the video is the unit of analysis, and
 uncertainty is estimated by resampling videos (\cref{sec:statistics}).
 The margins of the early rules ($0.003$ for single-seed ablations and $0.005$
-for gate G1) were set by judgement before any seed variation had been measured.
-The seed-to-seed spread later observed for the main model, about $0.003$ \acrshort{CC},
-informed the margin of the later gate for \acrshort{ViT}-g.
+for the choice of the encoder) were set by judgement before any seed variation
+had been measured. The seed-to-seed spread later observed for the main model,
+about $0.003$ \acrshort{CC}, informed the margin of the later rule for \acrshort{ViT}-g.
 
 %----------------------------------------------------------------------------
 \section{Problem Formulation}\label{sec:formulation}
@@ -199,8 +207,8 @@ formulation is thus \emph{non-causal}: a frame's map depends on frames that
 follow it. This suits offline applications such as video compression or
 summarisation but not streaming use, and it differs from methods that predict
 the last frame of a clip from past frames only, such as
-SalFoM~\cite{moradi2024salfom}. The difference is returned to when results
-are compared in \cref{ch:experiments}.
+SalFoM~\cite{moradi2024salfom} and TMFI-Net~\cite{zhou2023transformer}. The
+difference is returned to when results are compared in \cref{ch:experiments}.
 
 \paragraph{Causal variant.} To measure how much of the accuracy of SURGE-D
 depends on frames after the predicted one, a causal variant was trained as a
@@ -208,8 +216,8 @@ control (\cref{sec:causal}). It predicts the map of frame $n$ from the window
 $n-30, n-28, \dots, n$ (sixteen frames with a stride of two; indices below zero
 are clamped to the first frame) and uses the output at the last sampled
 position. During training, each clip is supervised on its last sampled frame
-only. The causal variant sees no frame after the predicted one, as in SalFoM,
-but it needs one forward pass for every output frame.
+only. The causal variant sees no frame after the predicted one, as in SalFoM and
+TMFI-Net, but it needs one forward pass for every output frame.
 
 %----------------------------------------------------------------------------
 \section{Dataset}\label{sec:dataset}
@@ -220,9 +228,10 @@ No new eye-tracking data were collected. All models were trained and evaluated
 on DHF1K~\cite{wang2018revisiting,wang2021revisiting}, the largest
 free-viewing benchmark for video saliency (\cref{sec:datasets}): 1,000 YouTube
 videos at $640\times360$ pixels and 30 frames per second, each watched by 17
-observers without a task. DHF1K is the benchmark on which SalFoM reports its
-main results, and its official validation annotations, together with SalFoM's
-released weights, allow both models to be scored by the same evaluator on the
+observers without a task. Both published models with which SURGE-D is compared
+were trained and evaluated on DHF1K, and its official validation annotations,
+together with the released weights of the two models, allow all of them to be
+scored by the same evaluator on the
 same videos. The data were read from their original distribution; the split
 and holdout lists used here are provided with the code. \Cref{tab:datasets}
 summarises how the parts of the dataset were used.
@@ -287,7 +296,7 @@ parameters with the \acrshort{ViT}-L encoder and 7.39 million with \acrshort{ViT
 derives from the original design of the project, a \emph{SURprise-Gated
 Encoder}--decoder in which the predictor's error was to modulate the decoder;
 the suffix D marks the reduced design that remained after the tests of
-\cref{sec:optional}, in which the surprise branch did not pass its gate.
+\cref{sec:optional}, which left the surprise branch out of the model.
 
 \begin{figure}[htbp]
   \centering
@@ -331,7 +340,7 @@ choice leaves the visible tokens without a direct training signal and that
 frozen \acrshort{V-JEPA}~2 features consequently carry little local structure, reaching
 only 22.2 \acrshort{mIoU} in linear-probe semantic segmentation on ADE20K. Whether such
 features suit a dense task such as saliency prediction was therefore an open
-question, which gate G1 addresses (\cref{sec:g1}). Two sizes were used.
+question, which the comparison of \cref{sec:g1} addresses. Two sizes were used.
 \acrshort{ViT}-L/16 has 24 transformer blocks of width
 $D=1024$ and 303.9 million encoder parameters; \acrshort{ViT}-g/16 has 40 blocks of
 width $D=1408$ and 1,012.2 million parameters (both counts measured on the
@@ -492,11 +501,13 @@ from the mean token of its frame, and \emph{frame difference}, the absolute
 grey-level difference between consecutive frames pooled to the $16\times16$
 token grid. All maps were upsampled to $640\times360$, blurred with a Gaussian
 of $\sigma=16$\,pixels and scored on the first frame of each target tubelet of
-the 60 holdout videos, at about 4 and 15 frames per second. A decoder module
+the 60 holdout videos, at about 4 and 15 frames per second. By the rule of
+\cref{tab:rules}, surprise was to become part of the model only if one of its
+maps was a better fixation cue than both reference maps. A decoder module
 that injects the surprise map through zero-initialised feature-wise
-modulation was implemented; following the outcome of the gate, it was not
+modulation was implemented; following the outcome of the test, it was not
 made part of the main model, and the only model of this thesis in which it was
-trained is the predictability-gated decoder of \cref{sec:pgate}.
+trained is the predictability-modulated decoder of \cref{sec:pgate}.
 
 \paragraph{The mask token of the predictor.} The predictor marks every
 position that it has to predict with a learned \emph{mask token}, the
@@ -508,13 +519,15 @@ a group of clips with the same number of frames, and the released
 configurations define a single group, so only the first token was ever
 used.}. The predictor of the model-loading library used here reads the second
 token by default\footnote{\texttt{mask\_index = 1} in
-\texttt{VJEPA2PredictorEmbeddings.forward} of Transformers 5.22.}, so gate G2
-was originally run with an untrained mask token. This was found after the
+\texttt{VJEPA2PredictorEmbeddings.forward} of Transformers 5.22.}, so the maps
+on which the decision about the surprise module was first taken had been
+computed with an untrained mask token. This was found after the
 first draft of the thesis, while the readout described in the next paragraph
 was being prepared. Every prediction-error map was then computed with both
-tokens, and the gate was scored again with the trained token, by its own
-rule. \Cref{sec:g2} reports both readouts. SURGE-D uses only the encoder, so
-none of its results is affected.
+tokens, and the rule was applied again to the maps of the trained token.
+\Cref{sec:g2} reports the trained token as the primary readout, and
+\cref{tab:app-g2} keeps the scores of the untrained one. SURGE-D uses only the
+encoder, so none of its results is affected.
 
 \paragraph{Masked-tube error.} Predicting the second half of a clip from the
 first half is not the task on which the predictor was trained: the masks of
@@ -534,7 +547,7 @@ when only their tokens were visible (tolerance $10^{-3}$). This readout
 leaves more of the clip visible than pre-training did, so it matches
 pre-training in the shape of the mask and not in its extent.
 
-\paragraph{Incremental information.} The gate compares stand-alone maps. A
+\paragraph{Incremental information.} The scores above compare stand-alone maps. A
 map can be a poor predictor on its own and still add information to other
 cues, so this was tested separately with a log-linear model of the fixation
 distribution, scored by its information gain over the centre
@@ -547,7 +560,7 @@ probability that a fixation falls into cell $c$ is modelled as
   \label{eq:loglinear}
 \end{equation}
 where $g$ is the empirical centre prior of the 540 training videos and
-$\tilde z_k$ is cue $k$, upsampled and blurred as for the gate, averaged
+$\tilde z_k$ is cue $k$, upsampled and blurred as described above, averaged
 within each cell and standardised over the cells of the frame. The
 information gain is measured in bits per fixation,
 \begin{equation}
@@ -572,10 +585,10 @@ fitted weights being held fixed. \Cref{tab:rules} gives the rule by which $U$
 is read. The primary comparisons, fixed in advance, are the raw surprise and
 the masked-tube error at about 4\,fps, both with the trained mask token.
 
-\subsection{Predictability-Gated Decoder}\label{sec:pgate}
+\subsection{Predictability-Modulated Decoder}\label{sec:pgate}
 
-Gate G2 compared the predictor's error with fixations directly, and the
-analysis of incremental information combined it with simple cues
+The stand-alone maps compare the predictor's error with fixations directly, and
+the analysis of incremental information combines it with simple cues
 (\cref{sec:surprise}). Neither shows whether the decoder, which already sees
 the encoder's features, can use the error. This variant, tested after the main
 evaluation, therefore gives
@@ -788,7 +801,7 @@ one window per output frame, ending at that frame; because this costs one
 forward pass per frame, it is scored on every tenth frame (\cref{sec:causal}).
 
 %----------------------------------------------------------------------------
-\section{Evaluation Metrics, Computational Cost and Statistical Analysis}\label{sec:evaluation-metrics}
+\section{Evaluation Metrics, Baselines, Cost and Statistical Analysis}\label{sec:evaluation-metrics}
 
 \subsection{Metrics}
 
@@ -836,6 +849,33 @@ independently of any existing saliency code. Before any model of this thesis
 was scored, the evaluator was checked against reference code by re-scoring a
 fixed set of saliency maps (\cref{sec:metric-validation}).
 
+\subsection{Re-scored Baselines}\label{sec:baselines}
+
+Two published models were scored by this evaluator on the DHF1K validation set.
+SalFoM~\cite{moradi2024salfom} represents the fine-tuned foundation encoders
+(\cref{sec:related-vfm}); how its maps were produced is described in
+\cref{sec:metric-validation}. TMFI-Net~\cite{zhou2023transformer} represents the
+video transformers trained for the task (\cref{sec:related-b}). It was added
+after the comparison with SalFoM was complete, so that the conclusions would not
+rest on one baseline; its code and weights are public, and its published
+validation \acrshort{CC}, 0.554, is the highest in the lower block of
+\cref{tab:dhf1k} apart from that of PredJSal. The official implementation and the
+authors' DHF1K weights were used (\cref{sec:deviations}). For every validation
+frame, the model receives the 32 frames that end at it, resized to $224\times384$
+pixels, with the first frame repeated before the start of the video, and predicts
+the map of the last one. As in the released test script, the map is resized to
+the frame size, smoothed with an $11\times11$ Gaussian kernel and stored as an
+8-bit image after min--max scaling; the model ran in single precision. Whether
+these maps reproduce the published model was checked before any comparison
+(\cref{tab:rules}).
+
+Both baselines predict the last frame of their input and therefore see no later
+frames. Each is reported as released and with a further Gaussian blur, whose
+$\sigma$ is the value of $\{0,4,8,12,16,24\}$ that gives the baseline its highest
+\acrshort{CC} on the validation set. Because that value is chosen on the test
+set, it is an upper bound for the baseline, whereas the blur of SURGE-D is tuned
+on the holdout.
+
 \subsection{Computational Cost}\label{sec:cost-method}
 
 The third research question concerns the computation per output frame.
@@ -848,7 +888,8 @@ sparser stride and the decoder state (\cref{sec:stride-method,sec:state}).
 SalFoM runs its encoder once for every output frame~\cite{moradi2024salfom};
 its \acrshort{UMT}-L encoder was counted in the same way on one
 $16\times224\times224$ clip, with a re-implementation loaded from the released
-checkpoint.
+checkpoint. TMFI-Net also predicts one map per pass; its released model, encoder
+and decoder, was counted on one $32\times224\times384$ clip.
 
 Operation counts leave out memory traffic and the efficiency of an
 implementation, so the released SalFoM model and SURGE-D were also timed on the
@@ -859,7 +900,10 @@ The median time per pass, at batch sizes of one and eight, was divided by the
 number of output frames that the pass serves. Before the measurement, it was
 fixed that the statement of an efficiency advantage would be withdrawn if
 SalFoM needed less than twice the time per output frame of offline SURGE-D with
-\acrshort{ViT}-g at either batch size (\cref{tab:rules}).
+\acrshort{ViT}-g at either batch size (\cref{tab:rules}). TMFI-Net was timed
+later by the same protocol and under the same criterion, in a session in which
+SalFoM and both SURGE-D models were timed again; it was timed with random
+weights, on which the time does not depend.
 
 \subsection{Statistical Analysis}\label{sec:statistics}
 

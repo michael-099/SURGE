@@ -12,8 +12,9 @@ before it meets eye-tracking data. This chapter follows that development, from
 recurrent models built on image features (\cref{sec:related-a}), through
 three-dimensional convolutional encoders (\cref{sec:related-3d}) and
 transformers (\cref{sec:related-b}), to models that build on video foundation
-encoders (\cref{sec:related-vfm}). The small body of work that treats
-prediction error as a cue for attention is reviewed separately
+encoders (\cref{sec:related-vfm}). The video saliency challenges held since 2024
+are discussed next (\cref{sec:related-challenges}), and the small body of work
+that treats prediction error as a cue for attention is reviewed separately
 (\cref{sec:related-surprise}). The chapter closes with a summary and the research
 gap that this thesis addresses (\cref{sec:gap}).
 
@@ -140,12 +141,52 @@ different direction couples a multimodal large language model with a saliency
 decoder to produce saliency maps together with textual explanations, trained on
 a new dataset of gaze annotated with reasons~\cite{wu2026explainable}.
 
+The work closest to this thesis is PredJSal~\cite{chaldaiopoulos2026predjsal},
+which builds on \acrshort{V-JEPA}~2 \acrshort{ViT}-g, the larger of the two
+encoders used here. It fine-tunes the whole encoder, reads four of its layers
+with a temporal-attention module and a three-dimensional convolutional decoder,
+and predicts the map of the last of 16 frames, so that the encoder runs once per
+output frame. Its authors motivate the encoder by predictive coding, on the
+assumption that saliency should correlate with prediction error, but the model
+uses only the encoder's features and the assumption is not tested. PredJSal
+reports a \acrshort{CC} of 0.606 and an \acrshort{NSS} of 3.538 on the official
+DHF1K test set, above those of SalFoM, and a \acrshort{CC} of 0.610 on the
+validation set with its own evaluation code. Its released weights are those of
+its challenge entry (\cref{sec:related-challenges}); no model trained on DHF1K
+is public, so it could not be re-scored for this thesis.
+
 Two properties of these approaches are relevant here. First, the encoder is
-adapted to the saliency data, either by full fine-tuning or by distillation;
+adapted to the saliency data, either by fine-tuning or by distillation;
 whether a frozen foundation encoder is sufficient, and how it compares with an
 adapted one, was not examined in the studies whose full texts could be
 consulted. Second, the sliding-window design runs the large encoder once for
 every output frame, which makes inference expensive.
+
+%----------------------------------------------------------------------------
+\section{Video Saliency Challenges, 2024--2026}\label{sec:related-challenges}
+
+Two recent challenges compared video saliency models on new, larger datasets
+whose attention data were collected by crowdsourced mouse tracking rather than
+eye tracking. The AIM 2024 challenge~\cite{moskalenko2024aim} used 1,500 videos
+with sound and more than 70 viewers each, and ranked its entries on 350
+private test videos. The winning entry decoded the multi-level features of a
+pretrained \acrshort{UMT} encoder, the third-placed entry was SalFoM, submitted
+by its authors' group, and the fifth extended TMFI-Net with a larger Video Swin
+encoder pretrained on DHF1K. The NTIRE 2026 challenge~\cite{moskalenko2026ntire}
+used 2,000 videos with viewing data from more than 5,000 participants and ranked
+seven entries on 500 private test videos. Its winner, ViSAGE~\cite{wang2026visage},
+adapts a six-billion-parameter InternVideo2 encoder with low-rank adaptation
+after a frozen first stage and averages two decoders. PredJSal, with four
+fully fine-tuned models averaged, placed second, an InternVideo2 model third and
+an extension of TMFI-Net fourth.
+
+Three observations are relevant here. The leading entries adapt large pretrained
+video encoders to the saliency data, and none of them keeps its encoder
+frozen throughout. Several average multiple models. And TMFI-Net
+remains a common starting point, on which one entry was built in each of the two
+challenges. Neither report gives DHF1K results, and the mouse-tracking data
+differ from the eye-tracking data of this thesis, so the scores of the
+challenges cannot be compared with the results reported here.
 
 %----------------------------------------------------------------------------
 \section{Prediction Error as an Attention Signal}\label{sec:related-surprise}
@@ -203,6 +244,8 @@ emerge from the review.
       & four video datasets & trained on few videos; large \\
     SalFoM~\cite{moradi2024salfom} & fine-tuned \acrshort{UMT}-L, heterogeneous decoder & DHF1K test, Hollywood-2, UCF
       & full fine-tuning; one encoder pass per output frame \\
+    PredJSal~\cite{chaldaiopoulos2026predjsal} & fine-tuned \acrshort{V-JEPA}~2 \acrshort{ViT}-g, 3D convolutional decoder & DHF1K, NTIRE 2026
+      & full fine-tuning; one encoder pass per output frame; prediction error not tested \\
     Itti and Baldi~\cite{itti2009bayesian} & Bayesian surprise of low-level features & gaze in video
       & hand-crafted features, no learned predictor \\
     \bottomrule
@@ -213,15 +256,19 @@ First, progress in video saliency prediction has tracked progress in the
 encoder: from image networks with recurrence, through action-recognition
 three-dimensional networks, to video transformers and, most recently, video
 foundation models. The decoders, by contrast, have converged on variations of
-multi-scale fusion. Yet the encoders used for saliency have all been trained
-with supervision or with objectives that reconstruct or align tokens, and they
-have been adapted to the saliency data. Encoders trained with a
-feature-prediction objective, such as \acrshort{V-JEPA}~\cite{bardes2024revisiting}, whose
-authors report that its features perform well without adapting the model's
-parameters, have not been evaluated for this task in the peer-reviewed studies
-whose full texts could be consulted. The foundation-model approach, moreover,
-runs its encoder once for every output frame, so that its accuracy comes at a
-high computational cost per frame (\cref{sec:related-vfm}).
+multi-scale fusion. With one exception, the encoders used for saliency in the
+studies reviewed here have been
+trained with supervision or with objectives that reconstruct or align tokens, and
+they have been adapted to the saliency data. The exception is
+PredJSal~\cite{chaldaiopoulos2026predjsal}, which showed that an encoder trained
+with a feature-prediction objective, \acrshort{V-JEPA}~2, reaches the highest of
+the DHF1K test results cited in this chapter when it is fine-tuned in full. The
+authors of \acrshort{V-JEPA}, however, report that its features perform well
+without adapting the model's parameters~\cite{bardes2024revisiting}, and whether
+that holds for saliency prediction was not examined. The foundation-model
+approaches, moreover, run their encoder once for every output frame, so that
+their accuracy comes at a high computational cost per frame
+(\cref{sec:related-vfm}).
 
 Second, the evaluation practice of the field makes small differences hard to
 interpret. DHF1K results are reported on the validation or the test set,
@@ -232,17 +279,18 @@ re-scored predictions with an uncertainty estimate.
 
 Third, the idea that motivated this work, that a learned video model's
 prediction error marks where people look, has support in classical models of
-surprise~\cite{itti2009bayesian} but had not been tested with the predictor of a
-modern self-supervised video model.
+surprise~\cite{itti2009bayesian} and motivates PredJSal, but had not been tested
+with the predictor of a modern self-supervised video model.
 
 This thesis addresses these gaps. It evaluates a frozen \acrshort{V-JEPA}~2 encoder with a
-light decoder that predicts many frames per pass, compares it with SalFoM, the
-closest foundation-model approach, under one evaluator with paired statistics,
+light decoder that predicts many frames per pass, compares it with two published
+models, SalFoM, a fine-tuned foundation encoder, and TMFI-Net, a video
+transformer trained for the task, under one evaluator with paired statistics,
 tests the encoder's own predictor as a source of attention cues, and measures
 the computation that the approach needs per output frame against that of
-SalFoM.
-It resembles SalFoM in building on a video foundation encoder and shares its
+the two models.
+It resembles SalFoM and PredJSal in building on a video foundation encoder and shares its
 multi-scale decoder design with much of the field; it differs in keeping the
-encoder frozen, in the objective with which that encoder was trained, in the
-multi-frame output, and in an experimental protocol whose decision rules were
+encoder frozen, in the multi-frame output, in examining the encoder's
+predictor, and in an experimental protocol whose decision rules were
 written in advance.

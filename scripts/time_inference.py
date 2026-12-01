@@ -5,16 +5,20 @@ Models, each as it was evaluated:
             weights; 16 frames at 224x224 in, one saliency map out
   surge_l   SURGE-D with the frozen V-JEPA 2 ViT-L encoder (runs/main_b1_s0); 16 frames at 256x256 in, 16 maps out
   surge_g   the same with the ViT-g encoder (runs/vitg_s0)
+  tmfi      TMFI-Net's released model definition (github.com/wusonghe/TMFI-Net, section 17A), loaded by
+            scripts/tmfi_net.py; 32 frames at 224x384 in, one map out; random weights (the time does not depend on
+            them), or --tmfi-weights
 Protocol: batch 1 and batch 8; bfloat16 autocast; random input already on the GPU (frame decoding, resizing and the
 final blur are excluded for every model); 10 warm-up passes, then 50 timed passes, each closed by
 torch.cuda.synchronize(); median and inter-quartile range; peak GPU memory of the timed model.
-Per output frame: SalFoM = pass / B; SURGE-D offline = pass / (16 B); SURGE-D causal = pass / B.
+Per output frame: SalFoM and TMFI-Net = pass / B; SURGE-D offline = pass / (16 B); SURGE-D causal = pass / B.
 The encoder alone is timed the same way (descriptive).
 
 SalFoM's repository is appended to the END of sys.path, so that nothing in it can shadow an installed module, and its
 weights are read with weights_only=True.
 
     python -I scripts/time_inference.py --out runs/review/timing.json
+    python -I scripts/time_inference.py --models tmfi,surge_l,surge_g,salfom --out runs/review/tmfi/timing.json
 """
 from __future__ import annotations
 
@@ -71,6 +75,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--salfom-repo", default="D:/Research/baselines/SalFoM")
     ap.add_argument("--salfom-weights", default="D:/Research/baselines/weights/SalFoM_DHF1K.pth")
+    ap.add_argument("--tmfi-repo", default="D:/Research/baselines/TMFI-Net")
+    ap.add_argument("--tmfi-weights", default=None)
     ap.add_argument("--models", default="salfom,surge_l,surge_g")
     ap.add_argument("--batches", default="1,8")
     ap.add_argument("--warm", type=int, default=10)
@@ -89,6 +95,18 @@ def main():
             model, info = load_salfom(a.salfom_repo, a.salfom_weights, device)
             shape = (3, 16, 224, 224)  # B, C, T, H, W
             enc = model.encoder
+            per_pass = 1
+
+            def full(x, model=model):
+                with torch.no_grad(), torch.autocast(**amp):
+                    return model(x)
+        elif name == "tmfi":
+            from tmfi_net import load_tmfi
+            model, info = load_tmfi(a.tmfi_repo, a.tmfi_weights)
+            model = model.to(device)
+            info["weights"] = a.tmfi_weights or "random (the time does not depend on the weights)"
+            shape = (3, 32, 224, 384)  # B, C, T, H, W
+            enc = model.backbone
             per_pass = 1
 
             def full(x, model=model):
@@ -143,24 +161,27 @@ def main():
         if device.type == "cuda":
             torch.cuda.empty_cache()
     m = res["models"]
-    if "salfom" in m:
-        res["ratios"] = {}
-        for B in m["salfom"]["batch"]:
-            s = m["salfom"]["batch"][B].get("ms_per_output_frame")
+    for base in ("salfom", "tmfi"):  # each baseline that was timed, against SURGE-D
+        if base not in m:
+            continue
+        ratios = res.setdefault("ratios" if base == "salfom" else f"ratios_{base}", {})
+        for B in m[base]["batch"]:
+            s = m[base]["batch"][B].get("ms_per_output_frame")
             row = {}
             for k in ("surge_l", "surge_g"):
                 if s is not None and k in m and "ms_per_output_frame" in m[k]["batch"].get(B, {}):
-                    row[f"salfom/{k}_offline"] = s / m[k]["batch"][B]["ms_per_output_frame"]
-                    row[f"{k}_causal/salfom"] = m[k]["batch"][B]["ms_per_output_frame_causal"] / s
-            res["ratios"][B] = row
+                    row[f"{base}/{k}_offline"] = s / m[k]["batch"][B]["ms_per_output_frame"]
+                    row[f"{k}_causal/{base}"] = m[k]["batch"][B]["ms_per_output_frame_causal"] / s
+            ratios[B] = row
             print(f"B={B}: " + "  ".join(f"{k} {v:.2f}" for k, v in row.items()), flush=True)
-        # reading of section 13D and its addendum: refuted if the ratio is below 2 at either batch size
-        r = [row["salfom/surge_g_offline"] for row in res["ratios"].values() if "salfom/surge_g_offline" in row]
+        # reading of section 13D (SalFoM) and 17A (TMFI-Net): refuted if the ratio is below 2 at either batch size
+        r = [row[f"{base}/surge_g_offline"] for row in ratios.values() if f"{base}/surge_g_offline" in row]
         if r:
-            res["offline_statement_refuted"] = bool(min(r) < 2.0)
-            res["offline_statement_batches_measured"] = len(r)
-            print("offline efficiency statement (SalFoM per output frame at least 2x SURGE-D ViT-g offline): "
-                  + ("REFUTED" if res["offline_statement_refuted"] else "holds") + f" (ratios {r})", flush=True)
+            suffix = "" if base == "salfom" else f"_{base}"
+            res[f"offline_statement_refuted{suffix}"] = bool(min(r) < 2.0)
+            res[f"offline_statement_batches_measured{suffix}"] = len(r)
+            print(f"offline efficiency statement ({base} per output frame at least 2x SURGE-D ViT-g offline): "
+                  + ("REFUTED" if min(r) < 2.0 else "holds") + f" (ratios {r})", flush=True)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=1), newline="\n")
 

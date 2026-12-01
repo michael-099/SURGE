@@ -20,7 +20,7 @@ result with the folder it was read from.
     \toprule
     \textrm{\textbf{File}} & \textbf{Content} \\
     \midrule
-    surge/backbones.py & frozen encoders (\acrshort{V-JEPA}~2 \acrshort{ViT}-L and \acrshort{ViT}-g, \acrshort{V-JEPA}~2.1, \acrshort{UMT}-L) and their taps; predictor error for gate G2 and the batched masked-tube readout of the predictability gate \\
+    surge/backbones.py & frozen encoders (\acrshort{V-JEPA}~2 \acrshort{ViT}-L and \acrshort{ViT}-g, \acrshort{V-JEPA}~2.1, \acrshort{UMT}-L) and their taps; predictor error and the batched masked-tube readout of the predictability modulation \\
     surge/model.py & feature pyramid, (2+1)D decoder, auxiliary heads, centre prior, modulation by the predictor's error, stream buffer of the decoder state \\
     surge/data.py & dataset readers, clip sampling, pairs of adjacent windows, targets, inference windows \\
     surge/losses.py & training loss (\cref{eq:loss}) \\
@@ -31,17 +31,18 @@ result with the folder it was read from.
     scripts/evaluate.py & scoring of models, ensembles or saved maps \\
     scripts/tune\_sigma.py & selection of the output blur on the holdout \\
     scripts/compare.py & paired bootstrap over videos \\
-    scripts/g2\_surprise.py & gate G2 \\
+    scripts/g2\_surprise.py & prediction-error and reference maps scored against fixations \\
     scripts/thesis\_qualitative.py & qualitative examples and cost measurements \\
-    scripts/g2\_intervals.py & bootstrap intervals of gate G2 \\
+    scripts/g2\_intervals.py & bootstrap intervals of these scores \\
     scripts/ablation\_seeds.py & comparisons with three seeds \\
     scripts/review\_tables.py & numbers of the checks added after the first draft \\
     scripts/g2\_maps.py & prediction-error maps with both mask tokens, the masked-tube readout and the checks of the visible-token encoder (\cref{sec:surprise}) \\
-    scripts/g2\_incremental.py & incremental information (\cref{eq:incremental}) and the re-scored gate G2 \\
-    scripts/time\_inference.py & measured inference time of SalFoM and SURGE-D (\cref{sec:cost}) \\
+    scripts/g2\_incremental.py & incremental information (\cref{eq:incremental}) and the scores with the trained mask token \\
+    scripts/time\_inference.py & measured inference time of SalFoM, TMFI-Net and SURGE-D (\cref{sec:cost}) \\
     scripts/count\_umt\_flops.py & operation count of SalFoM's encoder (\cref{sec:cost}) \\
+    scripts/tmfi\_net.py, scripts/queue\_17b.sh & operation count and maps of TMFI-Net; the runs of its re-scoring, in order \\
     scripts/queue\_review\_a.sh to \_e.sh & the runs of the checks added after the first draft, in order \\
-    scripts/queue\_14e.sh & the runs of the predictability-gated decoder (\cref{sec:g2-decoder}) \\
+    scripts/queue\_14e.sh & the runs of the predictability-modulated decoder (\cref{sec:g2-decoder}) \\
     scripts/train\_multi.py & several decoders trained together on one stream of encoder features; pairs of adjacent windows for the decoder state (\cref{sec:state}) \\
     scripts/probe\_eval.py & inference with windows that do not overlap, with or without the buffer, and accuracy by position in the window (\cref{fig:state}) \\
     scripts/inv\_summary.py, scripts/p1\_first\_window.py & tests of the decoder state under its rule; the analysis without the first window of each video \\
@@ -59,16 +60,16 @@ its experiment and to be applied unchanged. This section collects the points
 at which the work departed from that procedure, or at which an error in an
 earlier step was corrected, so that they need not be searched for in the log.
 
-\paragraph{The mask token of the predictor.} Gate G2 was first run with the
+\paragraph{The mask token of the predictor.} The prediction-error maps were first computed with the
 mask token that the model-loading library selects by default, a zero vector
 that pre-training never updated (\cref{sec:surprise}). The error was found in
 the second follow-up, while the masked-tube readout was being prepared. Before
 any score of the corrected maps against gaze data existed, the log recorded
 that the trained token is the primary readout and what the thesis would report
-for either outcome of the re-scored gate. The re-scored gate failed as its
-first run had (\cref{sec:g2}), so the decision not to train the surprise
-module stands. The numbers of the first run are kept in
-\cref{tab:g2,tab:app-g2} as its record. The diagnostic on eleven clips without gaze data (\cref{sec:g2}) used
+for either outcome. With the trained token, the maps failed the condition of
+\cref{tab:rules} as they had before (\cref{sec:g2}), so the decision not to train
+the surprise module stands. The scores with the untrained token are kept in
+\cref{tab:app-g2} as a record. The diagnostic on eleven clips without gaze data (\cref{sec:g2}) used
 the untrained token and was not repeated. SURGE-D uses only the encoder, so no
 model, score or comparison of SURGE-D is affected.
 
@@ -82,7 +83,7 @@ the analysis programs was changed afterwards, and the four videos are part of
 the full analysis.
 
 \paragraph{Analyses added after results.} The bootstrap
-intervals of the first run of gate G2 were specified and computed after its
+intervals of the first scores of the prediction-error maps were specified and computed after their
 outcome was known, and the comparison of each ensemble with its seed-0 member
 (\cref{tab:app-ens}) was added after the scores that it uses. Neither decided a
 model or a setting.
@@ -104,6 +105,14 @@ under the same rule, which it met, and the third run is reported
 (\cref{tab:timing}). The criterion was applied to all three runs, and their
 medians differ by at most 5.1\,\%.
 
+\paragraph{The second baseline.} TMFI-Net was added after the comparison with
+SalFoM was complete and the results of SURGE-D were known. Its rules were written
+before any of its maps, counts or times existed. The authors distribute its DHF1K
+weights through a service that requires an account. The file used here is a copy
+linked from a fork of the official repository; its size and its block-wise MD5
+hash equal those recorded by that service for the authors' file, and it loads
+strictly into the released model.
+
 \paragraph{The decoder state.} Before its rule was written, the buffer was run
 at test time on two holdout videos to check the code; those scores were not
 used. The analysis of the remaining gap without the first window of each video
@@ -112,7 +121,7 @@ seen, and it is descriptive. That the primary comparison, with separately
 trained models, could not have found equivalence at the spread between seeds
 was noticed only after the result; the rule was applied unchanged.
 
-\paragraph{A component that was not completed.} The predictability gate
+\paragraph{A component that was not completed.} The predictability modulation
 stopped at the first stage of its rule, an outcome that the rule provided
 for.
 
@@ -175,7 +184,19 @@ python -I scripts/time_inference.py --out runs/review/timing_run3.json
 \end{small}
 
 \noindent The last command needs SalFoM's released code and weights, which are
-not part of the repository of the thesis.
+not part of the repository of the thesis. The re-scoring of TMFI-Net and its
+operation count and times, which likewise need its released code and weights, are
+run with:
+
+\begin{small}
+\begin{verbatim}
+python -I scripts/tmfi_net.py count --out runs/review/tmfi/flops.json
+python -I scripts/time_inference.py \
+    --models tmfi,surge_l,surge_g,salfom \
+    --out runs/review/tmfi/timing.json
+bash scripts/queue_17b.sh
+\end{verbatim}
+\end{small}
 
 The two candidate components tested after the main evaluation are run with the
 queues below; each writes the per-video holdout scores that the tests read. The
@@ -183,7 +204,7 @@ tests of the decoder state then follow from the last two commands:
 
 \begin{small}
 \begin{verbatim}
-bash scripts/queue_14e.sh                                 # gate
+bash scripts/queue_14e.sh                                 # modulation
 bash scripts/queue_16p1.sh                                # decoder state
 python scripts/inv_summary.py --part p1
 python -I scripts/p1_first_window.py .
@@ -208,7 +229,7 @@ def forward(self, taps, surprise=None, T_out=None, audio=None,
         ...
     if self.audio:                                  # audio experiment only
         ...
-    if self.use_scm:                                # gate and sound maps only
+    if self.use_scm:                                # error and sound maps only
         ...
     d16 = self.r16(self.fuse16(torch.cat([p16a, p16b], 1)))
     d8 = self.r8(p8 + F.interpolate(d16, size=p8.shape[2:], mode="nearest"))

@@ -9,7 +9,8 @@ This chapter is organised by research question. After the setup
 (\cref{sec:setup}) and the validation of the evaluation code
 (\cref{sec:metric-validation}), \cref{sec:development} reports the three
 decisions that fixed the model: the choice of the video encoder, whether to
-adapt it, and its size. The comparison with SalFoM on DHF1K, which answers the
+adapt it, and its size. The comparison with the re-scored published models on
+DHF1K, which answers the
 first research question, follows in \cref{sec:results}, the tests of predictive
 surprise (RQ2) in \cref{sec:g2}, and the computational cost and the two ways of
 reducing it (RQ3) in \cref{sec:cost}. The chapter ends with a discussion
@@ -52,10 +53,10 @@ three-epoch DHF1K model took about 15 minutes of training time with the
 \acrshort{ViT}-L encoder (4.7 minutes per epoch of 4,320 clips) and about 31 minutes with
 \acrshort{ViT}-g (9.9 minutes per epoch), plus the holdout evaluation after each epoch.
 \acrshort{ViT}-g fitted in 10\,GB of \acrshort{GPU} memory at a batch size of eight. The
-results of this chapter rest on 28 DHF1K training runs: 3 for gate G1, 3 for
+results of this chapter rest on 28 DHF1K training runs: 3 to choose the encoder, 3 for
 the main \acrshort{ViT}-L models, 3 for their adaptation with \acrshort{LoRA},
 3 for the \acrshort{ViT}-g models, 3 for training on all 600 training videos, 3
-for the sparser stride, 6 for the causal models, 1 for the predictability gate
+for the sparser stride, 6 for the causal models, 1 for the predictability modulation
 and 3 for the decoder state, each of which trained three decoders on one stream
 of encoder features. Further runs of the project, for questions outside the
 scope of this thesis (\cref{sec:scope}), are recorded in the research log.
@@ -112,29 +113,31 @@ favour SalFoM in the comparisons of this chapter.
 \section{Development of the Model}\label{sec:development}
 
 Three decisions fixed the model whose accuracy the first research question
-concerns, each by a rule written before its experiment and each taken on the
-holdout (\cref{tab:rules}): the encoder family (gate G1), whether the encoder
-is adapted to the saliency data (\acrshort{LoRA}), and the size of the encoder
-(\acrshort{ViT}-g). The first also fixed the training schedule of every later
-run.
+concerns: which self-supervised video encoder to use, whether to adapt it to the
+saliency data, and how large it should be. Each was taken on the holdout, by a
+rule written before its experiment (\cref{tab:rules}). The comparison of the
+encoders also fixed the training schedule of every later run.
 
-\subsection{Choice of the Video Encoder (Gate G1)}\label{sec:g1}
+\subsection{Choice of the Video Encoder}\label{sec:g1}
 
-The proposal had chosen \acrshort{V-JEPA}~2.1~\cite{murlabadia2026vjepa21}, which extends
-the \acrshort{V-JEPA}~2 objective with a loss on the visible tokens and with
-self-supervision at intermediate layers, specifically to obtain denser
-features. Its \acrshort{ViT}-L model is distilled from a two-billion-parameter teacher and
-was cooled down at $384\times384$ pixels~\cite{murlabadia2026vjepa21}\footnote{Checkpoint
+Three self-supervised \acrshort{ViT}-L encoders were compared under identical
+conditions. \acrshort{V-JEPA}~2 learns by feature prediction on masked tokens only
+(\cref{sec:encoder}). \acrshort{V-JEPA}~2.1~\cite{murlabadia2026vjepa21}, the
+choice of the proposal, extends this objective with a loss on the visible tokens
+and with self-supervision at intermediate layers, specifically to obtain denser
+features; its \acrshort{ViT}-L model is distilled from a two-billion-parameter
+teacher and was cooled down at $384\times384$
+pixels~\cite{murlabadia2026vjepa21}\footnote{Checkpoint
 \texttt{vjepa2\_1\_vitl\_dist\_vitG\_384} from the official repository.}.
-Gate G1 compared three \acrshort{ViT}-L encoders under identical conditions: \acrshort{V-JEPA}~2,
-\acrshort{V-JEPA}~2.1 and \acrshort{UMT}-L~\cite{li2023unmasked}, the encoder family used by SalFoM.
-Each was frozen and trained with the same decoder for ten epochs with seed 0,
-all \acrshort{V-JEPA} models at $256\times256$ pixels. \acrshort{UMT}-L received $224\times224$ input
-because its position table is fixed to that size and to 16 frames.
+\acrshort{UMT}-L~\cite{li2023unmasked} is the encoder family used by SalFoM. Each
+encoder was frozen and trained with the same decoder for ten epochs with seed 0,
+both \acrshort{V-JEPA} models at $256\times256$ pixels. \acrshort{UMT}-L received
+$224\times224$ input because its position table is fixed to that size and to 16
+frames.
 
 \begin{table}[htbp]
   \centering
-  \caption{Gate G1: frozen \acrshort{ViT}-L encoders with the same decoder, internal DHF1K
+  \caption{Comparison of frozen \acrshort{ViT}-L encoders with the same decoder, internal DHF1K
   holdout (60 videos, every fifth frame, no blur), best of ten epochs, seed 0}\label{tab:g1}
   \begin{tabular}{@{}lccccc@{}}
     \toprule
@@ -148,29 +151,31 @@ because its position table is fixed to that size and to 16 frames.
   \end{tabular}
 \end{table}
 
-\Cref{tab:g1} shows that \acrshort{V-JEPA}~2 led on all four metrics. \acrshort{V-JEPA}~2.1 trailed by
-0.009 \acrshort{CC}, outside the margin of 0.005 within which the proposal's choice would
-have been kept, so \acrshort{V-JEPA}~2 was adopted for all later experiments. \acrshort{UMT}-L trailed
-by 0.032 \acrshort{CC}. With one seed per encoder, part of the gap between the two
-\acrshort{V-JEPA} variants may be seed noise; the gap to \acrshort{UMT}-L is several times larger
-than the seed-to-seed spread observed later (0.003 \acrshort{CC}). The ranking of the two
-\acrshort{V-JEPA} variants runs against the expectation that denser features help a dense
-task. Two explanations are compatible with the data and were not separated:
-the decoder reads four intermediate layers, which may already supply the local
-detail that the last layer of \acrshort{V-JEPA}~2 lacks, and the \acrshort{V-JEPA}~2.1 model was used
-at a lower resolution than the one at which it was cooled down.
+\acrshort{V-JEPA}~2 led on all four metrics (\cref{tab:g1}).
+\acrshort{V-JEPA}~2.1 trailed by 0.009 \acrshort{CC}, outside the margin of 0.005
+within which it would have been kept, and \acrshort{UMT}-L by 0.032, so
+\acrshort{V-JEPA}~2 was used in all later experiments. With one seed per encoder,
+part of the gap between the two \acrshort{V-JEPA} variants may be seed noise; the
+gap to \acrshort{UMT}-L is several times larger than the seed-to-seed spread
+observed later (0.003 \acrshort{CC}). The ranking of the two \acrshort{V-JEPA}
+variants runs against the expectation that denser features help a dense task. Two
+explanations are compatible with the data and were not separated: the decoder
+reads four intermediate layers, which may already supply the local detail that
+the last layer of \acrshort{V-JEPA}~2 lacks, and the \acrshort{V-JEPA}~2.1 model
+was used at a lower resolution than the one at which it was cooled down.
 
-The learning curves in \cref{fig:g1} were the more consequential outcome of this
-gate. For every encoder, holdout \acrshort{CC} peaked in the second or third epoch and
-then declined steadily, while training \acrshort{CC} kept rising. A frozen encoder with a
-7-million-parameter decoder thus overfits the 540 training videos after a few
-passes. On the basis of these curves, and before any further run, the schedule
-of the main program was shortened to three epochs (\cref{sec:training}).
+The learning curves of the three encoders (\cref{fig:g1}) had a further
+consequence. For every encoder, holdout \acrshort{CC} peaked in the second or
+third epoch and then declined steadily, while training \acrshort{CC} kept rising.
+A frozen encoder with a 7-million-parameter decoder thus overfits the 540 training
+videos after a few passes. On the basis of these curves, and before any further
+run, the training schedule was shortened to three epochs (\cref{sec:training}).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{g1_curves.pdf}
-  \caption{Learning curves of gate G1. (a) Holdout \acrshort{CC} after each epoch; circles
+  \caption{Learning curves of the three encoders of \cref{tab:g1}. (a) Holdout
+  \acrshort{CC} after each epoch; circles
   mark the best epoch. (b) Mean \acrshort{CC} on the training clips of each epoch. Holdout
   accuracy peaks early and then declines while training accuracy keeps rising,
   for all three encoders}\label{fig:g1}
@@ -178,7 +183,7 @@ of the main program was shortened to three epochs (\cref{sec:training}).
 
 \subsection{Adaptation of the Encoder}\label{sec:lora-results}
 
-The main program trained the frozen-encoder model (labelled B1 in the research
+The main experiment trained the frozen-encoder model (labelled B1 in the research
 log) with the \acrshort{ViT}-L encoder and three seeds. Its adaptation with
 \acrshort{LoRA} (\cref{sec:lora}) was expected to help, because adapting a
 pretrained encoder to the target task usually improves on frozen features, and
@@ -197,13 +202,13 @@ the task. Kumar et al.~\cite{kumar2022fine} showed that fine-tuning can distort
 good pretrained features, although the harm they measured was clearest under
 distribution shift, whereas the holdout here comes from the training
 distribution; the explanation therefore remains a hypothesis. Full fine-tuning,
-as done by SalFoM, was not tested.
+as done by SalFoM and, with \acrshort{ViT}-g, by PredJSal, was not tested.
 
 \subsection{Scale of the Encoder}\label{sec:scale}
 
-The same recipe was then repeated with the \acrshort{ViT}-g encoder, under a
-gate fixed in advance: a holdout \acrshort{CC} of at least 0.5833, the
-\acrshort{ViT}-L three-seed mean plus 0.005 (\cref{tab:rules}). With seed 0,
+The same recipe was then repeated with the \acrshort{ViT}-g encoder, which was to
+replace \acrshort{ViT}-L only if its holdout \acrshort{CC} was at least 0.5833,
+the \acrshort{ViT}-L three-seed mean plus 0.005 (\cref{tab:rules}). With seed 0,
 \acrshort{ViT}-g reached 0.5866, 0.0083 above the \acrshort{ViT}-L mean, and was
 adopted. Replacing \acrshort{ViT}-L by \acrshort{ViT}-g, with every other setting
 unchanged, raised holdout \acrshort{CC} for all three seeds (0.5866, 0.5867 and
@@ -213,23 +218,24 @@ comparisons that follow: \acrshort{ViT}-g as the more accurate model, and
 \acrshort{ViT}-L because its encoder has the size of SalFoM's.
 
 %----------------------------------------------------------------------------
-\section{Comparison with SalFoM on DHF1K (RQ1)}\label{sec:results}
+\section{Comparison with Published Models on DHF1K (RQ1)}\label{sec:results}
 
 \subsection{Quantitative Results}\label{sec:main-results}
 
 With the decisions of \cref{sec:development}, four configurations were scored
 on the DHF1K validation set: a single model (seed 0) and a three-seed ensemble
-with each encoder. \Cref{tab:dhf1k} reports them next to SalFoM, scored by the
-same evaluator, and to published validation results of other methods.
+with each encoder. \Cref{tab:dhf1k} reports them next to the two re-scored
+baselines, TMFI-Net and SalFoM (\cref{sec:baselines}), and to published
+validation results of other methods.
 
 \begin{table}[htbp]
   \centering
   \caption{Results on the DHF1K validation set (100 videos, 60,273 frames). The
   upper block was scored by the evaluator of this thesis; the lower block is
   copied from the literature and was computed with other evaluation code. The
-  second SalFoM row applies the blur that is best for SalFoM on this set, an
-  upper bound for the baseline (\cref{sec:main-results}). Best value per column
-  in bold}\label{tab:dhf1k}
+  \enquote{best blur} rows apply the blur that is best for the baseline on this
+  set, an upper bound for it (\cref{sec:baselines}). Best value per column
+  of the upper block in bold}\label{tab:dhf1k}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lcccccc@{}}
@@ -237,7 +243,9 @@ same evaluator, and to published validation results of other methods.
     \textbf{Model} & \textbf{\acrshort{CC}}$\uparrow$ & \textbf{\acrshort{NSS}}$\uparrow$ & \textbf{\acrshort{SIM}}$\uparrow$
       & \textbf{\acrshort{KLD}}$\downarrow$ & \textbf{\acrshort{AUC-J}}$\uparrow$ & \textbf{\acrshort{sAUC}}$\uparrow$ \\
     \midrule
-    SalFoM~\cite{moradi2024salfom} (released weights) & 0.5639 & 3.326 & 0.4130 & 1.297 & 0.9243 & 0.7406 \\
+    TMFI-Net~\cite{zhou2023transformer} (released) & 0.5492 & 3.177 & 0.4059 & 1.349 & 0.9177 & 0.7398 \\
+    TMFI-Net, best blur ($\sigma=12$)                  & 0.5516 & 3.137 & 0.3983 & 1.342 & 0.9206 & 0.7444 \\
+    SalFoM~\cite{moradi2024salfom} (released) & 0.5639 & 3.326 & 0.4130 & 1.297 & 0.9243 & 0.7406 \\
     SalFoM, best blur ($\sigma=16$)                    & 0.5741 & 3.265 & 0.4009 & 1.280 & 0.9277 & 0.7557 \\
     SURGE-D \acrshort{ViT}-L, single ($\sigma=12$)    & 0.5836 & 3.349 & 0.4492 & 1.222 & 0.9283 & 0.7636 \\
     SURGE-D \acrshort{ViT}-L, 3-seed ensemble ($\sigma=8$) & 0.5910 & 3.418 & 0.4486 & 1.187 & 0.9302 & 0.7614 \\
@@ -245,7 +253,8 @@ same evaluator, and to published validation results of other methods.
     SURGE-D \acrshort{ViT}-g, 3-seed ensemble ($\sigma=8$) & \textbf{0.6029} & \textbf{3.486} & \textbf{0.4574}
       & \textbf{1.160} & \textbf{0.9314} & 0.7680 \\
     \midrule
-    \multicolumn{7}{@{}l}{\emph{Published, other evaluators (as reported in~\cite{girmaji2025minimalistic})}} \\
+    \multicolumn{7}{@{}l}{\emph{Published, other evaluators (PredJSal as reported in~\cite{chaldaiopoulos2026predjsal}, others in~\cite{girmaji2025minimalistic})}} \\
+    PredJSal~\cite{chaldaiopoulos2026predjsal} & 0.610 & 3.572 & 0.474 & -- & 0.934 & -- \\
     TMFI-Net~\cite{zhou2023transformer}      & 0.554 & 3.201 & 0.428 & -- & 0.924 & -- \\
     THTD-Net~\cite{moradi2024transformer}    & 0.553 & 3.188 & 0.425 & -- & 0.924 & -- \\
     ViNet-E~\cite{girmaji2025minimalistic}   & 0.549 & 3.134 & 0.409 & -- & 0.922 & -- \\
@@ -255,11 +264,11 @@ same evaluator, and to published validation results of other methods.
   \end{tabular}
 \end{table}
 
-\paragraph{Comparison with SalFoM.} SalFoM is the closest prior work: it was the
-first video saliency model built on a video foundation encoder, it reported the
-best DHF1K test results among the methods it compared
-with~\cite{moradi2024salfom}, and its released weights allowed it to be scored
-by the same evaluator on the same videos. \Cref{tab:dhf1k-boot} gives the paired
+\paragraph{Comparison with SalFoM.} Of the published models whose weights are
+public, SalFoM is the closest to this work: it was the first video saliency model
+built on a video foundation encoder, and it reported the best DHF1K test results
+among the methods it compared with~\cite{moradi2024salfom}. \Cref{tab:dhf1k-boot}
+gives the paired
 bootstrap intervals. The \acrshort{ViT}-g model is better than SalFoM on all six metrics as a single
 model and as an ensemble, with every interval excluding zero; the \acrshort{CC} gain of
 the single model is $+0.036$ $[+0.026, +0.048]$. The \acrshort{ViT}-L ensemble is also
@@ -268,6 +277,20 @@ difference not being significant. The per-video differences in \cref{fig:valdelt
 the gain is broad rather than driven by a few videos: the \acrshort{ViT}-g ensemble has
 the higher \acrshort{CC} on 79 of the 100 videos. These intervals are against SalFoM as
 released; the checks below test them against a stronger version of the baseline.
+
+\paragraph{Comparison with TMFI-Net.} The check of the second baseline was passed:
+as released, TMFI-Net scores a validation \acrshort{CC} of 0.5492 with this
+evaluator, 0.0048 below the published 0.554 and within the tolerance of 0.01
+(\cref{tab:rules}). Its \acrshort{NSS} is 3.177 against the published 3.201. Its
+\acrshort{SIM} of 0.406 is lower than the published 0.428 by about as much as the
+two evaluators differed on SalFoM's maps, to which TMFI-Net's code gave a
+\acrshort{SIM} of 0.435 and this evaluator 0.413. TMFI-Net is the weaker of the
+two re-scored baselines, by 0.015 \acrshort{CC}. Every model of
+\cref{tab:dhf1k-boot} is better than TMFI-Net on \acrshort{CC} and \acrshort{NSS},
+and against TMFI-Net with its best blur every SURGE-D model, each seed and the
+ensemble with either encoder, is better on all six metrics, with every interval
+excluding zero (\cref{tab:dhf1k-checks,tab:app-tmfi}). The \acrshort{ViT}-g
+ensemble has the higher \acrshort{CC} on 81 of the 100 videos.
 
 \begin{table}[htbp]
   \centering
@@ -280,10 +303,16 @@ released; the checks below test them against a stronger version of the baseline.
     \toprule
     \textbf{Comparison} & $\Delta$\textbf{\acrshort{CC}} [95\,\% \acrshort{CI}] & $\Delta$\textbf{\acrshort{NSS}} [95\,\% \acrshort{CI}] \\
     \midrule
+    \acrshort{ViT}-L single $-$ TMFI-Net & $\mathbf{+0.034}$ [+0.021, +0.049] & $\mathbf{+0.172}$ [+0.087, +0.264] \\
+    \acrshort{ViT}-L ensemble $-$ TMFI-Net & $\mathbf{+0.042}$ [+0.029, +0.056] & $\mathbf{+0.241}$ [+0.155, +0.334] \\
+    \acrshort{ViT}-g single $-$ TMFI-Net & $\mathbf{+0.051}$ [+0.037, +0.066] & $\mathbf{+0.280}$ [+0.191, +0.375] \\
+    \acrshort{ViT}-g ensemble $-$ TMFI-Net & $\mathbf{+0.054}$ [+0.040, +0.068] & $\mathbf{+0.309}$ [+0.219, +0.405] \\
+    \midrule
     \acrshort{ViT}-L single $-$ SalFoM           & $\mathbf{+0.020}$ [+0.010, +0.031] & +0.023 [$-$0.050, +0.097] \\
     \acrshort{ViT}-L ensemble $-$ SalFoM         & $\mathbf{+0.027}$ [+0.017, +0.038] & $\mathbf{+0.091}$ [+0.022, +0.164] \\
     \acrshort{ViT}-g single $-$ SalFoM           & $\mathbf{+0.036}$ [+0.026, +0.048] & $\mathbf{+0.130}$ [+0.060, +0.205] \\
     \acrshort{ViT}-g ensemble $-$ SalFoM         & $\mathbf{+0.039}$ [+0.029, +0.050] & $\mathbf{+0.160}$ [+0.089, +0.233] \\
+    \midrule
     \acrshort{ViT}-g single $-$ \acrshort{ViT}-L single     & $\mathbf{+0.017}$ [+0.012, +0.022] & $\mathbf{+0.108}$ [+0.075, +0.142] \\
     \acrshort{ViT}-g ensemble $-$ \acrshort{ViT}-L ensemble & $\mathbf{+0.012}$ [+0.008, +0.016] & $\mathbf{+0.069}$ [+0.041, +0.097] \\
     \bottomrule
@@ -299,15 +328,21 @@ released; the checks below test them against a stronger version of the baseline.
 \end{figure}
 
 Two qualifications apply. First, SURGE-D uses frames on both sides of the
-predicted frame (\cref{sec:formulation}), whereas SalFoM predicts the last frame
-of its input clip; part of the difference could therefore come from access to
-future context, which SalFoM does not use. The causal control of
-\cref{sec:causal} shows that it does not. Second, the comparison involves one
-re-scored baseline. The published validation scores in the lower block of
-\cref{tab:dhf1k} were computed with other code, which agrees with the present
-evaluator to within 0.0003 \acrshort{CC} on the reference maps
-(\cref{sec:metric-validation}); with that caveat, SURGE-D's validation \acrshort{CC} is
-0.046--0.049 above the highest of them. Reported validation scores also differ
+predicted frame (\cref{sec:formulation}), whereas SalFoM and TMFI-Net predict the
+last frame of their input clip; part of the difference could therefore come from
+access to future context, which they do not use. The causal control of
+\cref{sec:causal} shows that it does not. Second, the comparison involves two
+re-scored baselines and does not show that SURGE-D is the most accurate published
+model. PredJSal, which fine-tunes the same \acrshort{ViT}-g encoder in full,
+reports a validation \acrshort{CC} of 0.610 and an \acrshort{NSS} of 3.572
+(\cref{tab:dhf1k}), above the \acrshort{ViT}-g ensemble by 0.007 and 0.09. That
+difference crosses evaluation code, cannot be paired, and favours PredJSal in
+that its best epoch was chosen on the validation set; it cannot be tested,
+because no PredJSal weights trained on DHF1K are public. The other published
+validation scores in the lower block of \cref{tab:dhf1k} are lower than those of
+SURGE-D; they were computed with other code, and the code of TMFI-Net agrees with
+the present evaluator to within 0.0003 \acrshort{CC} on the reference maps
+(\cref{sec:metric-validation}). Reported validation scores also differ
 between papers: UniST~\cite{xiong2025unist}, for instance, lists TMFI-Net at
 0.524 rather than 0.554 and reports 0.541 for itself. Several other
 peer-reviewed models published since 2024~\cite{li2025tm2sp,zhang2024msff,moradi2026lstd}
@@ -317,11 +352,11 @@ this thesis.
 
 \paragraph{Checks of the comparison.} After the first draft of this thesis,
 further checks were specified in the research log and then run (rules marked
-$^{\dagger}$ in \cref{tab:rules}; \cref{tab:dhf1k-checks}).
+$^{\dagger}$ and $^{\S}$ in \cref{tab:rules}; \cref{tab:dhf1k-checks}).
 
 The first check concerns the training seed. Seeds 1 and 2 had been scored only
 on the holdout. Scored singly on the validation set, every seed of both encoders
-had a higher \acrshort{CC} than SalFoM, with intervals above zero. The reported seed 0 was
+had a higher \acrshort{CC} than SalFoM and TMFI-Net, with intervals above zero. The reported seed 0 was
 an average \acrshort{ViT}-L seed (\acrshort{CC} 0.5836, against a three-seed mean of 0.5838 with a
 standard deviation of 0.0034) and the best of the three \acrshort{ViT}-g seeds (0.6003,
 against 0.5969 with a standard deviation of 0.0030).
@@ -335,10 +370,14 @@ better: the \acrshort{ViT}-g ensemble by $+0.029$ [$+0.019$, $+0.039$], and the 
 single model and ensemble on all six metrics (\cref{tab:app-boot-best}). Single
 \acrshort{ViT}-L models do not: for seeds 0 and 1 the interval includes zero (seed 0:
 $+0.0095$ [$-0.0008$, $+0.0203$]). At the encoder size of SalFoM, therefore, only
-the ensemble is shown to be more accurate.
+the ensemble is shown to be more accurate than SalFoM. TMFI-Net gains little from
+the blur: its \acrshort{CC} is highest at $\sigma=12$, 0.5516 against 0.5492 as
+released. All SURGE-D models remain better than it, by 0.029 to 0.036
+\acrshort{CC} for the single \acrshort{ViT}-L models, 0.043 to 0.049 for the
+single \acrshort{ViT}-g models, and 0.039 and 0.051 for the two ensembles.
 
 The third check concerns the encoder. With the same decoder and the same frozen
-protocol, the \acrshort{UMT}-L encoder of gate G1 reached a validation \acrshort{CC} of 0.545. That is
+protocol, the \acrshort{UMT}-L encoder of \cref{sec:g1} reached a validation \acrshort{CC} of 0.545. That is
 below SalFoM ($-0.019$ [$-0.029$, $-0.010$]) and 0.039 below SURGE-D with the
 \acrshort{V-JEPA}~2 \acrshort{ViT}-L encoder. A frozen encoder of SalFoM's own family therefore does not
 reach SalFoM with this decoder, and the advantage of SURGE-D comes from the
@@ -347,27 +386,30 @@ a single seed, trained for ten epochs at $224\times224$ pixels.
 
 \begin{table}[htbp]
   \centering
-  \caption{Checks of the comparison with SalFoM on DHF1K validation: \acrshort{CC} and
-  paired bootstrap differences (100 videos, 95\,\% intervals). \enquote{Best blur}:
-  SalFoM's maps blurred with $\sigma=16$, the value of the grid that is best for
-  SalFoM on this set, an upper bound for the baseline. Differences whose interval
+  \caption{Checks of the comparison on DHF1K validation: \acrshort{CC} and
+  paired bootstrap differences in \acrshort{CC} (100 videos, 95\,\% intervals).
+  \enquote{Best blur}: the maps of the baseline blurred with the value of the grid
+  that is best for it on this set ($\sigma=16$ for SalFoM, $\sigma=12$ for
+  TMFI-Net), an upper bound for the baseline. Differences whose interval
   excludes zero are in bold}\label{tab:dhf1k-checks}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright}Xccc@{}}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright}Xcccc@{}}
     \toprule
-    \textbf{Model} & \textbf{\acrshort{CC}} & $\Delta$\textbf{\acrshort{CC}}\textbf{, SalFoM released}
-      & $\Delta$\textbf{\acrshort{CC}}\textbf{, SalFoM best blur} \\
+    & & \multicolumn{3}{c}{$\Delta$\textbf{\acrshort{CC}} \textbf{against}} \\
+    \cmidrule(l){3-5}
+    \textbf{Model} & \textbf{\acrshort{CC}} & \textbf{SalFoM released}
+      & \textbf{SalFoM best blur} & \textbf{TMFI-Net best blur} \\
     \midrule
-    SURGE-D \acrshort{ViT}-L, seed 0 (reported) & 0.5836 & $\mathbf{+0.020}$ [+0.010, +0.031] & $+0.010$ [$-$0.001, +0.020] \\
-    SURGE-D \acrshort{ViT}-L, seed 1            & 0.5805 & $\mathbf{+0.017}$ [+0.007, +0.027] & $+0.006$ [$-$0.003, +0.016] \\
-    SURGE-D \acrshort{ViT}-L, seed 2            & 0.5872 & $\mathbf{+0.023}$ [+0.013, +0.034] & $\mathbf{+0.013}$ [+0.003, +0.024] \\
-    SURGE-D \acrshort{ViT}-L, ensemble          & 0.5910 & $\mathbf{+0.027}$ [+0.017, +0.038] & $\mathbf{+0.017}$ [+0.007, +0.027] \\
-    SURGE-D \acrshort{ViT}-g, seed 0 (reported) & 0.6003 & $\mathbf{+0.036}$ [+0.026, +0.048] & $\mathbf{+0.026}$ [+0.016, +0.037] \\
-    SURGE-D \acrshort{ViT}-g, seed 1            & 0.5948 & $\mathbf{+0.031}$ [+0.021, +0.042] & $\mathbf{+0.021}$ [+0.011, +0.031] \\
-    SURGE-D \acrshort{ViT}-g, seed 2            & 0.5957 & $\mathbf{+0.032}$ [+0.021, +0.043] & $\mathbf{+0.022}$ [+0.011, +0.033] \\
-    SURGE-D \acrshort{ViT}-g, ensemble          & 0.6029 & $\mathbf{+0.039}$ [+0.029, +0.050] & $\mathbf{+0.029}$ [+0.019, +0.039] \\
-    Frozen \acrshort{UMT}-L, SURGE-D decoder, seed 0 & 0.5450 & $\mathbf{-0.019}$ [$-$0.029, $-$0.010] & $\mathbf{-0.029}$ [$-$0.039, $-$0.020] \\
+    SURGE-D \acrshort{ViT}-L, seed 0 (reported) & 0.5836 & \dci{$\mathbf{+0.020}$}{+0.010, +0.031} & \dci{$+0.010$}{$-$0.001, +0.020} & \dci{$\mathbf{+0.032}$}{+0.019, +0.046} \\[4pt]
+    SURGE-D \acrshort{ViT}-L, seed 1 & 0.5805 & \dci{$\mathbf{+0.017}$}{+0.007, +0.027} & \dci{$+0.006$}{$-$0.003, +0.016} & \dci{$\mathbf{+0.029}$}{+0.016, +0.043} \\[4pt]
+    SURGE-D \acrshort{ViT}-L, seed 2 & 0.5872 & \dci{$\mathbf{+0.023}$}{+0.013, +0.034} & \dci{$\mathbf{+0.013}$}{+0.003, +0.024} & \dci{$\mathbf{+0.036}$}{+0.022, +0.050} \\[4pt]
+    SURGE-D \acrshort{ViT}-L, ensemble & 0.5910 & \dci{$\mathbf{+0.027}$}{+0.017, +0.038} & \dci{$\mathbf{+0.017}$}{+0.007, +0.027} & \dci{$\mathbf{+0.039}$}{+0.026, +0.054} \\[4pt]
+    SURGE-D \acrshort{ViT}-g, seed 0 (reported) & 0.6003 & \dci{$\mathbf{+0.036}$}{+0.026, +0.048} & \dci{$\mathbf{+0.026}$}{+0.016, +0.037} & \dci{$\mathbf{+0.049}$}{+0.035, +0.063} \\[4pt]
+    SURGE-D \acrshort{ViT}-g, seed 1 & 0.5948 & \dci{$\mathbf{+0.031}$}{+0.021, +0.042} & \dci{$\mathbf{+0.021}$}{+0.011, +0.031} & \dci{$\mathbf{+0.043}$}{+0.030, +0.057} \\[4pt]
+    SURGE-D \acrshort{ViT}-g, seed 2 & 0.5957 & \dci{$\mathbf{+0.032}$}{+0.021, +0.043} & \dci{$\mathbf{+0.022}$}{+0.011, +0.033} & \dci{$\mathbf{+0.044}$}{+0.030, +0.059} \\[4pt]
+    SURGE-D \acrshort{ViT}-g, ensemble & 0.6029 & \dci{$\mathbf{+0.039}$}{+0.029, +0.050} & \dci{$\mathbf{+0.029}$}{+0.019, +0.039} & \dci{$\mathbf{+0.051}$}{+0.038, +0.066} \\[4pt]
+    Frozen \acrshort{UMT}-L, SURGE-D decoder, seed 0 & 0.5450 & \dci{$\mathbf{-0.019}$}{$-$0.029, $-$0.010} & \dci{$\mathbf{-0.029}$}{$-$0.039, $-$0.020} & -- \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -388,8 +430,8 @@ validation set is recorded with every other in \cref{tab:val-ledger}.
 
 \subsection{Causal Prediction}\label{sec:causal}
 
-The comparison above leaves one difference between the two models: SURGE-D
-sees frames after the predicted one and SalFoM does not. The causal variant of
+The comparison above leaves one difference between the models: SURGE-D
+sees frames after the predicted one, and SalFoM and TMFI-Net do not. The causal variant of
 \cref{sec:formulation} removes this difference. It was trained with the
 \acrshort{ViT}-g recipe for three seeds and tested under the causal-control rule of
 \cref{tab:rules}, which was written before it was run. Afterwards, the same
@@ -399,7 +441,7 @@ for both encoders the holdout selected a blur of $\sigma=8$ for the seed-0 model
 which seeds 1 and 2 also use, and for the ensemble.
 Because a causal model needs one forward pass per output frame, the validation
 set was scored once on every tenth frame of each video (6,076 frames), and
-SalFoM was scored on the same frames.
+SalFoM and TMFI-Net were scored on the same frames.
 
 \Cref{tab:causal} gives the results. The causal \acrshort{ViT}-g ensemble reached a \acrshort{CC} of
 0.602, and its difference from SalFoM with its best blur was $+0.029$
@@ -423,6 +465,15 @@ per output frame of SalFoM's encoder (\cref{sec:cost}). At that cost,
 therefore, an advantage over SalFoM is not established; the ensemble, which
 shows one, needs about twice SalFoM's encoder computation per output frame.
 
+Against TMFI-Net, the primary test was also passed: the causal \acrshort{ViT}-g
+ensemble is ahead of TMFI-Net with its best blur by $+0.052$ [$+0.038$, $+0.066$]
+and better on all six metrics, so SURGE-D is more accurate than TMFI-Net as well
+under an identical protocol. Every causal model, including the single
+\acrshort{ViT}-L models ($+0.026$ to $+0.034$), has a higher \acrshort{CC}, with
+intervals above zero. Of the intervals of all six metrics, only that of one
+\acrshort{ViT}-L seed on \acrshort{sAUC} includes zero
+(\cref{tab:app-tmfi-causal}).
+
 The offline models were rescored on the same frames to measure what the later
 frames contribute, and with neither encoder did they add measurable accuracy.
 The causal ensemble's \acrshort{CC} differed from the offline ensemble's by $+0.0016$
@@ -430,7 +481,7 @@ The causal ensemble's \acrshort{CC} differed from the offline ensemble's by $+0.
 \acrshort{ViT}-L, and that of the causal seed-0 model from its offline counterpart by
 $+0.0003$ [$-0.0044$, $+0.0049$] and $+0.0030$ [$-0.0014$, $+0.0077$], although each
 causal training clip supervised one frame instead of eight. The other metrics
-moved by small amounts in both directions (\cref{tab:app-causal-offline}). The advantage of SURGE-D over SalFoM
+moved by small amounts in both directions (\cref{tab:app-causal-offline}). The advantage of SURGE-D over the baselines
 therefore does not come from access to future frames. What the causal model gives
 up is efficiency, because it needs one forward pass per output frame
 (\cref{sec:cost}).
@@ -438,40 +489,46 @@ up is efficiency, because it needs one forward pass per output frame
 \begin{table}[htbp]
   \centering
   \caption{Causal prediction on DHF1K validation, scored on every tenth frame
-  (100 videos, 6,076 frames). The causal models and SalFoM use only the
+  (100 videos, 6,076 frames). The causal models, SalFoM and TMFI-Net use only the
   predicted frame and earlier frames; the offline models, for reference, also
   use later frames. Paired bootstrap differences in \acrshort{CC} with 95\,\% intervals
-  (10,000 resamples); differences whose interval excludes zero are in bold. All
-  six metrics are compared in \cref{tab:app-causal,tab:app-causal-offline}}\label{tab:causal}
+  (10,000 resamples); differences whose interval excludes zero are in bold. The
+  offline models were not compared with TMFI-Net on these frames. All
+  six metrics are compared in
+  \cref{tab:app-causal,tab:app-causal-offline,tab:app-tmfi-causal}}\label{tab:causal}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright}Xcccc@{}}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright}Xccccc@{}}
     \toprule
-    \textbf{Model} & \textbf{\acrshort{CC}} & \textbf{\acrshort{NSS}} & $\Delta$\textbf{\acrshort{CC}}\textbf{, SalFoM released}
-      & $\Delta$\textbf{\acrshort{CC}}\textbf{, SalFoM best blur} \\
+    & & & \multicolumn{3}{c}{$\Delta$\textbf{\acrshort{CC}} \textbf{against}} \\
+    \cmidrule(l){4-6}
+    \textbf{Model} & \textbf{\acrshort{CC}} & \textbf{\acrshort{NSS}} & \textbf{SalFoM released}
+      & \textbf{SalFoM best blur} & \textbf{TMFI-Net best blur} \\
     \midrule
-    SalFoM, released                & 0.5622 & 3.302 & -- & -- \\
-    SalFoM, best blur ($\sigma=16$) & 0.5729 & 3.244 & -- & -- \\
+    TMFI-Net, released & 0.5477 & 3.155 & -- & -- & -- \\
+    TMFI-Net, best blur ($\sigma=12$) & 0.5504 & 3.119 & -- & -- & -- \\
+    SalFoM, released & 0.5622 & 3.302 & -- & -- & -- \\
+    SalFoM, best blur ($\sigma=16$) & 0.5729 & 3.244 & -- & -- & -- \\
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-g ($\sigma=8$)}} \\
-    Seed 0              & 0.5978 & 3.425 & $\mathbf{+0.036}$ [+0.024, +0.047] & $\mathbf{+0.025}$ [+0.014, +0.036] \\
-    Seed 1              & 0.5913 & 3.408 & $\mathbf{+0.029}$ [+0.018, +0.040] & $\mathbf{+0.018}$ [+0.008, +0.029] \\
-    Seed 2              & 0.5925 & 3.414 & $\mathbf{+0.030}$ [+0.019, +0.042] & $\mathbf{+0.020}$ [+0.008, +0.031] \\
-    Three-seed ensemble & 0.6021 & 3.462 & $\mathbf{+0.040}$ [+0.029, +0.051] & $\mathbf{+0.029}$ [+0.019, +0.040] \\
+    \multicolumn{6}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-g ($\sigma=8$)}} \\[2pt]
+    Seed 0 & 0.5978 & 3.425 & \dci{$\mathbf{+0.036}$}{+0.024, +0.047} & \dci{$\mathbf{+0.025}$}{+0.014, +0.036} & \dci{$\mathbf{+0.047}$}{+0.034, +0.062} \\[4pt]
+    Seed 1 & 0.5913 & 3.408 & \dci{$\mathbf{+0.029}$}{+0.018, +0.040} & \dci{$\mathbf{+0.018}$}{+0.008, +0.029} & \dci{$\mathbf{+0.041}$}{+0.027, +0.056} \\[4pt]
+    Seed 2 & 0.5925 & 3.414 & \dci{$\mathbf{+0.030}$}{+0.019, +0.042} & \dci{$\mathbf{+0.020}$}{+0.008, +0.031} & \dci{$\mathbf{+0.042}$}{+0.028, +0.057} \\[4pt]
+    Three-seed ensemble & 0.6021 & 3.462 & \dci{$\mathbf{+0.040}$}{+0.029, +0.051} & \dci{$\mathbf{+0.029}$}{+0.019, +0.040} & \dci{$\mathbf{+0.052}$}{+0.038, +0.066} \\[4pt]
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Offline SURGE-D \acrshort{ViT}-g on the same frames ($\sigma=8$)}} \\
-    Seed 0              & 0.5976 & 3.427 & $\mathbf{+0.035}$ [+0.025, +0.047] & $\mathbf{+0.025}$ [+0.014, +0.036] \\
-    Three-seed ensemble & 0.6005 & 3.457 & $\mathbf{+0.038}$ [+0.028, +0.049] & $\mathbf{+0.028}$ [+0.017, +0.038] \\
+    \multicolumn{6}{@{}l}{\emph{Offline SURGE-D \acrshort{ViT}-g on the same frames ($\sigma=8$)}} \\[2pt]
+    Seed 0 & 0.5976 & 3.427 & \dci{$\mathbf{+0.035}$}{+0.025, +0.047} & \dci{$\mathbf{+0.025}$}{+0.014, +0.036} & -- \\[4pt]
+    Three-seed ensemble & 0.6005 & 3.457 & \dci{$\mathbf{+0.038}$}{+0.028, +0.049} & \dci{$\mathbf{+0.028}$}{+0.017, +0.038} & -- \\[4pt]
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-L ($\sigma=8$)}} \\
-    Seed 0              & 0.5842 & 3.346 & $\mathbf{+0.022}$ [+0.011, +0.033] & $\mathbf{+0.011}$ [+0.001, +0.022] \\
-    Seed 1              & 0.5767 & 3.312 & $\mathbf{+0.014}$ [+0.004, +0.025] & $+0.004$ [$-$0.006, +0.014] \\
-    Seed 2              & 0.5792 & 3.346 & $\mathbf{+0.017}$ [+0.006, +0.029] & $+0.006$ [$-$0.005, +0.018] \\
-    Three-seed ensemble & 0.5900 & 3.390 & $\mathbf{+0.028}$ [+0.018, +0.038] & $\mathbf{+0.017}$ [+0.007, +0.028] \\
+    \multicolumn{6}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-L ($\sigma=8$)}} \\[2pt]
+    Seed 0 & 0.5842 & 3.346 & \dci{$\mathbf{+0.022}$}{+0.011, +0.033} & \dci{$\mathbf{+0.011}$}{+0.001, +0.022} & \dci{$\mathbf{+0.034}$}{+0.021, +0.048} \\[4pt]
+    Seed 1 & 0.5767 & 3.312 & \dci{$\mathbf{+0.014}$}{+0.004, +0.025} & \dci{$+0.004$}{$-$0.006, +0.014} & \dci{$\mathbf{+0.026}$}{+0.013, +0.040} \\[4pt]
+    Seed 2 & 0.5792 & 3.346 & \dci{$\mathbf{+0.017}$}{+0.006, +0.029} & \dci{$+0.006$}{$-$0.005, +0.018} & \dci{$\mathbf{+0.029}$}{+0.015, +0.044} \\[4pt]
+    Three-seed ensemble & 0.5900 & 3.390 & \dci{$\mathbf{+0.028}$}{+0.018, +0.038} & \dci{$\mathbf{+0.017}$}{+0.007, +0.028} & \dci{$\mathbf{+0.040}$}{+0.027, +0.054} \\[4pt]
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Offline SURGE-D \acrshort{ViT}-L on the same frames ($\sigma=12$ for seed 0, $\sigma=8$ for the ensemble)}} \\
-    Seed 0              & 0.5812 & 3.321 & $\mathbf{+0.019}$ [+0.009, +0.030] & $+0.008$ [$-$0.002, +0.019] \\
-    Three-seed ensemble & 0.5888 & 3.390 & $\mathbf{+0.027}$ [+0.016, +0.037] & $\mathbf{+0.016}$ [+0.006, +0.026] \\
+    \multicolumn{6}{@{}l}{\emph{Offline SURGE-D \acrshort{ViT}-L on the same frames ($\sigma=12$ for seed 0, $\sigma=8$ for the ensemble)}} \\[2pt]
+    Seed 0 & 0.5812 & 3.321 & \dci{$\mathbf{+0.019}$}{+0.009, +0.030} & \dci{$+0.008$}{$-$0.002, +0.019} & -- \\[4pt]
+    Three-seed ensemble & 0.5888 & 3.390 & \dci{$\mathbf{+0.027}$}{+0.016, +0.037} & \dci{$\mathbf{+0.016}$}{+0.006, +0.026} & -- \\[4pt]
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -534,49 +591,41 @@ determine.
 %----------------------------------------------------------------------------
 \section{Predictive Surprise as a Fixation Cue (RQ2)}\label{sec:g2}
 
-The tests of this section address the second research question. The first,
-gate G2, was run before the main program, together with gate G1, and its
-outcome removed the surprise branch from the model (\cref{sec:architecture}).
-The incremental-information analysis and the masked-tube readout were added in
-the second follow-up to the first draft, and the predictability-gated decoder
-was tested after the main evaluation.
+The tests of this section address the second research question in three steps.
+The first scores the prediction-error maps directly against fixations, next to
+simple reference cues; its outcome removed the surprise branch from the model
+(\cref{sec:architecture}). The second asks whether the error adds information
+when it is combined with those cues, and the third whether a decoder can use it.
+The first step was taken before the main model was trained; the incremental
+analysis and the masked-tube readout were added in the second follow-up to the
+first draft, and the decoder was tested after the main evaluation.
 
-\subsection{Stand-Alone Maps (Gate G2)}\label{sec:g2-gate}
+\subsection{Prediction-Error Maps as Fixation Cues}\label{sec:g2-maps}
 
-Gate G2 tested the hypothesis that motivated the original proposal: that the
+The hypothesis that motivated the original proposal is that the
 error of \acrshort{V-JEPA}~2's pretrained predictor indicates where people look
-(\cref{sec:surprise}). No training is involved; the prediction-error maps and
-the reference maps were scored directly against the fixations of the 60 holdout
+(\cref{sec:surprise}). Testing it involves no training: the prediction-error maps
+and the reference maps were scored directly against the fixations of the 60 holdout
 videos, on 1,720 frames at about 4 sampled frames per second and on 7,904
-frames at about 15. The gate was scored twice. Its first run, on which the
-decision about the surprise module was taken, used the untrained mask token
-that the model-loading library selects by default. After this error had been
-found, every map was recomputed with the trained token and the gate was scored
-again by its own rule (\cref{sec:surprise}). \Cref{tab:g2} gives both readouts,
-together with the masked-tube error, which was added in the second follow-up
-and is not part of the gate.
+frames at about 15. \Cref{tab:g2} gives the scores of the maps computed with the
+trained mask token, which is the primary readout.
 
 \begin{table}[htbp]
   \centering
-  \caption{Gate G2: zero-shot fixation prediction by prediction-error maps and
-  reference maps on the DHF1K holdout (60 videos), at about 4 and 15 sampled
-  frames per second. The masked-tube error is not part of the gate. Intervals
-  are given in \cref{tab:app-g2,tab:app-g2-t0}}\label{tab:g2}
+  \caption{Zero-shot fixation prediction by prediction-error maps (trained mask
+  token) and reference maps on the DHF1K holdout (60 videos), at about 4 and 15
+  sampled frames per second. Intervals, and the scores with the untrained mask
+  token, are given in \cref{tab:app-g2,tab:app-g2-t0}}\label{tab:g2}
   \begin{tabular}{@{}lcccc@{}}
     \toprule
     & \multicolumn{2}{c}{\textbf{\acrshort{NSS}}$\uparrow$} & \multicolumn{2}{c}{\textbf{\acrshort{CC}}$\uparrow$} \\
     \cmidrule(lr){2-3}\cmidrule(l){4-5}
     \textbf{Map} & 4\,fps & 15\,fps & 4\,fps & 15\,fps \\
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Prediction error, trained mask token}} \\
+    \multicolumn{5}{@{}l}{\emph{Prediction error}} \\
     Raw surprise, \cref{eq:surprise}          & $-0.665$ & $-0.877$ & $-0.129$ & $-0.168$ \\
     Contextual surprise (true $-$ other past) & $-0.239$ & $-0.660$ & $-0.045$ & $-0.127$ \\
     Masked-tube error                         & $-0.958$ & $-0.942$ & $-0.186$ & $-0.182$ \\
-    \midrule
-    \multicolumn{5}{@{}l}{\emph{Prediction error, untrained mask token (first run of the gate)}} \\
-    Raw surprise                              & $-0.190$ & $-0.502$ & $-0.043$ & $-0.099$ \\
-    Contextual surprise                       & $0.116$ & $-0.366$ & $0.018$ & $-0.072$ \\
-    Masked-tube error                         & $-0.858$ & $-0.819$ & $-0.170$ & $-0.161$ \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Reference maps}} \\
     Token atypicality                         & $0.454$ & $0.650$ & $0.081$ & $0.123$ \\
@@ -586,31 +635,33 @@ and is not part of the gate.
   \end{tabular}
 \end{table}
 
-The outcome does not depend on the mask token (\cref{tab:g2}). With the trained
-token, neither surprise variant beat token atypicality or frame difference at
-either frame rate, and both were \emph{anti}-correlated with fixations. The
-\acrshort{NSS} of the raw error is $-0.665$ [$-0.763$, $-0.566$] at 4\,fps and
-$-0.877$ [$-0.958$, $-0.796$] at 15\,fps, and that of the contextual variant is
-$-0.239$ [$-0.373$, $-0.107$] and $-0.660$ [$-0.770$, $-0.548$]. A negative
-\acrshort{NSS} means that observers looked on average at regions that the
-predictor found \emph{easier} than average to predict. The information gain of
-the gate, which compares an equal mixture of a map and the centre prior with
-the prior alone, was negative for every map. The gate therefore fails with the
-trained token as it had failed in its first run, and the decision not to train
-the surprise module stands. In the first run the raw error was also negative
+Neither form of surprise is a useful fixation cue on its own. Both scored below
+token atypicality and frame difference at either frame rate, and both were
+\emph{anti}-correlated with fixations. The \acrshort{NSS} of the raw error is
+$-0.665$ [$-0.763$, $-0.566$] at 4\,fps and $-0.877$ [$-0.958$, $-0.796$] at
+15\,fps, and that of the contextual variant is $-0.239$ [$-0.373$, $-0.107$] and
+$-0.660$ [$-0.770$, $-0.548$]. A negative \acrshort{NSS} means that observers
+looked on average at regions that the predictor found \emph{easier} than average
+to predict. The masked-tube error, which follows the mask geometry of
+pre-training (\cref{sec:surprise}), is the most negative map of the table, with an
+\acrshort{NSS} of $-0.958$ [$-1.046$, $-0.873$] at 4\,fps and $-0.942$
+[$-1.026$, $-0.858$] at 15\,fps. Combining a map with the centre prior in an equal
+mixture gave a negative information gain over the prior alone for every map.
+Surprise therefore did not meet the condition of \cref{tab:rules} and was not
+made part of the model.
+
+The outcome does not depend on the mask token. The decision was first taken on
+maps computed with the untrained token, which failed the same condition, and it
+was confirmed with the trained token after that error had been found
+(\cref{sec:surprise}). With the untrained token, the raw error was also negative
 at both rates ($-0.190$ [$-0.332$, $-0.045$] and $-0.502$ [$-0.620$,
 $-0.385$]); the contextual variant was negative at 15\,fps ($-0.366$ [$-0.505$,
 $-0.225$]) and could not be distinguished from zero at 4\,fps ($+0.116$
 [$-0.043$, $+0.275$]). For both tokens, every paired difference between a
 prediction-error map and frame difference or token atypicality lies below zero
-at both rates (\cref{tab:app-g2,tab:app-g2-t0}).
-
-Correcting the mask token made the anti-correlation stronger, not weaker: every
-score of a prediction-error map in \cref{tab:g2} is lower with the trained
-token. The masked-tube error, which follows the mask geometry of pre-training
-(\cref{sec:surprise}), is the most negative map of the table, with an
-\acrshort{NSS} of $-0.958$ [$-1.046$, $-0.873$] at 4\,fps and $-0.942$
-[$-1.026$, $-0.858$] at 15\,fps for the trained token.
+at both rates (\cref{tab:app-g2,tab:app-g2-t0}). Correcting the token made the
+anti-correlation stronger, not weaker: every score of a prediction-error map is
+lower with the trained token.
 
 \subsection{Incremental Information}\label{sec:g2-incremental}
 
@@ -699,7 +750,7 @@ the forecasting error. The form of the query thus does not explain the sign,
 with the reservation that this readout hides a smaller share of the clip than
 pre-training did.
 
-A preliminary diagnostic, run before the gate on eleven clips without gaze data
+A preliminary diagnostic, run before these tests on eleven clips without gaze data
 (ten Kinetics validation clips~\cite{carreira2017quo} and one animated film
 trailer), gives a partial picture of what the error measures. It used the
 untrained mask token and was not repeated with the trained one. When the true
@@ -725,15 +776,15 @@ behave differently was not tested.
 \subsection{The Error as an Input to the Decoder}\label{sec:g2-decoder}
 
 The analyses above compare the error with fixations outside the model. After
-the main evaluation, the predictability-gated decoder of \cref{sec:pgate} asked
+the main evaluation, the predictability-modulated decoder of \cref{sec:pgate} asked
 whether the decoder, which already sees the encoder's features, can use the
 error. It was trained with the \acrshort{ViT}-g encoder and seed 0, under the
-screen of \cref{tab:rules-ext}. Because of the readout, the gated model trained
+screen of \cref{tab:rules-ext}. Because of the readout, the modulated model trained
 about four times more slowly than SURGE-D, at 39 to 40 minutes per epoch
 against about 10. Its holdout \acrshort{CC} after the three epochs was
 0.5639, 0.5857 and 0.5836, against 0.5658, 0.5866 and 0.5844 for SURGE-D with
 the same seed. The best epoch, 0.5857, fell short of the screen of 0.5896 and
-was 0.0009 below SURGE-D, so seeds 1 and 2 were not run and the gate was not
+was 0.0009 below SURGE-D, so seeds 1 and 2 were not run and the modulation was not
 adopted. Scored with its own error maps, with maps rotated by $180^{\circ}$ and
 with zero maps, the trained model reached the same holdout \acrshort{CC} within
 0.0001 (0.5857, 0.5856 and 0.5856): the decoder had learned to ignore the
@@ -747,7 +798,8 @@ The experiment does not distinguish the two.
 \section{Computational Cost (RQ3)}\label{sec:cost}
 
 This section answers the third research question. It reports the operations
-and the measured time of SURGE-D and SalFoM, offline and causally, and then the
+and the measured time of SURGE-D and of the two re-scored baselines, offline and
+causally, and then the
 two changes that each halve the offline computation per output frame: a
 sparser temporal stride and a decoder state carried from one window to the
 next. The methods of measurement are described in \cref{sec:cost-method}.
@@ -785,18 +837,26 @@ and SalFoM runs it once per output frame in a sliding
 window~\cite{moradi2024salfom}. Counting the encoder alone, SalFoM therefore
 needs about 25 times the computation per output frame of SURGE-D with
 \acrshort{ViT}-L, and about 9 times that of SURGE-D with \acrshort{ViT}-g.
+TMFI-Net, whose encoder is much smaller (54.1 million parameters in the whole
+model), also runs once per output frame, on a clip of 32 frames, and needs
+0.715 \acrshort{TFLOPs} for it, 0.601 of them in the encoder. That is 6.3 times
+the operations per output frame of SURGE-D with \acrshort{ViT}-L and 2.2 times
+those with \acrshort{ViT}-g.
 
 The released SalFoM model and SURGE-D were also timed on the same \acrshort{GPU}
 (\cref{sec:cost-method}). The measurement was made three times. During the
 first two runs, short commands were started on the same machine; during the
-third, none was, and \cref{tab:timing} reports it. The medians of the three
-runs differ by at most 5.1\,\%.
+third, none was, and the upper block of \cref{tab:timing} reports it. The medians
+of the three runs differ by at most 5.1\,\%. When TMFI-Net was added, all four
+models were timed together in a further session, which the lower block reports;
+ratios to TMFI-Net are taken within it.
 
 \begin{table}[htbp]
   \centering
   \caption{Measured inference time on one RTX A5000, in milliseconds per
-  forward pass and per output frame (median of 50 passes; third of three
-  runs). The causal rows time the same forward pass as the offline rows but
+  forward pass and per output frame (median of 50 passes). Upper block: third of
+  three runs; lower block: the later session that includes TMFI-Net. The causal
+  rows time the same forward pass as the offline rows but
   keep one map per pass}\label{tab:timing}
   \small
   \begin{tabular}{@{}lcccc@{}}
@@ -810,18 +870,30 @@ runs differ by at most 5.1\,\%.
     SURGE-D \acrshort{ViT}-L, causal (one map per pass)  & 88.5 & 88.5 & 409.2 & 51.2 \\
     SURGE-D \acrshort{ViT}-g, offline (16 maps per pass) & 165.5 & 10.3 & 988.3 & 7.7 \\
     SURGE-D \acrshort{ViT}-g, causal (one map per pass)  & 165.5 & 165.5 & 988.3 & 123.5 \\
+    \midrule
+    TMFI-Net, released (one map per pass) & 92.3 & 92.3 & 684.1 & 85.5 \\
+    SalFoM, released & 234.9 & 234.9 & 1652.4 & 206.5 \\
+    SURGE-D \acrshort{ViT}-L, offline & 81.3 & 5.1 & 399.2 & 3.1 \\
+    SURGE-D \acrshort{ViT}-L, causal & 81.3 & 81.3 & 399.2 & 49.9 \\
+    SURGE-D \acrshort{ViT}-g, offline & 164.1 & 10.3 & 978.4 & 7.6 \\
+    SURGE-D \acrshort{ViT}-g, causal & 164.1 & 164.1 & 978.4 & 122.3 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-In every run and at both batch sizes, SalFoM needed 22 to 26 times the time
+In every one of the three runs and at both batch sizes, SalFoM needed 22 to 26
+times the time
 per output frame of offline SURGE-D with \acrshort{ViT}-g, and 41 to 64 times
 that of offline SURGE-D with \acrshort{ViT}-L, so the criterion is met by a
-wide margin. The ratios of time are larger than those of operations, and they
+wide margin. In the later session, SalFoM needed 23 and 27 times the time of
+offline SURGE-D with \acrshort{ViT}-g at the two batch sizes. TMFI-Net needed 9.0
+times (batch 1) and 11.2 times (batch 8), which meets the same criterion, and 18
+and 27 times that of offline SURGE-D with \acrshort{ViT}-L. The ratios of time are
+larger than those of operations, and they
 reflect the released implementations: SalFoM's encoder forms its attention
 matrix explicitly over 3,136 tokens, whereas SURGE-D uses a fused attention
 kernel over 2,048 tokens. How much of the difference this explains was not
-measured. Peak memory at batch 8 was 14.2\,GB for SalFoM, against 3.9 and
+measured. Peak memory at batch 8 was 14.2\,GB for SalFoM and 8.3\,GB for TMFI-Net, against 3.9 and
 8.2\,GB for SURGE-D with \acrshort{ViT}-L and \acrshort{ViT}-g. Offline, both
 SURGE-D models run faster than real time on this \acrshort{GPU}.
 
@@ -834,8 +906,18 @@ twice as much. Measured, a causal \acrshort{ViT}-L model took 0.25 to 0.39
 times SalFoM's time per output frame, and a causal \acrshort{ViT}-g model 0.61
 to 0.73 times. Run one after another, the three models of the causal
 \acrshort{ViT}-L ensemble need about 1.9 times SalFoM's encoder computation and
-0.75 to 1.17 times its time. These causal comparisons are descriptive; the
-criterion concerned the offline model only.
+0.75 to 1.17 times its time.
+
+Against TMFI-Net, the causal models have no advantage in operations: a single
+model needs 2.5 times TMFI-Net's operations per output frame with
+\acrshort{ViT}-L and 7.3 times with \acrshort{ViT}-g, and the three-seed
+ensembles three times as much again. A causal \acrshort{ViT}-g model is also
+slower, at 1.78 and 1.43 times TMFI-Net's time for batches of one and eight. A
+single causal \acrshort{ViT}-L model took 0.58 times its time at batch 8 and 0.88
+times at batch 1, where its times varied widely (inter-quartile range 77.8 to
+118.4\,ms, against 92.3\,ms for TMFI-Net), so a difference at batch 1 is not
+established. These causal comparisons are descriptive; the
+criteria concerned the offline model only.
 
 \subsection{A Sparser Temporal Stride}\label{sec:stride}
 
@@ -968,37 +1050,47 @@ This section interprets the results in terms of the research questions of
 \cref{sec:questions}.
 
 \paragraph{RQ1: Can a frozen self-supervised video encoder with a light decoder
-predict fixations better than the closest foundation-model approach?} On
-DHF1K, yes for the larger encoder, also under an identical protocol, with
-qualifications. With \acrshort{ViT}-g, every seed and
+predict fixations better than published models re-scored under an identical
+protocol?} On DHF1K, yes against both re-scored models with the larger encoder,
+with qualifications. With \acrshort{ViT}-g, every seed and
 the three-seed ensemble were more accurate than SalFoM, whose 300-million-parameter
-encoder is fully fine-tuned, under the same evaluator, and they stayed more
-accurate when SalFoM's maps received the blur that is best for it on the test
+encoder is fully fine-tuned, and than TMFI-Net, a video transformer trained for
+the task, under the same evaluator, and they stayed more
+accurate when the baselines' maps received the blur that is best for them on the test
 set; the single model and the ensemble were then better on all six metrics.
-With \acrshort{ViT}-L, whose encoder is the size of SalFoM's, the ensemble was better, offline
-and causally, but single models were not reliably so once SalFoM's blur was
+With \acrshort{ViT}-L, whose encoder is the size of SalFoM's, every model was more
+accurate than TMFI-Net, the weaker baseline; against SalFoM, the ensemble was better,
+offline and causally, but single models were not reliably so once SalFoM's blur was
 tuned.
 Three features of the result matter for its interpretation. First, the gain
 comes from the encoder rather than from freezing as such. With the same decoder
 and frozen protocol, the \acrshort{UMT}-L encoder of SalFoM's family scored below SalFoM and
 0.039 below \acrshort{V-JEPA}~2 \acrshort{ViT}-L, so a frozen encoder suffices only when its features
 suit the task. The frozen \acrshort{V-JEPA}~2 encoder also outperformed its \acrshort{LoRA}-adapted
-version in the one adaptation setting that was tried; full fine-tuning was not
-tested. Second, the gain does not depend on frames after the predicted one.
-Restricted to past frames, as SalFoM is, the ensembles were still more accurate
-than SalFoM with its best blur on the same frames ($+0.029$ \acrshort{CC} with \acrshort{ViT}-g and
-$+0.017$ with \acrshort{ViT}-L), and they were as accurate as the offline ensembles
+version in the one adaptation setting that was tried, low-rank adaptation of
+\acrshort{ViT}-L. This does not show that adaptation is of no use: PredJSal, which
+fine-tunes the \acrshort{ViT}-g encoder in full, reports slightly higher
+validation scores, with another decoder and another evaluator
+(\cref{sec:main-results}), and full fine-tuning was not
+tested here. Second, the gain does not depend on frames after the predicted one.
+Restricted to past frames, as the baselines are, the ensembles were still more
+accurate than the baselines with their best blur on the same frames (by $+0.029$
+\acrshort{CC} with \acrshort{ViT}-g and $+0.017$ with \acrshort{ViT}-L against
+SalFoM, and by $+0.052$ and $+0.040$ against TMFI-Net), and they were as accurate
+as the offline ensembles
 (\cref{sec:causal}); this causal comparison is the one made under an identical
 protocol. It gives up the
 efficiency of the offline model, however, since a causal model needs one forward
 pass per output frame. Third, the evidence is a validation-set comparison with
-one re-scored baseline; the official test-set evaluation is still outstanding.
+two re-scored baselines; the official test-set evaluation is still outstanding,
+and the claim is one of higher accuracy than these two models, not than every
+published model.
 
 \paragraph{RQ2: Does predictive surprise carry information about where people
 look?} It does, but in the opposite direction to the hypothesis. On its own,
 the error of the released \acrshort{V-JEPA}~2 predictor scored below both simple
 reference cues at both frame rates and was anti-correlated with fixations,
-with the trained mask token as with the untrained one, so the gate failed.
+with the trained mask token as with the untrained one, so it was not made part of the model.
 Combined with the centre prior, frame difference and token atypicality, the
 error did add information about fixations: 0.069 and 0.062 bits per fixation
 at 4\,fps in the two primary comparisons, about a fifth of what the two simple
@@ -1012,11 +1104,17 @@ not the information that surprise-driven attention predicts. This is a
 statement about one released predictor and two ways of reading it out, not a
 refutation of surprise-based accounts of attention~\cite{itti2009bayesian}.
 What the error measures that draws gaze away was not established, and a
-predictor trained to forecast could behave differently. The predictability-gated
+predictor trained to forecast could behave differently. The predictability-modulated
 decoder (\cref{sec:pgate}) asked the question once more, inside the model: given
 the error for every clip, through a modulation that could weight it either way,
 the decoder learned to ignore it (\cref{sec:g2-decoder}). Whatever the error adds
-to the simple cues, the trained decoder did not use it.
+to the simple cues, the trained decoder did not use it. The result also bears on
+PredJSal~\cite{chaldaiopoulos2026predjsal}, whose authors chose the same encoder
+on the assumption that saliency correlates with the errors of a predictive
+model. For this predictor, the error itself is anti-correlated with fixations.
+That does not contradict the accuracy of PredJSal, which, like that of SURGE-D,
+comes from the features of the encoder, but it does not support the assumption as
+an explanation of that accuracy.
 
 \paragraph{RQ3: How much computation does the approach need, and can it be
 reduced without a loss of accuracy?} Offline, SURGE-D is cheap because one
@@ -1024,11 +1122,15 @@ forward pass serves sixteen output frames, not because its encoder is frozen or
 small: the \acrshort{ViT}-g encoder has more than three times the parameters of
 SalFoM's, yet SURGE-D needs about a ninth of SalFoM's encoder computation per
 output frame, and SalFoM, as released, took 22 to 26 times as long per output
-frame, far beyond the factor of two fixed in advance, although the ratio also
-reflects the two implementations (\cref{sec:cost}). The saving does not carry
+frame, far beyond the factor of two fixed in advance. The advantage is smaller
+but also holds against TMFI-Net, a much lighter model: less than half its
+operations, and a ninth to an eleventh of its time. The ratios of time also
+reflect the implementations (\cref{sec:cost}). The saving does not carry
 over to causal prediction, in which every output frame needs its own pass: the
 causal \acrshort{ViT}-g model needs nearly twice SalFoM's encoder computation,
-although less time. Two changes each halved the offline cost again and raised
+although less time, and more operations and more time than TMFI-Net. Lighter
+models that were not measured, such as ViNet-S~\cite{girmaji2025minimalistic},
+may be cheaper than SURGE-D. Two changes each halved the offline cost again and raised
 holdout \acrshort{CC} in every seed: a temporal stride of four, tested with
 \acrshort{ViT}-L ($+0.0029$), and a decoder state carried across windows that
 do not overlap, tested with \acrshort{ViT}-g ($+0.0044$ against SURGE-D). Both
@@ -1068,12 +1170,12 @@ against selection bias. The log is an internal record rather than an external
 registration, and the DHF1K validation set, although never used to select a
 reported model or setting, informed two decisions about the official test
 submission (\cref{tab:val-ledger}). Several residual weaknesses remain. The
-thresholds of the rules (for example the margin of 0.005 in the gates) were
+thresholds of the rules (for example the margin of 0.005 for the choice of the encoder) were
 chosen by judgement, partly before any seed variation had been measured, rather
 than derived formally. Many design choices were fixed without a test
 (\cref{sec:design}). The two candidate components tested after the main
 evaluation were screened with one seed against a threshold set relative to the
-model of the same seed (0.003 above it for the predictability gate, 0.003 below
+model of the same seed (0.003 above it for the predictability modulation, 0.003 below
 it for the decoder state, whose aim was equivalence); screens of this kind can
 discard a real gain smaller than the differences between seeds. The rule of the
 decoder state compared it with separately trained models, whose spread over
@@ -1088,26 +1190,30 @@ Finally, the SalFoM baseline was run by a program that is not part of the
 code of this thesis, and how its released weights were selected is not
 documented; if they were selected on the DHF1K validation set, the baseline's
 scores on that set are optimistic, which would make the reported differences
-conservative (\cref{sec:metric-validation}).
+conservative (\cref{sec:metric-validation}). The same applies to TMFI-Net, whose
+training script keeps the checkpoint with the highest validation \acrshort{CC}.
+TMFI-Net was added after the SalFoM comparison was known; its rules were written
+before any of its maps were computed, but the SURGE-D results that it was compared
+with already existed.
 
 \paragraph{Construct validity.} The six metrics capture different aspects of a
 saliency map~\cite{bylinskii2019metrics} and did not always agree; ensembles,
 for instance, improved \acrshort{CC} but lowered \acrshort{sAUC}
 (\cref{sec:ensembles}). The use of one map for all metrics, with the blur chosen
 by \acrshort{CC}, favours \acrshort{CC} slightly over the other metrics, and the
-choice of blur matters for the baseline as well: SalFoM's \acrshort{CC} rose by
-0.010 when its maps were blurred. The prediction error is a distance in the
+choice of blur matters for the baselines as well: when their maps were blurred,
+the \acrshort{CC} of SalFoM rose by 0.010 and that of TMFI-Net by 0.002. The prediction error is a distance in the
 predictor's feature space rather than a change of belief, so it is one of
 several possible measures of surprise, and the masked-tube readout matches
 pre-training in the shape of its masks but hides a smaller share of the clip.
 Operation counts leave out memory traffic, and measured times reflect the
 implementations as well as the designs, which is why the ratios of time between
-SalFoM and SURGE-D exceed those of operations (\cref{sec:cost-offline}). The
+the baselines and SURGE-D exceed those of operations (\cref{sec:cost-offline}). The
 shuffled \acrshort{AUC} depends on how its negatives are drawn and is comparable
 only within this thesis.
 
 \paragraph{External validity and comparability.} All results concern one
-free-viewing benchmark, DHF1K, and one re-scored baseline, SalFoM; how the model
+free-viewing benchmark, DHF1K, and two re-scored baselines, SalFoM and TMFI-Net; how the model
 and the comparison behave under other viewing tasks and content is not
 established by this thesis. Comparisons with published numbers cross evaluation
 code and, in places, protocol details, and published evaluations of the same
