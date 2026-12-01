@@ -13,13 +13,15 @@ Video saliency prediction research: the SURGE-D proposal, its fact-check, and an
 
 Main model: **frozen V-JEPA 2 ViT-g + SURGE-D decoder** (SimpleFPN-3D, (2+1)D top-down decoder with auxiliary heads,
 learned center prior; 7.4M trainable parameters), 16 frames at stride 2, 256×256, 16 output frames per pass.
-The first version used ViT-L (6.99M trainable); its numbers are kept for comparison. Every test set below was scored
-once, with all settings fixed beforehand on held-out training data (`research/log.md`).
+The first version used ViT-L (6.99M trainable); its numbers are kept for comparison. Every SURGE-D model was scored
+once on each test set below, with all settings fixed beforehand on held-out training data (`research/log.md`).
 
 **DHF1K val** (the official 100 validation videos, used as a test set; test labels are held out by the authors):
 
 | Model | CC | NSS | SIM | KLD ↓ | AUC-J | sAUC |
 |---|---|---|---|---|---|---|
+| TMFI-Net (released weights; maps scored by the same evaluator) | 0.5492 | 3.177 | 0.4059 | 1.349 | 0.9177 | 0.7398 |
+| TMFI-Net with its best blur on this set (σ 12; an upper bound for the baseline) | 0.5516 | 3.137 | 0.3983 | 1.342 | 0.9206 | 0.7444 |
 | SalFoM (released weights; maps scored by the same evaluator) | 0.5639 | 3.326 | 0.4130 | 1.297 | 0.9243 | 0.7406 |
 | SalFoM with the blur that is best for it on this set (σ 16; an upper bound for the baseline) | 0.5741 | 3.265 | 0.4009 | 1.280 | 0.9277 | 0.7557 |
 | SURGE-D ViT-L, single / 3-seed ensemble | 0.5836 / 0.5910 | 3.349 / 3.418 | 0.4492 / 0.4486 | 1.222 / 1.187 | 0.9283 / 0.9302 | 0.7636 / 0.7614 |
@@ -28,6 +30,11 @@ once, with all settings fixed beforehand on held-out training data (`research/lo
 
 Paired bootstrap over videos, ΔCC [95 % CI]: ViT-g vs SalFoM +0.036 [+0.026, +0.048] (single), +0.039 [+0.029, +0.050]
 (ensemble); ViT-g vs ViT-L +0.017 (single), +0.012 (ensemble). Better than SalFoM on all six metrics.
+
+Every SURGE-D model is also better than TMFI-Net with its best blur, on all six metrics (ViT-g ensemble +0.051
+[+0.038, +0.066], causal +0.052 [+0.038, +0.066]; section 17). This does not make SURGE-D the most accurate published
+model: PredJSal (CVPR 2026 workshops), which fine-tunes the same encoder, reports a validation CC of 0.610 with its own
+evaluator and could not be re-scored.
 
 Two controls, each under a rule written before it was run (`research/log.md` section 12):
 
@@ -67,13 +74,14 @@ What the experiments showed about the proposal (details and tables in `research/
 | Proposal component | Outcome |
 |---|---|
 | V-JEPA 2.1 ViT-L backbone | Replaced: V-JEPA 2 ViT-L is better on the holdout (0.578 vs 0.569 CC); UMT-L 0.546; V-JEPA 2 ViT-g better still (0.585 vs 0.578, 3-seed means) |
-| Predictor "surprise" (SCM) | Gate G2 failed: surprise is anti-correlated with fixations; kept off. Re-scored with the predictor's trained mask token (the HF port reads an untrained one by default) and with a masked-tube readout that follows pre-training (section 13B/13C): still NO-GO. Combined with the center prior, frame difference and atypicality, the error adds +0.069 [+0.035, +0.107] (raw) and +0.062 [+0.032, +0.093] (masked tube) bits per fixation at ~4 fps, but with a **negative** weight: people look away from high-error regions |
+| Predictor "surprise" (SCM) | Not made part of the model: its error is anti-correlated with fixations and worse than two simple cues, so it did not meet the condition set in advance. Re-scored with the predictor's trained mask token (the HF port reads an untrained one by default) and with a masked-tube readout that follows pre-training (section 13B/13C): the same outcome. Combined with the center prior, frame difference and atypicality, the error adds +0.069 [+0.035, +0.107] (raw) and +0.062 [+0.032, +0.093] (masked tube) bits per fixation at ~4 fps, but with a **negative** weight: people look away from high-error regions |
 | LoRA fine-tuning | Worse than the frozen backbone in 3/3 seeds (−0.0025 CC); not used |
 | Learned center prior, auxiliary heads | Three seeds: removing either is equivalent to keeping it (−0.0010 CC each, 90 % interval within ±0.003) |
 | SALICON co-training, frame stride 4 | Three seeds: inconclusive (+0.0009 and +0.0029 CC; stride 4 is positive in every seed at half the cost per output frame) |
 | Short schedule | All decoders overfit after 1–2 epochs; 3-epoch schedule used |
 | Multi-frame output, frozen foundation features, light decoder | Kept; together they beat SalFoM. The gain comes from the V-JEPA 2 encoder, not from freezing as such: frozen UMT-L with the same decoder scores 0.545 on val, below SalFoM |
 | Later checks (section 11) | Training on all 600 DHF1K videos: no gain; 32-frame clips: missed the pre-set bar by 0.0002; audio: no gain |
+| Inference cost against TMFI-Net (section 17A) | TMFI-Net needs 9.0× and 11.2× the time per output frame of offline SURGE-D ViT-g (batch 1 and 8) and 2.2× its operations. Causal SURGE-D has no such advantage: 2.5× (ViT-L) and 7.3× (ViT-g) TMFI-Net's operations; ViT-L is faster only at batch 8 (0.58×; at batch 1 no difference is established) and ViT-g is slower |
 | Inference cost against SalFoM (section 13D) | Released SalFoM and SURGE-D timed on the same RTX A5000 (bf16; three runs, medians within 5.1 %). Per output frame: SalFoM 202–229 ms; offline SURGE-D ViT-g 7.7–10.4 ms and ViT-L 3.2–5.5 ms, so SalFoM needs 22–26× and 41–64× their time. Causal SURGE-D (one pass per output frame): ViT-L 0.25–0.39× and ViT-g 0.61–0.73× SalFoM's time. Encoder TFLOPs per output frame: SalFoM 2.87, SURGE-D ViT-L 0.11 and ViT-g 0.33 offline, 1.82 and 5.26 causal |
 | Is the model limited by the amount of training data? (section 13A) | Open. Holdout CC with 135 / 270 / 540 training videos (ViT-L, three seeds): 0.5645 / 0.5729 / 0.5783. The first doubling is an effect (+0.0084 [+0.0004, +0.0164]); the second is inconclusive (+0.0054 [−0.0011, +0.0112]) |
 
@@ -87,7 +95,7 @@ python -m venv .venv
 powershell -File scripts\safety_monitor.ps1                               # start first (separate window)
 bash scripts/chain.sh configs/main_b1.yaml                                # B1 seed 0 (3 epochs: add --set overrides)
 MAIN=main_b1 bash scripts/final_eval.sh                                   # sigma tuning, DHF1K val, UCF
-bash scripts/queue_improve.sh                                             # ViT-g (gate, seeds, val, UCF); seed ensembles
+bash scripts/queue_improve.sh                                             # ViT-g (holdout check, seeds, val, UCF); seed ensembles
 ```
 
 Data paths (`surge/config.py`, `surge/backbones.py`): DHF1K `D:/DHF1K`; UCF Sports, SALICON under `D:/Datasets`;

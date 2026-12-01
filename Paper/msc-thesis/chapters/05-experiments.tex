@@ -17,7 +17,7 @@ reducing it (RQ3) in \cref{sec:cost}. The chapter ends with a discussion
 organised by research question (\cref{sec:discussion}) and an assessment of the
 threats to validity (\cref{sec:threats}). Later experiments were planned on the
 basis of earlier outcomes, so the text states when an experiment followed the
-main evaluation or the first draft of the thesis. Unless stated otherwise,
+main evaluation, and \cref{tab:rules} dates the rules written after it. Unless stated otherwise,
 every number in this chapter was produced by the code and evaluator described
 in \cref{ch:methodology}, and the test set was scored once per reported
 model.
@@ -100,14 +100,15 @@ lowered \acrshort{AUC-J} by 0.010 on quantised maps), and the first shuffled \ac
 negatives instead of drawing them per split. With the corrected evaluator,
 SalFoM's validation maps score \acrshort{CC} 0.5639, \acrshort{NSS} 3.326, \acrshort{SIM} 0.4130, \acrshort{KLD} 1.297,
 \acrshort{AUC-J} 0.9243 and \acrshort{sAUC} 0.7406. These are the SalFoM numbers used in all
-comparisons below. They are slightly lower than SalFoM's published scores
-because they are computed on the validation set rather than on the official
-test set, on which the authors report \acrshort{CC} 0.569 and \acrshort{NSS}
-3.353~\cite{moradi2024salfom}. How the released weights were selected is not
-documented. The training script of TMFI-Net keeps the checkpoint with the
-highest \acrshort{CC} on the DHF1K validation set; if SalFoM's weights were
-chosen in the same way, its validation scores are optimistic, which would
-favour SalFoM in the comparisons of this chapter.
+comparisons below. They are slightly lower than SalFoM's published scores,
+\acrshort{CC} 0.569 and \acrshort{NSS} 3.353~\cite{moradi2024salfom}, which
+come from the official test set and are therefore not directly comparable. SalFoM's authors state that they stopped
+training early on the basis of the performance on the validation set of the
+target dataset~\cite{moradi2024salfom}, here the DHF1K validation set, and the
+training script of TMFI-Net keeps the checkpoint with the highest \acrshort{CC}
+on that set. Selection of this kind makes the validation scores of both baselines
+optimistic, which favours them in the comparisons of this chapter; how large the
+effect is cannot be measured here.
 
 %----------------------------------------------------------------------------
 \section{Development of the Model}\label{sec:development}
@@ -350,7 +351,7 @@ report DHF1K results whose tables could not be accessed or that refer to the
 test set; test-set scores cannot be compared with the validation scores of
 this thesis.
 
-\paragraph{Checks of the comparison.} After the first draft of this thesis,
+\paragraph{Checks of the comparison.} After the main results were known,
 further checks were specified in the research log and then run (rules marked
 $^{\dagger}$ and $^{\S}$ in \cref{tab:rules}; \cref{tab:dhf1k-checks}).
 
@@ -597,8 +598,9 @@ simple reference cues; its outcome removed the surprise branch from the model
 (\cref{sec:architecture}). The second asks whether the error adds information
 when it is combined with those cues, and the third whether a decoder can use it.
 The first step was taken before the main model was trained; the incremental
-analysis and the masked-tube readout were added in the second follow-up to the
-first draft, and the decoder was tested after the main evaluation.
+analysis and the masked-tube readout were added after the main results were
+known (rules marked $^{\ddagger}$ in \cref{tab:rules}), and the decoder was tested
+after that.
 
 \subsection{Prediction-Error Maps as Fixation Cues}\label{sec:g2-maps}
 
@@ -737,7 +739,7 @@ interval, $[-0.0093, +0.0007]$, lies within $\pm0.01$ bits).
 
 Two explanations of the first negative result can now be set aside. The first
 is the untrained mask token, since the trained token gives lower scores. The
-second was offered in the first draft of this thesis. The masks of
+second is the form of the query, the first explanation that was considered. The masks of
 \acrshort{V-JEPA}~2's pre-training span the whole clip in
 time\footnote{\texttt{temporal\_scale: [1.0, 1.0]} in the released
 pre-training configuration files of the official repository.}, so the predictor
@@ -922,9 +924,9 @@ criteria concerned the offline model only.
 \subsection{A Sparser Temporal Stride}\label{sec:stride}
 
 The stride of four (\cref{sec:stride-method}) was first tested with the
-\acrshort{ViT}-L encoder and seed 0 in the first round of experiments, where it
+\acrshort{ViT}-L encoder and seed 0 in the main evaluation, where it
 reached exactly the single-seed threshold of \cref{tab:rules} ($+0.0031$
-\acrshort{CC}). In the follow-up to the first draft it was repeated with seeds
+\acrshort{CC}). After the main results were known, it was repeated with seeds
 1 and 2 and assessed with the three-seed rule. Each run was compared on the
 holdout with the frozen \acrshort{ViT}-L model of the same seed, trained with the
 same three-epoch schedule, and the holdout scores of these models were
@@ -1146,7 +1148,7 @@ the cost, was not tested.
 proposed one in three respects, each decided by a test whose rule was written
 in advance: the encoder is \acrshort{V-JEPA}~2 rather than \acrshort{V-JEPA}~2.1,
 it is frozen rather than adapted with \acrshort{LoRA}, and the surprise branch
-that gave the project its name is absent. The second follow-up did not
+that gave the project its name is absent. The later tests of surprise did not
 overturn the last decision: the predictor's error carries information about
 fixations, but with the opposite sign to the one on which the branch was
 premised, and a decoder given the error as an input learned to ignore it. The
@@ -1187,11 +1189,12 @@ for an effect or for equivalence, and neither tested whether a loss of accuracy
 could be excluded, so the readings of both as not measurably less accurate lie
 outside the rules under which they were tested.
 Finally, the SalFoM baseline was run by a program that is not part of the
-code of this thesis, and how its released weights were selected is not
-documented; if they were selected on the DHF1K validation set, the baseline's
-scores on that set are optimistic, which would make the reported differences
-conservative (\cref{sec:metric-validation}). The same applies to TMFI-Net, whose
-training script keeps the checkpoint with the highest validation \acrshort{CC}.
+code of this thesis, so the fidelity of its maps was not verified independently.
+SalFoM was trained with early stopping on the validation set of the target
+dataset, and the training script of TMFI-Net keeps the checkpoint with the
+highest validation \acrshort{CC}, so the scores of both baselines on that set are
+optimistic. With respect to the selection of checkpoints, the reported
+differences are therefore conservative (\cref{sec:metric-validation}).
 TMFI-Net was added after the SalFoM comparison was known; its rules were written
 before any of its maps were computed, but the SURGE-D results that it was compared
 with already existed.

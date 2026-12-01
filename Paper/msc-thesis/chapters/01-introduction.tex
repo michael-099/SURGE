@@ -195,7 +195,8 @@ workstation with one NVIDIA RTX A5000 graphics card (\cref{sec:setup}).
 
 \subsection{Evaluation}
 Models were evaluated with six standard saliency metrics~\cite{bylinskii2019metrics},
-computed by an evaluator checked against reference code. Differences between
+computed by an evaluator checked against reference code, with the exception of
+\acrshort{sAUC}, which is compared only within this thesis. Differences between
 models were tested with a paired bootstrap over videos, and every component
 that was tested was accepted or rejected by a rule written before the
 corresponding experiment (\cref{sec:design}). The computation per output frame
@@ -279,7 +280,7 @@ The main contributions of this thesis are:
     again; neither was measurably less accurate than the model it would
     replace, although both outcomes were inconclusive under their rules.
   \item \textbf{A transparent evaluation} with an evaluator checked against
-    reference code, decision rules written in advance in a dated log, paired
+    reference code (except for \acrshort{sAUC}), decision rules written in advance in a dated log, paired
     statistics against two re-scored baselines and a record of every use of the
     test set, with the code, splits and decision log provided with the thesis.
 \end{itemize}

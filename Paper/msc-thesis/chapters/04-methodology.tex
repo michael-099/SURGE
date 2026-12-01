@@ -76,9 +76,11 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
 \begin{table}[htbp]
   \centering
   \caption{Decision rules, each written before the experiment that it
-  governs. Rules marked $^{\dagger}$ were written in a follow-up after the first
-  draft of this thesis, rules marked $^{\ddagger}$ in a second follow-up, and
-  rules marked $^{\S}$ when TMFI-Net was added as a second baseline, in
+  governs. Unmarked rules belong to the main
+  evaluation. The others were written after its results were known: rules marked
+  $^{\dagger}$ for a first set of further tests (10--11 November 2026), rules marked
+  $^{\ddagger}$ for a second set (11 November), and rules marked $^{\S}$ when
+  TMFI-Net was added as a second baseline (26 November), in
   each case before the runs they govern; the rules of the candidate components
   tested after the main evaluation are listed in \cref{tab:rules-ext}.
   Holdout \acrshort{CC} is measured on the internal 60-video DHF1K
@@ -522,7 +524,7 @@ token by default\footnote{\texttt{mask\_index = 1} in
 \texttt{VJEPA2PredictorEmbeddings.forward} of Transformers 5.22.}, so the maps
 on which the decision about the surprise module was first taken had been
 computed with an untrained mask token. This was found after the
-first draft of the thesis, while the readout described in the next paragraph
+main evaluation, while the readout described in the next paragraph
 was being prepared. Every prediction-error map was then computed with both
 tokens, and the rule was applied again to the maps of the trained token.
 \Cref{sec:g2} reports the trained token as the primary readout, and
@@ -847,7 +849,9 @@ values are compared only within this thesis.
 \paragraph{Validation of the evaluator.} The metrics were implemented
 independently of any existing saliency code. Before any model of this thesis
 was scored, the evaluator was checked against reference code by re-scoring a
-fixed set of saliency maps (\cref{sec:metric-validation}).
+fixed set of saliency maps (\cref{sec:metric-validation}). The check does not
+cover \acrshort{sAUC}, whose negatives are drawn by a procedure specific to this
+work; its values are comparable only within this thesis.
 
 \subsection{Re-scored Baselines}\label{sec:baselines}
 

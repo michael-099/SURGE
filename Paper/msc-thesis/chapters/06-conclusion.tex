@@ -17,7 +17,7 @@ layers, rebuilds a multi-scale pyramid, decodes it with factorised
 spatio-temporal convolutions and predicts saliency maps for sixteen frames per
 forward pass. Each component that was tested was evaluated under a rule written
 in a dated log before the corresponding experiment, all models were scored once
-on the test set by a single evaluator checked against reference code, and
+on the test set by a single evaluator checked against reference code (except for \acrshort{sAUC}), and
 differences were assessed with paired statistics. Two candidate components
 tested after the main evaluation, one giving the decoder the predictor's error
 and one letting it carry its state from one window to the next, were evaluated
@@ -107,7 +107,7 @@ causal prediction; and a sparser temporal stride and a decoder state carried
 across windows each halve the offline cost again, neither measurably less
 accurate than the model it would replace, although both outcomes were
 inconclusive under their rules. Fourth, it contributes an evaluation
-methodology, with an evaluator checked against reference code, decision rules
+methodology, with an evaluator checked against reference code (except for \acrshort{sAUC}), decision rules
 fixed in advance and paired statistics against two re-scored baselines, that makes
 its positive and negative findings verifiable.
 
