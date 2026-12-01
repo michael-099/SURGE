@@ -16,8 +16,9 @@ needs. To answer these questions, it developed SURGE-D, which combines a frozen
 layers, rebuilds a multi-scale pyramid, decodes it with factorised
 spatio-temporal convolutions and predicts saliency maps for sixteen frames per
 forward pass. Each component that was tested was evaluated under a rule written
-in a dated log before the corresponding experiment, all models were scored once
-on the test set by a single evaluator checked against reference code (except for \acrshort{sAUC}), and
+in a dated log before the corresponding experiment, each SURGE-D model was scored on the validation
+set, which serves as the test set, only after its settings had been fixed, all
+models were scored by a single evaluator checked against reference code (except for \acrshort{sAUC}), and
 differences were assessed with paired statistics. Two candidate components
 tested after the main evaluation, one giving the decoder the predictor's error
 and one letting it carry its state from one window to the next, were evaluated
@@ -35,7 +36,8 @@ on all six metrics with paired bootstrap intervals that exclude zero. Every seed
 stayed ahead when the baselines' maps were given the blur that suits them best. Under
 an identical protocol, with all models restricted to past frames and scored on
 the same frames, the causal \acrshort{ViT}-g ensemble was more accurate than SalFoM by
-0.029 and than TMFI-Net by 0.052, and as accurate as the offline model, so the
+0.029 and than TMFI-Net by 0.052, and its \acrshort{CC} did not differ
+measurably from that of the offline model, so the
 advantage does not come from
 future context. With the \acrshort{ViT}-L encoder, the size of SalFoM's, every
 model was more accurate than TMFI-Net, but only the
@@ -63,7 +65,7 @@ and 0.062 bits per fixation in the two comparisons fixed in advance, with a
 negative weight: observers looked less often where the error was high. Given
 the error as an input for every clip, a decoder learned to ignore it: with its
 own, rotated or zero error maps, its holdout \acrshort{CC} was the same within
-0.0001. The finding concerns one released predictor and a few ways of reading
+0.0002. The finding concerns one released predictor and a few ways of reading
 it out; it does not refute surprise-based accounts of attention.
 
 \paragraph{RQ3.} Because one forward pass serves sixteen output frames,

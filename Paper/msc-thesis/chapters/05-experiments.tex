@@ -19,8 +19,8 @@ threats to validity (\cref{sec:threats}). Later experiments were planned on the
 basis of earlier outcomes, so the text states when an experiment followed the
 main evaluation, and \cref{tab:rules} dates the rules written after it. Unless stated otherwise,
 every number in this chapter was produced by the code and evaluator described
-in \cref{ch:methodology}, and the test set was scored once per reported
-model.
+in \cref{ch:methodology}, and each SURGE-D model was scored on the test
+set only after its settings had been fixed.
 
 %----------------------------------------------------------------------------
 \section{Experimental Setup}\label{sec:setup}
@@ -78,12 +78,13 @@ The wrapper follows the test procedure of TMFI-Net, whose scripts the SalFoM
 authors state they used for training and testing\footnote{README of the
 official SalFoM repository.}. The map of frame $t$ is predicted from the
 frames $t-15$ to $t$, the first frame being repeated before the start of a
-video. Frames are resized to $224\times224$ pixels with bilinear interpolation
+video. SalFoM's paper describes a different treatment of the start, in which the
+order of the frames is reversed~\cite{moradi2024salfom}, so the maps of the first
+fifteen frames of a video may differ from those of the authors. Frames are resized to $224\times224$ pixels with bilinear interpolation
 and normalised with the ImageNet statistics; the output is resized to the
 frame size, smoothed with an $11\times11$ Gaussian kernel and stored as an
 8-bit image after min--max scaling. The wrapper ran SalFoM in bfloat16; on 16
-test clips, the bfloat16 and single-precision maps agreed with a \acrshort{CC}
-of at least 0.9999.
+test clips, the bfloat16 and single-precision maps agreed with a \acrshort{CC} of at least 0.9998.
 
 The evaluator reproduced the reference scores: \acrshort{CC} 0.5639 against 0.5642
 ($\Delta=-0.0003$) and \acrshort{NSS} 3.3264 against 3.3268 ($\Delta=-0.0004$), well within
@@ -249,7 +250,7 @@ validation results of other methods.
     SalFoM~\cite{moradi2024salfom} (released) & 0.5639 & 3.326 & 0.4130 & 1.297 & 0.9243 & 0.7406 \\
     SalFoM, best blur ($\sigma=16$)                    & 0.5741 & 3.265 & 0.4009 & 1.280 & 0.9277 & 0.7557 \\
     SURGE-D \acrshort{ViT}-L, single ($\sigma=12$)    & 0.5836 & 3.349 & 0.4492 & 1.222 & 0.9283 & 0.7636 \\
-    SURGE-D \acrshort{ViT}-L, 3-seed ensemble ($\sigma=8$) & 0.5910 & 3.418 & 0.4486 & 1.187 & 0.9302 & 0.7614 \\
+    SURGE-D \acrshort{ViT}-L, 3-seed ensemble ($\sigma=8$) & 0.5910 & 3.417 & 0.4486 & 1.187 & 0.9302 & 0.7614 \\
     SURGE-D \acrshort{ViT}-g, single ($\sigma=8$)     & 0.6003 & 3.457 & 0.4531 & 1.170 & 0.9308 & \textbf{0.7709} \\
     SURGE-D \acrshort{ViT}-g, 3-seed ensemble ($\sigma=8$) & \textbf{0.6029} & \textbf{3.486} & \textbf{0.4574}
       & \textbf{1.160} & \textbf{0.9314} & 0.7680 \\
@@ -268,7 +269,8 @@ validation results of other methods.
 \paragraph{Comparison with SalFoM.} Of the published models whose weights are
 public, SalFoM is the closest to this work: it was the first video saliency model
 built on a video foundation encoder, and it reported the best DHF1K test results
-among the methods it compared with~\cite{moradi2024salfom}. \Cref{tab:dhf1k-boot}
+among the methods it compared with on every metric except
+\acrshort{SIM}~\cite{moradi2024salfom}. \Cref{tab:dhf1k-boot}
 gives the paired
 bootstrap intervals. The \acrshort{ViT}-g model is better than SalFoM on all six metrics as a single
 model and as an ensemble, with every interval excluding zero; the \acrshort{CC} gain of
@@ -291,7 +293,8 @@ two re-scored baselines, by 0.015 \acrshort{CC}. Every model of
 and against TMFI-Net with its best blur every SURGE-D model, each seed and the
 ensemble with either encoder, is better on all six metrics, with every interval
 excluding zero (\cref{tab:dhf1k-checks,tab:app-tmfi}). The \acrshort{ViT}-g
-ensemble has the higher \acrshort{CC} on 81 of the 100 videos.
+ensemble has a higher \acrshort{CC} than TMFI-Net with its best blur on 81 of the
+100 videos.
 
 \begin{table}[htbp]
   \centering
@@ -309,7 +312,7 @@ ensemble has the higher \acrshort{CC} on 81 of the 100 videos.
     \acrshort{ViT}-g single $-$ TMFI-Net & $\mathbf{+0.051}$ [+0.037, +0.066] & $\mathbf{+0.280}$ [+0.191, +0.375] \\
     \acrshort{ViT}-g ensemble $-$ TMFI-Net & $\mathbf{+0.054}$ [+0.040, +0.068] & $\mathbf{+0.309}$ [+0.219, +0.405] \\
     \midrule
-    \acrshort{ViT}-L single $-$ SalFoM           & $\mathbf{+0.020}$ [+0.010, +0.031] & +0.023 [$-$0.050, +0.097] \\
+    \acrshort{ViT}-L single $-$ SalFoM           & $\mathbf{+0.020}$ [+0.009, +0.031] & +0.022 [$-$0.050, +0.097] \\
     \acrshort{ViT}-L ensemble $-$ SalFoM         & $\mathbf{+0.027}$ [+0.017, +0.038] & $\mathbf{+0.091}$ [+0.022, +0.164] \\
     \acrshort{ViT}-g single $-$ SalFoM           & $\mathbf{+0.036}$ [+0.026, +0.048] & $\mathbf{+0.130}$ [+0.060, +0.205] \\
     \acrshort{ViT}-g ensemble $-$ SalFoM         & $\mathbf{+0.039}$ [+0.029, +0.050] & $\mathbf{+0.160}$ [+0.089, +0.233] \\
@@ -402,12 +405,12 @@ a single seed, trained for ten epochs at $224\times224$ pixels.
     \textbf{Model} & \textbf{\acrshort{CC}} & \textbf{SalFoM released}
       & \textbf{SalFoM best blur} & \textbf{TMFI-Net best blur} \\
     \midrule
-    SURGE-D \acrshort{ViT}-L, seed 0 (reported) & 0.5836 & \dci{$\mathbf{+0.020}$}{+0.010, +0.031} & \dci{$+0.010$}{$-$0.001, +0.020} & \dci{$\mathbf{+0.032}$}{+0.019, +0.046} \\[4pt]
+    SURGE-D \acrshort{ViT}-L, seed 0 (reported) & 0.5836 & \dci{$\mathbf{+0.020}$}{+0.009, +0.031} & \dci{$+0.009$}{$-$0.001, +0.020} & \dci{$\mathbf{+0.032}$}{+0.019, +0.046} \\[4pt]
     SURGE-D \acrshort{ViT}-L, seed 1 & 0.5805 & \dci{$\mathbf{+0.017}$}{+0.007, +0.027} & \dci{$+0.006$}{$-$0.003, +0.016} & \dci{$\mathbf{+0.029}$}{+0.016, +0.043} \\[4pt]
     SURGE-D \acrshort{ViT}-L, seed 2 & 0.5872 & \dci{$\mathbf{+0.023}$}{+0.013, +0.034} & \dci{$\mathbf{+0.013}$}{+0.003, +0.024} & \dci{$\mathbf{+0.036}$}{+0.022, +0.050} \\[4pt]
     SURGE-D \acrshort{ViT}-L, ensemble & 0.5910 & \dci{$\mathbf{+0.027}$}{+0.017, +0.038} & \dci{$\mathbf{+0.017}$}{+0.007, +0.027} & \dci{$\mathbf{+0.039}$}{+0.026, +0.054} \\[4pt]
     SURGE-D \acrshort{ViT}-g, seed 0 (reported) & 0.6003 & \dci{$\mathbf{+0.036}$}{+0.026, +0.048} & \dci{$\mathbf{+0.026}$}{+0.016, +0.037} & \dci{$\mathbf{+0.049}$}{+0.035, +0.063} \\[4pt]
-    SURGE-D \acrshort{ViT}-g, seed 1 & 0.5948 & \dci{$\mathbf{+0.031}$}{+0.021, +0.042} & \dci{$\mathbf{+0.021}$}{+0.011, +0.031} & \dci{$\mathbf{+0.043}$}{+0.030, +0.057} \\[4pt]
+    SURGE-D \acrshort{ViT}-g, seed 1 & 0.5948 & \dci{$\mathbf{+0.031}$}{+0.021, +0.041} & \dci{$\mathbf{+0.021}$}{+0.011, +0.031} & \dci{$\mathbf{+0.043}$}{+0.030, +0.057} \\[4pt]
     SURGE-D \acrshort{ViT}-g, seed 2 & 0.5957 & \dci{$\mathbf{+0.032}$}{+0.021, +0.043} & \dci{$\mathbf{+0.022}$}{+0.011, +0.033} & \dci{$\mathbf{+0.044}$}{+0.030, +0.059} \\[4pt]
     SURGE-D \acrshort{ViT}-g, ensemble & 0.6029 & \dci{$\mathbf{+0.039}$}{+0.029, +0.050} & \dci{$\mathbf{+0.029}$}{+0.019, +0.039} & \dci{$\mathbf{+0.051}$}{+0.038, +0.066} \\[4pt]
     Frozen \acrshort{UMT}-L, SURGE-D decoder, seed 0 & 0.5450 & \dci{$\mathbf{-0.019}$}{$-$0.029, $-$0.010} & \dci{$\mathbf{-0.029}$}{$-$0.039, $-$0.020} & -- \\
@@ -716,7 +719,7 @@ $+0.0693$ [$+0.0346$, $+0.1065$] bits per fixation to the three simple cues,
 and the masked-tube error adds $+0.0619$ [$+0.0320$, $+0.0926$]. In both, the
 fitted weight of the error map is negative in both halves of the
 cross-fitting: a cell whose error lies one standard deviation above the mean
-of its frame receives about 30\,\% less probability, other cues being equal.
+of its frame receives 29 to 34\,\% less probability, other cues being equal.
 The prediction error therefore carries information about fixations beyond the
 centre bias, motion and atypicality, but of the opposite sign to the
 hypothesis: observers look less often where the error is high. The amount is
@@ -789,7 +792,7 @@ the same seed. The best epoch, 0.5857, fell short of the screen of 0.5896 and
 was 0.0009 below SURGE-D, so seeds 1 and 2 were not run and the modulation was not
 adopted. Scored with its own error maps, with maps rotated by $180^{\circ}$ and
 with zero maps, the trained model reached the same holdout \acrshort{CC} within
-0.0001 (0.5857, 0.5856 and 0.5856): the decoder had learned to ignore the
+0.0002 (0.5857, 0.5856 and 0.5856): the decoder had learned to ignore the
 error. The error adds information to frame difference and token atypicality
 (\cref{sec:g2-incremental}). One reading of the outcome is that the decoder can
 already obtain that information from the encoder's features; another is that
@@ -904,7 +907,7 @@ frames. A causal model, which may not see later frames, needs one pass per
 output frame, so its cost per output frame is the cost per clip in
 \cref{tab:cost}: 1.82 \acrshort{TFLOPs} with \acrshort{ViT}-L, about two thirds
 of SalFoM's encoder, and 5.26 \acrshort{TFLOPs} with \acrshort{ViT}-g, nearly
-twice as much. Measured, a causal \acrshort{ViT}-L model took 0.25 to 0.39
+twice as much. Measured in the three runs, a causal \acrshort{ViT}-L model took 0.25 to 0.39
 times SalFoM's time per output frame, and a causal \acrshort{ViT}-g model 0.61
 to 0.73 times. Run one after another, the three models of the causal
 \acrshort{ViT}-L ensemble need about 1.9 times SalFoM's encoder computation and
@@ -990,7 +993,7 @@ effect. Removing the buffer from the trained decoder at test time cost it
 \end{table}
 
 \Cref{fig:state} shows where the state acts. Without it, accuracy rises over
-the first five positions of a window. With it, the first two positions remain
+the first six positions of a window. With it, the first two positions remain
 0.018 below positions 8 and 9, short of the gap below 0.01 that the plan of the
 experiment expected. An analysis added after this result locates the remainder
 in the first window of each video, which has no previous window to remember.
@@ -1078,8 +1081,8 @@ tested here. Second, the gain does not depend on frames after the predicted one.
 Restricted to past frames, as the baselines are, the ensembles were still more
 accurate than the baselines with their best blur on the same frames (by $+0.029$
 \acrshort{CC} with \acrshort{ViT}-g and $+0.017$ with \acrshort{ViT}-L against
-SalFoM, and by $+0.052$ and $+0.040$ against TMFI-Net), and they were as accurate
-as the offline ensembles
+SalFoM, and by $+0.052$ and $+0.040$ against TMFI-Net), and their \acrshort{CC} did
+not differ measurably from that of the offline ensembles
 (\cref{sec:causal}); this causal comparison is the one made under an identical
 protocol. It gives up the
 efficiency of the offline model, however, since a causal model needs one forward
@@ -1123,8 +1126,8 @@ reduced without a loss of accuracy?} Offline, SURGE-D is cheap because one
 forward pass serves sixteen output frames, not because its encoder is frozen or
 small: the \acrshort{ViT}-g encoder has more than three times the parameters of
 SalFoM's, yet SURGE-D needs about a ninth of SalFoM's encoder computation per
-output frame, and SalFoM, as released, took 22 to 26 times as long per output
-frame, far beyond the factor of two fixed in advance. The advantage is smaller
+output frame, and in the three timing runs SalFoM, as released, took 22 to 26
+times as long per output frame, far beyond the factor of two fixed in advance. The advantage is smaller
 but also holds against TMFI-Net, a much lighter model: less than half its
 operations, and a ninth to an eleventh of its time. The ratios of time also
 reflect the implementations (\cref{sec:cost}). The saving does not carry
@@ -1165,8 +1168,9 @@ SalFoM uses.
 %----------------------------------------------------------------------------
 \section{Threats to Validity}\label{sec:threats}
 
-\paragraph{Internal validity.} All selection used holdout data, the test set
-was scored once per reported model, and the decision rules were written in
+\paragraph{Internal validity.} All selection used holdout data, each
+SURGE-D model was scored on the test set only after its settings had been fixed,
+and the decision rules were written in
 advance in a dated log kept with the code (\cref{sec:design}); this protects
 against selection bias. The log is an internal record rather than an external
 registration, and the DHF1K validation set, although never used to select a

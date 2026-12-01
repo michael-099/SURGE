@@ -24,7 +24,7 @@ once on each test set below, with all settings fixed beforehand on held-out trai
 | TMFI-Net with its best blur on this set (σ 12; an upper bound for the baseline) | 0.5516 | 3.137 | 0.3983 | 1.342 | 0.9206 | 0.7444 |
 | SalFoM (released weights; maps scored by the same evaluator) | 0.5639 | 3.326 | 0.4130 | 1.297 | 0.9243 | 0.7406 |
 | SalFoM with the blur that is best for it on this set (σ 16; an upper bound for the baseline) | 0.5741 | 3.265 | 0.4009 | 1.280 | 0.9277 | 0.7557 |
-| SURGE-D ViT-L, single / 3-seed ensemble | 0.5836 / 0.5910 | 3.349 / 3.418 | 0.4492 / 0.4486 | 1.222 / 1.187 | 0.9283 / 0.9302 | 0.7636 / 0.7614 |
+| SURGE-D ViT-L, single / 3-seed ensemble | 0.5836 / 0.5910 | 3.349 / 3.417 | 0.4492 / 0.4486 | 1.222 / 1.187 | 0.9283 / 0.9302 | 0.7636 / 0.7614 |
 | **SURGE-D ViT-g, single** | **0.6003** | **3.457** | **0.4531** | **1.170** | **0.9308** | **0.7709** |
 | **SURGE-D ViT-g, 3-seed ensemble** | **0.6029** | **3.486** | **0.4574** | **1.160** | **0.9314** | 0.7680 |
 

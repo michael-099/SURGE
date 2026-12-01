@@ -115,8 +115,10 @@ with a diffusion model conditioned on audio-visual features.
 These models raised the published DHF1K test correlation from about 0.52 to
 about 0.55~\cite{moradi2024salfom}. They remain, however, trained end to end,
 or with an encoder pretrained for supervised action recognition, on the few
-hundred videos of a saliency dataset, and they are large: TMFI-Net has about 61
-million parameters and STSANet about 169 million~\cite{girmaji2025minimalistic}.
+hundred videos of a saliency dataset, and they are large: TMFI-Net is
+reported to have about 61 million parameters and STSANet about 169
+million~\cite{girmaji2025minimalistic}, although the released TMFI-Net model has
+54.1 million when counted (\cref{sec:cost-offline}).
 
 %----------------------------------------------------------------------------
 \section{Video Foundation Models for Saliency}\label{sec:related-vfm}
@@ -129,8 +131,8 @@ by an image--text teacher, together with a heterogeneous decoder that includes
 a locality-aware spatio-temporal transformer. Given 16 frames at
 $224\times224$ pixels, it predicts the saliency map of the last frame, and
 maps for a whole video are produced with a sliding window. SalFoM reported the
-best DHF1K test results among the methods it compared with (\acrshort{CC} 0.569, \acrshort{NSS}
-3.353), but it was weaker than earlier models on UCF Sports, which its authors
+best DHF1K test results among the methods it compared with on every metric except
+\acrshort{SIM} (\acrshort{CC} 0.569, \acrshort{NSS} 3.353), but it was weaker than earlier models on UCF Sports, which its authors
 attribute to the task-driven gaze of that dataset and to overfitting on its
 small training set~\cite{moradi2024salfom}.
 
@@ -180,9 +182,10 @@ after a frozen first stage and averages two decoders. PredJSal, with four
 fully fine-tuned models averaged, placed second, an InternVideo2 model third and
 an extension of TMFI-Net fourth.
 
-Three observations are relevant here. The leading entries adapt large pretrained
-video encoders to the saliency data, and none of them keeps its encoder
-frozen throughout. Several average multiple models. And TMFI-Net
+Three observations are relevant here. The leading entries build
+on large pretrained video encoders, and no entry is described as keeping its video
+encoder frozen throughout, although the AIM report does not state for every entry
+whether the encoder was updated. Several average multiple models. And TMFI-Net
 remains a common starting point, on which one entry was built in each of the two
 challenges. Neither report gives DHF1K results, and the mouse-tracking data
 differ from the eye-tracking data of this thesis, so the scores of the

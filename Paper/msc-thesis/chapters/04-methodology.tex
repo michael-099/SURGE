@@ -51,9 +51,9 @@ loss weights, the squashing of the input and the learning rates
 
 \paragraph{Separation of selection and testing.} All model selection
 (the best training epoch, the output blur, every design decision of \cref{tab:rules})
-was performed on an internal holdout carved out of the training data. The
-test set was scored once per reported model, after all of that model's
-settings had been fixed. Because the official test annotations of DHF1K are
+was performed on an internal holdout carved out of the training data. Each
+reported SURGE-D model was scored on the test set only after all of its
+settings had been fixed, and none was changed afterwards. Because the official test annotations of DHF1K are
 withheld by the dataset authors, the 100-video validation set serves as the
 test set. No reported model or setting was selected on it. It did inform two
 decisions about the predictions prepared for the official test set; these are
@@ -242,7 +242,7 @@ summarises how the parts of the dataset were used.
   \centering
   \caption{Parts of DHF1K and their use in this thesis. The holdout is drawn
   from the official training videos; the official validation set serves as the
-  test set and is scored once per reported model}\label{tab:datasets}
+  test set and is scored only after a model's settings are fixed}\label{tab:datasets}
   \small
   \begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.6cm}>{\raggedright}p{1.4cm}>{\raggedright\arraybackslash}X@{}}
     \toprule
@@ -770,7 +770,8 @@ sampled positions receives the linear interpolation of their maps. The
 $64\times64$ map is upsampled bilinearly to the native resolution, smoothed
 with a Gaussian of standard deviation $\sigma$ (in native pixels) and
 normalised to sum to one. The value of $\sigma$ was chosen on the holdout by
-\acrshort{CC} for each model and each ensemble, and the same map is then used for all
+\acrshort{CC} for the seed-0 model of each configuration, whose value seeds 1 and 2
+also use, and separately for each ensemble. The same map is then used for all
 metrics, as is common practice in video saliency evaluation. K\"ummerer et
 al.~\cite{kummerer2018saliency} argue instead that each metric should receive
 the map that is optimal for it under the model's probabilistic prediction; the
