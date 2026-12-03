@@ -369,7 +369,9 @@ ensemble reliably beats SalFoM. All of this holds on the validation set.
   validation set, and TMFI-Net's training script keeps the best validation checkpoint. Their scores here are
   optimistic, so on this point the margins are conservative (§5.2, §5.8).
 - **SalFoM's maps** come from a program that is not part of the thesis code, so their fidelity was not verified
-  independently. TMFI-Net's were checked against a published score.
+  independently. That program repeats the first frame before the start of a video, whereas SalFoM's paper reverses the
+  frames there, so the first fifteen maps of each video may differ from the authors' (§5.2). TMFI-Net's maps were
+  checked against a published score.
 - **TMFI-Net is the weaker baseline,** and it was added after the FROST results were known. SalFoM remains the harder
   test.
 
