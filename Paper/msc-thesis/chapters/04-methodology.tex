@@ -175,7 +175,7 @@ about $0.003$ \acrshort{CC}, informed the margin of the later rule for \acrshort
 %----------------------------------------------------------------------------
 \section{Problem Formulation}\label{sec:formulation}
 
-Let a video be a sequence of frames $I_1,\dots,I_N$ with
+Let a video be a sequence of frames $I_0,\dots,I_{N-1}$ with
 $I_n\in\mathbb{R}^{H\times W\times3}$. For each frame, an eye-tracking dataset
 provides a binary fixation map $F_n\in\{0,1\}^{H\times W}$, marking the pixels
 fixated by at least one observer, and a continuous fixation density $Y_n$,
@@ -197,14 +197,16 @@ $T=16$ frames is sampled with a stride of $s=2$, so that the sampled indices
 are $n_k=n_0+ks$ for $k=0,\dots,T-1$; at the 30\,frames-per-second rate of
 DHF1K the clip spans 31 original frames, or about one second. Indices that fall outside the video are
 clamped to its first or last frame. The model
-predicts maps for all $T$ sampled frames but only the central $T/2$
+predicts maps for all $T$ sampled frames, but only the central $T/2$
 positions,
 \begin{equation}
   \mathcal{O}=\{T/4,\dots,3T/4-1\}=\{4,\dots,11\},
   \label{eq:central}
 \end{equation}
-are used for training and inference. Each prediction therefore has at
-least eight original frames (about 0.27\,s) of context on either side. The
+are used for training; at inference, they serve the original frames from
+$n_4$ to $n_{12}-1$ (\cref{sec:inference}). Each prediction at a central
+position has at least eight original frames (about 0.27\,s) of context on
+either side. The
 formulation is thus \emph{non-causal}: a frame's map depends on frames that
 follow it. This suits offline applications such as video compression or
 summarisation but not streaming use, and it differs from methods that predict
@@ -418,7 +420,7 @@ inference.
 \subsection{Temporal Upsampling, Centre Prior and Output}
 
 The logits have one time step per tubelet. They are interpolated trilinearly
-to the $T=16$ sampled frames, giving $L_t$ for $t=1,\dots,T$.
+to the $T=16$ sampled frames, giving $L_t$ for $t=0,\dots,T-1$.
 
 Human fixations in videos are biased towards the centre of the screen, partly
 because of how scenes are framed and partly because of viewing
@@ -644,12 +646,14 @@ sampled positions receive interpolated maps.
 
 \subsection{Decoder State Across Windows}\label{sec:state}
 
-Under the inference of \cref{sec:inference}, each window serves only its
-central eight sampled positions, and consecutive windows overlap by half. The
-outer positions are discarded because they lack context on one side: neither
-the encoder nor the decoder sees frames beyond the window, and the decoder's
-temporal convolutions read zeros there. Every output frame therefore costs one
-sixteenth of a forward pass rather than one thirty-second. This variant,
+Under the inference of \cref{sec:inference}, each window serves 16 original
+frames from its central eight sampled positions, and consecutive windows
+overlap by half. The outer positions lack context on one side, because neither
+the encoder nor the decoder sees frames beyond the window and the decoder's
+temporal convolutions read zeros there; they are discarded, apart from the
+half weight that position 12 receives in the last of the 16 frames. Every
+output frame therefore costs one sixteenth of a forward pass rather than one
+thirty-second. This variant,
 tested after the main evaluation, gives the decoder a memory of the previous
 window, so that all sixteen
 positions can be used and windows need not overlap. It follows the stream
@@ -765,7 +769,9 @@ A whole video is processed with overlapping windows
 (\cref{alg:inference}). Successive windows advance by $(T/2)\,s=16$ original
 frames, so the central sampled positions of consecutive windows tile the
 video without gaps or overlaps. An original frame that lies between two
-sampled positions receives the linear interpolation of their maps. The
+sampled positions receives the linear interpolation of their maps; the last
+frame that a window serves lies between positions 11 and 12 and therefore
+takes the mean of their two maps. The
 $64\times64$ map is upsampled bilinearly to the native resolution, smoothed
 with a Gaussian of standard deviation $\sigma$ (in native pixels) and
 normalised to sum to one. The value of $\sigma$ was chosen on the holdout by

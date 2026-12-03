@@ -87,14 +87,16 @@ small "interpreter" that is trained to turn what the eye sees into a saliency ma
 Only the decoder and the prior are trained: 6.99 million parameters with ViT-L and 7.39 million with ViT-g.
 
 **Windows and time (§4.2).** The model reads 16 frames, sampling every second frame. That is about one second of video
-at 30 frames per second. It predicts maps for all 16 sampled positions but keeps only the central 8 (Eq. 4.2). Every
-kept prediction therefore has at least about 0.27 s of context on each side. This makes the model **non-causal**: the
+at 30 frames per second. Positions are numbered from 0. It predicts maps for all 16 sampled positions, but only the
+central 8 (Eq. 4.2) are used for training; at inference they serve the 16 original frames from n₄ to n₁₂ − 1 (§4.7).
+Every central prediction has at least about 0.27 s of context on each side. This makes the model **non-causal**: the
 map of a frame depends on frames that come after it. A **causal variant**, trained as a control, predicts each frame
 from the 16 sampled frames that end at it.
 
 **Inference (§4.7, Algorithm 4.1).** Windows advance by 16 original frames, so their central positions tile the video
 without gaps. One forward pass therefore yields usable maps for 16 original frames. Each map is then:
-1. interpolated in time between sampled frames;
+1. interpolated in time between sampled frames (the last frame of a window lies between positions 11 and 12, so it
+   takes the mean of their two maps);
 2. upsampled to the native resolution;
 3. blurred with a Gaussian of width σ, which is chosen on the holdout (§0.3);
 4. normalised to sum to one.

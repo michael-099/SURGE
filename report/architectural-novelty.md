@@ -56,7 +56,7 @@ evidence attributes the accuracy gain to the encoder, not to the arrangement (Se
 | C4 | Top-down decoder of R(2+1)D residual blocks: concatenate P16a and P16b, then upsample and add FPN-style, 1/16 → 1/8 → 1/4 | Spatial refinement, temporal mixing with 3×1×1 kernels | FPN (Lin et al., CVPR 2017); R(2+1)D (Tran et al., CVPR 2018) |
 | C5 | Auxiliary heads on D16 and D8 (training only) | Deep supervision | Lee et al., AISTATS 2015 |
 | C6 | Trilinear upsampling in time (8 → 16 frames), plus a learned log Gaussian-mixture centre prior, then a softmax over pixels | Output is a per-frame probability distribution | Pixel softmax with a log centre bias: DeepGaze II / IIE (Kümmerer et al., ICCV 2017; Linardos et al., ICCV 2021). Learned Gaussian priors: Cornia et al. (TIP 2018) |
-| C7 | Multi-frame output: maps for all 16 sampled frames; only the central half is kept; windows hop by 16 original frames and tile the video; frames in between are linearly interpolated | One encoder pass serves 16 output frames | Multi-output: TinyHD-M (WACV 2023). Overlapping-window central selection: standard in video dense prediction, e.g. Video Depth Anything (CVPR 2025) |
+| C7 | Multi-frame output: maps for all 16 sampled frames; the central half serves the output; windows hop by 16 original frames and tile the video; frames in between are linearly interpolated | One encoder pass serves 16 output frames | Multi-output: TinyHD-M (WACV 2023). Overlapping-window central selection: standard in video dense prediction, e.g. Video Depth Anything (CVPR 2025) |
 | C8 | Loss KL + (1 − CC) − 0.1·NSS | Distribution matching | Common in video saliency (TASED-Net, ViNet, SalFoM) |
 | C9 | Seed ensembles (decoders averaged) | Variance reduction | Deep ensembles (Lakshminarayanan et al., NeurIPS 2017) |
 
@@ -72,7 +72,7 @@ frames ──► [C1 frozen V-JEPA 2] ──taps 4×(D,8,16,16)──► [C3 per
                                        [C6 trilinear 8→16 in time] + log G_θ (learned prior) → softmax over pixels
                                                                   │ 16 maps per pass
                                                                   ▼
-                                       [C7 keep central 8 sampled positions → 16 original frames; hop 16; interpolate]
+                                       [C7 central 8 sampled positions serve 16 original frames; hop 16; interpolate]
 ```
 
 **Properties of the flow:**
