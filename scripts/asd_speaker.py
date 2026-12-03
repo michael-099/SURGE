@@ -40,7 +40,7 @@ from scipy import signal  # noqa: E402
 from scipy.interpolate import interp1d  # noqa: E402
 from scipy.io import wavfile  # noqa: E402
 
-from surge.data import STAVIS, STAVIS_FOLDS  # noqa: E402
+from frost.data import STAVIS, STAVIS_FOLDS  # noqa: E402
 
 ASD_REPO = Path("D:/Research/baselines/Light-ASD")
 NUM_FAILED_DET, MIN_TRACK, IOU_THRES, CROP_SCALE = 10, 10, 0.5, 0.40

@@ -9,8 +9,8 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from surge.data import ClipDataset, density_small, load_gray  # noqa: E402
-from surge.model import Decoder  # noqa: E402
+from frost.data import ClipDataset, density_small, load_gray  # noqa: E402
+from frost.model import Decoder  # noqa: E402
 from tests.test_inv import _fake_video, _taps  # noqa: E402
 
 

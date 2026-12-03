@@ -1,6 +1,6 @@
 # FROST against state-of-the-art video saliency models: an evidence-based analysis of its advantages and trade-offs
 
-> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log and the run folders keep the former name, SURGE-D.
 
 **Companion to:** `report/critical-review.md` (same folder).
 **Date:** 2026-11-12.
@@ -23,7 +23,7 @@
 | Document type | MSc thesis (draft). Addis Ababa University, Addis Ababa Institute of Technology (AAiT), School of Information Technology and Engineering (SiTE). Submission date set to November 2026. **Not peer-reviewed.** |
 | Version analysed | `Paper/msc-thesis/main.pdf` built at commit `b6e499c`, 114 pages. Repository `github.com/michael-099/SURGE`. |
 | Author | The title-page fields (student, advisor, department) are still placeholders; the repository owner is GitHub user `michael-099`. |
-| Code | The repository: model (`surge/`), training and evaluation scripts (`scripts/`), configurations and splits (`configs/`), decision log (`research/log.md`), and the commands in App. B (pp. 93–96). |
+| Code | The repository: model (`frost/`), training and evaluation scripts (`scripts/`), configurations and splits (`configs/`), decision log (`research/log.md`), and the commands in App. B (pp. 93–96). |
 | Weights | Encoder: the public V-JEPA 2 checkpoints `facebook/vjepa2-vitl-fpc64-256` and `facebook/vjepa2-vitg-fpc64-256` (MIT licence, thesis p. 31). Trained decoders: **not distributed**; the checkpoints are 26.7 MB (ViT-L) and 28.2 MB (ViT-g), measured. |
 | Claims relevant to SOTA | (i) Better than SalFoM on DHF1K validation on all six metrics, offline and causally. (ii) About 1/9 of SalFoM's encoder compute per output frame offline. (iii) Competitive on UCF Sports. (iv) Above the best verified peer-reviewed results on 4 of 6 audio-visual datasets, without audio. (v) Strong results with only 7 M trained parameters. |
 

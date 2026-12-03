@@ -21,7 +21,7 @@ echo "$(date -Is) zero-shot done"
 for F in $FOLDS; do
   R=runs/stavis_ft_$F
   if [ ! -f $R/DONE ]; then
-    NTR=$($PY -c "import sys;sys.path.insert(0,'.');from surge.data import stavis_split_videos as s;print(len(s('$F','train','configs/splits')))")
+    NTR=$($PY -c "import sys;sys.path.insert(0,'.');from frost.data import stavis_split_videos as s;print(len(s('$F','train','configs/splits')))")
     CPV=$(( (1500 + NTR - 1) / NTR ))
     FS=2; [ "$F" = diem_f1 ] && FS=5
     mkdir -p $R

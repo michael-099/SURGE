@@ -7,11 +7,11 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from surge import metrics as M  # noqa: E402
-from surge.data import inference_windows, window_indices  # noqa: E402
-from surge.lora import LoRALinear, inject_lora  # noqa: E402
-from surge.losses import saliency_loss  # noqa: E402
-from surge.model import SCM, CenterPrior, Decoder, central  # noqa: E402
+from frost import metrics as M  # noqa: E402
+from frost.data import inference_windows, window_indices  # noqa: E402
+from frost.lora import LoRALinear, inject_lora  # noqa: E402
+from frost.losses import saliency_loss  # noqa: E402
+from frost.model import SCM, CenterPrior, Decoder, central  # noqa: E402
 
 
 def _blob(h=36, w=64, cy=18, cx=32, s=5.0):
@@ -132,7 +132,7 @@ def test_stavis_layout_and_mat_fixations():
     import pytest
     if not os.path.isdir("D:/Datasets/AVAD/extracted"):
         pytest.skip("STAViS data not on this machine")
-    from surge.data import load_gray, parse_stavis, stavis_split_videos
+    from frost.data import load_gray, parse_stavis, stavis_split_videos
     assert parse_stavis("avad_f2") == ("avad", 2) and parse_stavis("dhf1k") is None
     root = os.path.join(os.path.dirname(__file__), "..", "configs", "splits")
     test = stavis_split_videos("avad_f1", "val", root)
@@ -168,7 +168,7 @@ def test_audio_fusion_noop_at_init_and_learns():
 
 
 def test_audio_features_alignment(tmp_path):
-    from surge.data import Video, audio_features
+    from frost.data import Video, audio_features
     a = np.arange(5 * 768, dtype=np.float16).reshape(5, 768)
     np.save(tmp_path / "v.npy", a)
     v = Video("v", [f"{i}.jpg" for i in range(7)], audio=str(tmp_path / "v.npy"))
@@ -180,7 +180,7 @@ def test_audio_features_alignment(tmp_path):
 
 def test_override_exponent_floats():
     """PyYAML reads '1e-3' as a string; command-line overrides must give a float (queue 15b smoke test)."""
-    from surge.config import load_config, override_value
+    from frost.config import load_config, override_value
     for s, want in (("1e-3", 1e-3), ("3E-4", 3e-4), ("+2.5e2", 250.0), (".5e-1", 0.05), ("1.0e-5", 1e-5)):
         x = override_value(s)
         assert isinstance(x, float) and x == want, s

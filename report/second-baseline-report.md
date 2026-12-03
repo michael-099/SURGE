@@ -1,6 +1,6 @@
 # A second baseline, cost against TMFI-Net, and the 2024–2026 challenges
 
-> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log and the run folders keep the former name, SURGE-D.
 
 *Report written before any change to the thesis (2026-11-26; TMFI-Net's accuracy added 2026-11-27, §2b). Nothing in
 `Paper/msc-thesis/` has been changed and nothing has been committed. The rules for the new measurements are in

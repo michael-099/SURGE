@@ -1,4 +1,4 @@
-"""Evaluate SURGE-D checkpoints, or score saved prediction maps.
+"""Evaluate FROST checkpoints, or score saved prediction maps.
 
 Model:   python -u scripts/evaluate.py --run runs/g1_vjepa21 [--ckpt best.pt] --split val --metrics all --sigma 0
 Maps:    python -u scripts/evaluate.py --maps D:/some/maps --split val       (maps/<video>/<frame>.png)
@@ -21,10 +21,10 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
-from surge.data import dhf1k_videos, parse_stavis, read_split_file, stavis_split_videos, ucf_videos  # noqa: E402
-from surge.infer import other_fixations, predict_video, to_native  # noqa: E402
-from surge.metrics import all_metrics  # noqa: E402
-from surge.data import load_gray  # noqa: E402
+from frost.data import dhf1k_videos, parse_stavis, read_split_file, stavis_split_videos, ucf_videos  # noqa: E402
+from frost.infer import other_fixations, predict_video, to_native  # noqa: E402
+from frost.metrics import all_metrics  # noqa: E402
+from frost.data import load_gray  # noqa: E402
 
 ALL = ("cc", "nss", "sim", "kld", "auc_j", "sauc")
 
@@ -42,13 +42,13 @@ def get_videos(dataset: str, split: str, root: str | None):
     if parse_stavis(dataset):
         return stavis_split_videos(dataset, split, ROOT / "configs/splits")
     if dataset == "hollywood_vig":
-        from surge.data import hollywood_vig_videos
+        from frost.data import hollywood_vig_videos
         return hollywood_vig_videos(split, ROOT / "configs/splits")
     if dataset == "mvva":  # research/log.md section 15I: all 300 videos (no official split)
-        from surge.data import mvva_videos
+        from frost.data import mvva_videos
         return mvva_videos()
     if dataset == "avimos":  # section 15I: 'val' = public test
-        from surge.data import avimos_videos
+        from frost.data import avimos_videos
         return avimos_videos(split)
     raise ValueError(dataset)
 
@@ -67,8 +67,8 @@ def score_frame(args):
 
 
 def load_model(run: Path, ckpt: str, device):
-    from surge.backbones import add_lora, build_backbone
-    from surge.model import SurgeD
+    from frost.backbones import add_lora, build_backbone
+    from frost.model import Frost
     cfg = json.loads((run / "config.json").read_text())
     bb = build_backbone(cfg["model"]["backbone"], img=cfg["data"]["size"][0])
     st = torch.load(run / ckpt, map_location="cpu", weights_only=False)
@@ -77,10 +77,10 @@ def load_model(run: Path, ckpt: str, device):
         bb.load_state_dict(st["lora"], strict=False)
     expert = None
     if cfg["model"].get("expert"):  # second frozen encoder (research/log.md section 14A)
-        from surge.backbones import EXPERT_IMG
-        from surge.model import Expert
+        from frost.backbones import EXPERT_IMG
+        from frost.model import Expert
         expert = Expert(build_backbone(cfg["model"]["expert"]), img=EXPERT_IMG[cfg["model"]["expert"]])
-    m = SurgeD(bb, use_scm=cfg["model"]["scm"], prior=cfg["model"]["prior"], aux=cfg["model"]["aux"],
+    m = Frost(bb, use_scm=cfg["model"]["scm"], prior=cfg["model"]["prior"], aux=cfg["model"]["aux"],
                c=cfg["model"]["channels"], audio=cfg["model"].get("audio", False), expert=expert,
                pgate=cfg["model"].get("pgate", False), ssl=cfg["model"].get("ssl", False))
     m.decoder.load_state_dict(st["decoder"])

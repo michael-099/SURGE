@@ -1,6 +1,6 @@
 # Systematic investigation of FROST: behaviour, limitations and research gaps
 
-> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log and the run folders keep the former name, SURGE-D.
 
 **Status:** complete (2026-11-17). Every experiment registered in research log section 15 has run. Sections 11–13
 propose further work; of it, step 0 and P1a of 13.2 have run (research log section 16; outcome in 13.2).
@@ -71,7 +71,7 @@ the second doubling gives 0.64 of the first doubling's gain. DHF1K has no furthe
   (research log 15I). Implementation bugs in data preparation; no result had been computed from the affected videos.
 - A command-line override written in exponent notation without a decimal point (`train.lr=1e-3`) was read by
   PyYAML as a string. The smoke test of the training queue caught this before any run used such a value. Overrides
-  now convert these values to numbers (`surge/config.py`, with a test). Every stored run configuration was checked,
+  now convert these values to numbers (`frost/config.py`, with a test). Every stored run configuration was checked,
   and no earlier run used such an override (implementation bug, no result affected).
 - GroupNorm in the decoder pools statistics over the whole clip, so the decoder mixes time steps even where it has no
   temporal convolution. This is a property of the design, found by a CPU test; it changed the design of ablation V3

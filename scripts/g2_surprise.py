@@ -23,8 +23,8 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-from surge.data import dhf1k_videos, load_gray, load_rgb, read_split_file  # noqa: E402
-from surge.metrics import cc, nss  # noqa: E402
+from frost.data import dhf1k_videos, load_gray, load_rgb, read_split_file  # noqa: E402
+from frost.metrics import cc, nss  # noqa: E402
 
 H, W = 360, 640
 
@@ -75,7 +75,7 @@ def main():
     out = ROOT / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    from surge.backbones import VJEPA2
+    from frost.backbones import VJEPA2
     bb = VJEPA2().to(device).eval()
     vids = dhf1k_videos("D:/DHF1K", read_split_file(ROOT / a.split))[: a.max_videos]
     train = dhf1k_videos("D:/DHF1K", read_split_file(ROOT / "configs/splits/dhf1k_train540.txt"))

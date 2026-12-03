@@ -7,7 +7,7 @@ applied to every frame scored by the zero-shot run of 15I (`runs/review/inv/zs_m
   det_-0.5   T = faces with a score above -0.5 (the calibrated threshold)
   label      T = faces with talking label 1 (reference; uses the labels)
 No weights are fitted. Masks have the geometry of scripts/inv_mvva_faces.masks (boxes scaled per axis to the 640x360
-maps). The unchanged map p is built as in 15I (surge.infer.to_native, sigma 8) and must reproduce the 15I per-video CC.
+maps). The unchanged map p is built as in 15I (frost.infer.to_native, sigma 8) and must reproduce the 15I per-video CC.
 Frame types: "k15" (the 15K frames), "face" (other frames with at least one usable face box), "noface" (the rest).
 
     python scripts/inv_mvva_asd_allframes.py --asd runs/inv/mvva_asd --small runs/inv/mvva_small_s0 \
@@ -30,9 +30,9 @@ import numpy as np  # noqa: E402
 from scripts.inv_mvva_asd_eval import scores_by_frame  # noqa: E402
 from scripts.inv_mvva_asd_posthoc import soft_masks, usable  # noqa: E402
 from scripts.inv_mvva_faces import H, W, boxes_for, native_sizes  # noqa: E402
-from surge.data import load_gray, mvva_videos  # noqa: E402
-from surge.infer import to_native  # noqa: E402
-from surge.metrics import cc, nss  # noqa: E402
+from frost.data import load_gray, mvva_videos  # noqa: E402
+from frost.infer import to_native  # noqa: E402
+from frost.metrics import cc, nss  # noqa: E402
 
 TOL = 1e-5  # the saved maps are float16 (research/log.md 15N, amendment)
 VARIANTS = ["det_0", "det_-0.5", "label"]

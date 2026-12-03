@@ -23,7 +23,7 @@ O=runs/ssl; mkdir -p $O
 fold() {
   local F=$1 R=runs/ssl_g_$1
   local NTR CPV FS S
-  NTR=$($PY -c "import sys;sys.path.insert(0,'.');from surge.data import stavis_split_videos as s;print(len(s('$F','train','configs/splits')))")
+  NTR=$($PY -c "import sys;sys.path.insert(0,'.');from frost.data import stavis_split_videos as s;print(len(s('$F','train','configs/splits')))")
   CPV=$(( (1500 + NTR - 1) / NTR ))
   FS=2; [ "$F" = diem_f1 ] && FS=5
   if [ ! -f $R/DONE ]; then

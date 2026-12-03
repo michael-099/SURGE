@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Section 14A pilots (research/log.md): SURGE-D ViT-g + a second frozen expert, seed 0, the ViT-g main recipe.
+# Section 14A pilots (research/log.md): FROST ViT-g + a second frozen expert, seed 0, the ViT-g main recipe.
 # Stops before each run if SAFETY_STOP.txt exists. One GPU job at a time.
 set -u
 cd "$(dirname "$0")/.."

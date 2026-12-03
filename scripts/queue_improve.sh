@@ -74,7 +74,7 @@ echo "$(date -Is) UCF ensemble done"
 # STAViS folds
 FOLDS="diem_f1 coutrot1_f1 coutrot1_f2 coutrot1_f3 coutrot2_f1 coutrot2_f2 coutrot2_f3 etmd_f1 etmd_f2 etmd_f3 avad_f1 avad_f2 avad_f3 summe_f1 summe_f2 summe_f3"
 for F in $FOLDS; do
-  NTR=$($PY -c "import sys;sys.path.insert(0,'.');from surge.data import stavis_split_videos as s;print(len(s('$F','train','configs/splits')))")
+  NTR=$($PY -c "import sys;sys.path.insert(0,'.');from frost.data import stavis_split_videos as s;print(len(s('$F','train','configs/splits')))")
   CPV=$(( (1500 + NTR - 1) / NTR ))
   FS=2; [ "$F" = diem_f1 ] && FS=5
   for k in 1 2; do

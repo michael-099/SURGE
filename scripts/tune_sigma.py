@@ -17,7 +17,7 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
 from scripts.evaluate import get_videos, load_model  # noqa: E402
-from surge.infer import predict_video, score_saved  # noqa: E402
+from frost.infer import predict_video, score_saved  # noqa: E402
 
 
 def main():

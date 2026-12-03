@@ -41,7 +41,7 @@ from torchvision.models import resnet18
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from surge.data import STAVIS, STAVIS_FOLDS, stavis_list  # noqa: E402
+from frost.data import STAVIS, STAVIS_FOLDS, stavis_list  # noqa: E402
 
 DUR = 3.0
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)

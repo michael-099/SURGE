@@ -1,4 +1,4 @@
-"""Test-time probes of SURGE-D (research/log.md section 15): temporal order, temporal stride, input size, tiling of
+"""Test-time probes of FROST (research/log.md section 15): temporal order, temporal stride, input size, tiling of
 the multi-frame output, input perturbations, scores per output position and flip consistency.
 
 With its defaults it reproduces scripts/evaluate.py (holdout, every 5th frame, sigma 0); that is checked before any
@@ -31,10 +31,10 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
-from surge.data import IMAGENET_MEAN, IMAGENET_STD, load_gray, load_rgb  # noqa: E402
-from surge.infer import _score_one  # noqa: E402
-from surge.losses import log_softmax2d  # noqa: E402
-from surge.metrics import cc as cc_metric, nss as nss_metric  # noqa: E402
+from frost.data import IMAGENET_MEAN, IMAGENET_STD, load_gray, load_rgb  # noqa: E402
+from frost.infer import _score_one  # noqa: E402
+from frost.losses import log_softmax2d  # noqa: E402
+from frost.metrics import cc as cc_metric, nss as nss_metric  # noqa: E402
 
 _IO = ThreadPoolExecutor(8)
 METRICS = ("cc", "nss", "sim", "kld")
@@ -43,12 +43,12 @@ METRICS = ("cc", "nss", "sim", "kld")
 # ------------------------------------------------------------------------------------------------ model
 def load_model(run: Path, ckpt: str, device, img: int | None, variant: str | None = None):
     """variant (section 16): load <run>/<variant>/best.pt of a scripts/train_multi.py run, with its decoder options."""
-    from surge.backbones import build_backbone
-    from surge.model import Decoder, SurgeD
+    from frost.backbones import build_backbone
+    from frost.model import Decoder, Frost
     cfg = json.loads((run / "config.json").read_text())
     md = cfg["model"]
     if md.get("expert") or md.get("audio") or md.get("pgate") or md.get("ssl") or md.get("scm"):
-        raise ValueError("probe_eval supports the visual SURGE-D models only")
+        raise ValueError("probe_eval supports the visual FROST models only")
     size = img or cfg["data"]["size"][0]
     bb = build_backbone(md["backbone"], img=size)
     if variant:
@@ -57,14 +57,14 @@ def load_model(run: Path, ckpt: str, device, img: int | None, variant: str | Non
             raise ValueError("only decoder variants are supported")
         kw = {"c": 256, "prior": True, "aux": True, **st["spec"]["dec"]}
         c = kw.pop("c")
-        m = SurgeD(bb, prior=kw["prior"], aux=kw["aux"], c=c)
+        m = Frost(bb, prior=kw["prior"], aux=kw["aux"], c=c)
         m.decoder = Decoder(bb.embed_dim, c, **kw)
         m.decoder.load_state_dict(st["module"])
         return m.to(device).eval(), cfg, size
     st = torch.load(run / ckpt, map_location="cpu", weights_only=False)
     if "lora" in st:
         raise ValueError("LoRA checkpoints are not supported here")
-    m = SurgeD(bb, prior=md["prior"], aux=md["aux"], c=md["channels"])
+    m = Frost(bb, prior=md["prior"], aux=md["aux"], c=md["channels"])
     m.decoder.load_state_dict(st["decoder"])
     return m.to(device).eval(), cfg, size
 
@@ -144,7 +144,7 @@ def shot_of(shots, f):
 # ------------------------------------------------------------------------------------------------ windows
 def windows(n: int, T: int, stride: int, tiling: str, scored: list[int], shots=None):
     """Yield (clamped indices, raw indices, [(frame, fractional output position)]). 'default' is exactly
-    surge.data.inference_windows; only frames in `scored` are assigned. With `shots` (dense tiling only), each
+    frost.data.inference_windows; only frames in `scored` are assigned. With `shots` (dense tiling only), each
     window is clamped to the shot of its frame instead of to the video."""
     want = set(scored)
     if tiling == "dense":  # one window per scored frame, which sits at position T/2

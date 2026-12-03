@@ -1,6 +1,6 @@
 # Architectural novelty of FROST: how its components are combined, arranged and connected
 
-> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log and the run folders keep the former name, SURGE-D.
 
 **Question.** Have the existing components been organised, and made to interact, in a way that previous research
 has not explored? Does that arrangement constitute a meaningful research contribution?
@@ -12,8 +12,8 @@ individual components is not the question.
 
 | ID | Architecture | Status | Source |
 |---|---|---|---|
-| A | **FROST** | The thesis model | `Paper/msc-thesis/main.pdf` (commit `b6e499c`), §4.4, pp. 30–33; code in `surge/model.py` |
-| B | **FROST + gated second frozen expert** | Under test (research log §14) | `surge/model.py` (`Expert`, `ExpertFusion`) |
+| A | **FROST** | The thesis model | `Paper/msc-thesis/main.pdf` (commit `b6e499c`), §4.4, pp. 30–33; code in `frost/model.py` |
+| B | **FROST + gated second frozen expert** | Under test (research log §14) | `frost/model.py` (`Expert`, `ExpertFusion`) |
 | C | **The predictor-error path** | Exists in the code (`SurpriseEncoder`, `SCM`), never trained in the final model | thesis §4.5.1 |
 
 Arrangement C is included because it is the one connection in the project whose interaction appears unexplored.

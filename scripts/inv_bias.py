@@ -1,4 +1,4 @@
-"""Section 15M (research/log.md): how much of SURGE-D's zero-shot transfer gap is a low-dimensional dataset bias?
+"""Section 15M (research/log.md): how much of FROST's zero-shot transfer gap is a low-dimensional dataset bias?
 
 For each dataset of 15I, the zero-shot maps of runs/vitg_s0, saved at decoder resolution during the 15I runs
 (scripts/evaluate.py --save-small; scripts/probe_eval.py --save-small for MVVA), are transformed with three
@@ -38,8 +38,8 @@ sys.path.insert(0, str(ROOT))
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
-from surge.data import load_gray  # noqa: E402
-from surge.metrics import all_metrics  # noqa: E402
+from frost.data import load_gray  # noqa: E402
+from frost.metrics import all_metrics  # noqa: E402
 
 M_GRID = (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0)
 G_GRID = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0)
@@ -79,7 +79,7 @@ def centre_r2(h: int, w: int) -> np.ndarray:
 
 
 def transform(small: np.ndarray, hw, sigma: float, gamma: float, kappa: float) -> np.ndarray:
-    """small (h, w) map -> native (H, W) map: resize, blur, normalise (as surge.infer.to_native), then sharpness and
+    """small (h, w) map -> native (H, W) map: resize, blur, normalise (as frost.infer.to_native), then sharpness and
     centre. With gamma 1 and kappa 0 this equals to_native(small, hw, sigma)."""
     out = cv2.resize(small.astype(np.float32), (hw[1], hw[0]), interpolation=cv2.INTER_LINEAR)
     if sigma > 0:

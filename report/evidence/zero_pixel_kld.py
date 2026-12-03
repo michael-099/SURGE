@@ -14,8 +14,8 @@ ROOT = Path(sys.argv[1])
 MAPS = Path(sys.argv[2])
 SIGMA = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
 sys.path.insert(0, str(ROOT))
-from surge.data import load_gray  # noqa: E402
-from surge.metrics import EPS, kld, sim  # noqa: E402
+from frost.data import load_gray  # noqa: E402
+from frost.metrics import EPS, kld, sim  # noqa: E402
 
 
 def one(job):
@@ -40,7 +40,7 @@ def one(job):
 
 
 def main():
-    from surge.data import dhf1k_videos, read_split_file
+    from frost.data import dhf1k_videos, read_split_file
     vids = dhf1k_videos("D:/DHF1K", read_split_file(ROOT / "configs/splits" / "dhf1k_val100.txt"))
     jobs, owner = [], []
     for v in vids:

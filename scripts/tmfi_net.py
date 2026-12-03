@@ -99,7 +99,7 @@ def _save_like_img_save(smap: np.ndarray, path: Path):
 def cmd_maps(a):
     from PIL import Image
     from torchvision import transforms
-    from surge.data import dhf1k_videos
+    from frost.data import dhf1k_videos
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model, info = load_tmfi(a.repo, a.weights)

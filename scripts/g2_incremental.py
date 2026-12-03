@@ -48,8 +48,8 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.optimize import minimize  # noqa: E402
 
-from surge.data import dhf1k_videos, load_gray, read_split_file  # noqa: E402
-from surge.metrics import cc, nss  # noqa: E402
+from frost.data import dhf1k_videos, load_gray, read_split_file  # noqa: E402
+from frost.metrics import cc, nss  # noqa: E402
 
 H, W, CELL = 360, 640, 8
 GH, GW = H // CELL, W // CELL

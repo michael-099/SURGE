@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import torch  # noqa: E402
 
-from surge.backbones import VJEPA21  # noqa: E402
+from frost.backbones import VJEPA21  # noqa: E402
 
 torch.set_grad_enabled(False)
 t = time.time()

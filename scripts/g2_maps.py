@@ -45,7 +45,7 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-from surge.data import dhf1k_videos, load_rgb, read_split_file  # noqa: E402
+from frost.data import dhf1k_videos, load_rgb, read_split_file  # noqa: E402
 
 G = 16           # token grid (256 / 16)
 TUB = 8          # tubelets in a 16-frame clip
@@ -159,7 +159,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     device = torch.device(a.device or ("cuda" if torch.cuda.is_available() else "cpu"))
     amp = dict(device_type=device.type, dtype=torch.bfloat16, enabled=device.type == "cuda")
-    from surge.backbones import VJEPA2
+    from frost.backbones import VJEPA2
     model = VJEPA2().to(device).eval().model
     vids = dhf1k_videos("D:/DHF1K", read_split_file(ROOT / a.split))[: a.max_videos]
     ids_v, ids_m = tube_ids(device)

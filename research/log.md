@@ -1887,7 +1887,9 @@ RQ1: the statement made against SalFoM also holds against TMFI-Net, offline and 
 
 ## 18. Name of the model (2026-12-03)
 From 3 December 2026 the thesis and the reports call the model **FROST** (saliency from a FROzen Self-supervised
-Transformer). This log, the code (`surge/`) and the run folders keep the working name SURGE-D. DHF1K test archive with
+Transformer). This log and the run folders keep the working name SURGE-D. The code package
+was renamed the same day from `surge/` to `frost/` (class `SurgeD` to `Frost`; timing keys `frost_l`, `frost_g`, the old
+keys still accepted), so files that earlier entries cite under `surge/` are now under `frost/`; the 60 unit tests pass. DHF1K test archive with
 the new root folder: `D:/DHF1K_submission/FROST-vitg.zip` (`FROST/<video>/<frame>.png`; the 176,192 maps of
 `SURGE-D-vitg.zip`, identical CRC-32 and sizes, zip test passed), 2,660,515,379 bytes, SHA-256
 c32757dd260e7559ef0b1178bf8baeb8e7001e2ee7bea8566008f6c429d15d4b. This archive is the one to send.

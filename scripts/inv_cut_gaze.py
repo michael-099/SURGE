@@ -26,7 +26,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from surge.data import load_gray  # noqa: E402
+from frost.data import load_gray  # noqa: E402
 
 K = 30          # frames after the cut that are profiled
 POST = (30, 45)  # frames after the cut averaged as the settled post-cut gaze
@@ -109,7 +109,7 @@ def summarise(per_video: list[dict], name: str, rng_seed=0, n_boot=10000) -> dic
 
 def groups():
     from scripts.evaluate import get_videos
-    from surge.data import stavis_videos
+    from frost.data import stavis_videos
     yield "diem_f1_all", "diem", stavis_videos("diem", 1, "test") + stavis_videos("diem", 1, "train")
     yield "dhf1k_holdout_val", "dhf1k", get_videos("dhf1k", "holdout", None) + get_videos("dhf1k", "val", None)
 

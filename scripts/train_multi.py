@@ -1,4 +1,4 @@
-"""Train several SURGE-D decoders on one frozen-encoder stream (research/log.md sections 15B, 15C, 15D).
+"""Train several FROST decoders on one frozen-encoder stream (research/log.md sections 15B, 15C, 15D).
 
 Each batch is encoded once; every decoder then takes its own forward pass, backward pass and optimiser step (one
 after the other, so peak memory is that of a single decoder). Clips, order and augmentation are those of
@@ -39,13 +39,13 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from torch.utils.data import DataLoader  # noqa: E402
 
-from surge.backbones import build_backbone  # noqa: E402
-from surge.config import load_config  # noqa: E402
-from surge.data import ClipDataset, inference_windows, load_gray, load_rgb  # noqa: E402
-from surge.infer import _IO_POOL, to_native  # noqa: E402
-from surge.losses import log_softmax2d, saliency_loss  # noqa: E402
-from surge.metrics import all_metrics  # noqa: E402
-from surge.model import Decoder, LinearReadout, central  # noqa: E402
+from frost.backbones import build_backbone  # noqa: E402
+from frost.config import load_config  # noqa: E402
+from frost.data import ClipDataset, inference_windows, load_gray, load_rgb  # noqa: E402
+from frost.infer import _IO_POOL, to_native  # noqa: E402
+from frost.losses import log_softmax2d, saliency_loss  # noqa: E402
+from frost.metrics import all_metrics  # noqa: E402
+from frost.model import Decoder, LinearReadout, central  # noqa: E402
 
 METRICS = ("cc", "nss", "sim", "kld")
 
@@ -147,7 +147,7 @@ def _score_many(args):
 
 @torch.no_grad()
 def evaluate_multi(backbone, variants, videos, T, stride, size, device, frame_step, sigma, workers, batch=4):
-    """Holdout scores for every variant, sharing the encoder pass (windows and batches as surge.infer.evaluate)."""
+    """Holdout scores for every variant, sharing the encoder pass (windows and batches as frost.infer.evaluate)."""
     for v in variants:
         v.module.eval()
     per_video = {v.name: {} for v in variants}

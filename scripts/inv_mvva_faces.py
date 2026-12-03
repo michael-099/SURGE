@@ -29,8 +29,8 @@ sys.path.insert(0, str(ROOT))
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
-from surge.data import load_gray, mvva_videos  # noqa: E402
-from surge.metrics import cc, nss  # noqa: E402
+from frost.data import load_gray, mvva_videos  # noqa: E402
+from frost.metrics import cc, nss  # noqa: E402
 
 SRC = Path("D:/Datasets/MVVA/extracted")
 W, H = 640, 360

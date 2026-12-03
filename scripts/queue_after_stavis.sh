@@ -41,7 +41,7 @@ OUT=runs/hollywood_vig; mkdir -p $OUT
     --sigma 12 --out $OUT/zs.json > $OUT/zs.log 2>&1
 R=runs/hollywood_vig_ft
 if [ ! -f $R/DONE ]; then
-  NTR=$($PY -c "import sys;sys.path.insert(0,'.');from surge.data import hollywood_vig_videos as h;print(len(h('train','configs/splits')))")
+  NTR=$($PY -c "import sys;sys.path.insert(0,'.');from frost.data import hollywood_vig_videos as h;print(len(h('train','configs/splits')))")
   CPV=$(( (1500 + NTR - 1) / NTR ))
   mkdir -p $R
   run $PY -u scripts/train.py --config configs/ucf_ft.yaml --set run_dir=$R data.dataset=hollywood_vig \

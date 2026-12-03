@@ -40,7 +40,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     from scripts.evaluate import get_videos
     if a.dataset == "mvva":  # all laid-out videos, before the exclusion this check motivates
-        from surge.data import mvva_videos
+        from frost.data import mvva_videos
         vids = mvva_videos(exclude=())
     else:
         vids = get_videos(a.dataset, a.split, None)

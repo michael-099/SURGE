@@ -34,7 +34,7 @@ import numpy as np  # noqa: E402
 
 from scripts.inv_mvva_asd_eval import cc_nss_closed, scores_by_frame, stats  # noqa: E402
 from scripts.inv_mvva_faces import GRID, H, W, boxes_for, native_sizes  # noqa: E402
-from surge.data import load_gray, mvva_videos  # noqa: E402
+from frost.data import load_gray, mvva_videos  # noqa: E402
 
 THRESHOLDS = [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5]
 PAIRS = list(itertools.product(GRID, GRID))

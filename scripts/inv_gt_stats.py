@@ -29,8 +29,8 @@ sys.path.insert(0, str(ROOT))
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
-from surge.data import dhf1k_videos, load_gray, read_split_file  # noqa: E402
-from surge.metrics import all_metrics, cc  # noqa: E402
+from frost.data import dhf1k_videos, load_gray, read_split_file  # noqa: E402
+from frost.metrics import all_metrics, cc  # noqa: E402
 
 G = 64
 SCENES = Path("D:/DHF1K/transnet_scenes")

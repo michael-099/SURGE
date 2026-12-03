@@ -1,4 +1,4 @@
-"""Cost profile of SURGE-D (research/log.md section 15A, A3).
+"""Cost profile of FROST (research/log.md section 15A, A3).
 
 Protocol of 13D (scripts/time_inference.py): random input already on the GPU, bfloat16 autocast, 10 warm-up passes,
 then 50 timed passes, median; peak GPU memory. FLOPs with torch.utils.flop_counter.FlopCounterMode (as
@@ -25,9 +25,9 @@ import torch  # noqa: E402
 from torch.utils.flop_counter import FlopCounterMode  # noqa: E402
 
 from scripts.time_inference import bench  # noqa: E402
-from surge.backbones import build_backbone  # noqa: E402
-from surge.losses import saliency_loss  # noqa: E402
-from surge.model import Decoder, LinearReadout, central  # noqa: E402
+from frost.backbones import build_backbone  # noqa: E402
+from frost.losses import saliency_loss  # noqa: E402
+from frost.model import Decoder, LinearReadout, central  # noqa: E402
 
 
 def flops(fn, *args) -> float:

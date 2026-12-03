@@ -9,8 +9,8 @@ import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from surge.data import Video, ssl_condition, ssl_maps  # noqa: E402
-from surge.model import Decoder  # noqa: E402
+from frost.data import Video, ssl_condition, ssl_maps  # noqa: E402
+from frost.model import Decoder  # noqa: E402
 
 
 def _fake_taps(B=2, d=32, t=8, g=8):
@@ -55,7 +55,7 @@ def test_ssl_decoder_starts_as_visual_model():
 
 
 def test_predict_video_feeds_the_condition(tmp_path):
-    from surge.infer import predict_video
+    from frost.infer import predict_video
     n = 20
     frames = []
     for i in range(n):

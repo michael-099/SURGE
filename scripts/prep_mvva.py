@@ -1,4 +1,4 @@
-"""Lay out MVVA (Liu et al., ECCV 2020; 300 multi-face videos, eye tracking of 34 observers) for SURGE-D
+"""Lay out MVVA (Liu et al., ECCV 2020; 300 multi-face videos, eye tracking of 34 observers) for FROST
 (research/log.md section 15I/15K). Reads the release in place; writes only under --out.
 
     python -I scripts/prep_mvva.py --src D:/Datasets/MVVA/extracted --out D:/Datasets/MVVA/surge --workers 6

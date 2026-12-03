@@ -1,6 +1,6 @@
 # Critical review: *Video Saliency Prediction with a Frozen Self-Supervised Video Encoder* (SURGE-D)
 
-> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document predates the change and keeps the former name, SURGE-D.
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document predates the change and keeps the former name, SURGE-D; the files it cites under `surge/` are now under `frost/`.
 
 **Document reviewed:** MSc thesis, Addis Ababa University (AAiT), `Paper/msc-thesis/main.pdf` as built at commit
 `b6e499c` (114 pages), with its appendices and the accompanying repository (`surge/`, `scripts/`, `configs/`).

@@ -3,7 +3,7 @@
 SalFoM predicts one frame per encoder pass (sliding window), so this is its encoder cost per output frame.
 
 Correction (research/log.md, 13D results): the first version of this script reported 1.899 TFLOPs. The counter has
-no rule for the CPU kernel of F.scaled_dot_product_attention, which surge/umt_vit.py calls, so the two matrix
+no rule for the CPU kernel of F.scaled_dot_product_attention, which frost/umt_vit.py calls, so the two matrix
 products of every attention layer were missing from that number, while the counts of the V-JEPA 2 encoders
 (scripts/thesis_qualitative.py) include them. The attention is now written out for the count; the old number is
 stored beside the corrected one.
@@ -20,7 +20,7 @@ import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 from torch.utils.flop_counter import FlopCounterMode  # noqa: E402
 
-from surge.backbones import UMT  # noqa: E402
+from frost.backbones import UMT  # noqa: E402
 
 
 def explicit_attention(q, k, v):

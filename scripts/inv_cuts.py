@@ -34,7 +34,7 @@ def frame_table(path, kind):
     for v, pf in d["per_frame"].items():
         n = max(pf["frames"]) + 1
         if kind == "dhf1k":
-            from surge.data import dhf1k_videos
+            from frost.data import dhf1k_videos
             n = len(dhf1k_videos("D:/DHF1K", [int(v)])[0])
         shots = load_shots(kind, v, n if kind != "diem" else 10**7)
         starts = [a for a, _ in shots if a > 0]

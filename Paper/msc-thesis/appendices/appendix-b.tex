@@ -4,9 +4,7 @@
 The implementation was written for this thesis and does not import code from
 other saliency projects. This appendix lists its main parts, the points at
 which the work departed from its own procedure, the commands that produce the
-main results, and the forward pass of the decoder. The code and the research log
-use the working name of the project: the package is called \texttt{surge}, and
-the log refers to the model as SURGE-D.
+main results, and the forward pass of the decoder.
 
 \section{Organisation of the Code}
 
@@ -22,13 +20,13 @@ result with the folder it was read from.
     \toprule
     \textrm{\textbf{File}} & \textbf{Content} \\
     \midrule
-    surge/backbones.py & frozen encoders (\acrshort{V-JEPA}~2 \acrshort{ViT}-L and \acrshort{ViT}-g, \acrshort{V-JEPA}~2.1, \acrshort{UMT}-L) and their taps; predictor error and the batched masked-tube readout of the predictability modulation \\
-    surge/model.py & feature pyramid, (2+1)D decoder, auxiliary heads, centre prior, modulation by the predictor's error, stream buffer of the decoder state \\
-    surge/data.py & dataset readers, clip sampling, pairs of adjacent windows, targets, inference windows \\
-    surge/losses.py & training loss (\cref{eq:loss}) \\
-    surge/metrics.py & \acrshort{CC}, \acrshort{NSS}, \acrshort{SIM}, \acrshort{KLD}, \acrshort{AUC-J} and \acrshort{sAUC} \\
-    surge/infer.py & whole-video inference (\cref{alg:inference}) and scoring \\
-    surge/lora.py & low-rank adaptation (\cref{eq:lora}) \\
+    frost/backbones.py & frozen encoders (\acrshort{V-JEPA}~2 \acrshort{ViT}-L and \acrshort{ViT}-g, \acrshort{V-JEPA}~2.1, \acrshort{UMT}-L) and their taps; predictor error and the batched masked-tube readout of the predictability modulation \\
+    frost/model.py & feature pyramid, (2+1)D decoder, auxiliary heads, centre prior, modulation by the predictor's error, stream buffer of the decoder state \\
+    frost/data.py & dataset readers, clip sampling, pairs of adjacent windows, targets, inference windows \\
+    frost/losses.py & training loss (\cref{eq:loss}) \\
+    frost/metrics.py & \acrshort{CC}, \acrshort{NSS}, \acrshort{SIM}, \acrshort{KLD}, \acrshort{AUC-J} and \acrshort{sAUC} \\
+    frost/infer.py & whole-video inference (\cref{alg:inference}) and scoring \\
+    frost/lora.py & low-rank adaptation (\cref{eq:lora}) \\
     scripts/train.py & training with holdout selection and clean stop/resume \\
     scripts/evaluate.py & scoring of models, ensembles or saved maps \\
     scripts/tune\_sigma.py & selection of the output blur on the holdout \\
@@ -194,7 +192,7 @@ run with:
 \begin{verbatim}
 python -I scripts/tmfi_net.py count --out runs/review/tmfi/flops.json
 python -I scripts/time_inference.py \
-    --models tmfi,surge_l,surge_g,salfom \
+    --models tmfi,frost_l,frost_g,salfom \
     --out runs/review/tmfi/timing.json
 bash scripts/queue_17b.sh
 \end{verbatim}
@@ -216,7 +214,7 @@ python -I scripts/p1_first_window.py .
 \section{Forward Pass of the Decoder}
 
 The listing below is the forward method of the decoder in
-\texttt{surge/model.py}, which implements \cref{eq:fpn,eq:decoder,eq:output}
+\texttt{frost/model.py}, which implements \cref{eq:fpn,eq:decoder,eq:output}
 (the softmax over pixels is applied in the loss and at inference). The three
 abbreviated branches are used only by variants that are not part of the final
 model: the modulation of \cref{eq:modulation} and two modules of experiments

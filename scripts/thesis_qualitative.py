@@ -1,4 +1,4 @@
-"""Thesis material (GPU): qualitative DHF1K-val examples and the inference cost of SURGE-D.
+"""Thesis material (GPU): qualitative DHF1K-val examples and the inference cost of FROST.
 
     python -u scripts/thesis_qualitative.py --out runs/thesis
 
@@ -28,9 +28,9 @@ import torch  # noqa: E402
 from torch.utils.flop_counter import FlopCounterMode  # noqa: E402
 
 from scripts.evaluate import get_videos, load_model  # noqa: E402
-from surge.data import inference_windows, load_gray, load_rgb  # noqa: E402
-from surge.infer import predict_video, to_native  # noqa: E402
-from surge.metrics import cc as cc_metric  # noqa: E402
+from frost.data import inference_windows, load_gray, load_rgb  # noqa: E402
+from frost.infer import predict_video, to_native  # noqa: E402
+from frost.metrics import cc as cc_metric  # noqa: E402
 
 SALFOM = Path("D:/Research/baselines/salfom_val/maps")
 VITG = [ROOT / f"runs/vitg_s{k}" for k in range(3)]

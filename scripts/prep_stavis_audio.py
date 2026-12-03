@@ -24,7 +24,7 @@ from scipy.signal import resample_poly
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from surge.data import STAVIS, STAVIS_FOLDS  # noqa: E402
+from frost.data import STAVIS, STAVIS_FOLDS  # noqa: E402
 
 AST = "MIT/ast-finetuned-audioset-10-10-0.4593"
 SR = 16000

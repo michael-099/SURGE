@@ -1,6 +1,6 @@
 # The three research questions of the FROST thesis: a study guide
 
-> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log and the run folders keep the former name, SURGE-D.
 
 This guide teaches the reasoning behind each research question (RQ) of the thesis: what each question means, how the
 thesis tries to answer it, how each experiment produces evidence, and how strong that evidence is. It is based on the
@@ -106,8 +106,8 @@ without gaps. One forward pass therefore yields usable maps for 16 original fram
 
 Each model trains for three epochs, and the best epoch is chosen on the holdout.
 
-**The name.** FROST stands for *saliency from a FROzen Self-supervised Transformer* (§4.4). The research log and the
-code use the project's working name, SURGE-D, which referred to the original design: there, the predictor's error
+**The name.** FROST stands for *saliency from a FROzen Self-supervised Transformer* (§4.4). The research log uses the project's working name,
+SURGE-D, which referred to the original design: there, the predictor's error
 was to modulate the decoder. That branch did not meet its condition, and that history is RQ2.
 
 ### 0.3 Data: where models are chosen and where they are tested (§4.1, §4.3, Table 4.3)

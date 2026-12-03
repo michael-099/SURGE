@@ -1,4 +1,4 @@
-"""Video backbones for SURGE-D.
+"""Video backbones for FROST.
 
 Every backbone maps frames (B, T, 3, H, W), normalized with ImageNet statistics, to a list of 4 feature
 volumes (B, D, T', h, w) taken from 4 depths of the network ("taps"), plus metadata.

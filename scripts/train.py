@@ -1,4 +1,4 @@
-"""Train SURGE-D.
+"""Train FROST.
 
     python -u scripts/train.py --config configs/g1_vjepa21.yaml [--set key=value ...]
 
@@ -23,15 +23,15 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from torch.utils.data import ConcatDataset, DataLoader  # noqa: E402
 
-from surge.backbones import add_lora, build_backbone  # noqa: E402
-from surge.config import load_config  # noqa: E402
-from surge.data import (ClipDataset, SaliconDataset, dhf1k_videos, parse_stavis, read_split_file,  # noqa: E402
+from frost.backbones import add_lora, build_backbone  # noqa: E402
+from frost.config import load_config  # noqa: E402
+from frost.data import (ClipDataset, SaliconDataset, dhf1k_videos, parse_stavis, read_split_file,  # noqa: E402
                         stavis_split_videos, ucf_videos)
-from surge.infer import evaluate  # noqa: E402
-from surge.lora import lora_parameters  # noqa: E402
-from surge.losses import saliency_loss  # noqa: E402
-from surge.model import SurgeD, central  # noqa: E402
-from surge.model import last as last_frame  # noqa: E402  (main() uses `last` for the checkpoint path)
+from frost.infer import evaluate  # noqa: E402
+from frost.lora import lora_parameters  # noqa: E402
+from frost.losses import saliency_loss  # noqa: E402
+from frost.model import Frost, central  # noqa: E402
+from frost.model import last as last_frame  # noqa: E402  (main() uses `last` for the checkpoint path)
 
 
 def stop_requested(run_dir: Path) -> str | None:
@@ -55,10 +55,10 @@ def videos_for(cfg, part: str):
     if parse_stavis(d["dataset"]):
         return stavis_split_videos(d["dataset"], "val" if part == "val" else part, ROOT / "configs/splits")
     if d["dataset"] == "hollywood_vig":
-        from surge.data import hollywood_vig_videos
+        from frost.data import hollywood_vig_videos
         return hollywood_vig_videos(part, ROOT / "configs/splits")
     if d["dataset"] == "avimos":  # research/log.md section 15: AViMoS training videos minus a seeded 50-video holdout
-        from surge.data import avimos_videos
+        from frost.data import avimos_videos
         vids = avimos_videos("train")
         hold = set(open(ROOT / "configs/splits/avimos_holdout50.txt").read().split())
         return [v for v in vids if (v.name in hold) == (part == "holdout")]
@@ -100,15 +100,15 @@ def main():
     use_audio = md.get("audio", False)
     expert = None
     if md.get("expert"):  # second frozen encoder (research/log.md section 14A)
-        from surge.backbones import EXPERT_IMG
-        from surge.model import Expert
+        from frost.backbones import EXPERT_IMG
+        from frost.model import Expert
         ebb = build_backbone(md["expert"])
         for p in ebb.parameters():
             p.requires_grad_(False)
         expert = Expert(ebb, img=EXPERT_IMG[md["expert"]])
         log(f"expert {md['expert']}: {sum(p.numel() for p in ebb.parameters()) / 1e6:.1f}M frozen parameters")
     use_ssl = md.get("ssl", False)
-    model = SurgeD(bb, use_scm=md["scm"], prior=md["prior"], aux=md["aux"], c=md["channels"], audio=use_audio,
+    model = Frost(bb, use_scm=md["scm"], prior=md["prior"], aux=md["aux"], c=md["channels"], audio=use_audio,
                    expert=expert, pgate=md.get("pgate", False), ssl=use_ssl).to(device)
     if md.get("pgate"):
         log("predictability gate: masked-tube predictor error (trained mask token) -> zero-init modulation")

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Section 14C (research/log.md): the adopted model, SURGE-D ViT-g + expert $EXP, evaluated exactly like SURGE-D ViT-g
+# Section 14C (research/log.md): the adopted model, FROST ViT-g + expert $EXP, evaluated exactly like FROST ViT-g
 # (sections 10B, 11E, 12A): DHF1K val (each seed and the three-seed ensemble), UCF Sports, Hollywood-2 (Vig gaze) and
-# the 16 STAViS folds, three seeds each, output blur tuned on each holdout; paired comparisons with SURGE-D ViT-g and
+# the 16 STAViS folds, three seeds each, output blur tuned on each holdout; paired comparisons with FROST ViT-g and
 # SalFoM. Launched only after the three-seed decision of 14A. Resumable: finished outputs are skipped.
 #   EXP=dinov2_l bash scripts/queue_14c.sh > runs/queue_14c.log 2>&1
 set -u
@@ -79,7 +79,7 @@ echo "$(date -Is) 14C Hollywood done"
 # ------------------------------------------------------------------ the 16 STAViS folds
 FOLDS="coutrot2_f1 coutrot2_f2 coutrot2_f3 etmd_f1 etmd_f2 etmd_f3 avad_f1 avad_f2 avad_f3 coutrot1_f1 coutrot1_f2 coutrot1_f3 summe_f1 summe_f2 summe_f3 diem_f1"
 for F in $FOLDS; do
-  NTR=$($PY -c "import sys;sys.path.insert(0,'.');from surge.data import stavis_split_videos as s;print(len(s('$F','train','configs/splits')))")
+  NTR=$($PY -c "import sys;sys.path.insert(0,'.');from frost.data import stavis_split_videos as s;print(len(s('$F','train','configs/splits')))")
   CPV=$(( (1500 + NTR - 1) / NTR ))
   FS=2; [ "$F" = diem_f1 ] && FS=5
   for k in 0 1 2; do

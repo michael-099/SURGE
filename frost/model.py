@@ -1,4 +1,4 @@
-"""SURGE-D decoder: SimpleFPN-3D, optional surprise-conditioned modulation (SCM), top-down (2+1)D decoder with
+"""FROST decoder: SimpleFPN-3D, optional surprise-conditioned modulation (SCM), top-down (2+1)D decoder with
 auxiliary heads, and a learned center prior (product of experts)."""
 from __future__ import annotations
 
@@ -177,7 +177,7 @@ class AudioFusion(nn.Module):
 class ExpertFusion(nn.Module):
     """Gated fusion of a second encoder's pyramid level into the main one (research/log.md section 14A):
     P <- P + gamma * sigmoid(W [P; P_e]) * P_e, gamma per channel and initialised to zero, so that the model starts
-    as SURGE-D and learns where the expert helps."""
+    as FROST and learns where the expert helps."""
 
     def __init__(self, c: int):
         super().__init__()
@@ -214,7 +214,7 @@ class Expert(nn.Module):
 
 class Decoder(nn.Module):
     """temporal, topdown and tap_mode are the decoder ablations of research/log.md section 15C (V2-V4); their
-    defaults build the unchanged SURGE-D decoder (same modules, same order, same initialisation).
+    defaults build the unchanged FROST decoder (same modules, same order, same initialisation).
     temporal=False makes the temporal convolutions 1x1x1 and every GroupNorm per time step (V3). norm_per_frame, if
     given, sets the GroupNorms separately (section 15C2): temporal=False, norm_per_frame=False keeps the clip-pooled
     norms without temporal convolutions (V3a); norm_per_frame=True keeps the temporal convolutions with per-frame
@@ -364,7 +364,7 @@ def pgate_input(err: torch.Tensor, control: str | None = None) -> torch.Tensor:
     return torch.stack([e, torch.ones_like(e)], 1)
 
 
-class SurgeD(nn.Module):
+class Frost(nn.Module):
     def __init__(self, backbone: Backbone, use_scm: bool = False, prior: bool = True, aux: bool = True, c: int = 256,
                  audio: bool = False, expert: Expert | None = None, pgate: bool = False, ssl: bool = False):
         super().__init__()

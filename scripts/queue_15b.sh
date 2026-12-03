@@ -93,7 +93,7 @@ done
 $PY - <<'EOF' || { echo "$(date -Is) A2 configuration differs from runs/vitg_s0; A2 not run"; exit 5; }
 import json, sys
 sys.path.insert(0, ".")
-from surge.config import load_config
+from frost.config import load_config
 c = load_config("configs/main_b1.yaml", ["run_dir=runs/inv_repro_s0", "train.seed=0", "train.epochs=3",
                 "train.warmup_epochs=0.25", "model.backbone=vjepa2_g", "data.size=[256,256]"])
 r = json.load(open("runs/vitg_s0/config.json"))

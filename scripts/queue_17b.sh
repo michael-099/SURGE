@@ -53,7 +53,7 @@ else
       --sigma $SB --out $O/tmfi_val_best_all.json > $O/tmfi_val_best_all.log 2>&1
 fi
 
-# 4. Offline comparison (rule of 12C): every SURGE-D val result against TMFI-Net at its best sigma (and as released).
+# 4. Offline comparison (rule of 12C): every FROST val result against TMFI-Net at its best sigma (and as released).
 declare -A A=( [vitl_s0]=runs/final/val_single_s0.json [vitl_s1]=runs/review/val_single_l_s1.json
                [vitl_s2]=runs/review/val_single_l_s2.json [vitl_ens3]=runs/final/val_ens3.json
                [vitg_s0]=runs/vitg/val_single_s0.json [vitg_s1]=runs/review/val_single_g_s1.json
@@ -64,7 +64,7 @@ for k in vitl_s0 vitl_s1 vitl_s2 vitl_ens3 vitg_s0 vitg_s1 vitg_s2 vitg_ens3; do
 done
 echo "$(date -Is) 17B offline compared"
 
-# 5. Identical protocol (rule of 12D): every 10th val frame; causal SURGE-D against TMFI-Net (primary: causal ViT-g
+# 5. Identical protocol (rule of 12D): every 10th val frame; causal FROST against TMFI-Net (primary: causal ViT-g
 #    ensemble against TMFI-Net at its best sigma).
 [ -f $O/tmfi_val_step10_best.json ] || run $PY -u scripts/evaluate.py --maps $MAPS --split val --metrics all \
     --frame-step 10 --sigma $SB --out $O/tmfi_val_step10_best.json > $O/tmfi_val_step10_best.log 2>&1

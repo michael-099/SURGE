@@ -23,7 +23,7 @@ for s in 1 2; do
   cmp $O/val_single_g_s$s.json $SAL $O/cmp_single_g_s${s}_vs_salfom.txt
 done
 
-# ------------------------------------------------------------------ 12B frozen UMT-L + SURGE-D decoder
+# ------------------------------------------------------------------ 12B frozen UMT-L + FROST decoder
 [ -f $O/sigma_umt.json ] || run $PY -u scripts/tune_sigma.py --run runs/g1_umt_l --out $O/sigma_umt.json > $O/sigma_umt.log 2>&1
 SU=$(sig $O/sigma_umt.json)
 [ -f $O/val_umt.json ] || run $PY -u scripts/evaluate.py --run runs/g1_umt_l --split val --metrics all --sigma $SU \

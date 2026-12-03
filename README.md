@@ -2,12 +2,12 @@
 
 Video saliency prediction research: the SURGE proposal, its fact-check, and an independent implementation with results.
 The model is called **FROST** (saliency from a FROzen Self-supervised Transformer); until 3 December 2026 it was called
-SURGE-D, the name that the research log, the code (`surge/`) and the run folders still use.
+SURGE-D, the name that the research log and the run folders still use.
 
 - **`SURGE_final_proposal.md`**: the fact-checked proposal (SURGE-D), written before the implementation.
 - **`research/log.md`**: the research record. Every decision rule was written there *before* the runs it governs;
   results are added with the run folders they come from.
-- **`surge/`, `scripts/`**: the implementation (independent of any other project's code).
+- **`frost/`, `scripts/`**: the implementation (independent of any other project's code).
 - **`Paper/msc-thesis/`**: the MSc thesis written from these results (`main.pdf`), with an area-chair-style review and
   the record of what was done about it in `review/area-chair-review.md`.
 
@@ -100,7 +100,7 @@ MAIN=main_b1 bash scripts/final_eval.sh                                   # sigm
 bash scripts/queue_improve.sh                                             # ViT-g (holdout check, seeds, val, UCF); seed ensembles
 ```
 
-Data paths (`surge/config.py`, `surge/backbones.py`): DHF1K `D:/DHF1K`; UCF Sports, SALICON under `D:/Datasets`;
+Data paths (`frost/config.py`, `frost/backbones.py`): DHF1K `D:/DHF1K`; UCF Sports, SALICON under `D:/Datasets`;
 V-JEPA 2.1 weights and code in `D:/models/vjepa2_1`; UMT-L in `D:/models/umt`. Checkpoints (`*.pt`) are not in git.
 
 `bench/` holds the earlier CPU replication of the V-JEPA 2 surprise diagnostics. The original design and

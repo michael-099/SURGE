@@ -231,7 +231,8 @@ def timing(path=None):
     t = load(path or R / "timing.json")
     print(f"== 13D timing on {t['device']}, torch {t['torch']}, autocast {t['autocast']}, {t['warm_up']} warm-up and "
           f"{t['timed']} timed passes")
-    lab = {"salfom": "SalFoM", "surge_l": "SURGE-D ViT-L", "surge_g": "SURGE-D ViT-g"}
+    lab = {"salfom": "SalFoM", "frost_l": "FROST ViT-L", "frost_g": "FROST ViT-g",
+           "surge_l": "FROST ViT-L", "surge_g": "FROST ViT-g"}  # timing files written before the renaming
     for k, m in t["models"].items():
         print(f"  {lab[k]}: {m['parameters']:,} parameters"
               + (f" (decoder {m['decoder_parameters']:,})" if "decoder_parameters" in m else "")

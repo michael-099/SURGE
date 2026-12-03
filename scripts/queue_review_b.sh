@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# research/log.md section 12D (causal SURGE-D, ViT-g), then 12E (component ablations, seeds 1-2), then 12D ViT-L.
+# research/log.md section 12D (causal FROST, ViT-g), then 12E (component ablations, seeds 1-2), then 12D ViT-L.
 # One GPU job at a time. Resumable. Stops if SAFETY_STOP.txt exists or a step fails.
 # Usage: bash scripts/queue_review_b.sh > runs/review/queue_b.log 2>&1
 cd "$(dirname "$0")/.." || exit 1

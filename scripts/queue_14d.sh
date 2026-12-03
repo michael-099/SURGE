@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Section 14D (research/log.md): seeds 3-5 of SURGE-D ViT-g (reference) and ViT-g + UMT-L, then per-video holdout
+# Section 14D (research/log.md): seeds 3-5 of FROST ViT-g (reference) and ViT-g + UMT-L, then per-video holdout
 # scores with the command of 12E. Stops before each job if SAFETY_STOP.txt exists in the repo root.
 set -u
 cd "$(dirname "$0")/.."

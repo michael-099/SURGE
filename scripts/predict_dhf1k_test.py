@@ -1,4 +1,4 @@
-"""Write SURGE-D saliency maps for the DHF1K test videos (701-1000) in the format the DHF1K authors ask for:
+"""Write FROST saliency maps for the DHF1K test videos (701-1000) in the format the DHF1K authors ask for:
 <out>/<video>/<frame>.png, 8-bit grayscale at the video's native frame size, frames named as in D:/DHF1K/frames
 (0001.png ...). Frame counts were checked against the annotations for videos 1-700 (all 700 equal).
 
@@ -21,8 +21,8 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
 from scripts.evaluate import load_model  # noqa: E402
-from surge.data import dhf1k_videos  # noqa: E402
-from surge.infer import predict_video, to_native  # noqa: E402
+from frost.data import dhf1k_videos  # noqa: E402
+from frost.infer import predict_video, to_native  # noqa: E402
 
 
 def main():

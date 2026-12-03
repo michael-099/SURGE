@@ -32,8 +32,8 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
 from scripts.inv_mvva_faces import GRID, H, SRC, W, boxes_for, masks, native_sizes  # noqa: E402
-from surge.data import load_gray, mvva_videos  # noqa: E402
-from surge.metrics import cc, nss  # noqa: E402
+from frost.data import load_gray, mvva_videos  # noqa: E402
+from frost.metrics import cc, nss  # noqa: E402
 
 TOL = 1e-9
 

@@ -1,4 +1,4 @@
-"""Datasets for SURGE-D, read directly from the original layouts on disk (no GRAFT code or GRAFT layouts).
+"""Datasets for FROST, read directly from the original layouts on disk (no GRAFT code or GRAFT layouts).
 
 DHF1K      D:/DHF1K/frames/NNNN/NNNN.jpg, D:/DHF1K/annotations/annotation/NNNN/{maps,fixation}/NNNN.png
 UCF Sports D:/Datasets/UCF_Sports/extracted/{training,testing}/<video>/{images,maps,fixation}/*.png

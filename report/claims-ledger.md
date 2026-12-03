@@ -1,6 +1,6 @@
 # Claims ledger: what the FROST research supports, and how strongly
 
-> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log and the run folders keep the former name, SURGE-D.
 
 **Purpose.** A single list of every claim the research can make, sorted by the strength of its evidence, with
 wording that can be reused in the thesis, the defence and any paper.

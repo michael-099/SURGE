@@ -12,13 +12,13 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from surge.data import ClipDataset, Video  # noqa: E402
-from surge.infer import predict_video, static_windows  # noqa: E402
-from surge.model import Decoder, LinearReadout  # noqa: E402
+from frost.data import ClipDataset, Video  # noqa: E402
+from frost.infer import predict_video, static_windows  # noqa: E402
+from frost.model import Decoder, LinearReadout  # noqa: E402
 
 
 def _old_model_module(tmp_path):
-    """surge/model.py as committed before section 15 (git HEAD~ of the file is not needed: the first commit of
+    """The decoder module (then surge/model.py, now frost/model.py) as committed before section 15 (git HEAD~ of the file is not needed: the first commit of
     section 15's code changes it; we take the version at the commit of the section 15 rules, 5e6fb30)."""
     src = subprocess.run(["git", "show", "5e6fb30:surge/model.py"], cwd=ROOT, capture_output=True, text=True,
                          check=True).stdout
@@ -110,7 +110,7 @@ def test_v3_unchanged_by_norm_option():
 
 def test_v3a_v3b_split_the_two_changes():
     """V3a: 1x1x1 temporal convs with clip-pooled norms; V3b: 3x1x1 convs with per-frame norms (section 15C2)."""
-    from surge.model import FrameGroupNorm
+    from frost.model import FrameGroupNorm
     torch.manual_seed(0)
     v3a = Decoder(32, 16, temporal=False, norm_per_frame=False, prior=False, aux=False).eval()
     torch.manual_seed(0)
@@ -215,7 +215,7 @@ def test_static_windows_predict(tmp_path):
 def test_bias_transform_identity_equals_to_native():
     import numpy as np
     from scripts.inv_bias import transform
-    from surge.infer import to_native
+    from frost.infer import to_native
     rng = np.random.default_rng(0)
     small = rng.random((64, 64)).astype(np.float32)
     for sigma in (0.0, 8.0):
