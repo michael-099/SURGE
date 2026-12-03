@@ -1,0 +1,294 @@
+# FROST architecture specification: the facts that the diagrams draw.
+#
+# Every node and edge cites the place in the thesis that states it ("src"; section, equation, table or
+# algorithm numbers as compiled in main.pdf) and, for cross-checking only, the code that implements it ("code").
+# make_diagrams.py draws only what is listed here and fails if a listed item of a figure is not drawn.
+# Labels use a small LaTeX-like markup: plain text, and math between $...$ (\times, \uparrow, \oplus, \ell,
+# \theta, \phi, \mathcal{R}, sub- and superscripts, \log, \mathrm{...}).
+#
+# Figures: "main" = the complete pipeline; "modules" = inside the pyramid branch, the (2+1)D residual block and
+# the heads; "temporal" = frame sampling, tubelets, central positions and whole-video inference.
+
+meta:
+  model: FROST (saliency from a FROzen Self-supervised Transformer)
+  thesis: Paper/msc-thesis/main.pdf, Chapter 4
+  sizes: channels x time x height x width; time is the tubelet step (8) or the sampled frame (16)
+  indexing: sampled positions k = 0..T-1, as in Eq. 4.2 and Algorithm 4.1
+
+constants:
+  T: 16                 # sampled frames per clip (Sec. 4.2)
+  s: 2                  # temporal stride in original frames (Sec. 4.2)
+  fps: 30               # DHF1K frame rate (Sec. 4.2)
+  input_hw: 256         # frames resized to 256 x 256 (Sec. 4.3.2)
+  tubelet: [2, 16, 16]  # time x height x width pixels per token (Sec. 4.4.1)
+  tokens: [8, 16, 16]   # 2,048 tokens (Sec. 4.4.1)
+  C: 256                # pyramid and decoder channels (Sec. 4.4.2; Table 4.4)
+  head_channels: 128    # Sec. 4.4.3; Table 4.4
+  out_hw: 64            # output grid (Sec. 4.4.3, 4.4.4)
+  K: 8                  # Gaussians in the centre prior (Eq. 4.6)
+  prior_params: 41      # Sec. 4.4.4
+  central: [4, 11]      # O = {T/4, ..., 3T/4 - 1} (Eq. 4.2)
+  hop: 16               # (T/2) s original frames between windows (Sec. 4.7, Algorithm 4.1)
+  first_central_offset: 8   # c = (T/4) s (Algorithm 4.1)
+  loss: {kl: 1, cc: 1, nss: 0.1, aux: 0.25}   # Eq. 4.17; Table 4.4
+
+configs:
+  vitl: {name: ViT-L/16, blocks: 24, D: 1024, taps: [6, 12, 18, 24], encoder_params: '303.9 M', trained_params: '6.99 M'}
+  vitg: {name: ViT-g/16, blocks: 40, D: 1408, taps: [10, 20, 30, 40], encoder_params: '1,012.2 M', trained_params: '7.39 M'}
+  # src: Sec. 4.4 (6.99 M / 7.39 M trained), Sec. 4.4.1 (blocks, widths, taps, encoder parameters)
+
+nodes:
+  # ------------------------------------------------------------------ input and encoder (frozen)
+  - {id: clip, kind: input, figs: [main], label: 'Input clip', shape: '3 × 16 × 256 × 256',
+     note: '16 frames, stride 2 (31 frames, ≈ 1 s); resized to 256 × 256, ImageNet normalisation',
+     src: 'Sec. 4.2 (n_k = n_0 + ks, T = 16, s = 2); Sec. 4.3.2; Table 4.4', code: 'frost/data.py inference_windows, load_rgb'}
+  - {id: tubelet, kind: frozen, figs: [main], label: 'Tubelet embedding', shape: '2,048 tokens × D',
+     note: 'tubelets of 2 × 16 × 16 pixels; 8 × 16 × 16 tokens', src: 'Sec. 4.4.1', code: 'HF VJEPA2Embeddings'}
+  - {id: blocks1, kind: frozen, figs: [main], label: 'Blocks $1 \dots \ell_1$', src: 'Sec. 4.4.1', code: 'frost/backbones.py VJEPA2.forward'}
+  - {id: blocks2, kind: frozen, figs: [main], label: 'Blocks $\ell_1{+}1 \dots \ell_2$', src: 'Sec. 4.4.1'}
+  - {id: blocks3, kind: frozen, figs: [main], label: 'Blocks $\ell_2{+}1 \dots \ell_3$', src: 'Sec. 4.4.1'}
+  - {id: blocks4, kind: frozen, figs: [main], label: 'Blocks $\ell_3{+}1 \dots \ell_4$', src: 'Sec. 4.4.1',
+     note: 'taps l = 6, 12, 18, 24 (ViT-L) or 10, 20, 30, 40 (ViT-g): outputs of these blocks'}
+  # ------------------------------------------------------------------ 3D simple feature pyramid (trained)
+  - {id: W1, kind: proj, figs: [main], label: '$W_1$', src: 'Eq. 4.3 (W_l: 1×1×1 conv, D → C = 256)', code: 'SimpleFPN3D.p4[0]'}
+  - {id: W2, kind: proj, figs: [main], label: '$W_2$', src: 'Eq. 4.3', code: 'SimpleFPN3D.p8[0]'}
+  - {id: W3, kind: proj, figs: [main], label: '$W_3$', src: 'Eq. 4.3', code: 'SimpleFPN3D.p16a[0]'}
+  - {id: W4, kind: proj, figs: [main], label: '$W_4$', src: 'Eq. 4.3', code: 'SimpleFPN3D.p16b[0]'}
+  - {id: phi1, kind: norm, figs: [main], label: '$\phi$', src: 'Eq. 4.3 (phi: group normalisation, then GELU)', code: 'p4[1:3]'}
+  - {id: phi2, kind: norm, figs: [main], label: '$\phi$', src: 'Eq. 4.3', code: 'p8[1:3]'}
+  - {id: phi3, kind: norm, figs: [main], label: '$\phi$', src: 'Eq. 4.3', code: 'p16a[1:3]'}
+  - {id: phi4, kind: norm, figs: [main], label: '$\phi$', src: 'Eq. 4.3', code: 'p16b[1:3]'}
+  - {id: U4a, kind: up_t, figs: [main], label: '$U$', src: 'Eq. 4.3 (U: transposed conv, kernel and stride 1×2×2, then phi)', code: 'p4[3] Up2'}
+  - {id: U4b, kind: up_t, figs: [main], label: '$U$', src: 'Eq. 4.3', code: 'p4[4] Up2'}
+  - {id: U8, kind: up_t, figs: [main], label: '$U$', src: 'Eq. 4.3', code: 'p8[3] Up2'}
+  - {id: P4, kind: tensor, figs: [main], label: '$P_4$', shape: '256 × 8 × 64 × 64', res: 64, src: 'Eq. 4.3'}
+  - {id: P8, kind: tensor, figs: [main], label: '$P_8$', shape: '256 × 8 × 32 × 32', res: 32, src: 'Eq. 4.3'}
+  - {id: P16a, kind: tensor, figs: [main], label: '$P_{16a}$', shape: '256 × 8 × 16 × 16', res: 16, src: 'Eq. 4.3'}
+  - {id: P16b, kind: tensor, figs: [main], label: '$P_{16b}$', shape: '256 × 8 × 16 × 16', res: 16, src: 'Eq. 4.3'}
+  # ------------------------------------------------------------------ top-down (2+1)D decoder (trained)
+  - {id: cat16, kind: concat, figs: [main], label: 'C', shape: '512 × 8 × 16 × 16',
+     src: 'Eq. 4.5 ([.;.] concatenates channels; 512 = 2 × 256)', code: 'torch.cat([p16a, p16b], 1)'}
+  - {id: fuse16, kind: proj, figs: [main], label: '1×1×1', src: 'Eq. 4.5 (Conv 1×1×1 to C = 256 channels; Table 4.4)', code: 'Decoder.fuse16[0]'}
+  - {id: phi16, kind: norm, figs: [main], label: '$\phi$', src: 'Eq. 4.5', code: 'Decoder.fuse16[1:3]'}
+  - {id: R16, kind: res, figs: [main], label: '$\mathcal{R}$', src: 'Eq. 4.4, 4.5 (R: two (2+1)D residual blocks)', code: 'Decoder.r16'}
+  - {id: R8, kind: res, figs: [main], label: '$\mathcal{R}$', src: 'Eq. 4.5', code: 'Decoder.r8'}
+  - {id: R4, kind: res, figs: [main], label: '$\mathcal{R}$', src: 'Eq. 4.5', code: 'Decoder.r4'}
+  - {id: D16, kind: tensor, figs: [main, modules], label: '$D_{16}$', shape: '256 × 8 × 16 × 16', res: 16,
+     src: 'Eq. 4.5 (sizes follow: R keeps the shape of its input)'}
+  - {id: D8, kind: tensor, figs: [main, modules], label: '$D_8$', shape: '256 × 8 × 32 × 32', res: 32, src: 'Eq. 4.5'}
+  - {id: D4, kind: tensor, figs: [main, modules], label: '$D_4$', shape: '256 × 8 × 64 × 64', res: 64, src: 'Eq. 4.5'}
+  - {id: up8, kind: up_n, figs: [main], label: '$\uparrow$', src: 'Eq. 4.5 (nearest-neighbour spatial upsampling by 2)', code: "F.interpolate(mode='nearest')"}
+  - {id: up4, kind: up_n, figs: [main], label: '$\uparrow$', src: 'Eq. 4.5'}
+  - {id: add8, kind: add, figs: [main], src: 'Eq. 4.5 (P_8 + up D_16)'}
+  - {id: add4, kind: add, figs: [main], src: 'Eq. 4.5 (P_4 + up D_8)'}
+  # ------------------------------------------------------------------ heads and output
+  - {id: head, kind: head, figs: [main, modules], label: 'Head', shape: '1 × 8 × 64 × 64 (logits L)',
+     note: '1×3×3 conv to 128 channels, GELU, 1×1×1 conv to 1 channel', src: 'Sec. 4.4.3; Table 4.4', code: 'Decoder.head'}
+  - {id: aux16, kind: aux, figs: [main, modules], label: 'aux', note: '1×1×1 conv; training only', src: 'Sec. 4.4.3', code: 'Decoder.aux16'}
+  - {id: aux8, kind: aux, figs: [main, modules], label: 'aux', note: '1×1×1 conv; training only', src: 'Sec. 4.4.3', code: 'Decoder.aux8'}
+  - {id: auxout16, kind: aux_out, figs: [main, modules], label: '$S^{16}_t$',
+     note: 'upsampled to 64 × 64, then as the main logits (trilinear in time, + log G, softmax); loss weight 0.25',
+     src: 'Sec. 4.4.3, 4.4.4 (prior also added); Eq. 4.17; App. B.4 (trilinear upsampling)', code: 'Decoder._finish'}
+  - {id: auxout8, kind: aux_out, figs: [main, modules], label: '$S^{8}_t$', note: 'as auxout16',
+     src: 'Sec. 4.4.3, 4.4.4; Eq. 4.17; App. B.4', code: 'Decoder._finish'}
+  - {id: tinterp, kind: interp, figs: [main, modules, temporal], label: 'Trilinear in time', shape: '16 × 64 × 64',
+     note: '8 tubelet steps to T = 16 sampled frames', src: 'Sec. 4.4.4', code: 'Decoder._finish'}
+  - {id: prior, kind: prior, figs: [main, modules], label: 'Centre prior $\log G_\theta$', shape: '64 × 64',
+     note: 'mixture of K = 8 diagonal Gaussians, learned, input-independent; 41 parameters', src: 'Eq. 4.6; Sec. 4.4.4', code: 'CenterPrior'}
+  - {id: addprior, kind: add, figs: [main, modules], src: 'Eq. 4.7 (L_t + log G)'}
+  - {id: softmax, kind: softmax, figs: [main, modules], label: 'Softmax over 64 × 64', src: 'Eq. 4.7', code: 'losses.log_softmax2d'}
+  - {id: S, kind: tensor, figs: [main, modules, temporal], label: '$S_t$', shape: '16 × 64 × 64',
+     note: 'one probability distribution per sampled frame', src: 'Eq. 4.7'}
+  - {id: central, kind: select, figs: [temporal], label: 'central positions, $k \in \mathcal{O} = \{4, \dots, 11\}$',
+     note: 'used for training; at inference they serve the frames n_4 ... n_12 - 1, the last of which also takes half of position 12',
+     src: 'Eq. 4.2; Sec. 4.2; Sec. 4.7', code: 'model.central; frost/data.py inference_windows'}
+  - {id: post, kind: inference, figs: [main, temporal], label: 'Inference',
+     note: '16 frames per window; linear interpolation between sampled frames; bilinear upsampling to H × W; Gaussian blur sigma; normalisation to sum 1',
+     src: 'Sec. 4.7; Algorithm 4.1', code: 'frost/infer.py predict_video, to_native'}
+  - {id: Shat, kind: output, figs: [main, temporal], label: '$\hat{S}_m$', shape: 'H × W (native)', src: 'Algorithm 4.1'}
+  # ------------------------------------------------------------------ modules figure: inside the components
+  # (a) one branch of the pyramid, Eq. 4.3 (k = 2 for P4, 1 for P8, 0 for P16a and P16b)
+  - {id: m_tap, kind: tensor, figs: [modules], label: '$h^{(\ell)}$', shape: '2,048 × D', src: 'Sec. 4.4.1 (output of block l, 2,048 tokens of width D)'}
+  - {id: m_reshape, kind: op, figs: [modules], label: 'reshape', shape: 'D × 8 × 16 × 16', src: 'Sec. 4.4.1 (each tap is reshaped into a D × 8 × 16 × 16 volume)'}
+  - {id: m_W, kind: proj, figs: [modules], label: 'Conv 1×1×1', note: 'D → 256 (W_l)', src: 'Eq. 4.3'}
+  - {id: m_gn1, kind: norm, figs: [modules], label: 'GN', src: 'Eq. 4.3 (phi: group normalisation, then GELU)'}
+  - {id: m_gelu1, kind: act, figs: [modules], label: 'GELU', src: 'Eq. 4.3'}
+  - {id: m_convT, kind: up_t, figs: [modules], label: 'ConvTranspose', note: 'kernel and stride 1×2×2', src: 'Eq. 4.3 (U)'}
+  - {id: m_gn2, kind: norm, figs: [modules], label: 'GN', src: 'Eq. 4.3 (U ends with phi)'}
+  - {id: m_gelu2, kind: act, figs: [modules], label: 'GELU', src: 'Eq. 4.3'}
+  - {id: m_P, kind: tensor, figs: [modules], label: '$P$', shape: '256 × 8 × 16·2^k × 16·2^k', src: 'Eq. 4.3'}
+  # (b) the (2+1)D residual block, Eq. 4.4; R is two blocks in sequence
+  - {id: b_x, kind: tensor, figs: [modules], label: '$x$', shape: '256 × 8 × h × w', src: 'Eq. 4.4'}
+  - {id: b_cs, kind: conv, figs: [modules], label: 'Conv 1×3×3', note: 'spatial', src: 'Eq. 4.4'}
+  - {id: b_gn1, kind: norm, figs: [modules], label: 'GN', src: 'Eq. 4.4'}
+  - {id: b_gelu1, kind: act, figs: [modules], label: 'GELU', src: 'Eq. 4.4'}
+  - {id: b_ct, kind: conv, figs: [modules], label: 'Conv 3×1×1', note: 'temporal; zero padding at the ends of the window', src: 'Eq. 4.4; Sec. 4.5.5 (the temporal convolutions read zeros beyond the window)'}
+  - {id: b_gn2, kind: norm, figs: [modules], label: 'GN', src: 'Eq. 4.4'}
+  - {id: b_add, kind: add, figs: [modules], src: 'Eq. 4.4 (x + ...)'}
+  - {id: b_gelu2, kind: act, figs: [modules], label: 'GELU', src: 'Eq. 4.4'}
+  - {id: b_out, kind: tensor, figs: [modules], label: '$\mathcal{B}(x)$', shape: '256 × 8 × h × w', src: 'Eq. 4.4'}
+  - {id: b_R, kind: res, figs: [modules], label: '$\mathcal{R}$', note: 'two blocks in sequence', src: 'Sec. 4.4.3 (R denotes two such blocks in sequence)'}
+  # (c) heads, centre prior and loss
+  - {id: h_c1, kind: conv, figs: [modules], label: 'Conv 1×3×3', note: '256 → 128', src: 'Sec. 4.4.3; Table 4.4 (head: 128)'}
+  - {id: h_act, kind: act, figs: [modules], label: 'GELU', src: 'Sec. 4.4.3'}
+  - {id: h_c2, kind: conv, figs: [modules], label: 'Conv 1×1×1', note: '128 → 1', src: 'Sec. 4.4.3'}
+  - {id: aux_up8, kind: interp, figs: [modules], label: 'Trilinear', note: 'to 8 × 64 × 64', src: 'Sec. 4.4.3 (upsampled to 64 × 64); App. B.4 (trilinear)'}
+  - {id: aux_up16, kind: interp, figs: [modules], label: 'Trilinear', note: 'to 8 × 64 × 64', src: 'Sec. 4.4.3; App. B.4'}
+  - {id: tinterp8, kind: interp, figs: [modules], label: 'Trilinear in time', src: 'Eq. 4.17 (S^a_t for t in O); App. B.4'}
+  - {id: tinterp16, kind: interp, figs: [modules], label: 'Trilinear in time', src: 'Eq. 4.17; App. B.4'}
+  - {id: addprior8, kind: add, figs: [modules], src: 'Sec. 4.4.4 (the prior is also added to the auxiliary logits)'}
+  - {id: addprior16, kind: add, figs: [modules], src: 'Sec. 4.4.4'}
+  - {id: softmax8, kind: softmax, figs: [modules], label: 'Softmax', src: 'Eq. 4.17 (S^a_t are distributions; App. B.4: softmax in the loss)'}
+  - {id: softmax16, kind: softmax, figs: [modules], label: 'Softmax', src: 'Eq. 4.17; App. B.4'}
+  - {id: targets, kind: tensor, figs: [modules], label: '$Y_t$, $F_t$', note: 'density and fixation counts at 64 × 64', src: 'Sec. 4.3.2 (training targets)'}
+  - {id: loss, kind: loss, figs: [main, modules], label: 'Loss on $t \in \mathcal{O}$', src: 'Eq. 4.17; Sec. 4.2 (central positions used for training)'}
+  - {id: ensemble, kind: inference, figs: [temporal], label: 'ensemble: mean of the members’ maps before upsampling',
+     src: 'Sec. 4.6 (seeds and ensembles); Sec. 4.7', code: 'scripts/thesis_qualitative.py'}
+  # ------------------------------------------------------------------ temporal figure
+  - {id: t_frames, kind: input, figs: [temporal], label: 'original frames', note: '30 frames per second',
+     src: 'Sec. 4.2; Sec. 4.3.1 (DHF1K: 30 fps)'}
+  - {id: t_sampled, kind: input, figs: [temporal], label: 'sampled frames $n_k = b + ks$', note: 'k = 0..15, s = 2; 31 original frames',
+     src: 'Sec. 4.2; Algorithm 4.1', code: 'frost/data.py inference_windows'}
+  - {id: t_tubelets, kind: frozen, figs: [temporal], label: 'tubelets', note: 'two sampled frames each; 8 per clip',
+     src: 'Sec. 4.4.1 (tubelets of 2 × 16 × 16 pixels; 8 × 16 × 16 tokens)'}
+  - {id: t_steps, kind: tensor, figs: [temporal], label: 'logits $L$, 8 time steps', note: 'one per tubelet',
+     src: 'Sec. 4.4.3, 4.4.4 (the logits have one time step per tubelet)'}
+  - {id: t_served, kind: output, figs: [temporal], label: 'frames served by the window',
+     note: 'b + c ... b + c + h - 1 (16 frames); a frame between two sampled positions gets their linear interpolation',
+     src: 'Algorithm 4.1 (lines 5-7)', code: 'frost/data.py inference_windows; frost/infer.py predict_video'}
+  - {id: t_windows, kind: inference, figs: [temporal], label: 'windows', note: 'start at b = -8 and advance by h = 16 frames',
+     src: 'Sec. 4.7; Algorithm 4.1 (b = -c, b = b + h)'}
+  - {id: t_clamp, kind: inference, figs: [temporal], label: 'clamped indices', note: 'positions before the first frame repeat frame 0',
+     src: 'Sec. 4.2; Algorithm 4.1 (line 3)'}
+  - {id: t_up, kind: interp, figs: [temporal], label: 'Bilinear upsampling', note: 'to the native H × W', src: 'Sec. 4.7; Algorithm 4.1'}
+  - {id: t_blur, kind: interp, figs: [temporal], label: 'Gaussian blur $\sigma$', note: 'in native pixels; tuned on the holdout',
+     src: 'Sec. 4.7; Table 4.4'}
+  - {id: t_norm, kind: interp, figs: [temporal], label: 'Normalisation', note: 'to sum 1', src: 'Sec. 4.7; Algorithm 4.1'}
+
+edges:
+  # main pipeline
+  - {id: e_clip, from: clip, to: tubelet, figs: [main], src: 'Sec. 4.4.1'}
+  - {id: e_b0, from: tubelet, to: blocks1, figs: [main], src: 'Sec. 4.4.1'}
+  - {id: e_b1, from: blocks1, to: blocks2, figs: [main], src: 'Sec. 4.4.1'}
+  - {id: e_b2, from: blocks2, to: blocks3, figs: [main], src: 'Sec. 4.4.1'}
+  - {id: e_b3, from: blocks3, to: blocks4, figs: [main], src: 'Sec. 4.4.1'}
+  - {id: tap1, from: blocks1, to: W1, figs: [main], label: '$h^{(\ell_1)}$', src: 'Sec. 4.4.1 (shallowest tap feeds the finest level, Sec. 4.4.2)'}
+  - {id: tap2, from: blocks2, to: W2, figs: [main], label: '$h^{(\ell_2)}$', src: 'Sec. 4.4.1; Eq. 4.3'}
+  - {id: tap3, from: blocks3, to: W3, figs: [main], label: '$h^{(\ell_3)}$', src: 'Sec. 4.4.1; Eq. 4.3'}
+  - {id: tap4, from: blocks4, to: W4, figs: [main], label: '$h^{(\ell_4)}$', src: 'Sec. 4.4.1; Eq. 4.3'}
+  - {id: f1a, from: W1, to: phi1, figs: [main], src: 'Eq. 4.3'}
+  - {id: f1b, from: phi1, to: U4a, figs: [main], src: 'Eq. 4.3'}
+  - {id: f1c, from: U4a, to: U4b, figs: [main], src: 'Eq. 4.3'}
+  - {id: f1d, from: U4b, to: P4, figs: [main], src: 'Eq. 4.3'}
+  - {id: f2a, from: W2, to: phi2, figs: [main], src: 'Eq. 4.3'}
+  - {id: f2b, from: phi2, to: U8, figs: [main], src: 'Eq. 4.3'}
+  - {id: f2c, from: U8, to: P8, figs: [main], src: 'Eq. 4.3'}
+  - {id: f3a, from: W3, to: phi3, figs: [main], src: 'Eq. 4.3'}
+  - {id: f3b, from: phi3, to: P16a, figs: [main], src: 'Eq. 4.3'}
+  - {id: f4a, from: W4, to: phi4, figs: [main], src: 'Eq. 4.3'}
+  - {id: f4b, from: phi4, to: P16b, figs: [main], src: 'Eq. 4.3'}
+  - {id: c16a, from: P16a, to: cat16, figs: [main], src: 'Eq. 4.5'}
+  - {id: c16b, from: P16b, to: cat16, figs: [main], src: 'Eq. 4.5'}
+  - {id: d16a, from: cat16, to: fuse16, figs: [main], src: 'Eq. 4.5'}
+  - {id: d16b, from: fuse16, to: phi16, figs: [main], src: 'Eq. 4.5'}
+  - {id: d16c, from: phi16, to: R16, figs: [main], src: 'Eq. 4.5'}
+  - {id: d16d, from: R16, to: D16, figs: [main], src: 'Eq. 4.5'}
+  - {id: td8a, from: D16, to: up8, figs: [main], kind: topdown, src: 'Eq. 4.5'}
+  - {id: td8b, from: up8, to: add8, figs: [main], kind: topdown, src: 'Eq. 4.5'}
+  - {id: lat8, from: P8, to: add8, figs: [main], src: 'Eq. 4.5'}
+  - {id: d8a, from: add8, to: R8, figs: [main], src: 'Eq. 4.5'}
+  - {id: d8b, from: R8, to: D8, figs: [main], src: 'Eq. 4.5'}
+  - {id: td4a, from: D8, to: up4, figs: [main], kind: topdown, src: 'Eq. 4.5'}
+  - {id: td4b, from: up4, to: add4, figs: [main], kind: topdown, src: 'Eq. 4.5'}
+  - {id: lat4, from: P4, to: add4, figs: [main], src: 'Eq. 4.5'}
+  - {id: d4a, from: add4, to: R4, figs: [main], src: 'Eq. 4.5'}
+  - {id: d4b, from: R4, to: D4, figs: [main], src: 'Eq. 4.5'}
+  - {id: o_head, from: D4, to: head, figs: [main], src: 'Sec. 4.4.3'}
+  - {id: o_logits, from: head, to: tinterp, figs: [main], label: '$L$: 8 × 64 × 64', src: 'Sec. 4.4.3, 4.4.4'}
+  - {id: o_lt, from: tinterp, to: addprior, figs: [main], label: '$L_t$: 16 × 64 × 64', src: 'Sec. 4.4.4'}
+  - {id: o_prior, from: prior, to: addprior, figs: [main], src: 'Eq. 4.7'}
+  - {id: o_sm, from: addprior, to: softmax, figs: [main], src: 'Eq. 4.7'}
+  - {id: o_S, from: softmax, to: S, figs: [main], src: 'Eq. 4.7'}
+  - {id: o_c, from: S, to: loss, figs: [main], kind: training, src: 'Eq. 4.17 (loss over the central positions O)'}
+  - {id: o_post, from: S, to: post, figs: [main], src: 'Sec. 4.7; Algorithm 4.1 (all T maps of a window are available)'}
+  - {id: o_out, from: post, to: Shat, figs: [main], src: 'Algorithm 4.1'}
+  - {id: a16, from: D16, to: aux16, figs: [main], kind: training, src: 'Sec. 4.4.3'}
+  - {id: a8, from: D8, to: aux8, figs: [main], kind: training, src: 'Sec. 4.4.3'}
+  - {id: a16o, from: aux16, to: auxout16, figs: [main], kind: training, src: 'Sec. 4.4.3; Eq. 4.17'}
+  - {id: a8o, from: aux8, to: auxout8, figs: [main], kind: training, src: 'Sec. 4.4.3; Eq. 4.17'}
+  # modules figure, (a) pyramid branch
+  - {id: ma1, from: m_tap, to: m_reshape, figs: [modules], src: 'Sec. 4.4.1'}
+  - {id: ma2, from: m_reshape, to: m_W, figs: [modules], src: 'Eq. 4.3'}
+  - {id: ma3, from: m_W, to: m_gn1, figs: [modules], src: 'Eq. 4.3'}
+  - {id: ma4, from: m_gn1, to: m_gelu1, figs: [modules], src: 'Eq. 4.3'}
+  - {id: ma5, from: m_gelu1, to: m_convT, figs: [modules], src: 'Eq. 4.3 (k >= 1)'}
+  - {id: ma6, from: m_convT, to: m_gn2, figs: [modules], src: 'Eq. 4.3'}
+  - {id: ma7, from: m_gn2, to: m_gelu2, figs: [modules], src: 'Eq. 4.3'}
+  - {id: ma8, from: m_gelu2, to: m_P, figs: [modules], src: 'Eq. 4.3'}
+  # (b) residual block
+  - {id: mb1, from: b_x, to: b_cs, figs: [modules], src: 'Eq. 4.4'}
+  - {id: mb2, from: b_cs, to: b_gn1, figs: [modules], src: 'Eq. 4.4'}
+  - {id: mb3, from: b_gn1, to: b_gelu1, figs: [modules], src: 'Eq. 4.4'}
+  - {id: mb4, from: b_gelu1, to: b_ct, figs: [modules], src: 'Eq. 4.4'}
+  - {id: mb5, from: b_ct, to: b_gn2, figs: [modules], src: 'Eq. 4.4'}
+  - {id: mb6, from: b_gn2, to: b_add, figs: [modules], src: 'Eq. 4.4'}
+  - {id: mb7, from: b_x, to: b_add, figs: [modules], kind: skip, src: 'Eq. 4.4 (identity shortcut)'}
+  - {id: mb8, from: b_add, to: b_gelu2, figs: [modules], src: 'Eq. 4.4'}
+  - {id: mb9, from: b_gelu2, to: b_out, figs: [modules], src: 'Eq. 4.4'}
+  # (c) heads, prior and loss
+  - {id: mc1, from: D4, to: h_c1, figs: [modules], src: 'Sec. 4.4.3'}
+  - {id: mc2, from: h_c1, to: h_act, figs: [modules], src: 'Sec. 4.4.3'}
+  - {id: mc3, from: h_act, to: h_c2, figs: [modules], src: 'Sec. 4.4.3'}
+  - {id: mc4, from: h_c2, to: tinterp, figs: [modules], label: '$L$', src: 'Sec. 4.4.4'}
+  - {id: mc5, from: tinterp, to: addprior, figs: [modules], src: 'Eq. 4.7'}
+  - {id: mc6, from: addprior, to: softmax, figs: [modules], src: 'Eq. 4.7'}
+  - {id: mc7, from: softmax, to: S, figs: [modules], src: 'Eq. 4.7'}
+  - {id: mc8, from: D8, to: aux8, figs: [modules], kind: training, src: 'Sec. 4.4.3'}
+  - {id: mc9, from: aux8, to: aux_up8, figs: [modules], kind: training, src: 'Sec. 4.4.3'}
+  - {id: mc10, from: aux_up8, to: tinterp8, figs: [modules], kind: training, src: 'App. B.4'}
+  - {id: mc11, from: tinterp8, to: addprior8, figs: [modules], kind: training, src: 'Sec. 4.4.4'}
+  - {id: mc12, from: addprior8, to: softmax8, figs: [modules], kind: training, src: 'Eq. 4.17'}
+  - {id: mc13, from: softmax8, to: auxout8, figs: [modules], kind: training, src: 'Eq. 4.17'}
+  - {id: mc14, from: D16, to: aux16, figs: [modules], kind: training, src: 'Sec. 4.4.3'}
+  - {id: mc15, from: aux16, to: aux_up16, figs: [modules], kind: training, src: 'Sec. 4.4.3'}
+  - {id: mc16, from: aux_up16, to: tinterp16, figs: [modules], kind: training, src: 'App. B.4'}
+  - {id: mc17, from: tinterp16, to: addprior16, figs: [modules], kind: training, src: 'Sec. 4.4.4'}
+  - {id: mc18, from: addprior16, to: softmax16, figs: [modules], kind: training, src: 'Eq. 4.17'}
+  - {id: mc19, from: softmax16, to: auxout16, figs: [modules], kind: training, src: 'Eq. 4.17'}
+  - {id: mp1, from: prior, to: addprior, figs: [modules], src: 'Eq. 4.7'}
+  - {id: mp2, from: prior, to: addprior8, figs: [modules], kind: training, src: 'Sec. 4.4.4'}
+  - {id: mp3, from: prior, to: addprior16, figs: [modules], kind: training, src: 'Sec. 4.4.4'}
+  - {id: ml1, from: S, to: loss, figs: [modules], kind: training, src: 'Eq. 4.17'}
+  - {id: ml2, from: auxout8, to: loss, figs: [modules], kind: training, src: 'Eq. 4.17'}
+  - {id: ml3, from: auxout16, to: loss, figs: [modules], kind: training, src: 'Eq. 4.17'}
+  - {id: ml4, from: targets, to: loss, figs: [modules], kind: training, src: 'Eq. 4.17; Sec. 4.3.2'}
+  # temporal figure
+  - {id: tw1, from: t_frames, to: t_sampled, figs: [temporal], src: 'Sec. 4.2'}
+  - {id: tw2, from: t_sampled, to: t_tubelets, figs: [temporal], src: 'Sec. 4.4.1'}
+  - {id: tw3, from: t_tubelets, to: t_steps, figs: [temporal], label: 'encoder and decoder', src: 'Sec. 4.4.1-4.4.3'}
+  - {id: tw4, from: t_steps, to: tinterp, figs: [temporal], src: 'Sec. 4.4.4'}
+  - {id: tw5, from: tinterp, to: S, figs: [temporal], src: 'Eq. 4.7'}
+  - {id: tw6, from: S, to: central, figs: [temporal], src: 'Eq. 4.2'}
+  - {id: tw7, from: central, to: t_served, figs: [temporal], src: 'Algorithm 4.1'}
+  - {id: tp1, from: t_served, to: t_up, figs: [temporal], label: '$M$, 64 × 64', src: 'Algorithm 4.1 (line 7)'}
+  - {id: tp2, from: t_up, to: t_blur, figs: [temporal], src: 'Algorithm 4.1'}
+  - {id: tp3, from: t_blur, to: t_norm, figs: [temporal], src: 'Algorithm 4.1'}
+  - {id: tp4, from: t_norm, to: Shat, figs: [temporal], src: 'Algorithm 4.1'}
+  - {id: tp5, from: ensemble, to: t_up, figs: [temporal], src: 'Sec. 4.7 (members’ maps averaged before upsampling and blurring)'}
+
+# Details that the thesis does not state. The diagrams leave them out (the code values are given for
+# information only; they were not drawn).
+not_stated:
+  - {what: number of groups of the group normalisation, code: '32 groups of 8 channels (frost/model.py gn)'}
+  - {what: biases of the convolutions, code: 'the two convolutions of each (2+1)D block have no bias; all others have one'}
+  - {what: 'internal structure of the V-JEPA 2 transformer blocks (attention, MLP, position encoding)', code: 'Hugging Face VJEPA2 implementation'}
+  - {what: 'how the auxiliary logits are resampled in time', code: 'trilinearly, like the main logits (App. B.4 listing shows it; the prose does not)'}
+
+# Places where the thesis was not fully consistent, found while drawing the diagrams. All three were fixed in the
+# thesis on 3 December 2026 (commit b6c6048); the diagrams follow the corrected text.
+discrepancies:
+  - {where: 'Sec. 4.4.4, "giving L_t for t = 1, ..., T"', issue: 'positions are 0-based in Eq. 4.2 (O = {4, ..., 11}) and Algorithm 4.1 (S_0 ... S_{T-1})',
+     status: 'fixed: t = 0, ..., T-1'}
+  - {where: 'Sec. 4.2, "only the central T/2 positions ... are used for training and inference"', issue: 'in Algorithm 4.1 the last frame of each window, b + 23, is (S_11 + S_12)/2, so position 12 contributes half a frame',
+     status: 'fixed: Sec. 4.2 says the central positions are used for training and serve the frames n_4 ... n_12 - 1; Sec. 4.5.5 and 4.7 state the half weight of position 12'}
+  - {where: 'Sec. 4.2, frames I_1 ... I_N', issue: 'Algorithm 4.1 numbers frames I_0 ... I_{N-1}', status: 'fixed: I_0, ..., I_{N-1}'}

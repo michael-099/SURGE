@@ -204,7 +204,7 @@ positions,
   \label{eq:central}
 \end{equation}
 are used for training; at inference, they serve the original frames from
-$n_4$ to $n_{12}-1$ (\cref{sec:inference}). Each prediction at a central
+$n_4$ to $n_{12}-1$ (\cref{sec:inference,fig:windows}). Each prediction at a central
 position has at least eight original frames (about 0.27\,s) of context on
 either side. The
 formulation is thus \emph{non-causal}: a frame's map depends on frames that
@@ -303,16 +303,24 @@ referred to the surprise branch of the original design; the tests of
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{architecture.pdf}
-  \caption{Architecture of FROST. A clip of 16 frames passes through the
-  frozen \acrshort{V-JEPA}~2 encoder; four intermediate layers (blocks 6\slash 12\slash 18\slash 24 of
-  \acrshort{ViT}-L or 10\slash 20\slash 30\slash 40 of \acrshort{ViT}-g) feed a three-dimensional simple feature
-  pyramid, which a top-down (2+1)D decoder turns into logits at
-  $64\times64$ resolution for eight tubelet steps. After temporal
-  interpolation to 16 frames and the addition of a learned centre prior, a
-  softmax over pixels yields one saliency distribution per frame; the central
-  eight frames are kept. Tensor sizes are given as time $\times$ height
-  $\times$ width}\label{fig:architecture}
+  \includegraphics[width=\textwidth]{frost_main.pdf}
+  \caption{Architecture of FROST. A clip of 16 frames, sampled with a stride of
+  two, passes through the frozen \acrshort{V-JEPA}~2 encoder. The outputs of
+  four of its blocks ($\ell_1,\dots,\ell_4$: blocks 6\slash 12\slash 18\slash 24
+  of \acrshort{ViT}-L or 10\slash 20\slash 30\slash 40 of \acrshort{ViT}-g) feed
+  the three-dimensional simple feature pyramid (\cref{eq:fpn}); the top-down
+  (2+1)D decoder fuses its levels from coarse to fine (\cref{eq:decoder}), and
+  the head turns $D_4$ into logits at $64\times64$ for the eight tubelet steps.
+  After trilinear interpolation to the 16 sampled frames and the addition of the
+  learned centre prior (\cref{eq:prior}), a softmax over pixels yields one
+  saliency distribution per sampled frame (\cref{eq:output}). The loss uses the
+  central eight (\cref{eq:central}); at inference, each window serves 16
+  original frames, whose maps are interpolated in time, upsampled to the native
+  resolution, blurred and normalised (\cref{alg:inference,fig:windows}). The
+  auxiliary heads on $D_{16}$ and $D_8$ are used only in training. Sizes are
+  given as channels $\times$ time $\times$ height $\times$ width. Example frames
+  and map: DHF1K validation video 0685; the map is the prediction of the
+  \acrshort{ViT}-g three-seed ensemble}\label{fig:architecture}
 \end{figure}
 
 \subsection{Frozen Video Encoder}\label{sec:encoder}
@@ -446,7 +454,24 @@ prediction for frame $t$ is
 \end{equation}
 a softmax over the $64\times64$ positions, so that every output frame is a
 probability distribution as required by \cref{eq:task}. The prior is also
-added to the auxiliary logits during training.
+added to the auxiliary logits during training. \Cref{fig:modules} shows a
+branch of the pyramid, the residual block, the heads and the loss in detail.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{frost_modules.pdf}
+  \caption{Components of FROST in detail. (a)~One branch of the feature pyramid
+  (\cref{eq:fpn}): the tap is reshaped into a volume, projected to 256 channels
+  by $W_\ell$ and passed through $\phi$; $U$, a transposed convolution followed
+  by group normalisation and a \acrshort{GELU}, doubles height and width, and it
+  is applied twice for $P_4$, once for $P_8$ and not at all for $P_{16a}$ and
+  $P_{16b}$. (b)~The (2+1)D residual block of \cref{eq:r21}; each
+  $\mathcal{R}$ of the decoder is two such blocks. (c)~The head, the auxiliary
+  heads, the centre prior and the loss (\cref{eq:prior,eq:output,eq:loss}): the
+  auxiliary logits are upsampled to $64\times64$ and then treated like the main
+  logits, and the same prior is added to every frame of every path. Dashed
+  outlines and arrows: used in training only}\label{fig:modules}
+\end{figure}
 
 The design of the decoder follows from three considerations. First, the
 encoder carries most of the representational capacity, so the decoder can be
@@ -766,7 +791,7 @@ before post-processing. \Cref{tab:hyper} summarises the settings.
 \section{Inference and Post-Processing}\label{sec:inference}
 
 A whole video is processed with overlapping windows
-(\cref{alg:inference}). Successive windows advance by $(T/2)\,s=16$ original
+(\cref{alg:inference,fig:windows}). Successive windows advance by $(T/2)\,s=16$ original
 frames, so the central sampled positions of consecutive windows tile the
 video without gaps or overlaps. An original frame that lies between two
 sampled positions receives the linear interpolation of their maps; the last
@@ -801,6 +826,22 @@ model could reach on the other metrics (\cref{sec:threats}).
     \EndWhile
   \end{algorithmic}
 \end{algorithm}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{frost_temporal.pdf}
+  \caption{Frames, tubelets and windows. (a)~Within a window that starts at
+  frame $b$, 16 frames are sampled with a stride of two and grouped into eight
+  tubelets; the logits have one time step per tubelet and are interpolated back
+  to the 16 sampled positions. The central positions $\mathcal{O}$
+  (\cref{eq:central}) serve the 16 frames $b+8,\dots,b+23$: a frame on a
+  sampled position takes its map and a frame between two positions their mean,
+  so that frame $b+23$ also uses position 12. Each map is then upsampled to the
+  native resolution, blurred and normalised (\cref{alg:inference}).
+  (b)~Consecutive windows start 16 frames apart, so the frames that they serve
+  tile the video; positions before the first frame or after the last repeat
+  that frame}\label{fig:windows}
+\end{figure}
 
 For an ensemble, the members' maps $M$ are averaged before upsampling and
 blurring. Horizontal-flip test-time augmentation was implemented but not used
