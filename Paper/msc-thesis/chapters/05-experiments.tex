@@ -340,9 +340,11 @@ re-scored baselines and does not show that SURGE-D is the most accurate publishe
 model. PredJSal, which fine-tunes the same \acrshort{ViT}-g encoder in full,
 reports a validation \acrshort{CC} of 0.610 and an \acrshort{NSS} of 3.572
 (\cref{tab:dhf1k}), above the \acrshort{ViT}-g ensemble by 0.007 and 0.09. That
-difference crosses evaluation code, cannot be paired, and favours PredJSal in
-that its best epoch was chosen on the validation set; it cannot be tested,
-because no PredJSal weights trained on DHF1K are public. The other published
+difference crosses evaluation code and cannot be paired. It may also favour
+PredJSal: its released training code keeps the checkpoint with the highest
+\acrshort{CC} on a validation folder, which its example configuration for DHF1K
+sets to the DHF1K validation set. The difference cannot be tested, because no
+PredJSal weights trained on DHF1K are public. The other published
 validation scores in the lower block of \cref{tab:dhf1k} are lower than those of
 SURGE-D; they were computed with other code, and the code of TMFI-Net agrees with
 the present evaluator to within 0.0003 \acrshort{CC} on the reference maps
@@ -579,10 +581,10 @@ frame of each video.
   0.741/0.715, 0696 0.664/0.437, 0663 0.388/0.462}\label{fig:qualitative}
 \end{figure}
 
-On these frames, the two models produce similar maps: both locate the horse
-rider, the surfer and the flying object that observers follow, and on the
-single frames shown SalFoM is in fact marginally closer to the ground truth in
-four of the five rows and equal in the fifth. Single frames are a poor guide to
+In the first four rows, the two models produce similar maps: both locate the
+horse rider, the surfer and the flying object that observers follow, and on the
+single frames shown SalFoM is in fact closer to the ground truth by 0.01 to 0.02
+\acrshort{CC} in three of them and equal in the fourth. Single frames are a poor guide to
 average differences that amount to a few hundredths of \acrshort{CC}: for video 0696, for
 example, SURGE-D's \acrshort{CC} over the whole video is 0.23 higher, yet the two maps at
 its middle frame are almost equal. The last row shows a characteristic failure.
@@ -785,7 +787,7 @@ the main evaluation, the predictability-modulated decoder of \cref{sec:pgate} as
 whether the decoder, which already sees the encoder's features, can use the
 error. It was trained with the \acrshort{ViT}-g encoder and seed 0, under the
 screen of \cref{tab:rules-ext}. Because of the readout, the modulated model trained
-about four times more slowly than SURGE-D, at 39 to 40 minutes per epoch
+about four times more slowly than SURGE-D, at about 39 minutes per epoch
 against about 10. Its holdout \acrshort{CC} after the three epochs was
 0.5639, 0.5857 and 0.5836, against 0.5658, 0.5866 and 0.5844 for SURGE-D with
 the same seed. The best epoch, 0.5857, fell short of the screen of 0.5896 and

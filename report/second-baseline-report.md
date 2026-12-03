@@ -165,7 +165,7 @@ So the entries can be discussed in related work, but cannot be compared with SUR
 > ViSAGE [wang2026visage] adapts a six-billion-parameter InternVideo2 encoder with low-rank adaptation and averages two
 > decoders, and PredJSal [chaldaiopoulos2026predjsal] fine-tunes the full V-JEPA 2 ViT-g encoder; an InternVideo2 model
 > placed third and an extension of TMFI-Net fourth. In both challenges, the leading entries adapt large pretrained video
-> encoders to the saliency data, several average multiple models, and none keeps its encoder frozen. Neither report
+> encoders to the saliency data, several average multiple models, and none is described as keeping its encoder frozen throughout. Neither report
 > gives DHF1K results, and the mouse-tracking data differ from the eye-tracking data of this thesis, so their scores
 > cannot be compared with the results reported here.
 
@@ -178,7 +178,7 @@ So the entries can be discussed in related work, but cannot be compared with SUR
   runs **once per output frame**.
 - It is motivated by predictive coding: "saliency … should correlate with the prediction errors produced by a
   predictive coding model". However, it uses only the encoder's features and does not test the predictor's error.
-- On DHF1K it trained for 3 epochs on the 600 training videos and picked its best epoch by CC on DHF1K **val**.
+- On DHF1K it trained for 3 epochs on the 600 training videos and, according to its released training code (`train.py`, example DHF1K configuration), keeps the checkpoint with the best CC on DHF1K **val**; the paper does not say this.
 - Code (MIT licence) and weights are public, but the weights are its four NTIRE models; **no DHF1K checkpoint is
   released.**
 
@@ -189,7 +189,7 @@ So the entries can be discussed in related work, but cannot be compared with SUR
 
 | DHF1K val | CC | NSS | SIM* | AUC-J* |
 |---|---|---|---|---|
-| PredJSal (its own evaluator; best epoch chosen on val) | 0.610 | 3.572 | 0.474 | 0.934 |
+| PredJSal (its own evaluator; checkpoint chosen on val by its released code) | 0.610 | 3.572 | 0.474 | 0.934 |
 | SURGE-D ViT-g, 3-seed ensemble (this thesis's evaluator) | 0.6029 | 3.486 | 0.4574 | 0.9314 |
 | SURGE-D ViT-g, single model | 0.6003 | 3.457 | 0.4531 | 0.9308 |
 | SalFoM (this thesis's evaluator) | 0.5639 | 3.326 | 0.4130 | 0.9243 |

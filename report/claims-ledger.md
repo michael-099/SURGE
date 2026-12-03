@@ -2,10 +2,10 @@
 
 **Purpose.** A single list of every claim the research can make, sorted by the strength of its evidence, with
 wording that can be reused in the thesis, the defence and any paper.
-**Updated 1 December 2026** to the three-question thesis (RQ1 accuracy, RQ2 predictor error, RQ3 cost) with two
+**Updated 3 December 2026** to the three-question thesis (RQ1 accuracy, RQ2 predictor error, RQ3 cost) with two
 re-scored baselines, SalFoM and TMFI-Net. Codes keep their old letters and numbers; S29–S32 and X28 are new.
 **Sources.**
-- The thesis, `Paper/msc-thesis/main.pdf` (117 pages). T and § numbers refer to it.
+- The thesis, `Paper/msc-thesis/main.pdf` (119 pages). T and § numbers refer to it.
 - `research/log.md` ("log 12E" means section 12E) for results that the thesis no longer reports: other datasets,
   audio, component ablations, the learning curve, the second encoder and the investigation of section 15.
   **Rows whose evidence is a log section are outside the thesis: do not cite them as thesis results.**
@@ -21,10 +21,15 @@ re-scored baselines, SalFoM and TMFI-Net. Codes keep their old letters and numbe
 | X17 | sAUC is not covered by the evaluator check | Applied 1 December 2026 in §1.6.4, §1.8, §4.8.1, §6.1 and §6.2 |
 | X22 | "Exceeded" published audio-visual results | No longer applies: the thesis does not report audio-visual results |
 
-**Wording in the thesis that this ledger still advises against** (not changed, for the author to decide):
-- "As accurate as the offline model" for the causal model (abstract, §5.4.2, §5.7, §6.1): see X16.
-- "All models were scored once on the test set" (§6.1; similar in §4.1, the opening of Chapter 5 and §5.8): the
-  baselines were scored at several blurs, and the test set is the DHF1K validation set.
+**Consistency check of 3 December 2026.** Every table was recomputed from the per-video score files; six
+rounding errors were corrected. The thesis no longer says that the causal model is "as accurate as" the offline one
+(X16) or that the test set was "scored once" (each SURGE-D model was scored only after its settings were fixed; the
+baselines were scored at several blurs). Also corrected: the decoder given the predictor's error scored the same
+within 0.0002 (not 0.0001); the SalFoM wrapper repeats the first frame at the start of a video, whereas SalFoM's paper
+reverses the frames there (now disclosed, see Q11); SalFoM was best on every metric except SIM; the TMFI-Net
+parameter count (61 M reported by ViNet's authors, 54.1 M counted here); the challenge entries are no longer said
+to have adapted every encoder; and the list of uses of the validation set now includes the re-scoring of ViT-g seed 0,
+the per-video analyses and the format check.
 
 **Tiers.**
 
@@ -67,7 +72,7 @@ DHF1K validation set, the thesis's test set.
 |---|---|---|---|
 | S7 | Freezing the encoder does not by itself explain the gain. With the same decoder and frozen protocol, SalFoM's own encoder family falls below SalFoM. | Frozen UMT-L + SURGE-D decoder: 0.545 on val, −0.019 [−0.029, −0.010] against SalFoM, and 0.039 below frozen V-JEPA 2 ViT-L (T5.5). | UMT-L: one seed, 224² input |
 | S8 | A larger encoder helps: ViT-g is better than ViT-L. | Val: single +0.017 [+0.012, +0.022] CC, better on CC, NSS, KLD, AUC-J and sAUC (SIM borderline, [+0.0000, +0.0077]). Ensembles better on all six (TA.2). Holdout: better in all three seeds. Hollywood-2 (Vig gaze): better on all six metrics (+0.0046 [+0.0032, +0.0060]). | — |
-| S9 | At SalFoM's encoder size, single models are **not** reliably better; only the ensemble is. | ViT-L seeds against SalFoM at best blur: +0.010 [−0.001, +0.020], +0.006 [−0.003, +0.016], +0.013 [+0.003, +0.024]. Ensemble +0.017 [+0.007, +0.027] offline and +0.017 [+0.007, +0.028] causal (T5.5, T5.6). | A strong statement of a limitation; keep it. |
+| S9 | At SalFoM's encoder size, single models are **not** reliably better; only the ensemble is. | ViT-L seeds against SalFoM at best blur: +0.009 [−0.001, +0.020], +0.006 [−0.003, +0.016], +0.013 [+0.003, +0.024]. Ensemble +0.017 [+0.007, +0.027] offline and +0.017 [+0.007, +0.028] causal (T5.5, T5.6). | A strong statement of a limitation; keep it. |
 | S10 | Three-seed ensembles raise CC but slightly lower sAUC. | ViT-L +0.0074 [+0.0050, +0.0099], ViT-g +0.0025 [+0.0002, +0.0049]; sAUC −0.0022 and −0.0029, intervals below 0 (TA.10). | — |
 
 ### Efficiency
@@ -120,7 +125,7 @@ DHF1K validation set, the thesis's test set.
 
 | # | Claim (suggested wording) | Evidence | Condition you must state |
 |---|---|---|---|
-| Q1 | Of the DHF1K validation results we could verify, only PredJSal's are higher than SURGE-D's. | 0.600 / 0.603 against 0.610 for PredJSal (NSS 3.572 against 3.486) and 0.554 for the next (TMFI-Net) (T5.3). | Different evaluation code; published numbers for one model differ by up to 0.03. PredJSal chose its epoch on the validation set and could not be re-scored. **Validation set, not the official test. Not "state of the art".** |
+| Q1 | Of the DHF1K validation results we could verify, only PredJSal's are higher than SURGE-D's. | 0.600 / 0.603 against 0.610 for PredJSal (NSS 3.572 against 3.486) and 0.554 for the next (TMFI-Net) (T5.3). | Different evaluation code; published numbers for one model differ by up to 0.03. Its released training code keeps the checkpoint with the highest CC on a validation folder, which its example DHF1K configuration sets to the DHF1K validation set (the paper does not say how the checkpoint was chosen), and it could not be re-scored. **Validation set, not the official test. Not "state of the art".** |
 | Q2 | Without using audio, the ViT-g ensemble reaches higher CC than the best verified peer-reviewed results on DIEM, Coutrot1, ETMD and SumMe, ties on AVAD, and is lower on Coutrot2. | log 7, 11E; DiffSal and ViNet tables verified. NSS is higher on all six against DiffSal; AUC-J is higher everywhere. | Ensemble against mostly single models; margins (0.02–0.03) are within cross-paper disagreement (up to 0.08); non-peer-reviewed results excluded (they would make Coutrot1 and ETMD ties); recent models unchecked. Word it as **"competitive with or above"**, not "state of the art". |
 | Q3 | On UCF Sports, SURGE-D is competitive with the best published models. | Ensemble 0.735: level with ViNet-A (0.734) and 0.009 below ViNet-E (0.744), a tie under our margin. AUC-J is higher, NSS lower. | "competitive, not ahead"; ViNet-E is better on CC, NSS and SIM |
 | Q4 | Offline, SURGE-D needs less computation per output frame than published 3D-CNN, transformer and diffusion models whose cost is reported. | ≈57 GMACs (ViT-L) and ≈164 (ViT-g), against TASED-Net 92, ViNet 115, DiffSal 161–187 and CASP-Net 283. | Counting conventions differ (MACs against FLOPs; some counters omit attention); competitor costs come from secondary tables; lightweight models (TinyHD, UNISAL) are far cheaper. |
@@ -130,7 +135,7 @@ DHF1K validation set, the thesis's test set.
 | Q8 | Future frames add no measurable accuracy. | Causal against offline: +0.0016 [−0.0015, +0.0046] (ViT-g) and +0.0012 [−0.0022, +0.0047] (ViT-L) CC (T5.6). | Say "no measurable difference in CC", not "equally accurate": no equivalence test, and the causal model is significantly better on some metrics (TA.8). |
 | Q9 | Static-image co-training, 32-frame clips and 11 % more training videos brought no gain that could be established. | SALICON +0.0009 [−0.0039, +0.0058]; 32 frames 0.0002 below its threshold; 600 against 540 +0.0015 [−0.0006, +0.0037] (log 11, 12E; the 600-video result also TA.9). | "inconclusive", not "harmful" or "useless". The 32-frame model was still improving; one seed. |
 | Q10 | A temporal stride of four halves the cost per output frame without a measurable loss. | +0.0029 [−0.0009, +0.0068], positive in all three seeds; the 90 % interval excludes a loss of 0.003 (§5.6.2, T5.12). | Outside the rule's three outcomes; ViT-L, holdout |
-| Q11 | Our SalFoM baseline follows the authors' published protocol. | 16 consecutive frames, 224², last frame predicted, released weights (matches SalFoM's paper); bf16 against fp32 CC ≥ 0.9999 on 16 clips. | Maps were produced by a wrapper that is not released; the wrapper follows TMFI-Net's test procedure; our validation CC (0.564) is below SalFoM's published *test* CC (0.569). Reproduction fidelity is not independently verified. |
+| Q11 | Our SalFoM baseline follows the authors' published protocol. | 16 consecutive frames, 224², last frame predicted, released weights (matches SalFoM's paper); bf16 against fp32 CC ≥ 0.9998 on 16 clips. | Maps were produced by a wrapper that is not released; it repeats the first frame before the start of a video, whereas SalFoM's paper reverses the frames there, so the first fifteen maps of a video may differ; the wrapper follows TMFI-Net's test procedure; our validation CC (0.564) is below SalFoM's published *test* CC (0.569). Reproduction fidelity is not independently verified. |
 | Q12 | SURGE-D beats SalFoM, a fully fine-tuned foundation model, and TMFI-Net while training only 7 M parameters. | 6.99 M (ViT-L) and 7.39 M (ViT-g) trained parameters. | Always add "with a frozen encoder of 0.30 B (ViT-L) or 1.01 B (ViT-g) parameters". The deployed model is 0.33–1.04 B. |
 | Q13 | From DHF1K, without any fine-tuning, SURGE-D already transfers well to free-viewing audio-visual datasets. | Zero-shot ViT-L: DIEM 0.675 and SumMe 0.551, above some fine-tuned published models (CASP-Net 0.655 / 0.499) (log 7, 11E). | Cross-paper comparison; competitors rarely report zero-shot; task- and speaker-driven data (UCF, Coutrot2) still need fine-tuning. |
 | Q14 | Among accurate models, SURGE-D has one of the lowest training costs. | Under 1 h on one A5000. DiffSal uses 4× RTX 4090; UniST 2× RTX 4090; TinyHD 200 epochs. | Most competitors do not report training time. Excludes encoder pre-training. |
@@ -157,7 +162,7 @@ DHF1K validation set, the thesis's test set.
 | W9 | Longer training might let 32-frame clips pass their threshold. | The model was still improving at its last epoch; one seed. | "might" |
 | W10 | A shared-encoder ensemble would cost about as much as a single model; the causal ensemble would then need ~0.7–0.8× SalFoM's time. | Derived from measured encoder and decoder times; not implemented (the code runs each member's encoder). | "would, by our estimate" |
 | W11 | Part of the 22–26× time advantage reflects implementation (SalFoM's explicit attention against fused attention). | The share was not measured. The design-level figure is ≈ 9× in FLOPs. | "The measured ratio also reflects the released implementations." |
-| W12 | SURGE-D's maps are qualitatively similar to SalFoM's on single frames. The gain shows over whole videos. | Five frames chosen by a fixed rule; on four of them SalFoM is marginally closer (Fig. 5.4). | Descriptive only |
+| W12 | SURGE-D's maps are qualitatively similar to SalFoM's on single frames. The gain shows over whole videos. | Five frames chosen by a fixed rule; on four of them SalFoM is closer, by 0.01–0.02 CC on three and by 0.21 on the last, its largest loss (Fig. 5.4). | Descriptive only |
 | W13 | The decoder ignores the predictor's error because its information is already in the encoder's features. | Equally consistent with too little training (3 epochs, 540 videos) for the zero-initialised modulation to learn it. | "One reading is …; another is …" |
 | W14 | Sound-source maps fail on conversations because at 7×7 they mark people rather than the speaker. | Matched and rotated maps correlate 0.96, and the peak moves in about half the frames; whether the moved peak is the speaker was not measured. | "in these scenes they marked the people more than the speaker" |
 | W15 | The decoder state closes the positional gap at the boundaries between windows; what remains lies in each video's first window. | Post hoc and descriptive: without each video's first window, positions 0–1 trail 8–9 by 0.003 (0.041 and 0.066 for the standard decoders); with it, by 0.018 (Fig. 5.5). | "An analysis added after the result suggests …" |

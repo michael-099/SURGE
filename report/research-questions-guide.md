@@ -2,7 +2,7 @@
 
 This guide teaches the reasoning behind each research question (RQ) of the thesis: what each question means, how the
 thesis tries to answer it, how each experiment produces evidence, and how strong that evidence is. It is based on the
-thesis, `Paper/msc-thesis/main.pdf` (117 pages, the version of 1 December 2026). Section (§), table, figure, equation
+thesis, `Paper/msc-thesis/main.pdf` (119 pages, the version of 3 December 2026). Section (§), table, figure, equation
 (Eq.) and algorithm numbers refer to that PDF. Where the thesis does not address something, the guide says so.
 An earlier version of this guide described five research questions. Design factors, transfer to other datasets and
 sound are no longer research questions; their results are in `research/log.md`.
@@ -295,14 +295,14 @@ Both sizes are reported: ViT-g as the more accurate model, ViT-L because its enc
 
 | Model | CC | ΔCC against SalFoM | ΔCC against TMFI-Net |
 |---|---|---|---|
-| ViT-L single | 0.5836 | +0.020 [+0.010, +0.031] | +0.034 [+0.021, +0.049] |
+| ViT-L single | 0.5836 | +0.020 [+0.009, +0.031] | +0.034 [+0.021, +0.049] |
 | ViT-L ensemble | 0.5910 | +0.027 [+0.017, +0.038] | +0.042 [+0.029, +0.056] |
 | ViT-g single | 0.6003 | +0.036 [+0.026, +0.048] | +0.051 [+0.037, +0.066] |
 | ViT-g ensemble | 0.6029 | +0.039 [+0.029, +0.050] | +0.054 [+0.040, +0.068] |
 
 - **All six metrics.** The ViT-g models and the ViT-L ensemble beat SalFoM on all six; the single ViT-L model on five
   (not NSS).
-- **Per video.** The ViT-g ensemble has the higher CC on 79 of 100 videos against SalFoM and on 81 against TMFI-Net.
+- **Per video.** The ViT-g ensemble has the higher CC on 79 of 100 videos against SalFoM and on 81 against TMFI-Net with its best blur.
 
 #### Experiment 1.4: Checks of the comparison (§5.4.1, Table 5.5)
 
@@ -348,8 +348,8 @@ ensemble reliably beats SalFoM. All of this holds on the validation set.
 ### 1.5 What the thesis does *not* claim: PredJSal and the challenges (§3.4, §3.5)
 
 - **PredJSal** (CVPR 2026 workshops) fine-tunes the same V-JEPA 2 ViT-g encoder in full. It reports a validation CC of
-  0.610 and an NSS of 3.572, above SURGE-D's 0.603 and 3.486. That difference crosses evaluation code, and PredJSal's
-  best epoch was chosen on the validation set. It cannot be tested, because no DHF1K-trained weights are public.
+  0.610 and an NSS of 3.572, above SURGE-D's 0.603 and 3.486. That difference crosses evaluation code, and it may favour PredJSal:
+  its released training code keeps the checkpoint with the highest CC on a validation folder, which its example DHF1K configuration sets to the DHF1K validation set (the paper does not say how the checkpoint was chosen). It cannot be tested, because no DHF1K-trained weights are public.
 - **So SURGE-D is not shown to be the most accurate published model.** Never say "state of the art". Say "more accurate
   than the two re-scored published models".
 - **The distinct contributions against PredJSal:** the encoder is frozen, one pass predicts sixteen frames, the
@@ -528,7 +528,7 @@ the thesis fits a **log-linear model** of where fixations fall (Eq. 4.9):
   - For scale, the two simple cues together add +0.3300 bits over the centre prior. Removing frame difference costs
     0.1190 bits, and removing token atypicality costs 0.1845.
 - **Interpretation.** The error does carry information beyond the simple cues, but with a negative sign. A cell whose
-  error lies one standard deviation above its frame's mean receives about 30 % *less* probability, other cues being
+  error lies one standard deviation above its frame's mean receives 29 to 34 % *less* probability, other cues being
   equal. The amount is modest: about a fifth of what the two simple cues add. In the 2^IG reading of §0.4, that is
   about 5 % more probability on fixated cells, against about 26 % for the simple cues.
 - **What it means for RQ2.** Taken literally, the question ("does it carry information beyond simple cues?") is

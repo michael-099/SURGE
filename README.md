@@ -43,8 +43,8 @@ Two controls, each under a rule written before it was run (`research/log.md` sec
 - **Identical protocol.** SalFoM sees only past frames; offline SURGE-D also sees later ones. Retrained to predict the
   last frame of its window and scored on every tenth frame, the causal ViT-g ensemble reaches 0.602 CC, +0.029
   [+0.019, +0.040] over SalFoM at its best blur on the same frames, and the causal ViT-L ensemble 0.590, +0.017
-  [+0.007, +0.028]. Both are as accurate as their offline versions, so the advantage does not come from future
-  frames. A causal model needs one forward pass per output frame, which gives up the offline saving.
+  [+0.007, +0.028]. Neither differs measurably in CC from its offline version, so the advantage does not come from
+  future frames. A causal model needs one forward pass per output frame, which gives up the offline saving.
 
 **UCF Sports test** (fine-tuned): ViT-L 0.725, ViT-L 3-seed ensemble 0.733, ViT-g 0.731, ViT-g 3-seed ensemble
 **0.735** CC (ViT-g vs ViT-L ensemble +0.002, not significant). Above SalFoM (0.631) and TMFI-Net (0.707), tied with
