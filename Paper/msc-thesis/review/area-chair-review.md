@@ -1,5 +1,7 @@
 # Area-chair review and revision plan
 
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document predates the change and keeps the former name, SURGE-D.
+
 **Thesis:** *Video Saliency Prediction with a Frozen Self-Supervised Video Encoder* (SURGE-D), as built at
 commit `bb197a7` (`Paper/msc-thesis/main.pdf`, 89 pp.).
 

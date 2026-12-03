@@ -10,7 +10,7 @@ were investigated. It first sets out the research design, which fixes every
 decision rule before the experiment that it governs
 (\cref{sec:design}), and formalises the prediction task
 (\cref{sec:formulation}). It then describes the eye-tracking data and their
-preparation (\cref{sec:dataset}), the proposed model, SURGE-D, as it is
+preparation (\cref{sec:dataset}), the proposed model, FROST, as it is
 implemented (\cref{sec:architecture}), the variants that were implemented and
 tested but not retained, among them the readouts of predictive surprise and two
 ways of reducing the computation per output frame (\cref{sec:optional}), the
@@ -52,7 +52,7 @@ loss weights, the squashing of the input and the learning rates
 \paragraph{Separation of selection and testing.} All model selection
 (the best training epoch, the output blur, every design decision of \cref{tab:rules})
 was performed on an internal holdout carved out of the training data. Each
-reported SURGE-D model was scored on the test set only after all of its
+reported FROST model was scored on the test set only after all of its
 settings had been fixed, and none was changed afterwards. Because the official test annotations of DHF1K are
 withheld by the dataset authors, the 100-video validation set serves as the
 test set. No reported model or setting was selected on it. It did inform two
@@ -112,7 +112,7 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
     Baseline blur$^{\dagger}$ & A claim over SalFoM stands only if it also holds
       against SalFoM's maps with the blur of the same grid that is best for SalFoM
       on the test set \\
-    Causal control$^{\dagger}$ & SURGE-D is better than SalFoM under an identical
+    Causal control$^{\dagger}$ & FROST is better than SalFoM under an identical
       protocol only if the 95\,\% interval of $\Delta$\acrshort{CC} between its causal
       three-seed ensemble and SalFoM at its best blur lies above zero \\
     Ablations, three seeds$^{\dagger}$ & An effect if the 95\,\% interval of the
@@ -124,9 +124,9 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
       the 95\,\% interval of its cross-fitted information gain lies above zero;
       the gain is negligible if the 90\,\% interval lies within $\pm0.01$ bits
       per fixation; otherwise inconclusive \\
-    Measured time$^{\ddagger}$ & The statement that offline SURGE-D costs less
+    Measured time$^{\ddagger}$ & The statement that offline FROST costs less
       per output frame than SalFoM is withdrawn if SalFoM's measured time per
-      output frame is less than twice that of SURGE-D with \acrshort{ViT}-g at a
+      output frame is less than twice that of FROST with \acrshort{ViT}-g at a
       batch size of one or of eight \\
     TMFI-Net, validity$^{\S}$ & If the re-scored validation \acrshort{CC} of
       TMFI-Net differs from the published 0.554 by more than $0.01$, the gap is
@@ -153,12 +153,12 @@ component only if its rule was met (\cref{sec:g2-decoder,sec:state-results}).
     \midrule
     Predictability modulation & Seeds 1 and 2 only if the seed-0 holdout \acrshort{CC}
       is at least $0.5896$ (the \acrshort{ViT}-g model of seed 0 plus $0.003$);
-      adopted if the three-seed rule finds an effect both over SURGE-D and over
+      adopted if the three-seed rule finds an effect both over FROST and over
       the same models given error maps rotated by $180^{\circ}$ \\
     Decoder state & Seeds 1 and 2 only if the seed-0 holdout \acrshort{CC} without
       overlapping windows is at least $0.5836$ (the \acrshort{ViT}-g model of seed 0
       minus $0.003$); succeeds, so that the state can replace overlapping windows,
-      if the three-seed rule finds equivalence with SURGE-D or an effect above
+      if the three-seed rule finds equivalence with FROST or an effect above
       zero; comparisons with decoders trained in the same runs are secondary \\
     \bottomrule
   \end{tabularx}
@@ -212,7 +212,7 @@ the last frame of a clip from past frames only, such as
 SalFoM~\cite{moradi2024salfom} and TMFI-Net~\cite{zhou2023transformer}. The
 difference is returned to when results are compared in \cref{ch:experiments}.
 
-\paragraph{Causal variant.} To measure how much of the accuracy of SURGE-D
+\paragraph{Causal variant.} To measure how much of the accuracy of FROST
 depends on frames after the predicted one, a causal variant was trained as a
 control (\cref{sec:causal}). It predicts the map of frame $n$ from the window
 $n-30, n-28, \dots, n$ (sixteen frames with a stride of two; indices below zero
@@ -230,7 +230,7 @@ No new eye-tracking data were collected. All models were trained and evaluated
 on DHF1K~\cite{wang2018revisiting,wang2021revisiting}, the largest
 free-viewing benchmark for video saliency (\cref{sec:datasets}): 1,000 YouTube
 videos at $640\times360$ pixels and 30 frames per second, each watched by 17
-observers without a task. Both published models with which SURGE-D is compared
+observers without a task. Both published models with which FROST is compared
 were trained and evaluated on DHF1K, and its official validation annotations,
 together with the released weights of the two models, allow all of them to be
 scored by the same evaluator on the
@@ -288,22 +288,22 @@ recorded fixation, so no frame is excluded from scoring.
 %----------------------------------------------------------------------------
 \section{Proposed Architecture}\label{sec:architecture}
 
-SURGE-D consists of a frozen self-supervised video encoder and a light
+FROST consists of a frozen self-supervised video encoder and a light
 trainable decoder (\cref{fig:architecture}). The decoder reads four
 intermediate layers of the encoder, rebuilds a multi-scale feature pyramid,
 decodes it top-down with factorised spatio-temporal convolutions, and adds a
 learned centre prior before normalising each output frame into a probability
 distribution. Only the decoder and the prior are trained: 6.99 million
 parameters with the \acrshort{ViT}-L encoder and 7.39 million with \acrshort{ViT}-g. The name
-derives from the original design of the project, a \emph{SURprise-Gated
-Encoder}--decoder in which the predictor's error was to modulate the decoder;
-the suffix D marks the reduced design that remained after the tests of
-\cref{sec:optional}, which left the surprise branch out of the model.
+FROST stands for saliency from a FROzen Self-supervised Transformer. The
+research log and the code use the working name of the project, SURGE-D, which
+referred to the surprise branch of the original design; the tests of
+\cref{sec:optional} left that branch out of the model.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{architecture.pdf}
-  \caption{Architecture of SURGE-D. A clip of 16 frames passes through the
+  \caption{Architecture of FROST. A clip of 16 frames passes through the
   frozen \acrshort{V-JEPA}~2 encoder; four intermediate layers (blocks 6\slash 12\slash 18\slash 24 of
   \acrshort{ViT}-L or 10\slash 20\slash 30\slash 40 of \acrshort{ViT}-g) feed a three-dimensional simple feature
   pyramid, which a top-down (2+1)D decoder turns into logits at
@@ -366,7 +366,7 @@ evaluated in \cref{sec:lora-results}.
 A plain Vision Transformer produces features at a single resolution. Li et
 al.~\cite{li2022exploring} showed that a feature pyramid for dense prediction
 can be built from such a backbone by simple up- and down-sampling of its
-features. SURGE-D uses a three-dimensional variant built from the four
+features. FROST uses a three-dimensional variant built from the four
 taps rather than from the last layer only. With $\phi(\cdot)$ denoting group
 normalisation~\cite{wu2018group} followed by a \acrshort{GELU} non-linearity,
 $W_\ell$ a $1\times1\times1$ convolution from $D$ to $C=256$ channels, and
@@ -423,7 +423,7 @@ to the $T=16$ sampled frames, giving $L_t$ for $t=1,\dots,T$.
 
 Human fixations in videos are biased towards the centre of the screen, partly
 because of how scenes are framed and partly because of viewing
-strategy~\cite{tatler2007central,tseng2009quantifying}. SURGE-D models this
+strategy~\cite{tatler2007central,tseng2009quantifying}. FROST models this
 bias with a learned, input-independent prior. With pixel positions
 $p\in[0,1]^2$ in normalised coordinates, the prior is a mixture of $K=8$
 Gaussians with diagonal covariance,
@@ -528,7 +528,7 @@ main evaluation, while the readout described in the next paragraph
 was being prepared. Every prediction-error map was then computed with both
 tokens, and the rule was applied again to the maps of the trained token.
 \Cref{sec:g2} reports the trained token as the primary readout, and
-\cref{tab:app-g2} keeps the scores of the untrained one. SURGE-D uses only the
+\cref{tab:app-g2} keeps the scores of the untrained one. FROST uses only the
 encoder, so none of its results is affected.
 
 \paragraph{Masked-tube error.} Predicting the second half of a clip from the
@@ -606,7 +606,7 @@ modulate it,
   \label{eq:modulation}
 \end{equation}
 where $\gamma$ and $\beta$ are $1\times1\times1$ convolutions initialised to
-zero. At initialisation the model is therefore SURGE-D, whatever the error
+zero. At initialisation the model is therefore FROST, whatever the error
 map; this was checked on the processor with real, rotated and zero maps.
 A model that reads the content of the error should do worse when that content
 is misaligned, so the trained model is also scored with each error map rotated
@@ -735,7 +735,7 @@ before post-processing. \Cref{tab:hyper} summarises the settings.
 
 \begin{table}[htbp]
   \centering
-  \caption{Training and inference settings of SURGE-D}\label{tab:hyper}
+  \caption{Training and inference settings of FROST}\label{tab:hyper}
   \small
   \begin{tabular}{@{}ll@{}}
     \toprule
@@ -779,7 +779,7 @@ single \acrshort{CC}-tuned map treats all models alike but may understate the sc
 model could reach on the other metrics (\cref{sec:threats}).
 
 \begin{algorithm}[htbp]
-  \caption{Whole-video inference with SURGE-D}\label{alg:inference}
+  \caption{Whole-video inference with FROST}\label{alg:inference}
   \begin{algorithmic}[1]
     \Require frames $I_0,\dots,I_{N-1}$; model $f$; clip length $T=16$; stride $s=2$; blur $\sigma$
     \Ensure saliency maps $\hat S_0,\dots,\hat S_{N-1}$ at native resolution
@@ -878,7 +878,7 @@ Both baselines predict the last frame of their input and therefore see no later
 frames. Each is reported as released and with a further Gaussian blur, whose
 $\sigma$ is the value of $\{0,4,8,12,16,24\}$ that gives the baseline its highest
 \acrshort{CC} on the validation set. Because that value is chosen on the test
-set, it is an upper bound for the baseline, whereas the blur of SURGE-D is tuned
+set, it is an upper bound for the baseline, whereas the blur of FROST is tuned
 on the holdout.
 
 \subsection{Computational Cost}\label{sec:cost-method}
@@ -887,7 +887,7 @@ The third research question concerns the computation per output frame.
 Operations were counted with the PyTorch FLOP counter on one clip, with a
 multiply--add pair counted as two operations and the products with the
 attention matrices included, and divided by the number of output frames that
-one pass serves: sixteen for SURGE-D with the overlapping windows of
+one pass serves: sixteen for FROST with the overlapping windows of
 \cref{alg:inference}, one for the causal variant, and thirty-two for the
 sparser stride and the decoder state (\cref{sec:stride-method,sec:state}).
 SalFoM runs its encoder once for every output frame~\cite{moradi2024salfom};
@@ -897,17 +897,17 @@ checkpoint. TMFI-Net also predicts one map per pass; its released model, encoder
 and decoder, was counted on one $32\times224\times384$ clip.
 
 Operation counts leave out memory traffic and the efficiency of an
-implementation, so the released SalFoM model and SURGE-D were also timed on the
+implementation, so the released SalFoM model and FROST were also timed on the
 same \acrshort{GPU}. Each model ran 10 warm-up and 50 timed forward passes in
 bfloat16 on random input of its own size, already on the \acrshort{GPU}, so
 that frame decoding, resizing and the final blur are excluded for every model.
 The median time per pass, at batch sizes of one and eight, was divided by the
 number of output frames that the pass serves. Before the measurement, it was
 fixed that the statement of an efficiency advantage would be withdrawn if
-SalFoM needed less than twice the time per output frame of offline SURGE-D with
+SalFoM needed less than twice the time per output frame of offline FROST with
 \acrshort{ViT}-g at either batch size (\cref{tab:rules}). TMFI-Net was timed
 later by the same protocol and under the same criterion, in a session in which
-SalFoM and both SURGE-D models were timed again; it was timed with random
+SalFoM and both FROST models were timed again; it was timed with random
 weights, on which the time does not depend.
 
 \subsection{Statistical Analysis}\label{sec:statistics}
@@ -925,7 +925,7 @@ reference model of the same seed. The per-video differences are averaged over
 videos and seeds, and the intervals come from a two-level bootstrap that first
 resamples the three seeds and then the videos, drawing the same videos for
 every seed because the comparison is paired. The decoders of the decoder state
-(\cref{sec:state}) are compared in the same way, both with SURGE-D of the same
+(\cref{sec:state}) are compared in the same way, both with FROST of the same
 seed and with one another within a run. With three seeds, the
 seed level of this bootstrap is coarse, and its intervals are approximate.
 

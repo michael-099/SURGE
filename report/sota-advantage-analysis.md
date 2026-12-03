@@ -1,13 +1,15 @@
-# SURGE-D against state-of-the-art video saliency models: an evidence-based analysis of its advantages and trade-offs
+# FROST against state-of-the-art video saliency models: an evidence-based analysis of its advantages and trade-offs
+
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
 
 **Companion to:** `report/critical-review.md` (same folder).
 **Date:** 2026-11-12.
 
-> **Note on independence.** This analysis was written by the same AI assistant that built SURGE-D and drafted the
+> **Note on independence.** This analysis was written by the same AI assistant that built FROST and drafted the
 > thesis. It is not an independent assessment. To counter that bias:
 > - Every competitor number below was taken from the model's own paper wherever possible and labelled with its
 >   source.
-> - SURGE-D's headline numbers were checked against the repository's run output files.
+> - FROST's headline numbers were checked against the repository's run output files.
 > - Advantages that are only derived, not measured, are marked as such.
 
 ---
@@ -17,7 +19,7 @@
 | Field | Value |
 |---|---|
 | Title | *Video Saliency Prediction with a Frozen Self-Supervised Video Encoder* (`Paper/msc-thesis/main.tex`, title page) |
-| Model | **SURGE-D**: a frozen V-JEPA 2 encoder with a trained multi-scale (2+1)D decoder. The name comes from the original "SURprise-Gated Encoder–decoder" design; "D" marks the reduced design kept after the surprise branch failed its gate (§4.4, p. 30). |
+| Model | **FROST** (formerly SURGE-D): a frozen V-JEPA 2 encoder with a trained multi-scale (2+1)D decoder. The name stands for saliency from a FROzen Self-supervised Transformer. |
 | Document type | MSc thesis (draft). Addis Ababa University, Addis Ababa Institute of Technology (AAiT), School of Information Technology and Engineering (SiTE). Submission date set to November 2026. **Not peer-reviewed.** |
 | Version analysed | `Paper/msc-thesis/main.pdf` built at commit `b6e499c`, 114 pages. Repository `github.com/michael-099/SURGE`. |
 | Author | The title-page fields (student, advisor, department) are still placeholders; the repository owner is GitHub user `michael-099`. |
@@ -32,7 +34,7 @@
 **Task.** Video saliency prediction: per-frame human eye-fixation density. Image saliency, salient-object detection
 and mouse-tracking benchmarks are out of scope.
 
-**SURGE-D variants compared.**
+**FROST variants compared.**
 
 | Variant | Role | Parameters |
 |---|---|---|
@@ -63,14 +65,14 @@ the thesis's benchmarks and whose tables could be read:
 
 **Comparability classes** (each table below states its class).
 
-| Class | Setting | How it compares with SURGE-D |
+| Class | Setting | How it compares with FROST |
 |---|---|---|
 | **A** | DHF1K validation, SalFoM re-scored by the same evaluator from its released weights | **Directly comparable.** Paired per-video bootstrap available. |
 | **B** | DHF1K validation, published numbers from other evaluation code | Same split, **approximately comparable**. Published validation numbers for the same model differ by up to 0.03 CC: TMFI-Net is 0.554 in ViNet-S but 0.524 in UniST and DiffSal. |
-| **C** | DHF1K **test** (official server) | **Not comparable.** SURGE-D's test scores are pending. Shown for context only. |
-| **D** | UCF Sports test, and the six STAViS audio-visual datasets (official folds) | Same splits, other evaluators: **approximately comparable**. Published evaluations of the same model differ by up to 0.08 CC on Coutrot2 (STAViS: 0.734 in DiffSal against 0.652 in ViNet-S). Most competitors on the audio-visual sets use audio; SURGE-D does not. |
-| **E** | Hollywood-2 | **Not comparable.** SURGE-D uses the openly licensed Vig et al. gaze (≤5 observers, whole clips); the literature uses the Mathe and Sminchisescu ground truth (16–19 observers, shot-segmented). |
-| **F** | Efficiency | Approximately comparable only. GPUs differ (RTX A5000 for SURGE-D and SalFoM, RTX 4090 for ViNet), precisions differ, and counting conventions differ (FLOPs = 2 × MACs; some tables label MACs as "FLOPs"; attention products are omitted by some counters). |
+| **C** | DHF1K **test** (official server) | **Not comparable.** FROST's test scores are pending. Shown for context only. |
+| **D** | UCF Sports test, and the six STAViS audio-visual datasets (official folds) | Same splits, other evaluators: **approximately comparable**. Published evaluations of the same model differ by up to 0.08 CC on Coutrot2 (STAViS: 0.734 in DiffSal against 0.652 in ViNet-S). Most competitors on the audio-visual sets use audio; FROST does not. |
+| **E** | Hollywood-2 | **Not comparable.** FROST uses the openly licensed Vig et al. gaze (≤5 observers, whole clips); the literature uses the Mathe and Sminchisescu ground truth (16–19 observers, shot-segmented). |
+| **F** | Efficiency | Approximately comparable only. GPUs differ (RTX A5000 for FROST and SalFoM, RTX 4090 for ViNet), precisions differ, and counting conventions differ (FLOPs = 2 × MACs; some tables label MACs as "FLOPs"; attention products are omitted by some counters). |
 
 **Metric conventions.**
 - The thesis's **sAUC** draws negatives from one frame of each of ten other videos (§4.8, p. 39). It is comparable
@@ -99,7 +101,7 @@ the thesis's benchmarks and whose tables could be read:
 
 **Against SalFoM, same evaluator, paired (class A)** [T✓; T5.6, T5.7, TA.1, TA.3, pp. 50–51, 85–86].
 
-| SURGE-D | ΔCC vs SalFoM (released) | ΔCC vs SalFoM best blur (σ = 16, chosen on the test set) | Other metrics |
+| FROST | ΔCC vs SalFoM (released) | ΔCC vs SalFoM best blur (σ = 16, chosen on the test set) | Other metrics |
 |---|---|---|---|
 | ViT-g single | **+0.036 [+0.026, +0.048]** (+6.5 %) | **+0.026 [+0.016, +0.037]** (+4.6 %) | All six metrics better, every interval excludes 0 |
 | ViT-g ensemble | **+0.039 [+0.029, +0.050]** (+6.9 %) | **+0.029 [+0.019, +0.039]** (+5.0 %) | All six better; higher CC on 79 of 100 videos |
@@ -113,7 +115,7 @@ against SalFoM released: NSS +0.130 (+3.9 %), SIM +0.040 (+9.7 %), KLD −0.127 
 **Against published validation numbers (class B).** Best published value per metric among the peer-reviewed sources
 read:
 
-| Metric | Best published (model, source) | SURGE-D ViT-g single | Δ (relative) | SURGE-D ViT-g ensemble | Δ (relative) |
+| Metric | Best published (model, source) | FROST ViT-g single | Δ (relative) | FROST ViT-g ensemble | Δ (relative) |
 |---|---|---|---|---|---|
 | CC | 0.554 (TMFI-Net) [S: ViNet-S] | 0.6003 | +0.046 (+8.4 %) | 0.6029 | +0.049 (+8.8 %) |
 | NSS | 3.201 (TMFI-Net) [S: ViNet-S] | 3.457 | +0.256 (+8.0 %) | 3.486 | +0.285 (+8.9 %) |
@@ -121,40 +123,40 @@ read:
 | AUC-J | 0.924 (TMFI-Net, THTD-Net) [S: ViNet-S] | 0.9308 | +0.007 (+0.7 %) | 0.9314 | +0.007 (+0.8 %) |
 
 The numbers in this table are taken from the newest peer-reviewed models' own papers: ViNet-E 0.549 [O], UniST
-0.541 [O] and DiffSal (video only) 0.533 [O]. The SURGE-D ViT-L single model (0.5836) is also above every published
+0.541 [O] and DiffSal (video only) 0.533 [O]. The FROST ViT-L single model (0.5836) is also above every published
 validation CC in this set.
 
-**Verdict on DHF1K validation.** SURGE-D ViT-g is the best result among all *peer-reviewed* validation numbers that
+**Verdict on DHF1K validation.** FROST ViT-g is the best result among all *peer-reviewed* validation numbers that
 could be read, on CC, NSS, SIM and AUC-J. The margin over the best published CC (+0.046 to +0.049) exceeds the known
 cross-paper spread (≤0.03). Only the SalFoM comparison is same-evaluator and paired, and it survives the baseline's
 best blur.
 
 ### 1.2 DHF1K test (official server): class C, context only
 
-SURGE-D has **no test-set result** (predictions prepared, scores pending; p. 52). The best verified test results are
+FROST has **no test-set result** (predictions prepared, scores pending; p. 52). The best verified test results are
 SalFoM's CC 0.569 and NSS 3.353 [O], then THTD-Net (0.547) and TMFI-Net (0.546) [S: SalFoM] (Table 8b). Whether
-SURGE-D leads on the official split is **not established**.
+FROST leads on the official split is **not established**.
 
 ### 1.3 UCF Sports (standard 103/47 split): class D
 
 | Comparison | CC | NSS | SIM | AUC-J |
 |---|---|---|---|---|
-| SURGE-D ViT-g ensemble against ViNet-E (two-model ensemble, best published) [T; O] | 0.735 vs 0.744: **−0.009 (−1.2 %)** | 4.085 vs 4.156: −0.071 (−1.7 %) | 0.5857 vs 0.587: −0.001 | 0.9449 vs 0.941: **+0.004** |
-| SURGE-D ViT-g single against ViNet-A (best single published) | 0.7305 vs 0.734: −0.0035 | 4.061 vs 4.108: −0.047 | 0.5831 vs 0.586: −0.003 | 0.9442 vs 0.940: +0.004 |
+| FROST ViT-g ensemble against ViNet-E (two-model ensemble, best published) [T; O] | 0.735 vs 0.744: **−0.009 (−1.2 %)** | 4.085 vs 4.156: −0.071 (−1.7 %) | 0.5857 vs 0.587: −0.001 | 0.9449 vs 0.941: **+0.004** |
+| FROST ViT-g single against ViNet-A (best single published) | 0.7305 vs 0.734: −0.0035 | 4.061 vs 4.108: −0.047 | 0.5831 vs 0.586: −0.003 | 0.9442 vs 0.940: +0.004 |
 
-Against older SOTA, SURGE-D ViT-g single beats:
+Against older SOTA, FROST ViT-g single beats:
 - TMFI-Net (0.707) by +0.024 CC (+3.3 %) and THTD-Net (0.711) by +0.020 [S: ViNet-S];
 - UniST (0.706) [O];
 - SalFoM (0.631) [O] by +0.100 (+15.8 %).
 
 **Verdict on UCF Sports.** Competitive, but **not SOTA**. ViNet-E and ViNet-A, whose encoders are pretrained for
-action recognition or action localisation, are level or ahead on CC, NSS and SIM. SURGE-D is ahead on AUC-J.
+action recognition or action localisation, are level or ahead on CC, NSS and SIM. FROST is ahead on AUC-J.
 
-### 1.4 Six audio-visual datasets (STAViS folds): class D. SURGE-D uses no audio.
+### 1.4 Six audio-visual datasets (STAViS folds): class D. FROST uses no audio.
 
 CC of the ViT-g ensemble against the strongest verified published models (fold means; Table 8d):
 
-| Dataset | SURGE-D ViT-g ens. | ViNet-E (visual ens.) [O] | DiffSal (audio-visual) [O] | Δ vs best published | Δ relative |
+| Dataset | FROST ViT-g ens. | ViNet-E (visual ens.) [O] | DiffSal (audio-visual) [O] | Δ vs best published | Δ relative |
 |---|---|---|---|---|---|
 | DIEM | **0.729** | 0.701 | 0.660 | +0.028 vs ViNet-E (AVRSP 0.685 [S: thesis]) | +4.0 % |
 | Coutrot1 | **0.657** | 0.614 | 0.638 | +0.019 vs DiffSal | +3.0 % |
@@ -170,7 +172,7 @@ CC of the ViT-g ensemble against the strongest verified published models (fold m
 - **SIM is mixed**: lower than DiffSal on Coutrot1 (−0.011), Coutrot2 (−0.024) and AVAD (−0.006), and lower than
   ViNet-E on Coutrot2.
 
-**The single-model comparison** is the fairer one against single published models. SURGE-D ViT-g single CC
+**The single-model comparison** is the fairer one against single published models. FROST ViT-g single CC
 (0.714 / 0.648 / 0.820 / 0.672 / 0.731 / 0.586) against the single DiffSal: +0.054, +0.010, −0.015, +0.020, −0.007
 and +0.014.
 
@@ -184,8 +186,8 @@ results, not an established state of the art**, as the thesis itself says (p. 55
 
 ### 1.5 Hollywood-2: class E, not comparable
 
-SURGE-D ViT-g ensemble: CC 0.688 on the Vig gaze [T]. The published numbers on the standard ground truth (UniST
-0.777 [O], ViNet-E 0.766 [O], TMFI-Net 0.739 [S], SalFoM 0.709 [O]) **must not** be compared with it. SURGE-D's
+FROST ViT-g ensemble: CC 0.688 on the Vig gaze [T]. The published numbers on the standard ground truth (UniST
+0.777 [O], ViNet-E 0.766 [O], TMFI-Net 0.739 [S], SalFoM 0.709 [O]) **must not** be compared with it. FROST's
 standing on Hollywood-2 is unknown.
 
 ### 1.6 Consistency across datasets and metrics
@@ -209,16 +211,16 @@ speaker-driven gaze** (UCF Sports, Coutrot2). On SIM the advantage is the least 
 
 ### 2.1 Measured and reported costs (class F)
 
-All SURGE-D and SalFoM numbers: RTX A5000, bf16 autocast, model forward pass only, random input already on the GPU.
+All FROST and SalFoM numbers: RTX A5000, bf16 autocast, model forward pass only, random input already on the GPU.
 "Third of three runs" refers to the thesis's timing protocol [M; T5.12–5.13, pp. 57–58]. "Per output frame" divides by
 the number of maps a forward pass yields.
 
 | Model | Total params | Trained params | On-disk weights | Compute per output frame | Time per output frame (fps), batch 1 / 8 | Peak GPU memory, batch 1 / 8 | Input | Maps per pass |
 |---|---|---|---|---|---|---|---|---|
-| SURGE-D ViT-L, offline | 333.0 M [M] | 6.99 M | 1,243.5 MB encoder¹ + 26.7 MB decoder [M] | 114 GFLOPs ≈ 57 GMACs [T][D] | 5.5 ms (181) / 3.2 ms (313) [M] | 2.08 / 3.85 GB [M] | 16 frames, stride 2 (~1 s), 256×256 squashed | 16 |
-| SURGE-D ViT-g, offline | 1,041.9 M [M] | 7.39 M | 3,946.6 MB encoder¹ + 28.2 MB decoder [M] | 328 GFLOPs ≈ 164 GMACs | 10.3 ms (97) / 7.7 ms (130) | 6.16 / 8.21 GB | same | 16 |
-| SURGE-D ViT-L, causal | 333.0 M | 6.99 M | as above | 1,822 GFLOPs ≈ 911 GMACs | 88.5 ms (11.3) / 51.2 ms (19.5) | as above | 16 past frames | 1 |
-| SURGE-D ViT-g, causal | 1,041.9 M | 7.39 M | as above | 5,255 GFLOPs ≈ 2,628 GMACs | 165.5 ms (6.0) / 123.5 ms (8.1) | as above | 16 past frames | 1 |
+| FROST ViT-L, offline | 333.0 M [M] | 6.99 M | 1,243.5 MB encoder¹ + 26.7 MB decoder [M] | 114 GFLOPs ≈ 57 GMACs [T][D] | 5.5 ms (181) / 3.2 ms (313) [M] | 2.08 / 3.85 GB [M] | 16 frames, stride 2 (~1 s), 256×256 squashed | 16 |
+| FROST ViT-g, offline | 1,041.9 M [M] | 7.39 M | 3,946.6 MB encoder¹ + 28.2 MB decoder [M] | 328 GFLOPs ≈ 164 GMACs | 10.3 ms (97) / 7.7 ms (130) | 6.16 / 8.21 GB | same | 16 |
+| FROST ViT-L, causal | 333.0 M | 6.99 M | as above | 1,822 GFLOPs ≈ 911 GMACs | 88.5 ms (11.3) / 51.2 ms (19.5) | as above | 16 past frames | 1 |
+| FROST ViT-g, causal | 1,041.9 M | 7.39 M | as above | 5,255 GFLOPs ≈ 2,628 GMACs | 165.5 ms (6.0) / 123.5 ms (8.1) | as above | 16 past frames | 1 |
 | SalFoM (released) | 402.9 M [M] | 402.9 M (end-to-end fine-tuning [O]) | 1,537.4 MB [M] | ≥2,866 GFLOPs ≈ 1,433 GMACs (encoder only)² [M] | 227.0 ms (4.4) / 202.4 ms (4.9) [M] | 3.58 / 14.20 GB [M] | 16 consecutive frames, 224×224 [O] | 1 |
 | TMFI-Net | 61.34 M [S: ViNet-S] | NR | 234 MB [S] | NR | NR | NR | NR | 1 |
 | THTD-Net | 57.67 M [S: ViNet-S] | NR | 220 MB [S] | NR | NR | NR | NR | 1 |
@@ -239,28 +241,28 @@ the number of maps a forward pass yields.
 | UniST | NR [O] | NR | NR | NR | NR | NR | 16 frames, 224×384 | central frames |
 
 **Notes on the table.**
-1. The V-JEPA 2 `model.safetensors` files also contain the predictor, which SURGE-D does not use. Weights are fp32.
+1. The V-JEPA 2 `model.safetensors` files also contain the predictor, which FROST does not use. Weights are fp32.
 2. SalFoM's figure counts the encoder only, with attention products included; the decoder is not counted.
 3. DiffSal's table labels these values "FLOPs". For TASED-Net (91.80) and ViNet (115.31) they equal TinyHD's
    **GMACs** per output frame (1,468.0/16 and 1,844.5/16). DiffSal's column therefore most likely counts
    multiply–accumulates. Whether DiffSal's figure includes all four denoising steps is not stated.
 
-SURGE-D's FLOPs follow the thesis's convention (one multiply–add = 2 FLOPs), so GMACs ≈ GFLOPs / 2 [D].
+FROST's FLOPs follow the thesis's convention (one multiply–add = 2 FLOPs), so GMACs ≈ GFLOPs / 2 [D].
 
-### 2.2 What SURGE-D does better on cost, and what it does not
+### 2.2 What FROST does better on cost, and what it does not
 
 1. **The offline per-frame cost is low for its accuracy (the amortisation advantage).** One pass over a 16-frame clip
    yields maps for 16 original frames (Alg. 4.1, p. 39). Per output frame:
-   - SURGE-D ViT-L (≈57 GMACs) is **cheaper than TASED-Net (92), ViNet (115), DiffSal (161–187) and CASP-Net (283)**,
+   - FROST ViT-L (≈57 GMACs) is **cheaper than TASED-Net (92), ViNet (115), DiffSal (161–187) and CASP-Net (283)**,
      and **≈25× cheaper than SalFoM's encoder** (≥1,433).
-   - SURGE-D ViT-g (≈164 GMACs) costs about the same as DiffSal (video only, 161) while scoring CC 0.600 against 0.533
+   - FROST ViT-g (≈164 GMACs) costs about the same as DiffSal (video only, 161) while scoring CC 0.600 against 0.533
      on DHF1K validation.
    - Measured time against SalFoM on the same GPU: **22–26× faster per output frame** (ViT-g) and 41–64× (ViT-L)
      across three runs, criterion fixed in advance [T, p. 58].
 2. **Offline throughput is real-time on one workstation GPU.** At batch 1, ViT-g runs at 97 fps and ViT-L at 181 fps
    per output frame. ViNet-E (90 fps) and ViNet-S (~200 fps) are in the same class, measured on a faster RTX 4090
    [O], so the numbers are not directly comparable.
-3. **Ensembles could be cheap, but this has not been demonstrated** [D]. All seeds of a SURGE-D ensemble share
+3. **Ensembles could be cheap, but this has not been demonstrated** [D]. All seeds of a FROST ensemble share
    *identical* frozen encoder weights, so an ensemble needs one encoder pass and three decoder passes. Measured pass
    time minus encoder time gives the decoder share [M; T5.13 run 3]:
 
@@ -272,24 +274,24 @@ SURGE-D's FLOPs follow the thesis's convention (one multiply–add = 2 FLOPs), s
    The thesis's code runs each member's encoder separately, so the measured ensemble cost is three times a single
    model. **This qualifies M5 of `critical-review.md`:** its figures (5.5× FLOPs, 1.8–2.2× time for the causal
    ensemble) describe the implementation as run, not the design.
-4. **Parameter count and memory are where SURGE-D is worse.**
+4. **Parameter count and memory are where FROST is worse.**
    - It is 5–7× larger than TMFI-Net, ViNet-E or THTD-Net (333 M, against 48–61 M), and the ViT-g model is 17–22×
      larger. Lightweight models (UNISAL, TinyHD, ViNet-S: 4–9.5 M) are smaller by about two orders of magnitude.
    - Its encoder files (1.24–3.95 GB) are far larger than any competitor's except SalFoM's (1.54 GB).
    - "7 M trained parameters" describes the training cost, **not the deployed size**.
 5. **The causal (streaming) mode is not real-time.** Single causal models run at 6–20 fps on the A5000, whereas ViNet-S
    and ViNet-A, which are causal by design, run at 120–200 fps on an RTX 4090 [O]. The offline mode must also buffer up
-   to 15 future frames (~0.5 s at 30 fps) before it can output a frame. **SURGE-D's efficiency advantage is an
+   to 15 future frames (~0.5 s at 30 fps) before it can output a frame. **FROST's efficiency advantage is an
    offline, batch-processing advantage.**
 6. **Lightweight models dominate on compute.** TinyHD-M (0.5 GMACs per frame, multi-output, DHF1K *test* CC 0.493)
    and UNISAL (1.2 GMACs, test CC 0.490) are 50–300× cheaper per frame, at much lower accuracy (validation CC 0.49 in
-   UniST's table, against 0.58–0.60 for SURGE-D).
+   UniST's table, against 0.58–0.60 for FROST).
 
 ### 2.3 Training cost and hardware
 
 | Model | Training hardware | Training schedule | What is trained | Reported time |
 |---|---|---|---|---|
-| SURGE-D | 1× RTX A5000 (24 GB); ViT-g fits in 10 GB at batch 8 (p. 43) | 3 epochs × 4,320 clips (540 videos × 8 clips), batch 8 | decoder only (7 M) | **~15 min (ViT-L), ~31 min (ViT-g)** per model, plus holdout evaluation (p. 42) [T] |
+| FROST | 1× RTX A5000 (24 GB); ViT-g fits in 10 GB at batch 8 (p. 43) | 3 epochs × 4,320 clips (540 videos × 8 clips), batch 8 | decoder only (7 M) | **~15 min (ViT-L), ~31 min (ViT-g)** per model, plus holdout evaluation (p. 42) [T] |
 | SalFoM | NR | batch 1, Adam 1e-5, early stopping on the validation set [O] | encoder + decoder (403 M) | NR |
 | DiffSal | 4× RTX 4090 [O] | ≤ 5 epochs, batch 20; video branch first pretrained on DHF1K [O] | full model (76.6 M) | NR |
 | UniST | 2× RTX 4090 [O] | batch 6, Adam 1e-4; epochs NR [O] | full model | NR |
@@ -297,12 +299,12 @@ SURGE-D's FLOPs follow the thesis's convention (one multiply–add = 2 FLOPs), s
 | ViNet-S / ViNet-A | NR | batch 8 / 6, Adam 1e-4; epochs NR [O] | NR | NR |
 | TMFI-Net, THTD-Net, STSANet | NR in the sources consulted | NR | NR | NR |
 
-SURGE-D's **own** training cost is, as far as can be verified, the lowest among the accurate models: under one
+FROST's **own** training cost is, as far as can be verified, the lowest among the accurate models: under one
 GPU-hour per model on one workstation card. The ViT-g seed-0 run took about 49 minutes of wall-clock time, three
 holdout evaluations of 6–7 minutes each included, at 10 GB of GPU memory (`runs/vitg_s0/log.jsonl`, `stdout.log`) [M].
 Two caveats:
 - Most competitors do not report training time, so this is a qualitative comparison.
-- SURGE-D inherits V-JEPA 2's pre-training (over 1 M hours of internet video [arXiv:2506.09985]). That cost is
+- FROST inherits V-JEPA 2's pre-training (over 1 M hours of internet video [arXiv:2506.09985]). That cost is
   enormous and hidden; SalFoM likewise inherits UMT's pre-training.
 
 ---
@@ -311,8 +313,8 @@ Two caveats:
 
 | Component | What it does | Evidence that it matters | Novel? |
 |---|---|---|---|
-| **Frozen V-JEPA 2 encoder** (self-supervised feature prediction, no labels) | supplies all representational capacity; nothing is back-propagated into it | **Strong.** Same decoder: V-JEPA 2 0.578 > V-JEPA 2.1 0.569 > UMT-L 0.546 holdout CC (one seed, T5.2). Frozen UMT-L + SURGE-D decoder scores 0.545 on validation, **below** SalFoM (T5.7), so the gain comes from the encoder, not from freezing. ViT-g beats ViT-L by +0.017 validation CC (T5.6). | First *frozen* use of a JEPA video encoder for this task among peer-reviewed work read. The concurrent PredJSal (NTIRE 2026, arXiv) also uses V-JEPA2 ViT-g with a 3D-conv decoder. Frozen backbone + small readout is DeepGaze II/IIE's paradigm for images. |
-| **Multi-frame output with central-frame selection** (16 maps per pass, central 8 sampled positions, interpolation) | amortises the encoder over 16 output frames | **Strong for cost:** measured 22–26× time and ≈9× FLOPs advantage over SalFoM. Accuracy cost: none detectable; offline ≈ causal (T5.8). | TinyHD-M (WACV 2023) already predicts 16 maps per pass; SURGE-D is the first to pair the idea with a foundation encoder in the work read. |
+| **Frozen V-JEPA 2 encoder** (self-supervised feature prediction, no labels) | supplies all representational capacity; nothing is back-propagated into it | **Strong.** Same decoder: V-JEPA 2 0.578 > V-JEPA 2.1 0.569 > UMT-L 0.546 holdout CC (one seed, T5.2). Frozen UMT-L + FROST decoder scores 0.545 on validation, **below** SalFoM (T5.7), so the gain comes from the encoder, not from freezing. ViT-g beats ViT-L by +0.017 validation CC (T5.6). | First *frozen* use of a JEPA video encoder for this task among peer-reviewed work read. The concurrent PredJSal (NTIRE 2026, arXiv) also uses V-JEPA2 ViT-g with a 3D-conv decoder. Frozen backbone + small readout is DeepGaze II/IIE's paradigm for images. |
+| **Multi-frame output with central-frame selection** (16 maps per pass, central 8 sampled positions, interpolation) | amortises the encoder over 16 output frames | **Strong for cost:** measured 22–26× time and ≈9× FLOPs advantage over SalFoM. Accuracy cost: none detectable; offline ≈ causal (T5.8). | TinyHD-M (WACV 2023) already predicts 16 maps per pass; FROST is the first to pair the idea with a foundation encoder in the work read. |
 | **Four-tap 3D simple feature pyramid** (blocks 6/12/18/24 or 10/20/30/40, ViTDet-style) | multi-scale maps at 1/4, 1/8 and 1/16 from a plain ViT | **Untested.** No ablation (critical review, M4). The thesis suggests the taps may supply the local detail V-JEPA 2 lacks (p. 44); untested. | Adapts ViTDet / DPT ideas to 3D. |
 | **Top-down (2+1)D decoder** (R(2+1)D residual blocks, no attention) | temporal mixing at each scale at low cost | **Untested.** Whether temporal context helps at all is unknown (no frame-shuffle test). | Standard blocks (Tran et al. 2018). |
 | **Learned Gaussian centre prior** (41 parameters) | input-independent centre bias | **None measurable:** equivalent to its absence, −0.0010 [−0.0026, +0.0005] (T5.14) | Cornia et al. 2018-style |
@@ -320,19 +322,19 @@ Two caveats:
 | **Seed ensembling** (decoders on a shared frozen encoder) | variance reduction | +0.007 (ViT-L), +0.0025 (ViT-g) validation CC, slight sAUC loss (TA.8). Potentially near-free at inference (§2.2.3, derived). | Ensembling is standard; near-free *shared-encoder* ensembling is specific to frozen encoders. |
 | **Holdout-tuned output blur** | matches map smoothness to the density | Broad optimum: ≤0.003 CC between σ = 0 and 12 (Fig. 5.5). Blur also matters for baselines: SalFoM +0.010 CC at σ = 16 (T5.7). | standard practice |
 
-**Fewer components, lower complexity.** Compared with its closest competitors, SURGE-D's decoder has no attention,
+**Fewer components, lower complexity.** Compared with its closest competitors, FROST's decoder has no attention,
 no recurrence, no optical flow, no audio, no diffusion sampling and no distillation:
 - SalFoM uses a heterogeneous decoder with a locality-aware spatio-temporal transformer.
 - TMFI-Net uses a semantic-guided encoder and an attention decoder.
 - DiffSal uses a diffusion U-Net with 4 denoising steps.
 - TinyHD uses multiple heterogeneous decoders distilled from a teacher.
 
-With this simpler decoder SURGE-D still reaches higher DHF1K validation accuracy. **But the simplicity is bought with
+With this simpler decoder FROST still reaches higher DHF1K validation accuracy. **But the simplicity is bought with
 the largest encoder in the comparison.** Which decoder parts are necessary is not established.
 
 **Spatial features, temporal modelling, attention, fusion and multi-scale structure, specifically.**
 
-| Aspect | What SURGE-D does | Advantage over existing methods |
+| Aspect | What FROST does | Advantage over existing methods |
 |---|---|---|
 | Spatial features | V-JEPA 2's 16×16 token grid at 256² | Demonstrated, via the encoder comparison |
 | Temporal modelling | inherited from the encoder's attention over 8 tubelets (~1 s), plus (2+1)D convolutions | Not demonstrated separately |
@@ -348,7 +350,7 @@ the largest encoder in the comparison.** Which decoder parts are necessary is no
 - **UCF Sports:** ViT-L CC 0.608, against 0.725 after fine-tuning. Task-driven gaze needs adaptation.
 - **Six audio-visual datasets** (ViT-L, CC): DIEM 0.675, Coutrot1 0.600, Coutrot2 0.645, ETMD 0.588, AVAD 0.692,
   SumMe 0.551.
-  - Zero-shot SURGE-D already exceeds several *fine-tuned* audio-visual models: DIEM against CASP-Net 0.655 and
+  - Zero-shot FROST already exceeds several *fine-tuned* audio-visual models: DIEM against CASP-Net 0.655 and
     DiffSal 0.660; SumMe against CASP-Net 0.499; Coutrot1 against CASP-Net 0.561; AVAD level with CASP-Net 0.691
     [S: DiffSal; O]. Class D caveats apply.
   - Competitors rarely report zero-shot results, so there is no head-to-head comparison.
@@ -377,14 +379,14 @@ contains no perturbation, cut, camera-motion or background analysis, only qualit
 ## 5. Training efficiency and data requirements
 
 - **Training data.**
-  - SURGE-D uses **540 DHF1K videos** (60 held out for selection), 3 epochs, no static images (SALICON did not help,
+  - FROST uses **540 DHF1K videos** (60 held out for selection), 3 epochs, no static images (SALICON did not help,
     T5.14), no pseudo-labels, no audio.
   - Competitors use the 600 DHF1K training videos, sometimes with more:
     - TinyHD adds unlabeled Kinetics-400 with teacher pseudo-labels [O];
     - DiffSal and UniST pretrain on DHF1K before fine-tuning [O];
     - SalFoM early-stops on the DHF1K validation set [O].
-  - **SURGE-D needs no extra annotation or modality.**
-- **Dependence on pretrained backbones.** SURGE-D depends **entirely** on V-JEPA 2: self-supervised, no human labels,
+  - **FROST needs no extra annotation or modality.**
+- **Dependence on pretrained backbones.** FROST depends **entirely** on V-JEPA 2: self-supervised, no human labels,
   but over 1 M hours of video [arXiv:2506.09985]. The competitors' backbones are:
   - SalFoM: UMT-L, initialised from a checkpoint whose name indicates K710 pre-training and K710/K400 fine-tuning,
     i.e. supervised action labels [SalFoM README];
@@ -392,7 +394,7 @@ contains no perturbation, cut, camera-motion or background analysis, only qualit
   - TMFI-Net: Video Swin;
   - DiffSal: Kinetics-pretrained MViTv2 plus AudioSet VGGish [O].
 
-  SURGE-D's backbone is the only one in this set trained **without any human labels**, but it is also the largest.
+  FROST's backbone is the only one in this set trained **without any human labels**, but it is also the largest.
 - **Training complexity.** Simple. One stage: decoder only, AdamW, cosine schedule, a 3-epoch schedule fixed from gate
   G1, best epoch selected on the holdout.
 - **Sensitivity to hyperparameters.**
@@ -412,7 +414,7 @@ contains no perturbation, cut, camera-motion or background analysis, only qualit
 
 ## 6. Practical advantages
 
-| Aspect | SURGE-D | Comparison |
+| Aspect | FROST | Comparison |
 |---|---|---|
 | Source code | Public repository with model, training, evaluation, splits, holdout lists, decision log and exact commands (App. B) | ViNet-S/A, SalFoM and TMFI-Net release code. TMFI-Net's README says its complete code awaits publication. SalFoM's repository has no test script. |
 | Pretrained weights | Encoder public (MIT). **Trained decoders not released**, though only 27–28 MB each. | SalFoM, TMFI-Net (Baidu Netdisk) and ViNet release trained weights. |
@@ -428,15 +430,15 @@ contains no perturbation, cut, camera-motion or background analysis, only qualit
 **Where competing SOTA models are better:**
 - UCF Sports: ViNet-E and ViNet-A on CC, NSS and SIM.
 - Coutrot2: ViNet-A, ViNet-E and DiffSal.
-- DHF1K test: SalFoM's 0.569 is the best verified result; SURGE-D has no result.
-- Hollywood-2: UniST and ViNet-E on the standard ground truth; SURGE-D has no comparable result.
+- DHF1K test: SalFoM's 0.569 is the best verified result; FROST has no result.
+- Hollywood-2: UniST and ViNet-E on the standard ground truth; FROST has no comparable result.
 - Model size: every listed competitor except SalFoM is smaller.
 - Causal throughput and latency: the ViNet family.
 - Compute per frame: TinyHD, UNISAL, HD2S and STAViS.
 
 **Do the gains cost parameters, FLOPs, memory or time?**
 
-| Resource | Cost of SURGE-D's gains |
+| Resource | Cost of FROST's gains |
 |---|---|
 | Parameters | **Yes, a large cost.** 0.33–1.04 B per model, against 0.04–0.17 B for most SOTA models. |
 | On-disk size | 1.2–4.0 GB of weights. |
@@ -479,10 +481,10 @@ known. Abbreviations: Ens = ensemble; RT = RTX.
 
 | Model | Year | Venue | Dataset | AUC-Judd | sAUC | NSS | CC | SIM | KLD | Parameters | FLOPs (per output frame) | FPS | Training cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **SURGE-D ViT-g, 3-seed Ens** [T✓] | 2026 | MSc thesis (not peer-reviewed) | DHF1K-val | **0.9314** | 0.7680ᵃ | **3.486** | **0.6029** | **0.4574** | **1.160** | 3 × 1,042 M (3 × 7.39 M trained) | ≈ 985 GFLOPs as run [D]; ≈ 350 with a shared encoder [D] | 32 (batch 1) as run [D] | 3 × ~31 min, 1× RT A5000 |
-| **SURGE-D ViT-g, single** [T✓] | 2026 | MSc thesis | DHF1K-val | 0.9308 | **0.7709**ᵃ | 3.457 | 0.6003 | 0.4531 | 1.170 | 1,042 M (7.39 M trained) | 328 GFLOPs (≈ 164 GMACs) [T] | 97 (batch 1) / 130 (batch 8), RT A5000 [M] | ~31 min, 1× RT A5000 [T] |
-| SURGE-D ViT-L, 3-seed Ens [T✓] | 2026 | MSc thesis | DHF1K-val | 0.9302 | 0.7614ᵃ | 3.418 | 0.5910 | 0.4486 | 1.187 | 3 × 333 M | ≈ 342 as run; ≈ 135 shared [D] | 60 (batch 1) as run [D] | 3 × ~15 min |
-| SURGE-D ViT-L, single [T✓] | 2026 | MSc thesis | DHF1K-val | 0.9283 | 0.7636ᵃ | 3.349 | 0.5836 | 0.4492 | 1.222 | 333 M (6.99 M trained) | 114 GFLOPs (≈ 57 GMACs) | 181 / 313 [M] | ~15 min |
+| **FROST ViT-g, 3-seed Ens** [T✓] | 2026 | MSc thesis (not peer-reviewed) | DHF1K-val | **0.9314** | 0.7680ᵃ | **3.486** | **0.6029** | **0.4574** | **1.160** | 3 × 1,042 M (3 × 7.39 M trained) | ≈ 985 GFLOPs as run [D]; ≈ 350 with a shared encoder [D] | 32 (batch 1) as run [D] | 3 × ~31 min, 1× RT A5000 |
+| **FROST ViT-g, single** [T✓] | 2026 | MSc thesis | DHF1K-val | 0.9308 | **0.7709**ᵃ | 3.457 | 0.6003 | 0.4531 | 1.170 | 1,042 M (7.39 M trained) | 328 GFLOPs (≈ 164 GMACs) [T] | 97 (batch 1) / 130 (batch 8), RT A5000 [M] | ~31 min, 1× RT A5000 [T] |
+| FROST ViT-L, 3-seed Ens [T✓] | 2026 | MSc thesis | DHF1K-val | 0.9302 | 0.7614ᵃ | 3.418 | 0.5910 | 0.4486 | 1.187 | 3 × 333 M | ≈ 342 as run; ≈ 135 shared [D] | 60 (batch 1) as run [D] | 3 × ~15 min |
+| FROST ViT-L, single [T✓] | 2026 | MSc thesis | DHF1K-val | 0.9283 | 0.7636ᵃ | 3.349 | 0.5836 | 0.4492 | 1.222 | 333 M (6.99 M trained) | 114 GFLOPs (≈ 57 GMACs) | 181 / 313 [M] | ~15 min |
 | SalFoM, released, re-scored [T✓][M] | 2024 | ICPR | DHF1K-val | 0.9243 | 0.7406ᵃ | 3.326 | 0.5639 | 0.4130 | 1.297 | 402.9 M [M] | ≥ 2,866 GFLOPs, encoder only [M] | 4.4 / 4.9, RT A5000 [M] | end-to-end, batch 1; NR |
 | SalFoM, best blur σ = 16 (upper bound) [T✓] | — | — | DHF1K-val | 0.9277 | 0.7557ᵃ | 3.265 | 0.5741 | 0.4009 | 1.280 | as above | as above | as above | — |
 | TMFI-Net [S: ViNet-S] | 2023 | TCSVT | DHF1K-val | 0.924 | NR | 3.201 | 0.554 | 0.428 | NR | 61.34 M [S] | NR | NR | NR |
@@ -507,7 +509,7 @@ known. Abbreviations: Ens = ensemble; RT = RTX.
 
 | Model | Year | Venue | Dataset | AUC-Judd | sAUC | NSS | CC | SIM | KLD | Parameters | FLOPs | FPS | Training cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **SURGE-D** | 2026 | MSc thesis | DHF1K-test | **not available (submission pending)** | — | — | — | — | — | — | — | — | — |
+| **FROST** | 2026 | MSc thesis | DHF1K-test | **not available (submission pending)** | — | — | — | — | — | — | — | — | — |
 | SalFoM [O] | 2024 | ICPR | DHF1K-test | 0.922 | 0.735 | 3.353 | 0.569 | 0.420 | NR | 402.9 M [M] | see 8a | see 8a | NR |
 | THTD-Net [S: SalFoM] | 2024 | VISAPP | DHF1K-test | 0.915 | 0.729 | 3.138 | 0.547 | 0.406 | NR | 57.67 M [S] | NR | NR | NR |
 | TMFI-Net [S: SalFoM] | 2023 | TCSVT | DHF1K-test | 0.915 | 0.730 | 3.146 | 0.546 | 0.406 | NR | 61.34 M [S] | NR | NR | NR |
@@ -524,11 +526,11 @@ known. Abbreviations: Ens = ensemble; RT = RTX.
 | Model | Year | Venue | Dataset | AUC-Judd | sAUC | NSS | CC | SIM | KLD | Parameters | FLOPs | FPS | Training cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ViNet-E (Ens of 2) [O] | 2025 | ICASSP | UCF-test | 0.941 | NR | **4.156** | **0.744** | **0.587** | NR | 48.19 M | NR | ~90 (RT 4090) | NR |
-| **SURGE-D ViT-g, 3-seed Ens** [T] | 2026 | MSc thesis | UCF-test | **0.9449** | 0.8173ᵃ | 4.085 | 0.7350 | 0.5857 | 0.736 | 3 × 1,042 M | see 8a | see 8a | + 3 epochs of fine-tuning per seed |
+| **FROST ViT-g, 3-seed Ens** [T] | 2026 | MSc thesis | UCF-test | **0.9449** | 0.8173ᵃ | 4.085 | 0.7350 | 0.5857 | 0.736 | 3 × 1,042 M | see 8a | see 8a | + 3 epochs of fine-tuning per seed |
 | ViNet-A [O] | 2025 | ICASSP | UCF-test | 0.940 | NR | 4.108 | 0.734 | 0.586 | NR | 38.69 M | NR | ~120 | NR |
-| SURGE-D ViT-L, 3-seed Ens [T] | 2026 | MSc thesis | UCF-test | 0.9430 | 0.8153ᵃ | 4.028 | 0.7331 | 0.5833 | 0.749 | 3 × 333 M | — | — | — |
-| **SURGE-D ViT-g, single** [T✓] | 2026 | MSc thesis | UCF-test | 0.9442 | 0.8145ᵃ | 4.061 | 0.7305 | 0.5831 | 0.747 | 1,042 M | 328 GFLOPs | 97 / 130 | — |
-| SURGE-D ViT-L, single [T] | 2026 | MSc thesis | UCF-test | 0.9406 | 0.8089ᵃ | 3.916 | 0.7252 | 0.5799 | 0.773 | 333 M | 114 GFLOPs | 181 / 313 | — |
+| FROST ViT-L, 3-seed Ens [T] | 2026 | MSc thesis | UCF-test | 0.9430 | 0.8153ᵃ | 4.028 | 0.7331 | 0.5833 | 0.749 | 3 × 333 M | — | — | — |
+| **FROST ViT-g, single** [T✓] | 2026 | MSc thesis | UCF-test | 0.9442 | 0.8145ᵃ | 4.061 | 0.7305 | 0.5831 | 0.747 | 1,042 M | 328 GFLOPs | 97 / 130 | — |
+| FROST ViT-L, single [T] | 2026 | MSc thesis | UCF-test | 0.9406 | 0.8089ᵃ | 3.916 | 0.7252 | 0.5799 | 0.773 | 333 M | 114 GFLOPs | 181 / 313 | — |
 | THTD-Net [S: ViNet-S; SalFoM] | 2024 | VISAPP | UCF-test | 0.933 | NR | 3.840 | 0.711 | 0.565 | NR | 57.67 M | NR | NR | NR |
 | TMFI-Net [S: ViNet-S; SalFoM; UniST] | 2023 | TCSVT | UCF-test | 0.936 | NR | 3.863 | 0.707 | 0.565 | NR | 61.34 M | NR | NR | NR |
 | UniST [O] | 2025 | TCSVT | UCF-test | 0.932 | NR | 3.718 | 0.706 | 0.576 | NR | NR | NR | NR | 2× RT 4090 |
@@ -537,7 +539,7 @@ known. Abbreviations: Ens = ensemble; RT = RTX.
 | UNISAL [S: SalFoM] | 2020 | ECCV | UCF-test | 0.918 | NR | 3.381 | 0.644 | 0.523 | NR | 3.71–4.06 M | 1.2 GMACs | NR | NR |
 | SalFoM [O] | 2024 | ICPR | UCF-test | 0.928 | NR | 3.543 | 0.631 | 0.516 | NR | 402.9 M | ≥ 2,866 GFLOPs | 4.4 / 4.9 | NR |
 | TinyHD-S [O] | 2023 | WACV | UCF-test | 0.918 | NR | 3.280 | 0.624 | 0.510 | NR | 3.94 M | 5.57 GMACs | NR | 200 epochs |
-| SURGE-D ViT-L, zero-shot (no UCF training) [T] | 2026 | MSc thesis | UCF-test | 0.9223 | 0.7453ᵃ | 3.128 | 0.6077 | 0.5033 | 1.113 | 333 M | — | — | none |
+| FROST ViT-L, zero-shot (no UCF training) [T] | 2026 | MSc thesis | UCF-test | 0.9223 | 0.7453ᵃ | 3.128 | 0.6077 | 0.5033 | 1.113 | 333 M | — | — | none |
 
 ### 8d. Six audio-visual datasets (STAViS folds, fold means): class D
 
@@ -545,9 +547,9 @@ Each cell gives **CC / NSS / SIM / AUC-J**. "AV" = uses audio.
 
 | Model | Year | Venue | Audio | DIEM | Coutrot1 | Coutrot2 | ETMD | AVAD | SumMe |
 |---|---|---|---|---|---|---|---|---|---|
-| **SURGE-D ViT-g, 3-seed Ens** [T] | 2026 | MSc thesis | no | **0.729** / **2.878** / **0.584** / **0.923** | **0.657** / **3.302** / 0.504 / **0.911** | 0.819 / 6.673 / 0.601 / **0.966** | **0.676** / **3.687** / **0.510** / **0.950** | **0.740** / **4.306** / 0.565 / **0.942** | **0.590** / **3.261** / **0.448** / **0.927** |
-| SURGE-D ViT-g, single (CC only) [T] | 2026 | MSc thesis | no | 0.714 | 0.648 | 0.820 | 0.672 | 0.731 | 0.586 |
-| SURGE-D ViT-L, zero-shot (CC only) [T] | 2026 | MSc thesis | no | 0.675 | 0.600 | 0.645 | 0.588 | 0.692 | 0.551 |
+| **FROST ViT-g, 3-seed Ens** [T] | 2026 | MSc thesis | no | **0.729** / **2.878** / **0.584** / **0.923** | **0.657** / **3.302** / 0.504 / **0.911** | 0.819 / 6.673 / 0.601 / **0.966** | **0.676** / **3.687** / **0.510** / **0.950** | **0.740** / **4.306** / 0.565 / **0.942** | **0.590** / **3.261** / **0.448** / **0.927** |
+| FROST ViT-g, single (CC only) [T] | 2026 | MSc thesis | no | 0.714 | 0.648 | 0.820 | 0.672 | 0.731 | 0.586 |
+| FROST ViT-L, zero-shot (CC only) [T] | 2026 | MSc thesis | no | 0.675 | 0.600 | 0.645 | 0.588 | 0.692 | 0.551 |
 | ViNet-E (Ens of 2) [O] | 2025 | ICASSP | no | 0.701 / 2.840 / 0.566 / 0.913 | 0.614 / 3.085 / 0.465 / 0.905 | 0.854 / 6.762 / 0.628 / 0.962 | 0.632 / 3.437 / 0.468 / 0.943 | 0.729 / 4.167 / 0.547 / 0.938 | NR |
 | ViNet-A [O] | 2025 | ICASSP | no | 0.675 / 2.742 / 0.547 / 0.908 | 0.600 / 3.033 / 0.459 / 0.900 | **0.862** / **6.800** / **0.638** / 0.961 | 0.623 / 3.379 / 0.458 / 0.941 | 0.709 / 4.094 / 0.534 / 0.933 | NR |
 | DiffSal [O] | 2024 | CVPR | AV | 0.660 / 2.65 / 0.543 / 0.907 | 0.638 / 3.20 / **0.515** / 0.901 | 0.835 / 6.61 / 0.625 / 0.964 | 0.652 / 3.66 / 0.506 / 0.943 | 0.738 / 4.22 / **0.571** / 0.935 | 0.572 / 3.14 / 0.447 / 0.921 |
@@ -562,7 +564,7 @@ Efficiency of the audio-visual models: DiffSal 76.57 M and 187.31 G; CASP-Net 51
 
 ### 8e. Hollywood-2: class E, not comparable
 
-SURGE-D ViT-g ensemble on the Vig gaze: 0.9577 / 0.8199ᵃ / 3.907 / 0.6882 / 0.5104 / 0.911
+FROST ViT-g ensemble on the Vig gaze: 0.9577 / 0.8199ᵃ / 3.907 / 0.6882 / 0.5104 / 0.911
 (AUC-J / sAUC / NSS / CC / SIM / KLD) [T].
 
 The literature uses the standard Mathe and Sminchisescu ground truth (UniST 0.777 [O], ViNet-E 0.766 [O], TMFI-Net
@@ -573,7 +575,7 @@ comparison is valid.**
 
 ## 9. Final assessment
 
-### 9.1 Everything SURGE-D does better than existing SOTA models (with the evidence class)
+### 9.1 Everything FROST does better than existing SOTA models (with the evidence class)
 
 1. **DHF1K validation accuracy.**
    - Paired: best on all six metrics against SalFoM's released model, also against SalFoM's best blur and when both
@@ -619,8 +621,8 @@ the source of the gain.
 
 | Measure | Verdict |
 |---|---|
-| Accuracy per FLOP, offline | **Yes.** On DHF1K validation CC against compute per output frame, SURGE-D ViT-L (0.584 at ≈57 GMACs) and ViT-g (0.600 at ≈164 GMACs) dominate every model with reported cost and CC ≥ 0.52. The only cheaper models (TinyHD, UNISAL, HD2S, STAViS) are far less accurate. Approximate: classes B and F. |
-| Accuracy per parameter or per GB | **No.** SURGE-D ViT-L (333 M) is second in size only to SalFoM (403 M), and ViT-g (1,042 M) is the largest model in the comparison. ViNet-E reaches 0.549 with 48 M parameters. |
+| Accuracy per FLOP, offline | **Yes.** On DHF1K validation CC against compute per output frame, FROST ViT-L (0.584 at ≈57 GMACs) and ViT-g (0.600 at ≈164 GMACs) dominate every model with reported cost and CC ≥ 0.52. The only cheaper models (TinyHD, UNISAL, HD2S, STAViS) are far less accurate. Approximate: classes B and F. |
+| Accuracy per parameter or per GB | **No.** FROST ViT-L (333 M) is second in size only to SalFoM (403 M), and ViT-g (1,042 M) is the largest model in the comparison. ViNet-E reaches 0.549 with 48 M parameters. |
 | Accuracy per training GPU-hour | **Very likely yes**, but competitors rarely report training time, so this is unverified. |
 | Accuracy per FLOP, causal | **No for single models.** The causal ViT-g needs 1.83× SalFoM's encoder compute. A shared-encoder ensemble would be cheaper than three single models, but that is not demonstrated. |
 
@@ -650,7 +652,7 @@ The advance is confirmed only on the validation split; the official test score w
 1. **Frozen video foundation encoders with light decoders.** A strong, cheap-to-train baseline that every new video
    saliency model should report against. Feature-prediction (JEPA) encoders deserve a systematic encoder-family study
    at equal scale (InternVideo2, VideoMAE-g, DINOv2-g).
-2. **Multi-frame output to amortise a large encoder.** The cost lever behind SURGE-D's efficiency, and directly
+2. **Multi-frame output to amortise a large encoder.** The cost lever behind FROST's efficiency, and directly
    applicable to any foundation-model saliency system used offline.
 3. **Shared-encoder ensembles and feature caching.** A frozen encoder makes decoder ensembles and hyperparameter
    sweeps nearly free at inference and training time. Untested here, and worth measuring.

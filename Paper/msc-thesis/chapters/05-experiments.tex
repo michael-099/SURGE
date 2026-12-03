@@ -19,7 +19,7 @@ threats to validity (\cref{sec:threats}). Later experiments were planned on the
 basis of earlier outcomes, so the text states when an experiment followed the
 main evaluation, and \cref{tab:rules} dates the rules written after it. Unless stated otherwise,
 every number in this chapter was produced by the code and evaluator described
-in \cref{ch:methodology}, and each SURGE-D model was scored on the test
+in \cref{ch:methodology}, and each FROST model was scored on the test
 set only after its settings had been fixed.
 
 %----------------------------------------------------------------------------
@@ -67,7 +67,7 @@ the code accompanying the thesis.
 \section{Validation of the Evaluator}\label{sec:metric-validation}
 
 Because the metrics were implemented from scratch, the evaluator was
-validated before any SURGE-D model was scored (\cref{tab:rules}). The
+validated before any FROST model was scored (\cref{tab:rules}). The
 reference maps were the DHF1K validation predictions of
 SalFoM~\cite{moradi2024salfom}, produced on the same machine with the authors'
 released model code and weights, for which per-frame scores computed with the
@@ -249,10 +249,10 @@ validation results of other methods.
     TMFI-Net, best blur ($\sigma=12$)                  & 0.5516 & 3.137 & 0.3983 & 1.342 & 0.9206 & 0.7444 \\
     SalFoM~\cite{moradi2024salfom} (released) & 0.5639 & 3.326 & 0.4130 & 1.297 & 0.9243 & 0.7406 \\
     SalFoM, best blur ($\sigma=16$)                    & 0.5741 & 3.265 & 0.4009 & 1.280 & 0.9277 & 0.7557 \\
-    SURGE-D \acrshort{ViT}-L, single ($\sigma=12$)    & 0.5836 & 3.349 & 0.4492 & 1.222 & 0.9283 & 0.7636 \\
-    SURGE-D \acrshort{ViT}-L, 3-seed ensemble ($\sigma=8$) & 0.5910 & 3.417 & 0.4486 & 1.187 & 0.9302 & 0.7614 \\
-    SURGE-D \acrshort{ViT}-g, single ($\sigma=8$)     & 0.6003 & 3.457 & 0.4531 & 1.170 & 0.9308 & \textbf{0.7709} \\
-    SURGE-D \acrshort{ViT}-g, 3-seed ensemble ($\sigma=8$) & \textbf{0.6029} & \textbf{3.486} & \textbf{0.4574}
+    FROST \acrshort{ViT}-L, single ($\sigma=12$)    & 0.5836 & 3.349 & 0.4492 & 1.222 & 0.9283 & 0.7636 \\
+    FROST \acrshort{ViT}-L, 3-seed ensemble ($\sigma=8$) & 0.5910 & 3.417 & 0.4486 & 1.187 & 0.9302 & 0.7614 \\
+    FROST \acrshort{ViT}-g, single ($\sigma=8$)     & 0.6003 & 3.457 & 0.4531 & 1.170 & 0.9308 & \textbf{0.7709} \\
+    FROST \acrshort{ViT}-g, 3-seed ensemble ($\sigma=8$) & \textbf{0.6029} & \textbf{3.486} & \textbf{0.4574}
       & \textbf{1.160} & \textbf{0.9314} & 0.7680 \\
     \midrule
     \multicolumn{7}{@{}l}{\emph{Published, other evaluators (PredJSal as reported in~\cite{chaldaiopoulos2026predjsal}, others in~\cite{girmaji2025minimalistic})}} \\
@@ -290,7 +290,7 @@ two evaluators differed on SalFoM's maps, to which TMFI-Net's code gave a
 \acrshort{SIM} of 0.435 and this evaluator 0.413. TMFI-Net is the weaker of the
 two re-scored baselines, by 0.015 \acrshort{CC}. Every model of
 \cref{tab:dhf1k-boot} is better than TMFI-Net on \acrshort{CC} and \acrshort{NSS},
-and against TMFI-Net with its best blur every SURGE-D model, each seed and the
+and against TMFI-Net with its best blur every FROST model, each seed and the
 ensemble with either encoder, is better on all six metrics, with every interval
 excluding zero (\cref{tab:dhf1k-checks,tab:app-tmfi}). The \acrshort{ViT}-g
 ensemble has a higher \acrshort{CC} than TMFI-Net with its best blur on 81 of the
@@ -326,17 +326,17 @@ ensemble has a higher \acrshort{CC} than TMFI-Net with its best blur on 81 of th
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{val_delta.pdf}
-  \caption{Per-video \acrshort{CC} difference between the SURGE-D \acrshort{ViT}-g ensemble and SalFoM
+  \caption{Per-video \acrshort{CC} difference between the FROST \acrshort{ViT}-g ensemble and SalFoM
   on the 100 DHF1K validation videos, sorted. The dashed line is the mean
   difference; the interval is the paired bootstrap 95\,\% interval}\label{fig:valdelta}
 \end{figure}
 
-Two qualifications apply. First, SURGE-D uses frames on both sides of the
+Two qualifications apply. First, FROST uses frames on both sides of the
 predicted frame (\cref{sec:formulation}), whereas SalFoM and TMFI-Net predict the
 last frame of their input clip; part of the difference could therefore come from
 access to future context, which they do not use. The causal control of
 \cref{sec:causal} shows that it does not. Second, the comparison involves two
-re-scored baselines and does not show that SURGE-D is the most accurate published
+re-scored baselines and does not show that FROST is the most accurate published
 model. PredJSal, which fine-tunes the same \acrshort{ViT}-g encoder in full,
 reports a validation \acrshort{CC} of 0.610 and an \acrshort{NSS} of 3.572
 (\cref{tab:dhf1k}), above the \acrshort{ViT}-g ensemble by 0.007 and 0.09. That
@@ -346,7 +346,7 @@ PredJSal: its released training code keeps the checkpoint with the highest
 sets to the DHF1K validation set. The difference cannot be tested, because no
 PredJSal weights trained on DHF1K are public. The other published
 validation scores in the lower block of \cref{tab:dhf1k} are lower than those of
-SURGE-D; they were computed with other code, and the code of TMFI-Net agrees with
+FROST; they were computed with other code, and the code of TMFI-Net agrees with
 the present evaluator to within 0.0003 \acrshort{CC} on the reference maps
 (\cref{sec:metric-validation}). Reported validation scores also differ
 between papers: UniST~\cite{xiong2025unist}, for instance, lists TMFI-Net at
@@ -367,7 +367,7 @@ an average \acrshort{ViT}-L seed (\acrshort{CC} 0.5836, against a three-seed mea
 standard deviation of 0.0034) and the best of the three \acrshort{ViT}-g seeds (0.6003,
 against 0.5969 with a standard deviation of 0.0030).
 
-The second check concerns the output blur. SURGE-D's blur is tuned on the
+The second check concerns the output blur. FROST's blur is tuned on the
 holdout, whereas SalFoM's maps had been scored as released. Blurring SalFoM's
 maps with the same grid raised its \acrshort{CC} from 0.564 to 0.574 at $\sigma=16$ pixels.
 This value was chosen on the validation set itself, so it favours SalFoM.
@@ -378,15 +378,15 @@ single model and ensemble on all six metrics (\cref{tab:app-boot-best}). Single
 $+0.0095$ [$-0.0008$, $+0.0203$]). At the encoder size of SalFoM, therefore, only
 the ensemble is shown to be more accurate than SalFoM. TMFI-Net gains little from
 the blur: its \acrshort{CC} is highest at $\sigma=12$, 0.5516 against 0.5492 as
-released. All SURGE-D models remain better than it, by 0.029 to 0.036
+released. All FROST models remain better than it, by 0.029 to 0.036
 \acrshort{CC} for the single \acrshort{ViT}-L models, 0.043 to 0.049 for the
 single \acrshort{ViT}-g models, and 0.039 and 0.051 for the two ensembles.
 
 The third check concerns the encoder. With the same decoder and the same frozen
 protocol, the \acrshort{UMT}-L encoder of \cref{sec:g1} reached a validation \acrshort{CC} of 0.545. That is
-below SalFoM ($-0.019$ [$-0.029$, $-0.010$]) and 0.039 below SURGE-D with the
+below SalFoM ($-0.019$ [$-0.029$, $-0.010$]) and 0.039 below FROST with the
 \acrshort{V-JEPA}~2 \acrshort{ViT}-L encoder. A frozen encoder of SalFoM's own family therefore does not
-reach SalFoM with this decoder, and the advantage of SURGE-D comes from the
+reach SalFoM with this decoder, and the advantage of FROST comes from the
 \acrshort{V-JEPA}~2 encoder rather than from freezing the encoder as such. The \acrshort{UMT}-L model is
 a single seed, trained for ten epochs at $224\times224$ pixels.
 
@@ -407,15 +407,15 @@ a single seed, trained for ten epochs at $224\times224$ pixels.
     \textbf{Model} & \textbf{\acrshort{CC}} & \textbf{SalFoM released}
       & \textbf{SalFoM best blur} & \textbf{TMFI-Net best blur} \\
     \midrule
-    SURGE-D \acrshort{ViT}-L, seed 0 (reported) & 0.5836 & \dci{$\mathbf{+0.020}$}{+0.009, +0.031} & \dci{$+0.009$}{$-$0.001, +0.020} & \dci{$\mathbf{+0.032}$}{+0.019, +0.046} \\[4pt]
-    SURGE-D \acrshort{ViT}-L, seed 1 & 0.5805 & \dci{$\mathbf{+0.017}$}{+0.007, +0.027} & \dci{$+0.006$}{$-$0.003, +0.016} & \dci{$\mathbf{+0.029}$}{+0.016, +0.043} \\[4pt]
-    SURGE-D \acrshort{ViT}-L, seed 2 & 0.5872 & \dci{$\mathbf{+0.023}$}{+0.013, +0.034} & \dci{$\mathbf{+0.013}$}{+0.003, +0.024} & \dci{$\mathbf{+0.036}$}{+0.022, +0.050} \\[4pt]
-    SURGE-D \acrshort{ViT}-L, ensemble & 0.5910 & \dci{$\mathbf{+0.027}$}{+0.017, +0.038} & \dci{$\mathbf{+0.017}$}{+0.007, +0.027} & \dci{$\mathbf{+0.039}$}{+0.026, +0.054} \\[4pt]
-    SURGE-D \acrshort{ViT}-g, seed 0 (reported) & 0.6003 & \dci{$\mathbf{+0.036}$}{+0.026, +0.048} & \dci{$\mathbf{+0.026}$}{+0.016, +0.037} & \dci{$\mathbf{+0.049}$}{+0.035, +0.063} \\[4pt]
-    SURGE-D \acrshort{ViT}-g, seed 1 & 0.5948 & \dci{$\mathbf{+0.031}$}{+0.021, +0.041} & \dci{$\mathbf{+0.021}$}{+0.011, +0.031} & \dci{$\mathbf{+0.043}$}{+0.030, +0.057} \\[4pt]
-    SURGE-D \acrshort{ViT}-g, seed 2 & 0.5957 & \dci{$\mathbf{+0.032}$}{+0.021, +0.043} & \dci{$\mathbf{+0.022}$}{+0.011, +0.033} & \dci{$\mathbf{+0.044}$}{+0.030, +0.059} \\[4pt]
-    SURGE-D \acrshort{ViT}-g, ensemble & 0.6029 & \dci{$\mathbf{+0.039}$}{+0.029, +0.050} & \dci{$\mathbf{+0.029}$}{+0.019, +0.039} & \dci{$\mathbf{+0.051}$}{+0.038, +0.066} \\[4pt]
-    Frozen \acrshort{UMT}-L, SURGE-D decoder, seed 0 & 0.5450 & \dci{$\mathbf{-0.019}$}{$-$0.029, $-$0.010} & \dci{$\mathbf{-0.029}$}{$-$0.039, $-$0.020} & -- \\
+    FROST \acrshort{ViT}-L, seed 0 (reported) & 0.5836 & \dci{$\mathbf{+0.020}$}{+0.009, +0.031} & \dci{$+0.009$}{$-$0.001, +0.020} & \dci{$\mathbf{+0.032}$}{+0.019, +0.046} \\[4pt]
+    FROST \acrshort{ViT}-L, seed 1 & 0.5805 & \dci{$\mathbf{+0.017}$}{+0.007, +0.027} & \dci{$+0.006$}{$-$0.003, +0.016} & \dci{$\mathbf{+0.029}$}{+0.016, +0.043} \\[4pt]
+    FROST \acrshort{ViT}-L, seed 2 & 0.5872 & \dci{$\mathbf{+0.023}$}{+0.013, +0.034} & \dci{$\mathbf{+0.013}$}{+0.003, +0.024} & \dci{$\mathbf{+0.036}$}{+0.022, +0.050} \\[4pt]
+    FROST \acrshort{ViT}-L, ensemble & 0.5910 & \dci{$\mathbf{+0.027}$}{+0.017, +0.038} & \dci{$\mathbf{+0.017}$}{+0.007, +0.027} & \dci{$\mathbf{+0.039}$}{+0.026, +0.054} \\[4pt]
+    FROST \acrshort{ViT}-g, seed 0 (reported) & 0.6003 & \dci{$\mathbf{+0.036}$}{+0.026, +0.048} & \dci{$\mathbf{+0.026}$}{+0.016, +0.037} & \dci{$\mathbf{+0.049}$}{+0.035, +0.063} \\[4pt]
+    FROST \acrshort{ViT}-g, seed 1 & 0.5948 & \dci{$\mathbf{+0.031}$}{+0.021, +0.041} & \dci{$\mathbf{+0.021}$}{+0.011, +0.031} & \dci{$\mathbf{+0.043}$}{+0.030, +0.057} \\[4pt]
+    FROST \acrshort{ViT}-g, seed 2 & 0.5957 & \dci{$\mathbf{+0.032}$}{+0.021, +0.043} & \dci{$\mathbf{+0.022}$}{+0.011, +0.033} & \dci{$\mathbf{+0.044}$}{+0.030, +0.059} \\[4pt]
+    FROST \acrshort{ViT}-g, ensemble & 0.6029 & \dci{$\mathbf{+0.039}$}{+0.029, +0.050} & \dci{$\mathbf{+0.029}$}{+0.019, +0.039} & \dci{$\mathbf{+0.051}$}{+0.038, +0.066} \\[4pt]
+    Frozen \acrshort{UMT}-L, FROST decoder, seed 0 & 0.5450 & \dci{$\mathbf{-0.019}$}{$-$0.029, $-$0.010} & \dci{$\mathbf{-0.029}$}{$-$0.039, $-$0.020} & -- \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -436,7 +436,7 @@ validation set is recorded with every other in \cref{tab:val-ledger}.
 
 \subsection{Causal Prediction}\label{sec:causal}
 
-The comparison above leaves one difference between the models: SURGE-D
+The comparison above leaves one difference between the models: FROST
 sees frames after the predicted one, and SalFoM and TMFI-Net do not. The causal variant of
 \cref{sec:formulation} removes this difference. It was trained with the
 \acrshort{ViT}-g recipe for three seeds and tested under the causal-control rule of
@@ -451,7 +451,7 @@ SalFoM and TMFI-Net were scored on the same frames.
 
 \Cref{tab:causal} gives the results. The causal \acrshort{ViT}-g ensemble reached a \acrshort{CC} of
 0.602, and its difference from SalFoM with its best blur was $+0.029$
-[$+0.019$, $+0.040$]. Under the rule, SURGE-D is therefore more accurate than
+[$+0.019$, $+0.040$]. Under the rule, FROST is therefore more accurate than
 SalFoM under an identical evaluation protocol: the same videos and frames, the
 same evaluator, no frame after the predicted one for either model, and the
 baseline's blur set to the value that is best for it on the test set. Each
@@ -473,7 +473,7 @@ shows one, needs about twice SalFoM's encoder computation per output frame.
 
 Against TMFI-Net, the primary test was also passed: the causal \acrshort{ViT}-g
 ensemble is ahead of TMFI-Net with its best blur by $+0.052$ [$+0.038$, $+0.066$]
-and better on all six metrics, so SURGE-D is more accurate than TMFI-Net as well
+and better on all six metrics, so FROST is more accurate than TMFI-Net as well
 under an identical protocol. Every causal model, including the single
 \acrshort{ViT}-L models ($+0.026$ to $+0.034$), has a higher \acrshort{CC}, with
 intervals above zero. Of the intervals of all six metrics, only that of one
@@ -487,7 +487,7 @@ The causal ensemble's \acrshort{CC} differed from the offline ensemble's by $+0.
 \acrshort{ViT}-L, and that of the causal seed-0 model from its offline counterpart by
 $+0.0003$ [$-0.0044$, $+0.0049$] and $+0.0030$ [$-0.0014$, $+0.0077$], although each
 causal training clip supervised one frame instead of eight. The other metrics
-moved by small amounts in both directions (\cref{tab:app-causal-offline}). The advantage of SURGE-D over the baselines
+moved by small amounts in both directions (\cref{tab:app-causal-offline}). The advantage of FROST over the baselines
 therefore does not come from access to future frames. What the causal model gives
 up is efficiency, because it needs one forward pass per output frame
 (\cref{sec:cost}).
@@ -516,23 +516,23 @@ up is efficiency, because it needs one forward pass per output frame
     SalFoM, released & 0.5622 & 3.302 & -- & -- & -- \\
     SalFoM, best blur ($\sigma=16$) & 0.5729 & 3.244 & -- & -- & -- \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-g ($\sigma=8$)}} \\[2pt]
+    \multicolumn{6}{@{}l}{\emph{Causal FROST \acrshort{ViT}-g ($\sigma=8$)}} \\[2pt]
     Seed 0 & 0.5978 & 3.425 & \dci{$\mathbf{+0.036}$}{+0.024, +0.047} & \dci{$\mathbf{+0.025}$}{+0.014, +0.036} & \dci{$\mathbf{+0.047}$}{+0.034, +0.062} \\[4pt]
     Seed 1 & 0.5913 & 3.408 & \dci{$\mathbf{+0.029}$}{+0.018, +0.040} & \dci{$\mathbf{+0.018}$}{+0.008, +0.029} & \dci{$\mathbf{+0.041}$}{+0.027, +0.056} \\[4pt]
     Seed 2 & 0.5925 & 3.414 & \dci{$\mathbf{+0.030}$}{+0.019, +0.042} & \dci{$\mathbf{+0.020}$}{+0.008, +0.031} & \dci{$\mathbf{+0.042}$}{+0.028, +0.057} \\[4pt]
     Three-seed ensemble & 0.6021 & 3.462 & \dci{$\mathbf{+0.040}$}{+0.029, +0.051} & \dci{$\mathbf{+0.029}$}{+0.019, +0.040} & \dci{$\mathbf{+0.052}$}{+0.038, +0.066} \\[4pt]
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Offline SURGE-D \acrshort{ViT}-g on the same frames ($\sigma=8$)}} \\[2pt]
+    \multicolumn{6}{@{}l}{\emph{Offline FROST \acrshort{ViT}-g on the same frames ($\sigma=8$)}} \\[2pt]
     Seed 0 & 0.5976 & 3.427 & \dci{$\mathbf{+0.035}$}{+0.025, +0.047} & \dci{$\mathbf{+0.025}$}{+0.014, +0.036} & -- \\[4pt]
     Three-seed ensemble & 0.6005 & 3.457 & \dci{$\mathbf{+0.038}$}{+0.028, +0.049} & \dci{$\mathbf{+0.028}$}{+0.017, +0.038} & -- \\[4pt]
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-L ($\sigma=8$)}} \\[2pt]
+    \multicolumn{6}{@{}l}{\emph{Causal FROST \acrshort{ViT}-L ($\sigma=8$)}} \\[2pt]
     Seed 0 & 0.5842 & 3.346 & \dci{$\mathbf{+0.022}$}{+0.011, +0.033} & \dci{$\mathbf{+0.011}$}{+0.001, +0.022} & \dci{$\mathbf{+0.034}$}{+0.021, +0.048} \\[4pt]
     Seed 1 & 0.5767 & 3.312 & \dci{$\mathbf{+0.014}$}{+0.004, +0.025} & \dci{$+0.004$}{$-$0.006, +0.014} & \dci{$\mathbf{+0.026}$}{+0.013, +0.040} \\[4pt]
     Seed 2 & 0.5792 & 3.346 & \dci{$\mathbf{+0.017}$}{+0.006, +0.029} & \dci{$+0.006$}{$-$0.005, +0.018} & \dci{$\mathbf{+0.029}$}{+0.015, +0.044} \\[4pt]
     Three-seed ensemble & 0.5900 & 3.390 & \dci{$\mathbf{+0.028}$}{+0.018, +0.038} & \dci{$\mathbf{+0.017}$}{+0.007, +0.028} & \dci{$\mathbf{+0.040}$}{+0.027, +0.054} \\[4pt]
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Offline SURGE-D \acrshort{ViT}-L on the same frames ($\sigma=12$ for seed 0, $\sigma=8$ for the ensemble)}} \\[2pt]
+    \multicolumn{6}{@{}l}{\emph{Offline FROST \acrshort{ViT}-L on the same frames ($\sigma=12$ for seed 0, $\sigma=8$ for the ensemble)}} \\[2pt]
     Seed 0 & 0.5812 & 3.321 & \dci{$\mathbf{+0.019}$}{+0.009, +0.030} & \dci{$+0.008$}{$-$0.002, +0.019} & -- \\[4pt]
     Three-seed ensemble & 0.5888 & 3.390 & \dci{$\mathbf{+0.027}$}{+0.016, +0.037} & \dci{$\mathbf{+0.016}$}{+0.006, +0.026} & -- \\[4pt]
     \bottomrule
@@ -573,11 +573,11 @@ frame of each video.
   \centering
   \includegraphics[width=\textwidth]{qualitative.pdf}
   \caption{Qualitative examples on DHF1K validation. Rows: videos at the 10th,
-  50th and 90th percentile of SURGE-D's per-video \acrshort{CC}, and the videos with the
+  50th and 90th percentile of FROST's per-video \acrshort{CC}, and the videos with the
   largest gain (0696) and loss (0663) relative to SalFoM; columns: middle frame
-  with the observers' fixations, ground-truth density, SalFoM and the SURGE-D
+  with the observers' fixations, ground-truth density, SalFoM and the FROST
   \acrshort{ViT}-g ensemble, overlaid on the frame. Numbers give the \acrshort{CC} of the shown frame.
-  Video-level \acrshort{CC} (SURGE-D / SalFoM): 0650 0.455/0.376, 0632 0.613/0.639, 0685
+  Video-level \acrshort{CC} (FROST / SalFoM): 0650 0.455/0.376, 0632 0.613/0.639, 0685
   0.741/0.715, 0696 0.664/0.437, 0663 0.388/0.462}\label{fig:qualitative}
 \end{figure}
 
@@ -586,10 +586,10 @@ horse rider, the surfer and the flying object that observers follow, and on the
 single frames shown SalFoM is in fact closer to the ground truth by 0.01 to 0.02
 \acrshort{CC} in three of them and equal in the fourth. Single frames are a poor guide to
 average differences that amount to a few hundredths of \acrshort{CC}: for video 0696, for
-example, SURGE-D's \acrshort{CC} over the whole video is 0.23 higher, yet the two maps at
+example, FROST's \acrshort{CC} over the whole video is 0.23 higher, yet the two maps at
 its middle frame are almost equal. The last row shows a characteristic failure.
 In a panel discussion, the observers' fixations concentrate on one person on
-the right, while SURGE-D spreads its prediction over several faces at the
+the right, while FROST spreads its prediction over several faces at the
 table. In conversation scenes, gaze is drawn to the faces of the people who are
 speaking~\cite{coutrot2014how}, which a model that sees only the image cannot
 determine.
@@ -787,11 +787,11 @@ the main evaluation, the predictability-modulated decoder of \cref{sec:pgate} as
 whether the decoder, which already sees the encoder's features, can use the
 error. It was trained with the \acrshort{ViT}-g encoder and seed 0, under the
 screen of \cref{tab:rules-ext}. Because of the readout, the modulated model trained
-about four times more slowly than SURGE-D, at about 39 minutes per epoch
+about four times more slowly than FROST, at about 39 minutes per epoch
 against about 10. Its holdout \acrshort{CC} after the three epochs was
-0.5639, 0.5857 and 0.5836, against 0.5658, 0.5866 and 0.5844 for SURGE-D with
+0.5639, 0.5857 and 0.5836, against 0.5658, 0.5866 and 0.5844 for FROST with
 the same seed. The best epoch, 0.5857, fell short of the screen of 0.5896 and
-was 0.0009 below SURGE-D, so seeds 1 and 2 were not run and the modulation was not
+was 0.0009 below FROST, so seeds 1 and 2 were not run and the modulation was not
 adopted. Scored with its own error maps, with maps rotated by $180^{\circ}$ and
 with zero maps, the trained model reached the same holdout \acrshort{CC} within
 0.0002 (0.5857, 0.5856 and 0.5856): the decoder had learned to ignore the
@@ -805,7 +805,7 @@ The experiment does not distinguish the two.
 \section{Computational Cost (RQ3)}\label{sec:cost}
 
 This section answers the third research question. It reports the operations
-and the measured time of SURGE-D and of the two re-scored baselines, offline and
+and the measured time of FROST and of the two re-scored baselines, offline and
 causally, and then the
 two changes that each halve the offline computation per output frame: a
 sparser temporal stride and a decoder state carried from one window to the
@@ -813,14 +813,14 @@ next. The methods of measurement are described in \cref{sec:cost-method}.
 
 \subsection{Operations and Measured Time}\label{sec:cost-offline}
 
-\Cref{tab:cost} reports the parameters and operations of SURGE-D, counted with
+\Cref{tab:cost} reports the parameters and operations of FROST, counted with
 the PyTorch FLOP counter on one $16\times256\times256$ clip. Because one
 forward pass yields maps for 16 original frames, the cost per output frame is
 one sixteenth of the cost per clip.
 
 \begin{table}[htbp]
   \centering
-  \caption{Parameters and operations of SURGE-D. \acrshort{TFLOPs} count
+  \caption{Parameters and operations of FROST. \acrshort{TFLOPs} count
   multiply--add pairs as two operations}\label{tab:cost}
   \small
   \begin{tabular}{@{}lcc@{}}
@@ -839,18 +839,18 @@ one sixteenth of the cost per clip.
 For comparison, the \acrshort{UMT}-L encoder that SalFoM fine-tunes requires
 2.87 \acrshort{TFLOPs} for one $16\times224\times224$ clip (3,136 tokens;
 counted on a re-implementation loaded from the released checkpoint and, like
-the counts of SURGE-D, including the products with the attention matrices),
+the counts of FROST, including the products with the attention matrices),
 and SalFoM runs it once per output frame in a sliding
 window~\cite{moradi2024salfom}. Counting the encoder alone, SalFoM therefore
-needs about 25 times the computation per output frame of SURGE-D with
-\acrshort{ViT}-L, and about 9 times that of SURGE-D with \acrshort{ViT}-g.
+needs about 25 times the computation per output frame of FROST with
+\acrshort{ViT}-L, and about 9 times that of FROST with \acrshort{ViT}-g.
 TMFI-Net, whose encoder is much smaller (54.1 million parameters in the whole
 model), also runs once per output frame, on a clip of 32 frames, and needs
 0.715 \acrshort{TFLOPs} for it, 0.601 of them in the encoder. That is 6.3 times
-the operations per output frame of SURGE-D with \acrshort{ViT}-L and 2.2 times
+the operations per output frame of FROST with \acrshort{ViT}-L and 2.2 times
 those with \acrshort{ViT}-g.
 
-The released SalFoM model and SURGE-D were also timed on the same \acrshort{GPU}
+The released SalFoM model and FROST were also timed on the same \acrshort{GPU}
 (\cref{sec:cost-method}). The measurement was made three times. During the
 first two runs, short commands were started on the same machine; during the
 third, none was, and the upper block of \cref{tab:timing} reports it. The medians
@@ -873,36 +873,36 @@ ratios to TMFI-Net are taken within it.
     \textbf{Model} & Pass & Frame & Pass & Frame \\
     \midrule
     SalFoM, released (one map per pass)          & 227.0 & 227.0 & 1619.4 & 202.4 \\
-    SURGE-D \acrshort{ViT}-L, offline (16 maps per pass) & 88.5 & 5.5 & 409.2 & 3.2 \\
-    SURGE-D \acrshort{ViT}-L, causal (one map per pass)  & 88.5 & 88.5 & 409.2 & 51.2 \\
-    SURGE-D \acrshort{ViT}-g, offline (16 maps per pass) & 165.5 & 10.3 & 988.3 & 7.7 \\
-    SURGE-D \acrshort{ViT}-g, causal (one map per pass)  & 165.5 & 165.5 & 988.3 & 123.5 \\
+    FROST \acrshort{ViT}-L, offline (16 maps per pass) & 88.5 & 5.5 & 409.2 & 3.2 \\
+    FROST \acrshort{ViT}-L, causal (one map per pass)  & 88.5 & 88.5 & 409.2 & 51.2 \\
+    FROST \acrshort{ViT}-g, offline (16 maps per pass) & 165.5 & 10.3 & 988.3 & 7.7 \\
+    FROST \acrshort{ViT}-g, causal (one map per pass)  & 165.5 & 165.5 & 988.3 & 123.5 \\
     \midrule
     TMFI-Net, released (one map per pass) & 92.3 & 92.3 & 684.1 & 85.5 \\
     SalFoM, released & 234.9 & 234.9 & 1652.4 & 206.5 \\
-    SURGE-D \acrshort{ViT}-L, offline & 81.3 & 5.1 & 399.2 & 3.1 \\
-    SURGE-D \acrshort{ViT}-L, causal & 81.3 & 81.3 & 399.2 & 49.9 \\
-    SURGE-D \acrshort{ViT}-g, offline & 164.1 & 10.3 & 978.4 & 7.6 \\
-    SURGE-D \acrshort{ViT}-g, causal & 164.1 & 164.1 & 978.4 & 122.3 \\
+    FROST \acrshort{ViT}-L, offline & 81.3 & 5.1 & 399.2 & 3.1 \\
+    FROST \acrshort{ViT}-L, causal & 81.3 & 81.3 & 399.2 & 49.9 \\
+    FROST \acrshort{ViT}-g, offline & 164.1 & 10.3 & 978.4 & 7.6 \\
+    FROST \acrshort{ViT}-g, causal & 164.1 & 164.1 & 978.4 & 122.3 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 In every one of the three runs and at both batch sizes, SalFoM needed 22 to 26
 times the time
-per output frame of offline SURGE-D with \acrshort{ViT}-g, and 41 to 64 times
-that of offline SURGE-D with \acrshort{ViT}-L, so the criterion is met by a
+per output frame of offline FROST with \acrshort{ViT}-g, and 41 to 64 times
+that of offline FROST with \acrshort{ViT}-L, so the criterion is met by a
 wide margin. In the later session, SalFoM needed 23 and 27 times the time of
-offline SURGE-D with \acrshort{ViT}-g at the two batch sizes. TMFI-Net needed 9.0
+offline FROST with \acrshort{ViT}-g at the two batch sizes. TMFI-Net needed 9.0
 times (batch 1) and 11.2 times (batch 8), which meets the same criterion, and 18
-and 27 times that of offline SURGE-D with \acrshort{ViT}-L. The ratios of time are
+and 27 times that of offline FROST with \acrshort{ViT}-L. The ratios of time are
 larger than those of operations, and they
 reflect the released implementations: SalFoM's encoder forms its attention
-matrix explicitly over 3,136 tokens, whereas SURGE-D uses a fused attention
+matrix explicitly over 3,136 tokens, whereas FROST uses a fused attention
 kernel over 2,048 tokens. How much of the difference this explains was not
 measured. Peak memory at batch 8 was 14.2\,GB for SalFoM and 8.3\,GB for TMFI-Net, against 3.9 and
-8.2\,GB for SURGE-D with \acrshort{ViT}-L and \acrshort{ViT}-g. Offline, both
-SURGE-D models run faster than real time on this \acrshort{GPU}.
+8.2\,GB for FROST with \acrshort{ViT}-L and \acrshort{ViT}-g. Offline, both
+FROST models run faster than real time on this \acrshort{GPU}.
 
 \paragraph{Causal prediction.} The saving exists only in offline prediction, where one pass serves sixteen
 frames. A causal model, which may not see later frames, needs one pass per
@@ -951,14 +951,14 @@ The decoder state of \cref{sec:state} was tested after the main evaluation,
 with the \acrshort{ViT}-g encoder and the rule of \cref{tab:rules-ext}. Without
 overlapping windows, the
 first positions of each window lose accuracy. Scored on windows that do not
-overlap and keep all sixteen positions, SURGE-D of seed 0 lost 0.0063
+overlap and keep all sixteen positions, FROST of seed 0 lost 0.0063
 \acrshort{CC} against its standard inference ($-0.0090$ to $-0.0038$), and its
 first two positions scored 0.073 below positions 8 and 9. Given the buffer at
 test time only, without retraining, the same model regained 0.0077 ($+0.0049$
 to $+0.0106$) and reached 0.5880, against 0.5866 with overlapping windows; the
 gap of its first two positions fell to 0.017. \Cref{tab:state} gives the
 trained decoders. The decoder with the state reached a mean holdout
-\acrshort{CC} of 0.5898 without overlapping windows, against 0.5854 for SURGE-D
+\acrshort{CC} of 0.5898 without overlapping windows, against 0.5854 for FROST
 with them, a difference of $+0.0044$ (95\,\% interval $-0.0009$ to $+0.0098$,
 90\,\% interval $+0.0001$ to $+0.0089$). Under the rule this is inconclusive,
 so the state was not adopted. Against the standard decoder trained in the
@@ -985,7 +985,7 @@ effect. Removing the buffer from the trained decoder at test time cost it
     \cmidrule(lr){4-6}
     \textbf{Decoder} & \textbf{Loss on} & \textbf{Windows} & 0 & 1 & 2 & \textbf{Mean} \\
     \midrule
-    SURGE-D (\cref{sec:main-results}) & central 8 & overlapping & 0.5866 & 0.5867 & 0.5829 & 0.5854 \\
+    FROST (\cref{sec:main-results}) & central 8 & overlapping & 0.5866 & 0.5867 & 0.5829 & 0.5854 \\
     \midrule
     Standard   & central 8 & overlapping     & 0.5893 & 0.5828 & 0.5819 & 0.5847 \\
     Standard   & all 16    & not overlapping & 0.5826 & 0.5801 & 0.5799 & 0.5809 \\
@@ -1014,11 +1014,11 @@ frame costs one thirty-second of a forward pass instead of one sixteenth, about
   analysis was added after the result}\label{fig:state}
 \end{figure}
 
-The test against SURGE-D could not have found equivalence. It compares
+The test against FROST could not have found equivalence. It compares
 separately trained models, and the spread between their seeds (per-seed
 differences from $+0.001$ to $+0.008$) gave a 90\,\% interval about
 $\pm0.0044$ wide, wider than the margin of $\pm0.003$. The standard decoder of
-these runs, compared with SURGE-D in the same way, gave an interval of the same
+these runs, compared with FROST in the same way, gave an interval of the same
 width ($-0.0007$; 90\,\% interval $-0.0051$ to $+0.0036$). Within a run, the
 spread between seeds nearly vanished, but the comparison within the runs had
 been specified as secondary, so it did not decide the outcome.
@@ -1119,15 +1119,15 @@ to the simple cues, the trained decoder did not use it. The result also bears on
 PredJSal~\cite{chaldaiopoulos2026predjsal}, whose authors chose the same encoder
 on the assumption that saliency correlates with the errors of a predictive
 model. For this predictor, the error itself is anti-correlated with fixations.
-That does not contradict the accuracy of PredJSal, which, like that of SURGE-D,
+That does not contradict the accuracy of PredJSal, which, like that of FROST,
 comes from the features of the encoder, but it does not support the assumption as
 an explanation of that accuracy.
 
 \paragraph{RQ3: How much computation does the approach need, and can it be
-reduced without a loss of accuracy?} Offline, SURGE-D is cheap because one
+reduced without a loss of accuracy?} Offline, FROST is cheap because one
 forward pass serves sixteen output frames, not because its encoder is frozen or
 small: the \acrshort{ViT}-g encoder has more than three times the parameters of
-SalFoM's, yet SURGE-D needs about a ninth of SalFoM's encoder computation per
+SalFoM's, yet FROST needs about a ninth of SalFoM's encoder computation per
 output frame, and in the three timing runs SalFoM, as released, took 22 to 26
 times as long per output frame, far beyond the factor of two fixed in advance. The advantage is smaller
 but also holds against TMFI-Net, a much lighter model: less than half its
@@ -1137,10 +1137,10 @@ over to causal prediction, in which every output frame needs its own pass: the
 causal \acrshort{ViT}-g model needs nearly twice SalFoM's encoder computation,
 although less time, and more operations and more time than TMFI-Net. Lighter
 models that were not measured, such as ViNet-S~\cite{girmaji2025minimalistic},
-may be cheaper than SURGE-D. Two changes each halved the offline cost again and raised
+may be cheaper than FROST. Two changes each halved the offline cost again and raised
 holdout \acrshort{CC} in every seed: a temporal stride of four, tested with
 \acrshort{ViT}-L ($+0.0029$), and a decoder state carried across windows that
-do not overlap, tested with \acrshort{ViT}-g ($+0.0044$ against SURGE-D). Both
+do not overlap, tested with \acrshort{ViT}-g ($+0.0044$ against FROST). Both
 outcomes were inconclusive under their rules. Read outside the rules, the
 90\,\% intervals of both exclude a loss as large as the margin of 0.003, so
 neither change was measurably less accurate than the model it would replace,
@@ -1152,8 +1152,8 @@ the cost, was not tested.
 \paragraph{Relation to the original proposal.} The final model differs from the
 proposed one in three respects, each decided by a test whose rule was written
 in advance: the encoder is \acrshort{V-JEPA}~2 rather than \acrshort{V-JEPA}~2.1,
-it is frozen rather than adapted with \acrshort{LoRA}, and the surprise branch
-that gave the project its name is absent. The later tests of surprise did not
+it is frozen rather than adapted with \acrshort{LoRA}, and the surprise branch, around which the project was
+first designed, is absent. The later tests of surprise did not
 overturn the last decision: the predictor's error carries information about
 fixations, but with the opposite sign to the one on which the branch was
 premised, and a decoder given the error as an input learned to ignore it. The
@@ -1171,7 +1171,7 @@ SalFoM uses.
 \section{Threats to Validity}\label{sec:threats}
 
 \paragraph{Internal validity.} All selection used holdout data, each
-SURGE-D model was scored on the test set only after its settings had been fixed,
+FROST model was scored on the test set only after its settings had been fixed,
 and the decision rules were written in
 advance in a dated log kept with the code (\cref{sec:design}); this protects
 against selection bias. The log is an internal record rather than an external
@@ -1202,7 +1202,7 @@ highest validation \acrshort{CC}, so the scores of both baselines on that set ar
 optimistic. With respect to the selection of checkpoints, the reported
 differences are therefore conservative (\cref{sec:metric-validation}).
 TMFI-Net was added after the SalFoM comparison was known; its rules were written
-before any of its maps were computed, but the SURGE-D results that it was compared
+before any of its maps were computed, but the FROST results that it was compared
 with already existed.
 
 \paragraph{Construct validity.} The six metrics capture different aspects of a
@@ -1217,7 +1217,7 @@ several possible measures of surprise, and the masked-tube readout matches
 pre-training in the shape of its masks but hides a smaller share of the clip.
 Operation counts leave out memory traffic, and measured times reflect the
 implementations as well as the designs, which is why the ratios of time between
-the baselines and SURGE-D exceed those of operations (\cref{sec:cost-offline}). The
+the baselines and FROST exceed those of operations (\cref{sec:cost-offline}). The
 shuffled \acrshort{AUC} depends on how its negatives are drawn and is comparable
 only within this thesis.
 
@@ -1227,7 +1227,7 @@ and the comparison behave under other viewing tasks and content is not
 established by this thesis. Comparisons with published numbers cross evaluation
 code and, in places, protocol details, and published evaluations of the same
 model disagree by a few hundredths of \acrshort{CC} (\cref{sec:main-results}),
-so they serve as context only. SURGE-D's offline predictions use about 0.27\,s
+so they serve as context only. FROST's offline predictions use about 0.27\,s
 or more of future context, which causal models do not have; on DHF1K, the
 causal control (\cref{sec:causal}) showed that this context adds no measurable
 accuracy. The DHF1K test-set result was not available. The analyses of

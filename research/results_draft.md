@@ -1,5 +1,7 @@
 # SURGE-D: results section (draft)
 
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document predates the change and keeps the former name, SURGE-D.
+
 *Drafted 2026-11-09 from `research/log.md` (sections 1–11) and updated 2026-11-12 with the controls of sections 12
 and 13. Every number below is copied from a logged run; the log gives the run folder of each. Items marked
 **[pending]** wait on things outside this project (the DHF1K test server and the IMAR Hollywood-2 ground truth). The

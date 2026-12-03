@@ -4,7 +4,9 @@
 The implementation was written for this thesis and does not import code from
 other saliency projects. This appendix lists its main parts, the points at
 which the work departed from its own procedure, the commands that produce the
-main results, and the forward pass of the decoder.
+main results, and the forward pass of the decoder. The code and the research log
+use the working name of the project: the package is called \texttt{surge}, and
+the log refers to the model as SURGE-D.
 
 \section{Organisation of the Code}
 
@@ -38,7 +40,7 @@ result with the folder it was read from.
     scripts/review\_tables.py & numbers of the checks added after the main results \\
     scripts/g2\_maps.py & prediction-error maps with both mask tokens, the masked-tube readout and the checks of the visible-token encoder (\cref{sec:surprise}) \\
     scripts/g2\_incremental.py & incremental information (\cref{eq:incremental}) and the scores with the trained mask token \\
-    scripts/time\_inference.py & measured inference time of SalFoM, TMFI-Net and SURGE-D (\cref{sec:cost}) \\
+    scripts/time\_inference.py & measured inference time of SalFoM, TMFI-Net and FROST (\cref{sec:cost}) \\
     scripts/count\_umt\_flops.py & operation count of SalFoM's encoder (\cref{sec:cost}) \\
     scripts/tmfi\_net.py, scripts/queue\_17b.sh & operation count and maps of TMFI-Net; the runs of its re-scoring, in order \\
     scripts/queue\_review\_a.sh to \_e.sh & the runs of the checks added after the main results, in order \\
@@ -70,8 +72,8 @@ for either outcome. With the trained token, the maps failed the condition of
 \cref{tab:rules} as they had before (\cref{sec:g2}), so the decision not to train
 the surprise module stands. The scores with the untrained token are kept in
 \cref{tab:app-g2} as a record. The diagnostic on eleven clips without gaze data (\cref{sec:g2}) used
-the untrained token and was not repeated. SURGE-D uses only the encoder, so no
-model, score or comparison of SURGE-D is affected.
+the untrained token and was not repeated. FROST uses only the encoder, so no
+model, score or comparison of FROST is affected.
 
 \paragraph{A test of the analysis programs.} After those decisions had been
 recorded, the programs that compute the prediction-error maps and their
@@ -90,9 +92,9 @@ model or a setting.
 
 \paragraph{The operation count of SalFoM's encoder.} The first count gave 1.90
 \acrshort{TFLOPs} for SalFoM's encoder. That count omitted the products with the
-attention matrices, which the counts of SURGE-D include; with them, it is 2.87
+attention matrices, which the counts of FROST include; with them, it is 2.87
 \acrshort{TFLOPs} (\cref{sec:cost}). The correction raises SalFoM's encoder
-computation per output frame from about 17 to about 25 times that of SURGE-D
+computation per output frame from about 17 to about 25 times that of FROST
 with \acrshort{ViT}-L and from about 6 to about 9 times that with
 \acrshort{ViT}-g, and it makes a causal \acrshort{ViT}-L model cheaper than
 SalFoM's encoder rather than comparable to it.
@@ -106,7 +108,7 @@ under the same rule, which it met, and the third run is reported
 medians differ by at most 5.1\,\%.
 
 \paragraph{The second baseline.} TMFI-Net was added after the comparison with
-SalFoM was complete and the results of SURGE-D were known. Its rules were written
+SalFoM was complete and the results of FROST were known. Its rules were written
 before any of its maps, counts or times existed. The authors distribute its DHF1K
 weights through a service that requires an account. The file used here is a copy
 linked from a fork of the official repository; its size and its block-wise MD5

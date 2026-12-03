@@ -1,4 +1,6 @@
-# Architectural novelty of SURGE-D: how its components are combined, arranged and connected
+# Architectural novelty of FROST: how its components are combined, arranged and connected
+
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
 
 **Question.** Have the existing components been organised, and made to interact, in a way that previous research
 has not explored? Does that arrangement constitute a meaningful research contribution?
@@ -10,13 +12,13 @@ individual components is not the question.
 
 | ID | Architecture | Status | Source |
 |---|---|---|---|
-| A | **SURGE-D** | The thesis model | `Paper/msc-thesis/main.pdf` (commit `b6e499c`), §4.4, pp. 30–33; code in `surge/model.py` |
-| B | **SURGE-D + gated second frozen expert** | Under test (research log §14) | `surge/model.py` (`Expert`, `ExpertFusion`) |
+| A | **FROST** | The thesis model | `Paper/msc-thesis/main.pdf` (commit `b6e499c`), §4.4, pp. 30–33; code in `surge/model.py` |
+| B | **FROST + gated second frozen expert** | Under test (research log §14) | `surge/model.py` (`Expert`, `ExpertFusion`) |
 | C | **The predictor-error path** | Exists in the code (`SurpriseEncoder`, `SCM`), never trained in the final model | thesis §4.5.1 |
 
 Arrangement C is included because it is the one connection in the project whose interaction appears unexplored.
 
-> **Note on independence.** This assessment was written by the same AI assistant that designed SURGE-D, so it is
+> **Note on independence.** This assessment was written by the same AI assistant that designed FROST, so it is
 > not independent. Every precedent below is cited with its source. Where a check could not be made, the text says
 > so.
 
@@ -26,11 +28,11 @@ Arrangement C is included because it is the one connection in the project whose 
 
 | Architecture | Architectural novelty | Defensibility as a contribution |
 |---|---|---|
-| A. SURGE-D (thesis) | **Incremental** | Low as architecture. Its value is empirical: a frozen video world-model encoder with a light multi-frame decoder is enough for video saliency, at low offline cost. |
-| B. SURGE-D + gated second frozen expert | **Weak to incremental** | Low. The arrangement closely parallels TM2SP (TCSVT 2025), and its benefit is not established (14A inconclusive). |
+| A. FROST (thesis) | **Incremental** | Low as architecture. Its value is empirical: a frozen video world-model encoder with a light multi-frame decoder is enough for video saliency, at low offline cost. |
+| B. FROST + gated second frozen expert | **Weak to incremental** | Low. The arrangement closely parallels TM2SP (TCSVT 2025), and its benefit is not established (14A inconclusive). |
 | C. Predictor-error-gated decoder (not built) | **Potentially moderate** | Untested. It is the only arrangement here with no precedent found, and the thesis's RQ2 result gives it a rationale. |
 
-**Answer to the central question, for the thesis architecture (A): no.** SURGE-D arranges established components in
+**Answer to the central question, for the thesis architecture (A): no.** FROST arranges established components in
 established ways, in a combination that, as far as was checked, nobody has assembled for video saliency before:
 - a frozen backbone with a light readout, a log centre prior and a pixel softmax (the DeepGaze II/IIE design);
 - a plain-ViT multi-depth pyramid (DPT, ViTDet);
@@ -44,7 +46,7 @@ evidence attributes the accuracy gain to the encoder, not to the arrangement (Se
 
 ## 1. Decomposition: components, arrangement and information flow
 
-### 1.1 Components of SURGE-D (A)
+### 1.1 Components of FROST (A)
 
 | # | Component | Role | Origin of the component |
 |---|---|---|---|
@@ -105,11 +107,11 @@ beyond the centre prior, frame difference and atypicality).
 
 ## 2. Closest existing architectures (peer-reviewed unless marked)
 
-| Work | What it shares with SURGE-D's *arrangement* | Key difference |
+| Work | What it shares with FROST's *arrangement* | Key difference |
 |---|---|---|
 | **DeepGaze II** (Kümmerer et al., ICCV 2017); **DeepGaze IIE** (Linardos et al., ICCV 2021) | **Frozen pretrained backbone → small trained readout → blur → plus centre bias → softmax over pixels.** "Only the readout network, blur size and centre-bias weight are trained; the feature extractor's weights stay fixed" [DeepGaze IIE, arXiv 2105.12441]. IIE also ensembles several backbones. | Images, not video. CNN backbones, 1×1-convolution readout, no temporal modelling, no multi-scale top-down decoder. |
 | **Video Depth Anything** (Chen et al., CVPR 2025) | **Frozen encoder + lightweight spatio-temporal head + windowed multi-frame output.** It "leverages Depth Anything V2 as a frozen encoder", replaces the DPT head with a lightweight spatio-temporal head, and argues that keeping temporal modelling in the head "prevents the learned representation from being corrupted by the limited video data". Long videos are processed in overlapping segments [arXiv 2501.12375]. | Depth, not saliency. Image encoder (DINOv2-based) applied per frame; temporal attention in the head, not (2+1)D convolutions. |
-| **DPT** (Ranftl et al., ICCV 2021); **ViTDet** (Li et al., ECCV 2022) | Multi-depth taps of a plain ViT, reassembled into a multi-resolution pyramid and fused top-down (DPT); a simple pyramid by up/down-sampling from a plain ViT (ViTDet). | 2D, and the backbones are fine-tuned. SURGE-D's C2–C4 is DPT's tap-to-pyramid mapping with ViTDet-style resampling, extended to 3D. |
+| **DPT** (Ranftl et al., ICCV 2021); **ViTDet** (Li et al., ECCV 2022) | Multi-depth taps of a plain ViT, reassembled into a multi-resolution pyramid and fused top-down (DPT); a simple pyramid by up/down-sampling from a plain ViT (ViTDet). | 2D, and the backbones are fine-tuned. FROST's C2–C4 is DPT's tap-to-pyramid mapping with ViTDet-style resampling, extended to 3D. |
 | **TinyHD-M** (Hu et al., WACV 2023) | **Multi-frame output in video saliency:** the multi-input/multi-output variant predicts one map per input frame, 16 per 16-frame clip [arXiv 2301.04619]. | Small distilled CNN student (3.9 M), trained end to end; no frozen foundation encoder. |
 | **SalFoM** (Moradi et al., ICPR 2024) | Video foundation encoder (UMT-L, a ViT) with a multi-branch decoder, for video saliency. | Encoder **fine-tuned end to end**; **one map per pass** (the last frame); heterogeneous decoder with a locality-aware transformer [arXiv 2404.03097]. |
 | **UniST** (Xiong et al., TCSVT 2025) | Multi-level encoder features, top-down additive fusion, 16-frame clips with a non-causal (middle-frame) target. | Image MViT encoder per frame; saliency-aware transformer; the decoder collapses time to **one map per clip** (the middle frame) [arXiv 2309.08220]. |
@@ -129,7 +131,7 @@ beyond the centre prior, frame difference and atypicality).
 
 ## 3. Arrangement-level comparison
 
-| Feature of the arrangement | SURGE-D (A) | DeepGaze IIE | Video Depth Anything | TinyHD-M | SalFoM | UniST | TM2SP | PredJSal (arXiv) |
+| Feature of the arrangement | FROST (A) | DeepGaze IIE | Video Depth Anything | TinyHD-M | SalFoM | UniST | TM2SP | PredJSal (arXiv) |
 |---|---|---|---|---|---|---|---|---|
 | Frozen pretrained encoder | **yes** (video SSL ViT) | **yes** (image CNNs) | **yes** (image ViT) | no | no | not stated | no | not stated |
 | Multi-depth taps → multi-scale pyramid | yes (4 taps, 3D) | multi-layer readout | DPT-style | hierarchical | yes | yes | yes | yes (3 layers) |
@@ -139,7 +141,7 @@ beyond the centre prior, frame difference and atypicality).
 | Second encoder fused into the pyramid | (B: yes, gated) | output ensemble | no | teacher only | no | no | **yes (gated)** | no |
 | Uses the encoder's own predictor | (C: possible) | — | — | — | — | — | — | motivation only |
 
-Every row in which SURGE-D says "yes" also has a "yes" in some precedent. What no single precedent has is the
+Every row in which FROST says "yes" also has a "yes" in some precedent. What no single precedent has is the
 **co-occurrence** of the following:
 - a frozen *video* foundation encoder (the JEPA family);
 - a 3D DPT/ViTDet-style pyramid;
@@ -150,7 +152,7 @@ Every row in which SURGE-D says "yes" also has a "yes" in some precedent. What n
 
 ---
 
-## 4. Is the SURGE-D arrangement a meaningful contribution?
+## 4. Is the FROST arrangement a meaningful contribution?
 
 The test applied: novelty of arrangement requires (i) a connection or interaction that previous work did not
 explore, and (ii) evidence that the arrangement, not merely its parts, produces an advantage.
@@ -159,7 +161,7 @@ explore, and (ii) evidence that the arrangement, not merely its parts, produces 
 
 1. **A frozen large *video* SSL encoder with a multi-frame central-window decoder, for video saliency.** As far as
    was checked, this co-occurrence is new in peer-reviewed video saliency work. Its consequence is real and
-   measured: one pass of a 1 B-parameter frozen encoder serves 16 output frames, making offline SURGE-D 22–26× faster
+   measured: one pass of a 1 B-parameter frozen encoder serves 16 output frames, making offline FROST 22–26× faster
    per output frame than SalFoM's fine-tuned per-frame design on the same GPU (T5.13).
 2. **But the coupling is the obvious composition of two known ideas.**
    - Multi-output per pass (TinyHD-M) amortises any encoder.
@@ -167,7 +169,7 @@ explore, and (ii) evidence that the arrangement, not merely its parts, produces 
    - Video Depth Anything already pairs a frozen encoder, a light temporal head and windowed multi-frame output, with
      the same stated rationale.
 
-   SURGE-D transfers that pattern to saliency with a video (rather than image) encoder. That is a domain transfer of
+   FROST transfers that pattern to saliency with a video (rather than image) encoder. That is a domain transfer of
    an established arrangement, not a new interaction.
 3. **The internal arrangement (taps → 3D simple pyramid → (2+1)D top-down) is standard dense-prediction practice**
    (DPT + ViTDet + FPN + R(2+1)D) extended to 3D. The output head (log prior + softmax) is DeepGaze's.
@@ -227,7 +229,7 @@ These are variations of TM2SP's idea, not a new kind of interaction.
 - a six-seed follow-up (14D) is running.
 
 Even if adopted, two controls would be needed to call the *arrangement* a contribution:
-- **Output-level ensemble:** average SURGE-D's map with a decoder trained on the expert alone.
+- **Output-level ensemble:** average FROST's map with a decoder trained on the expert alone.
 - **Ungated fusion:** concatenation or plain addition of the two pyramids.
 
 Without those controls, any gain could come from having more features, not from the gated arrangement.
@@ -253,12 +255,12 @@ Without those controls, any gain could come from having more features, not from 
 
 **Why it is not yet a contribution.**
 - It has not been trained or tested.
-- The incremental information was measured against simple cues, not against SURGE-D's own features, which may
+- The incremental information was measured against simple cues, not against FROST's own features, which may
   already contain it.
 - Its cost is real: the masked-tube readout needs about four extra encoder passes on visible tokens.
 
 **Conclusion for C: potentially moderate novelty, conditional on a demonstrated gain.** It needs:
-- a pre-registered test against SURGE-D;
+- a pre-registered test against FROST;
 - an ablation that replaces the error map with a control (atypicality, or another video's error map), to show that
   the *predictor interaction*, not extra input, causes any gain.
 
@@ -268,7 +270,7 @@ Without those controls, any gain could come from having more features, not from 
 
 | Question | Answer |
 |---|---|
-| Are SURGE-D's components organised and made to interact in a way previous research has not explored? | **No.** The co-occurrence is new for video saliency, but each connection follows an established pattern: frozen backbone + readout + log-prior softmax (DeepGaze), taps → 3D pyramid → top-down (DPT/ViTDet/FPN), multi-frame windowed output (TinyHD-M; Video Depth Anything). The flow is plain feed-forward, with no new interaction. |
+| Are FROST's components organised and made to interact in a way previous research has not explored? | **No.** The co-occurrence is new for video saliency, but each connection follows an established pattern: frozen backbone + readout + log-prior softmax (DeepGaze), taps → 3D pyramid → top-down (DPT/ViTDet/FPN), multi-frame windowed output (TinyHD-M; Video Depth Anything). The flow is plain feed-forward, with no new interaction. |
 | Does the arrangement constitute a meaningful research contribution? | **As architecture, only incrementally.** The arrangement's measurable advantage is offline efficiency, through a known mechanism. The accuracy advantage is attributable to the encoder. The defensible contribution is empirical (a frozen JEPA video encoder suffices and runs cheaply offline) plus the evaluation methodology. |
 | Novelty rating | **A: incremental. B: weak to incremental (unproven). C: potentially moderate (untested).** |
 | Most defensible framing for the thesis or a paper | "We show that a frozen self-supervised video world-model encoder, read out by a light multi-frame decoder in the manner of DeepGaze and DPT, outperforms a fine-tuned foundation-model approach at a fraction of the offline cost", rather than "we propose a novel architecture". If arrangement C is built and shown to help under a pre-registered rule with the controls above, it would be the project's strongest architectural claim: *an interaction between a world model's encoder and its predictor inside a saliency decoder*. |

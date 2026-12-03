@@ -1,5 +1,7 @@
 # A second baseline, cost against TMFI-Net, and the 2024–2026 challenges
 
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
+
 *Report written before any change to the thesis (2026-11-26; TMFI-Net's accuracy added 2026-11-27, §2b). Nothing in
 `Paper/msc-thesis/` has been changed and nothing has been committed. The rules for the new measurements are in
 `research/log.md` §17, written at 17:20 on 2026-11-26, before any TMFI-Net count, timing or map.*
@@ -9,8 +11,8 @@
 | Request | Status |
 |---|---|
 | Reword RQ1 so the claim does not rest on SalFoM | **Proposed** (§5), not applied |
-| Re-score TMFI-Net on DHF1K val | **Done** (§2b). The reproduction check passed (val CC 0.5492 against the published 0.554). Every SURGE-D model is more accurate than TMFI-Net, offline and under the identical causal protocol |
-| Cost of SURGE-D against TMFI-Net (RQ3) | **Done** (§2a). Offline SURGE-D is cheaper; the criterion fixed in advance holds |
+| Re-score TMFI-Net on DHF1K val | **Done** (§2b). The reproduction check passed (val CC 0.5492 against the published 0.554). Every FROST model is more accurate than TMFI-Net, offline and under the identical causal protocol |
+| Cost of FROST against TMFI-Net (RQ3) | **Done** (§2a). Offline FROST is cheaper; the criterion fixed in advance holds |
 | Challenge entries 2024–2026 | **Done** (§3). AIM 2024 and NTIRE 2026; all four sources are peer-reviewed and were read in full |
 | No claim beyond "better than SalFoM" | §4–§5. Because of PredJSal, one statement in the thesis is now false and two need qualifying |
 
@@ -24,17 +26,17 @@ random weights, which do not change the time.
 
 | Model | TFLOPs per output frame | ms per output frame, batch 1 | batch 8 |
 |---|---|---|---|
-| SURGE-D ViT-L, offline | 0.114 | 5.08 | 3.12 |
-| SURGE-D ViT-g, offline | 0.328 | 10.25 | 7.64 |
+| FROST ViT-L, offline | 0.114 | 5.08 | 3.12 |
+| FROST ViT-g, offline | 0.328 | 10.25 | 7.64 |
 | **TMFI-Net** (one pass per frame) | **0.715** (backbone 0.601) | **92.25** | **85.51** |
 | SalFoM (TFLOPs: encoder only) | 2.866 | 234.85 | 206.55 |
-| SURGE-D ViT-L, causal | 1.822 | 81.3 | 49.9 |
-| SURGE-D ViT-g, causal | 5.255 | 164.1 | 122.3 |
+| FROST ViT-L, causal | 1.822 | 81.3 | 49.9 |
+| FROST ViT-g, causal | 5.255 | 164.1 | 122.3 |
 
 - **Offline, the criterion holds.** TMFI-Net needs 9.0× (batch 1) and 11.2× (batch 8) the time per output frame of
-  SURGE-D ViT-g; the rule required at least 2× at both batch sizes. In operations, ViT-g needs 2.2× fewer than
+  FROST ViT-g; the rule required at least 2× at both batch sizes. In operations, ViT-g needs 2.2× fewer than
   TMFI-Net and ViT-L 6.3× fewer; in time, ViT-L is 18× and 27× faster.
-- **Causal, there is no advantage.** Causal SURGE-D needs more operations than TMFI-Net: 2.5× with ViT-L and 7.3× with
+- **Causal, there is no advantage.** Causal FROST needs more operations than TMFI-Net: 2.5× with ViT-L and 7.3× with
   ViT-g. In time, causal ViT-L takes 0.88× (batch 1) and 0.58× (batch 8) of TMFI-Net's time: it is faster at
   batch 8, but at batch 1 its times varied (IQR 77.8–118.4 ms, against 92.3 ms for TMFI-Net), so a difference there is
   not established. Causal ViT-g is slower (1.78× and 1.43×). As with SalFoM, the cost advantage is an offline one.
@@ -65,12 +67,12 @@ the authors' file:
 | TMFI-Net as released | 0.5492 | 3.177 | 0.4059 | 1.349 | 0.9177 | 0.7398 |
 | TMFI-Net, best blur (σ 12) | 0.5516 | 3.137 | 0.3983 | 1.343 | 0.9206 | 0.7444 |
 | SalFoM, best blur (σ 16) | 0.5741 | 3.265 | 0.4009 | 1.280 | 0.9277 | 0.7557 |
-| SURGE-D ViT-g, single | 0.6003 | 3.457 | 0.4531 | 1.170 | 0.9308 | 0.7709 |
-| SURGE-D ViT-g, ensemble | 0.6029 | 3.486 | 0.4574 | 1.160 | 0.9314 | 0.7680 |
+| FROST ViT-g, single | 0.6003 | 3.457 | 0.4531 | 1.170 | 0.9308 | 0.7709 |
+| FROST ViT-g, ensemble | 0.6029 | 3.486 | 0.4574 | 1.160 | 0.9314 | 0.7680 |
 
-**Paired tests** (100 videos, 10,000 resamples). ΔCC is SURGE-D minus TMFI-Net at σ 12, with 95 % intervals:
+**Paired tests** (100 videos, 10,000 resamples). ΔCC is FROST minus TMFI-Net at σ 12, with 95 % intervals:
 
-| SURGE-D | Offline, all frames | Causal, every 10th frame (identical protocol) |
+| FROST | Offline, all frames | Causal, every 10th frame (identical protocol) |
 |---|---|---|
 | ViT-L seed 0 | +0.0320 [+0.0188, +0.0465] | +0.0338 [+0.0208, +0.0479] |
 | ViT-L seed 1 | +0.0288 [+0.0158, +0.0427] | +0.0263 [+0.0130, +0.0404] |
@@ -82,13 +84,13 @@ the authors' file:
 | ViT-g ensemble | +0.0513 [+0.0376, +0.0657] | **+0.0517 [+0.0380, +0.0662]** (primary test) |
 
 **Reading, under the rules fixed in advance:**
-- **Offline:** "better than TMFI-Net" holds for every SURGE-D model, on all six metrics. That includes the ViT-L single
+- **Offline:** "better than TMFI-Net" holds for every FROST model, on all six metrics. That includes the ViT-L single
   models, which are not better than SalFoM at its best blur.
 - **Identical protocol:** the primary test passes, and the causal ViT-g ensemble is better than TMFI-Net on all six
   metrics. Every causal model is better on CC. The only interval that includes 0 is causal ViT-L seed 2 on sAUC.
 - **RQ1:** the statement made against SalFoM also holds against TMFI-Net.
 - **With the costs in §2a:**
-  - Offline SURGE-D is more accurate than TMFI-Net and 9–11× faster per output frame.
+  - Offline FROST is more accurate than TMFI-Net and 9–11× faster per output frame.
   - A single causal ViT-L model is more accurate and also faster in measured time, though it needs 2.6× the
     operations.
   - Causal ViT-g is more accurate but slower.
@@ -151,7 +153,7 @@ saliency challenge.
 5. **None of this is comparable with the thesis's results.** Both challenges use new mouse-tracking data and report
    no DHF1K results, while the thesis evaluates on DHF1K eye tracking.
 
-So the entries can be discussed in related work, but cannot be compared with SURGE-D.
+So the entries can be discussed in related work, but cannot be compared with FROST.
 
 **Draft text for Chapter 3 (not inserted).** A new section, "Video Saliency Challenges, 2024–2026":
 
@@ -171,8 +173,8 @@ So the entries can be discussed in related work, but cannot be compared with SUR
 
 ## 4. PredJSal: the closest published work, and what it changes
 
-**What it is.** PredJSal (CVPR 2026 Workshops) builds on V-JEPA 2 ViT-g, the encoder that SURGE-D uses.
-- It **fine-tunes the whole encoder** (learning rate 5×10⁻⁶), whereas SURGE-D keeps it frozen.
+**What it is.** PredJSal (CVPR 2026 Workshops) builds on V-JEPA 2 ViT-g, the encoder that FROST uses.
+- It **fine-tunes the whole encoder** (learning rate 5×10⁻⁶), whereas FROST keeps it frozen.
 - It adds a temporal-attention module and a 3D convolutional decoder that reads layers 10, 20, 30 and the last layer.
 - It takes 16 frames at 256×256 and predicts the map of the last frame, sliding with a stride of 1. So the encoder
   runs **once per output frame**.
@@ -190,8 +192,8 @@ So the entries can be discussed in related work, but cannot be compared with SUR
 | DHF1K val | CC | NSS | SIM* | AUC-J* |
 |---|---|---|---|---|
 | PredJSal (its own evaluator; checkpoint chosen on val by its released code) | 0.610 | 3.572 | 0.474 | 0.934 |
-| SURGE-D ViT-g, 3-seed ensemble (this thesis's evaluator) | 0.6029 | 3.486 | 0.4574 | 0.9314 |
-| SURGE-D ViT-g, single model | 0.6003 | 3.457 | 0.4531 | 0.9308 |
+| FROST ViT-g, 3-seed ensemble (this thesis's evaluator) | 0.6029 | 3.486 | 0.4574 | 0.9314 |
+| FROST ViT-g, single model | 0.6003 | 3.457 | 0.4531 | 0.9308 |
 | SalFoM (this thesis's evaluator) | 0.5639 | 3.326 | 0.4130 | 0.9243 |
 | SalFoM, same maps, TMFI-Net's code (log §1) | 0.5642 | 3.327 | 0.4347 | 0.9271 |
 
@@ -206,8 +208,8 @@ gives SIM +0.022 and AUC-J +0.003 higher, so only CC and NSS can be compared acr
    - whether such an encoder is sufficient without adaptation;
    - at what cost per output frame;
    - whether its own predictor's error marks where people look.
-2. **SURGE-D is not the most accurate published DHF1K model.**
-   - On CC and NSS, the comparable metrics, PredJSal's single model is ahead of SURGE-D's ensemble by 0.007 CC and
+2. **FROST is not the most accurate published DHF1K model.**
+   - On CC and NSS, the comparable metrics, PredJSal's single model is ahead of FROST's ensemble by 0.007 CC and
      0.09 NSS on val, and ahead of the single model by 0.010 and 0.12.
    - This is across evaluators, unpaired, and with PredJSal's epoch chosen on val.
    - The claim therefore stays "more accurate than the re-scored baselines", which is your "better than SalFoM", plus
@@ -217,10 +219,10 @@ gives SIM +0.022 and AUC-J +0.003 higher, so only CC and NSS can be compared acr
    - What the thesis tested: low-rank adaptation of ViT-L, which did not help.
    - What it did not test: full fine-tuning of ViT-g, which is what PredJSal does and reports slightly higher scores
      with.
-   - Its decoder and evaluator differ from SURGE-D's, so the comparison is not clean. Whether full fine-tuning helps
+   - Its decoder and evaluator differ from FROST's, so the comparison is not clean. Whether full fine-tuning helps
      the larger encoder stays open, as Future Work already says.
 4. **RQ3 becomes stronger.** PredJSal runs its ViT-g once per output frame. By this thesis's count for that encoder at
-   16×256², its encoder alone needs 5.09 TFLOPs per output frame, at least 15× the 0.328 of offline SURGE-D ViT-g.
+   16×256², its encoder alone needs 5.09 TFLOPs per output frame, at least 15× the 0.328 of offline FROST ViT-g.
    This is derived rather than measured, and its decoder is not counted. Its authors report about 11 frames per second
    for one model on an A100.
 5. **RQ2 gains a direct counterpoint.**

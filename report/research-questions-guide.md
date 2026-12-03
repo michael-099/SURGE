@@ -1,4 +1,6 @@
-# The three research questions of the SURGE-D thesis: a study guide
+# The three research questions of the FROST thesis: a study guide
+
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
 
 This guide teaches the reasoning behind each research question (RQ) of the thesis: what each question means, how the
 thesis tries to answer it, how each experiment produces evidence, and how strong that evidence is. It is based on the
@@ -54,9 +56,9 @@ and several metrics well defined. It follows Kümmerer et al. in this.
 > land on the dog, and a few on a person throwing a ball. A good prediction puts most of its probability on the dog,
 > some on the person and almost none on the sand.
 
-### 0.2 The model, SURGE-D (§4.4, Fig. 4.1)
+### 0.2 The model, FROST (§4.4, Fig. 4.1)
 
-Think of SURGE-D as two parts. The first is a large, already trained "eye" that is never changed. The second is a
+Think of FROST as two parts. The first is a large, already trained "eye" that is never changed. The second is a
 small "interpreter" that is trained to turn what the eye sees into a saliency map.
 
 **The frozen encoder (§4.4.1).** The "eye" is a V-JEPA 2 video transformer.
@@ -104,9 +106,9 @@ without gaps. One forward pass therefore yields usable maps for 16 original fram
 
 Each model trains for three epochs, and the best epoch is chosen on the holdout.
 
-**The name.** SURGE stands for *SURprise-Gated Encoder*–decoder. In the original design, the predictor's error was to
-modulate the decoder. The suffix D marks the reduced design that remained after the surprise branch did not meet its
-condition (§4.4). That history is RQ2.
+**The name.** FROST stands for *saliency from a FROzen Self-supervised Transformer* (§4.4). The research log and the
+code use the project's working name, SURGE-D, which referred to the original design: there, the predictor's error
+was to modulate the decoder. That branch did not meet its condition, and that history is RQ2.
 
 ### 0.3 Data: where models are chosen and where they are tested (§4.1, §4.3, Table 4.3)
 
@@ -171,7 +173,7 @@ seeing the test results, and moving a threshold after seeing which side of it a 
 | none | before or during the main evaluation, before the runs it governs | depends on the rule |
 | † | 10–11 November 2026 (seeds, blur, causal control, three-seed ablations) | the main results, including the lead over SalFoM |
 | ‡ | 11 November 2026 (incremental information, measured time) | the main results and the first surprise result |
-| § | 26 November 2026 (TMFI-Net) | every SURGE-D result; no TMFI-Net map, count or time existed yet |
+| § | 26 November 2026 (TMFI-Net) | every FROST result; no TMFI-Net map, count or time existed yet |
 
 The two components tested after the main evaluation have their own table (Table 4.2). Corrections and deviations are
 listed in §B.2.
@@ -262,7 +264,7 @@ videos with the same evaluator (§5.4.1), then challenge the comparison: seeds, 
 - **Rule.** Agreement within 0.002 for CC and SIM, and within 0.01 for NSS and KLD.
 - **Results.** On SalFoM's maps, CC 0.5639 against a reference of 0.5642, and NSS 3.3264 against 3.3268. SIM, KLD and
   AUC-J of that reference code use other normalisations. Against a second evaluator, CC, NSS, SIM and KLD agreed per
-  video to within 5×10⁻⁵, and AUC-J agreed in the mean. Two deviations were found and corrected before any SURGE-D
+  video to within 5×10⁻⁵, and AUC-J agreed in the mean. Two deviations were found and corrected before any FROST
   model was scored.
 - **Not covered.** sAUC, whose negatives are drawn by a procedure specific to the thesis. It is compared only within
   the thesis.
@@ -311,15 +313,15 @@ Both sizes are reported: ViT-g as the more accurate model, ViT-L because its enc
 2. **A handicapped baseline?** Each baseline also gets the blur that suits it best *on the test set*, which favours it.
    - Against **SalFoM** (σ 16), every ViT-g model and the ViT-L ensemble remain better; the ViT-g ensemble by +0.029
      [+0.019, +0.039]. Single ViT-L models are not reliably better: two of three intervals include zero.
-   - Against **TMFI-Net** (σ 12), *every* SURGE-D model is better, on all six metrics: by 0.029 to 0.036 CC for single
+   - Against **TMFI-Net** (σ 12), *every* FROST model is better, on all six metrics: by 0.029 to 0.036 CC for single
      ViT-L models, 0.043 to 0.049 for single ViT-g models, and 0.039 and 0.051 for the ensembles.
 3. **Freezing or the encoder?** A frozen UMT-L with the same decoder scores 0.545: 0.019 below SalFoM and 0.039 below
    V-JEPA 2 ViT-L. Freezing as such does not explain the gain. (One seed, 224×224 input, ten epochs.)
 
 #### Experiment 1.5: The causal control (§5.4.2, Table 5.6)
 
-- **Objective.** Both baselines see only past frames; offline SURGE-D also sees later ones. Remove that difference.
-- **Setup.** A causal SURGE-D, three seeds per encoder, scored on every tenth frame (6,076 frames), with the baselines
+- **Objective.** Both baselines see only past frames; offline FROST also sees later ones. Remove that difference.
+- **Setup.** A causal FROST, three seeds per encoder, scored on every tenth frame (6,076 frames), with the baselines
   on the same frames and at their best blur.
 - **Rule.** The interval of ΔCC between the causal three-seed ensemble and the baseline at its best blur must lie above
   zero. The primary test for TMFI-Net is the ViT-g ensemble.
@@ -348,9 +350,9 @@ ensemble reliably beats SalFoM. All of this holds on the validation set.
 ### 1.5 What the thesis does *not* claim: PredJSal and the challenges (§3.4, §3.5)
 
 - **PredJSal** (CVPR 2026 workshops) fine-tunes the same V-JEPA 2 ViT-g encoder in full. It reports a validation CC of
-  0.610 and an NSS of 3.572, above SURGE-D's 0.603 and 3.486. That difference crosses evaluation code, and it may favour PredJSal:
+  0.610 and an NSS of 3.572, above FROST's 0.603 and 3.486. That difference crosses evaluation code, and it may favour PredJSal:
   its released training code keeps the checkpoint with the highest CC on a validation folder, which its example DHF1K configuration sets to the DHF1K validation set (the paper does not say how the checkpoint was chosen). It cannot be tested, because no DHF1K-trained weights are public.
-- **So SURGE-D is not shown to be the most accurate published model.** Never say "state of the art". Say "more accurate
+- **So FROST is not shown to be the most accurate published model.** Never say "state of the art". Say "more accurate
   than the two re-scored published models".
 - **The distinct contributions against PredJSal:** the encoder is frozen, one pass predicts sixteen frames, the
   comparison is paired and re-scored, and the predictor's error is tested directly.
@@ -368,7 +370,7 @@ ensemble reliably beats SalFoM. All of this holds on the validation set.
   optimistic, so on this point the margins are conservative (§5.2, §5.8).
 - **SalFoM's maps** come from a program that is not part of the thesis code, so their fidelity was not verified
   independently. TMFI-Net's were checked against a published score.
-- **TMFI-Net is the weaker baseline,** and it was added after the SURGE-D results were known. SalFoM remains the harder
+- **TMFI-Net is the weaker baseline,** and it was added after the FROST results were known. SalFoM remains the harder
   test.
 
 **Other limits.** CC decides, and the blur is tuned for CC. Overlap between V-JEPA 2's pre-training videos and DHF1K
@@ -399,7 +401,7 @@ errors tell us anything about gaze that simple cues (motion, unusual-looking reg
 **The uncertainty it addresses.** The idea that the unexpected draws attention has strong support from models built on
 hand-crafted features, notably the Bayesian surprise of Itti and Baldi (§1.2, §3.6). It had not been tested with the
 learned predictor of a modern video model (§3.7). The original project was built on this hypothesis: the predictor's
-error was meant to modulate the decoder, hence "SURprise-Gated" (§4.4).
+error was meant to modulate the decoder, which gave the project its working name, SURGE (§4.4).
 
 **Why it matters.**
 - **If true,** prediction error would be a principled attention cue learned without any gaze data (§1.2).
@@ -498,7 +500,7 @@ the thesis fits a **log-linear model** of where fixations fall (Eq. 4.9):
 - **Interpretation.** A negative NSS means that, on average, people looked at regions the predictor found *easier* than
   average to predict. The error maps are worse than the simple cues and point away from fixations.
 - **What it means for RQ2.** The condition is not met with either token. The surprise branch was not built, and the model became
-  SURGE-D.
+  FROST.
 
 #### Experiment 2.2: Ruling out the "wrong query" explanation (§5.5.1, §5.5.3)
 
@@ -552,12 +554,12 @@ atypicality or the centre bias, at least as Eq. 4.9 represents them.
   decoder, which already sees the encoder's features, can exploit it.
 - **Setup.**
   - The masked-tube error (trained token), standardised within each tubelet, enters each pyramid level through a
-    zero-initialised modulation (Eq. 4.12). The model therefore starts as SURGE-D.
+    zero-initialised modulation (Eq. 4.12). The model therefore starts as FROST.
   - ViT-g, with a seed-0 screen.
   - As a control, the trained model is also scored with error maps rotated by 180°, which keep their statistics but no
     longer line up with the frame, and with zero maps.
-- **Rule (Table 4.2).** Seeds 1 and 2 run only if seed 0 reaches a holdout CC of at least 0.5896. The modulation is adopted only if the three-seed rule finds an effect both over SURGE-D and over the same model given the rotated maps.
-- **Results.** The best epoch reached 0.5857, against 0.5866 for SURGE-D (−0.0009), so the screen was not passed. With
+- **Rule (Table 4.2).** Seeds 1 and 2 run only if seed 0 reaches a holdout CC of at least 0.5896. The modulation is adopted only if the three-seed rule finds an effect both over FROST and over the same model given the rotated maps.
+- **Results.** The best epoch reached 0.5857, against 0.5866 for FROST (−0.0009), so the screen was not passed. With
   its own, rotated or zero error maps, the model scored 0.5857, 0.5856 and 0.5856.
 - **Interpretation.** The decoder learned to ignore the error. Two readings remain (§5.5.4): the encoder's features may
   already contain that information, or three epochs on 540 videos may be too few for the modulation to learn to use
@@ -644,7 +646,7 @@ two readouts, two frame rates, stand-alone and combined analyses, and a test ins
 does the bill per frame compare with SalFoM's and TMFI-Net's? And can it be halved again for free?
 
 **Its origin.** The question goes back to the proposal, which estimated the cost per output frame in advance and
-expected SURGE-D to be about ten times cheaper than a sliding window of the kind SalFoM uses (§5.7, "Relation to the
+expected FROST to be about ten times cheaper than a sliding window of the kind SalFoM uses (§5.7, "Relation to the
 original proposal").
 
 ### 3.2 How the thesis measures cost (§4.8.3)
@@ -655,7 +657,7 @@ original proposal").
 - **Time.** 50 timed passes after 10 warm-up passes on one RTX A5000, bfloat16, batches of 1 and 8, median. Decoding,
   resizing and blur are excluded for all models.
 - **Criterion (‡, and § for TMFI-Net).** The claim of an efficiency advantage is withdrawn if the baseline needs less
-  than **twice** the time per output frame of offline SURGE-D ViT-g, at either batch size.
+  than **twice** the time per output frame of offline FROST ViT-g, at either batch size.
 
 ### 3.3 The experiments
 
@@ -665,8 +667,8 @@ original proposal").
 |---|---|---|
 | SalFoM (encoder only) | 2.87 | about 9× |
 | TMFI-Net | 0.715 | 2.2× |
-| SURGE-D ViT-g, offline / causal | 0.328 / 5.26 | 1× / 16× |
-| SURGE-D ViT-L, offline / causal | 0.114 / 1.82 | about 0.35× / 5.5× |
+| FROST ViT-g, offline / causal | 0.328 / 5.26 | 1× / 16× |
+| FROST ViT-L, offline / causal | 0.114 / 1.82 | about 0.35× / 5.5× |
 
 SalFoM needs about 25 times, and TMFI-Net 6.3 times, the operations of offline ViT-L.
 
@@ -677,7 +679,7 @@ SalFoM needs about 25 times, and TMFI-Net 6.3 times, the operations of offline V
 - **TMFI-Net:** 9.0 times (batch 1) and 11.2 times (batch 8) the time of offline ViT-g; 18 and 27 times that of ViT-L.
 - **The criterion of 2× is met against both baselines.**
 - **Why time ratios exceed operation ratios.** They also reflect implementations: SalFoM forms its attention matrix
-  explicitly, SURGE-D uses a fused kernel. The share was not measured.
+  explicitly, FROST uses a fused kernel. The share was not measured.
 
 #### Experiment 3.3: The cost of causal prediction (§5.6.1)
 
@@ -711,12 +713,12 @@ A causal model needs one pass per output frame, so the sixteen-fold saving is go
 
 ### 3.4 The answer (§6.1)
 
-Offline, SURGE-D ViT-g needs about a ninth of SalFoM's encoder computation and less than a twentieth of its time, and
+Offline, FROST ViT-g needs about a ninth of SalFoM's encoder computation and less than a twentieth of its time, and
 less than half of TMFI-Net's operations and a ninth to an eleventh of its time. The saving is lost in causal use.
 Halving the offline cost again without a loss of accuracy is suggested, not established.
 
 > *Hypothetical example.* A bus that carries sixteen passengers may burn more fuel than a car and still use less per
-> passenger. SURGE-D is the bus. Causal prediction makes the bus carry one passenger per trip.
+> passenger. FROST is the bus. Causal prediction makes the bus carry one passenger per trip.
 
 ### 3.5 Critical examination
 
@@ -740,7 +742,7 @@ RQ3 serve the first half (accuracy and price); RQ2 serves the second.
 ```
 Evaluator check (5.2) ...... underlies every "same evaluator" claim
 Encoder choice (5.3) -----+
-                          +--> SURGE-D --> RQ1: accuracy against SalFoM and TMFI-Net (5.4)
+                          +--> FROST --> RQ1: accuracy against SalFoM and TMFI-Net (5.4)
 Surprise test (5.5.1) ----+       |
   (surprise not included)         +------> RQ3: cost against the same two models (5.6)
         |
@@ -782,7 +784,7 @@ Try to answer each question before reading the answer.
    SalFoM scores higher (0.5741 against 0.5516 at their best blur), and single ViT-L models do not reliably beat it.
 3. **You knew your own results before adding TMFI-Net. Is that a problem?** It is disclosed (§5.8, §B.2). The rules
    were written before any TMFI-Net map, count or time existed, and they reuse the SalFoM rules.
-4. **Is SURGE-D state of the art?** Not shown. PredJSal reports 0.610 on validation with other code and could not be
+4. **Is FROST state of the art?** Not shown. PredJSal reports 0.610 on validation with other code and could not be
    re-scored.
 5. **What does the causal control remove, and what does it leave unequal?** It removes access to later frames. It leaves
    the encoder, input resolution and training unequal.

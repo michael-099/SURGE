@@ -11,18 +11,18 @@ This thesis asked whether the representations of a self-supervised video
 encoder trained by feature prediction are sufficient for video saliency
 prediction without adapting the encoder, whether the encoder's own prediction
 error indicates where people look, and how much computation such an approach
-needs. To answer these questions, it developed SURGE-D, which combines a frozen
+needs. To answer these questions, it developed FROST, which combines a frozen
 \acrshort{V-JEPA}~2 encoder with a light decoder that reads four intermediate
 layers, rebuilds a multi-scale pyramid, decodes it with factorised
 spatio-temporal convolutions and predicts saliency maps for sixteen frames per
 forward pass. Each component that was tested was evaluated under a rule written
-in a dated log before the corresponding experiment, each SURGE-D model was scored on the validation
+in a dated log before the corresponding experiment, each FROST model was scored on the validation
 set, which serves as the test set, only after its settings had been fixed, all
 models were scored by a single evaluator checked against reference code (except for \acrshort{sAUC}), and
 differences were assessed with paired statistics. Two candidate components
 tested after the main evaluation, one giving the decoder the predictor's error
 and one letting it carry its state from one window to the next, were evaluated
-in the same way; neither was adopted, and the final model is the SURGE-D
+in the same way; neither was adopted, and the final model is the FROST
 evaluated throughout the thesis. The answers to the research questions are as
 follows.
 
@@ -47,7 +47,7 @@ than from freezing as such, because a frozen \acrshort{UMT}-L encoder with the s
 decoder scored below SalFoM, and adapting the encoder was not needed to exceed
 the two models: low-rank
 adaptation of \acrshort{ViT}-L, the one form of adaptation that was tested, lowered holdout accuracy
-in every seed. SURGE-D is not shown to be the most accurate published model:
+in every seed. FROST is not shown to be the most accurate published model:
 PredJSal, which fine-tunes the \acrshort{V-JEPA}~2 \acrshort{ViT}-g encoder in
 full, reports higher scores with its own evaluation code and could not be
 re-scored. These are validation-set results; the official test-set
@@ -69,7 +69,7 @@ own, rotated or zero error maps, its holdout \acrshort{CC} was the same within
 it out; it does not refute surprise-based accounts of attention.
 
 \paragraph{RQ3.} Because one forward pass serves sixteen output frames,
-offline SURGE-D with \acrshort{ViT}-g needs about a ninth of SalFoM's encoder
+offline FROST with \acrshort{ViT}-g needs about a ninth of SalFoM's encoder
 computation per output frame and, as released, less than a twentieth of its
 time, which meets the criterion fixed before the timing by a wide margin. Against
 TMFI-Net, a much lighter model, it needs less than half the operations and a ninth
@@ -88,7 +88,7 @@ and whether the two savings combine was not tested.
 %----------------------------------------------------------------------------
 \section{Contributions}\label{sec:final-contributions}
 
-The thesis makes four contributions. First, it presents SURGE-D, a video
+The thesis makes four contributions. First, it presents FROST, a video
 saliency model with a frozen self-supervised encoder and a 7-million-parameter
 multi-frame decoder, which was more accurate than two published models, a fine-tuned
 foundation encoder and a video transformer trained for the task,
@@ -156,7 +156,7 @@ encoder, and the \acrshort{V-JEPA}~2.1 encoder should also be compared at the
 resolution at which it was trained.
 
 \paragraph{Efficient causal prediction.} A causal model needs one forward pass
-per output frame, so the saving that SURGE-D gains from predicting sixteen
+per output frame, so the saving that FROST gains from predicting sixteen
 frames per pass does not carry over to streaming use: the causal \acrshort{ViT}-g model
 needs nearly twice SalFoM's encoder computation per output frame, and the
 causal \acrshort{ViT}-L model, which needs about two thirds of it, was reliably more
@@ -170,7 +170,7 @@ frozen encoder holds under task-driven gaze, such as that recorded during
 action recognition, where SalFoM's authors attribute the weaker results of
 their model to the task and to overfitting on a small training set
 (\cref{sec:related-vfm}), would require re-scoring the published models on such data. Scenes in which gaze follows the person who speaks, a characteristic
-failure of SURGE-D on DHF1K (\cref{sec:qualitative}), call for models that
+failure of FROST on DHF1K (\cref{sec:qualitative}), call for models that
 determine who is speaking.
 
 \paragraph{Revisiting surprise.} The error of the released predictor carries

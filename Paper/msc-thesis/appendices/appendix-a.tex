@@ -15,7 +15,7 @@ first model.
 
 \begin{table}[htbp]
   \centering
-  \caption{Paired bootstrap differences between SURGE-D and SalFoM on DHF1K
+  \caption{Paired bootstrap differences between FROST and SalFoM on DHF1K
   validation, all six metrics}\label{tab:app-boot}
   \small
   \begin{tabular}{@{}lcccc@{}}
@@ -76,7 +76,7 @@ three-seed ensemble with its seed-0 member.
 
 \begin{table}[htbp]
   \centering
-  \caption{Paired bootstrap differences between SURGE-D and SalFoM with its best
+  \caption{Paired bootstrap differences between FROST and SalFoM with its best
   blur ($\sigma=16$) on DHF1K validation, all six metrics (100 videos, 10,000
   resamples)}\label{tab:app-boot-best}
   \small
@@ -96,15 +96,15 @@ three-seed ensemble with its seed-0 member.
 
 \begin{table}[htbp]
   \centering
-  \caption{Paired bootstrap differences between SURGE-D and TMFI-Net with its
+  \caption{Paired bootstrap differences between FROST and TMFI-Net with its
   best blur ($\sigma=12$) on DHF1K validation, all six metrics (100 videos, 10,000
-  resamples). For \acrshort{KLD}, negative differences favour SURGE-D}\label{tab:app-tmfi}
+  resamples). For \acrshort{KLD}, negative differences favour FROST}\label{tab:app-tmfi}
   \small
   \begin{tabular}{@{}lcccc@{}}
     \toprule
     \textbf{Metric} & \textbf{Seed 0} & \textbf{Seed 1} & \textbf{Seed 2} & \textbf{Ensemble} \\
     \midrule
-    \multicolumn{5}{@{}l}{\emph{SURGE-D \acrshort{ViT}-g}} \\[2pt]
+    \multicolumn{5}{@{}l}{\emph{FROST \acrshort{ViT}-g}} \\[2pt]
     \acrshort{CC} & \dci{+0.0487}{+0.0351, +0.0632} & \dci{+0.0432}{+0.0296, +0.0574} & \dci{+0.0441}{+0.0297, +0.0591} & \dci{+0.0513}{+0.0376, +0.0657} \\[5pt]
     \acrshort{NSS} & \dci{+0.3194}{+0.2316, +0.4137} & \dci{+0.2894}{+0.2029, +0.3819} & \dci{+0.3348}{+0.2406, +0.4351} & \dci{+0.3487}{+0.2601, +0.4439} \\[5pt]
     \acrshort{SIM} & \dci{+0.0548}{+0.0461, +0.0640} & \dci{+0.0475}{+0.0388, +0.0566} & \dci{+0.0666}{+0.0569, +0.0770} & \dci{+0.0591}{+0.0504, +0.0685} \\[5pt]
@@ -112,7 +112,7 @@ three-seed ensemble with its seed-0 member.
     \acrshort{AUC-J} & \dci{+0.0102}{+0.0066, +0.0148} & \dci{+0.0093}{+0.0055, +0.0140} & \dci{+0.0094}{+0.0056, +0.0142} & \dci{+0.0108}{+0.0071, +0.0154} \\[5pt]
     \acrshort{sAUC} & \dci{+0.0265}{+0.0175, +0.0360} & \dci{+0.0189}{+0.0100, +0.0283} & \dci{+0.0172}{+0.0077, +0.0272} & \dci{+0.0236}{+0.0146, +0.0333} \\[5pt]
     \midrule
-    \multicolumn{5}{@{}l}{\emph{SURGE-D \acrshort{ViT}-L}} \\[2pt]
+    \multicolumn{5}{@{}l}{\emph{FROST \acrshort{ViT}-L}} \\[2pt]
     \acrshort{CC} & \dci{+0.0320}{+0.0188, +0.0465} & \dci{+0.0288}{+0.0158, +0.0427} & \dci{+0.0356}{+0.0219, +0.0504} & \dci{+0.0394}{+0.0262, +0.0536} \\[5pt]
     \acrshort{NSS} & \dci{+0.2115}{+0.1280, +0.3047} & \dci{+0.1698}{+0.0888, +0.2588} & \dci{+0.2338}{+0.1468, +0.3288} & \dci{+0.2800}{+0.1951, +0.3728} \\[5pt]
     \acrshort{SIM} & \dci{+0.0509}{+0.0421, +0.0602} & \dci{+0.0299}{+0.0218, +0.0383} & \dci{+0.0455}{+0.0364, +0.0554} & \dci{+0.0503}{+0.0417, +0.0595} \\[5pt]
@@ -125,7 +125,7 @@ three-seed ensemble with its seed-0 member.
 
 \begin{table}[htbp]
   \centering
-  \caption{Paired bootstrap differences between causal SURGE-D and TMFI-Net with
+  \caption{Paired bootstrap differences between causal FROST and TMFI-Net with
   its best blur ($\sigma=12$) on DHF1K validation, every tenth frame, all six
   metrics (100 videos, 10,000 resamples)}\label{tab:app-tmfi-causal}
   \small
@@ -133,7 +133,7 @@ three-seed ensemble with its seed-0 member.
     \toprule
     \textbf{Metric} & \textbf{Seed 0} & \textbf{Seed 1} & \textbf{Seed 2} & \textbf{Ensemble} \\
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-g}} \\[2pt]
+    \multicolumn{5}{@{}l}{\emph{Causal FROST \acrshort{ViT}-g}} \\[2pt]
     \acrshort{CC} & \dci{+0.0474}{+0.0336, +0.0622} & \dci{+0.0409}{+0.0269, +0.0555} & \dci{+0.0421}{+0.0280, +0.0572} & \dci{+0.0517}{+0.0380, +0.0662} \\[5pt]
     \acrshort{NSS} & \dci{+0.3058}{+0.2178, +0.3994} & \dci{+0.2891}{+0.2015, +0.3810} & \dci{+0.2951}{+0.2067, +0.3910} & \dci{+0.3427}{+0.2568, +0.4350} \\[5pt]
     \acrshort{SIM} & \dci{+0.0585}{+0.0495, +0.0679} & \dci{+0.0452}{+0.0365, +0.0544} & \dci{+0.0601}{+0.0509, +0.0701} & \dci{+0.0583}{+0.0496, +0.0676} \\[5pt]
@@ -141,7 +141,7 @@ three-seed ensemble with its seed-0 member.
     \acrshort{AUC-J} & \dci{+0.0108}{+0.0070, +0.0155} & \dci{+0.0107}{+0.0069, +0.0154} & \dci{+0.0097}{+0.0058, +0.0145} & \dci{+0.0119}{+0.0081, +0.0166} \\[5pt]
     \acrshort{sAUC} & \dci{+0.0200}{+0.0109, +0.0295} & \dci{+0.0212}{+0.0123, +0.0308} & \dci{+0.0137}{+0.0040, +0.0235} & \dci{+0.0221}{+0.0132, +0.0315} \\[5pt]
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-L}} \\[2pt]
+    \multicolumn{5}{@{}l}{\emph{Causal FROST \acrshort{ViT}-L}} \\[2pt]
     \acrshort{CC} & \dci{+0.0338}{+0.0208, +0.0479} & \dci{+0.0263}{+0.0130, +0.0404} & \dci{+0.0288}{+0.0152, +0.0437} & \dci{+0.0396}{+0.0266, +0.0538} \\[5pt]
     \acrshort{NSS} & \dci{+0.2272}{+0.1447, +0.3165} & \dci{+0.1930}{+0.1092, +0.2832} & \dci{+0.2273}{+0.1406, +0.3218} & \dci{+0.2715}{+0.1890, +0.3617} \\[5pt]
     \acrshort{SIM} & \dci{+0.0527}{+0.0437, +0.0620} & \dci{+0.0350}{+0.0262, +0.0443} & \dci{+0.0522}{+0.0426, +0.0627} & \dci{+0.0511}{+0.0422, +0.0605} \\[5pt]
@@ -166,14 +166,14 @@ three-seed ensemble with its seed-0 member.
     TMFI-Net, released & reproduction check (\cref{sec:main-results}); baseline & none \\
     TMFI-Net, blur grid ($\sigma$ from 0 to 24) & upper bound for the baseline & none \\
     TMFI-Net, released and best blur, every tenth frame & causal control & none \\
-    SURGE-D \acrshort{ViT}-L, seed 0 and ensemble & RQ1 & which maps were first prepared for the official test set \\
-    SURGE-D \acrshort{ViT}-g, seed 0 and ensemble & RQ1, including the comparison of encoder sizes & which maps were prepared for the official test set, replacing the \acrshort{ViT}-L maps \\
-    SURGE-D \acrshort{ViT}-g on 600 videos, seed 0 and ensemble & test-set submission (\cref{sec:main-results}) & whether these models replace the 540-video models for the official test set (they did not) \\
-    SURGE-D, seeds 1 and 2 of both encoders & seed check & none \\
-    Frozen \acrshort{UMT}-L with the SURGE-D decoder & encoder check & none \\
-    Causal SURGE-D \acrshort{ViT}-g and \acrshort{ViT}-L, three seeds and ensemble each (every tenth frame) & RQ1 (causal control) & none \\
-    SalFoM, released and best blur, and offline SURGE-D \acrshort{ViT}-g and \acrshort{ViT}-L, on the same frames & causal control & none \\
-    SURGE-D \acrshort{ViT}-g, seed 0, scored again & reproduction check of a later investigation (research log, section 15) & none \\
+    FROST \acrshort{ViT}-L, seed 0 and ensemble & RQ1 & which maps were first prepared for the official test set \\
+    FROST \acrshort{ViT}-g, seed 0 and ensemble & RQ1, including the comparison of encoder sizes & which maps were prepared for the official test set, replacing the \acrshort{ViT}-L maps \\
+    FROST \acrshort{ViT}-g on 600 videos, seed 0 and ensemble & test-set submission (\cref{sec:main-results}) & whether these models replace the 540-video models for the official test set (they did not) \\
+    FROST, seeds 1 and 2 of both encoders & seed check & none \\
+    Frozen \acrshort{UMT}-L with the FROST decoder & encoder check & none \\
+    Causal FROST \acrshort{ViT}-g and \acrshort{ViT}-L, three seeds and ensemble each (every tenth frame) & RQ1 (causal control) & none \\
+    SalFoM, released and best blur, and offline FROST \acrshort{ViT}-g and \acrshort{ViT}-L, on the same frames & causal control & none \\
+    FROST \acrshort{ViT}-g, seed 0, scored again & reproduction check of a later investigation (research log, section 15) & none \\
     Stored per-video scores and the annotations & qualitative examples (\cref{sec:qualitative}) and descriptive analyses of the same investigation & none \\
     Five videos, ensembles of both encoders & format check of the test-set export (\cref{sec:main-results}) & none \\
     \bottomrule
@@ -182,7 +182,7 @@ three-seed ensemble with its seed-0 member.
 
 \begin{table}[htbp]
   \centering
-  \caption{Paired bootstrap differences between causal SURGE-D and SalFoM
+  \caption{Paired bootstrap differences between causal FROST and SalFoM
   with its best blur ($\sigma=16$) on DHF1K validation, every tenth frame, all six
   metrics (100 videos, 10,000 resamples)}\label{tab:app-causal}
   \small
@@ -190,7 +190,7 @@ three-seed ensemble with its seed-0 member.
     \toprule
     \textbf{Metric} & \textbf{Seed 0} & \textbf{Seed 1} & \textbf{Seed 2} & \textbf{Ensemble} \\
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-g}} \\[2pt]
+    \multicolumn{5}{@{}l}{\emph{Causal FROST \acrshort{ViT}-g}} \\[2pt]
     \acrshort{CC} & \dci{+0.0249}{+0.0142, +0.0362} & \dci{+0.0184}{+0.0080, +0.0294} & \dci{+0.0196}{+0.0082, +0.0314} & \dci{+0.0292}{+0.0188, +0.0400} \\[5pt]
     \acrshort{NSS} & \dci{+0.1807}{+0.1101, +0.2540} & \dci{+0.1640}{+0.0966, +0.2352} & \dci{+0.1700}{+0.0984, +0.2462} & \dci{+0.2177}{+0.1506, +0.2894} \\[5pt]
     \acrshort{SIM} & \dci{+0.0560}{+0.0478, +0.0642} & \dci{+0.0427}{+0.0349, +0.0505} & \dci{+0.0576}{+0.0489, +0.0664} & \dci{+0.0558}{+0.0479, +0.0638} \\[5pt]
@@ -198,7 +198,7 @@ three-seed ensemble with its seed-0 member.
     \acrshort{AUC-J} & \dci{+0.0036}{+0.0019, +0.0055} & \dci{+0.0036}{+0.0019, +0.0053} & \dci{+0.0025}{+0.0006, +0.0046} & \dci{+0.0047}{+0.0031, +0.0065} \\[5pt]
     \acrshort{sAUC} & \dci{+0.0096}{+0.0032, +0.0164} & \dci{+0.0108}{+0.0038, +0.0185} & \dci{+0.0032}{$-$0.0050, +0.0115} & \dci{+0.0116}{+0.0048, +0.0189} \\[5pt]
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Causal SURGE-D \acrshort{ViT}-L}} \\[2pt]
+    \multicolumn{5}{@{}l}{\emph{Causal FROST \acrshort{ViT}-L}} \\[2pt]
     \acrshort{CC} & \dci{+0.0113}{+0.0009, +0.0221} & \dci{+0.0038}{$-$0.0062, +0.0142} & \dci{+0.0063}{$-$0.0049, +0.0180} & \dci{+0.0171}{+0.0071, +0.0275} \\[5pt]
     \acrshort{NSS} & \dci{+0.1022}{+0.0313, +0.1751} & \dci{+0.0680}{+0.0022, +0.1374} & \dci{+0.1022}{+0.0300, +0.1776} & \dci{+0.1464}{+0.0793, +0.2172} \\[5pt]
     \acrshort{SIM} & \dci{+0.0502}{+0.0420, +0.0586} & \dci{+0.0324}{+0.0249, +0.0402} & \dci{+0.0497}{+0.0401, +0.0594} & \dci{+0.0486}{+0.0406, +0.0568} \\[5pt]
@@ -211,7 +211,7 @@ three-seed ensemble with its seed-0 member.
 
 \begin{table}[htbp]
   \centering
-  \caption{Paired bootstrap differences between causal and offline SURGE-D on the
+  \caption{Paired bootstrap differences between causal and offline FROST on the
   same DHF1K validation frames (every tenth frame), all six metrics (100 videos,
   10,000 resamples). For \acrshort{KLD}, negative differences favour the causal
   model}\label{tab:app-causal-offline}

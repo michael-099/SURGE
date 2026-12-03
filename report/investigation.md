@@ -1,8 +1,10 @@
-# Systematic investigation of SURGE-D: behaviour, limitations and research gaps
+# Systematic investigation of FROST: behaviour, limitations and research gaps
+
+> **Name.** Since 3 December 2026 the model is called **FROST** (saliency from a FROzen Self-supervised Transformer). This document uses the new name; the research log, the code (`surge/`) and the run folders keep the former name, SURGE-D.
 
 **Status:** complete (2026-11-17). Every experiment registered in research log section 15 has run. Sections 11–13
 propose further work; of it, step 0 and P1a of 13.2 have run (research log section 16; outcome in 13.2).
-**Object:** SURGE-D ViT-g, the final model of the thesis: a frozen V-JEPA 2 ViT-g/16 encoder (1,012 M parameters)
+**Object:** FROST ViT-g, the final model of the thesis: a frozen V-JEPA 2 ViT-g/16 encoder (1,012 M parameters)
 and a 7.39 M-parameter decoder, unchanged. Reference runs `runs/vitg_s{0..5}`.
 **Rules:** every experiment was specified, with its decision rule, in `research/log.md` section 15 and committed before
 it ran (rules `5e6fb30`; the scene-cut hypothesis 15L `134513c`; one amendment before any affected run).
@@ -284,7 +286,7 @@ the same frames (video-level bootstrap, 60 videos), moving a frame 8 positions l
 |---|---|---|---|---|---|---|---|---|
 | ΔCC [95 %] | +0.077 [+0.065, +0.090] | +0.046 [+0.036, +0.056] | +0.023 [+0.016, +0.030] | +0.012 [+0.007, +0.017] | +0.007 [+0.002, +0.012] | +0.003 [−0.002, +0.008] | −0.000 [−0.005, +0.005] | −0.004 [−0.009, +0.001] |
 
-**Finding.** SURGE-D uses temporal context, and only the past.
+**Finding.** FROST uses temporal context, and only the past.
 - A frame with no preceding frames in its clip loses 0.077 CC.
 - The loss roughly halves with each extra past frame, and it is gone once ≈5–6 sampled frames (≈0.35–0.4 s) of
   history are available.
@@ -320,7 +322,7 @@ unchanged. The static model is scored on static clips; the video models are `run
 | Static model (static clips) | 0.5280 | 2.995 | 0.404 | 1.375 |
 | Static − video [95 %] | **−0.0574 [−0.0697, −0.0452]** | −0.37 [−0.45, −0.29] | −0.047 | +0.174 |
 
-- **Outcome: effect, in every seed** (−0.058, −0.059, −0.055). By the reading fixed in advance, SURGE-D uses temporal
+- **Outcome: effect, in every seed** (−0.058, −0.059, −0.055). By the reading fixed in advance, FROST uses temporal
   information on DHF1K, worth 0.057 CC, or 9.8 % of its CC.
 - **The test-time result was mostly not a distribution shift.** Training on static clips recovers only 0.004 of the
   0.062 that static input costs the video model (seed 0: 0.5286 against 0.5243).
@@ -628,7 +630,7 @@ zero-shot) / (fine-tuned − zero-shot) on the same videos.
 | AViMoS | 0.680 | 0.690 | +0.010 [+0.007, +0.014] | no fine-tuned model | — |
 | MVVA | 0.726 | 0.729 | +0.003 [+0.002, +0.005] | no fine-tuned model | — |
 
-- **SURGE-D's transfer gap is mainly content, not a low-dimensional bias.** On seven of the eight datasets with a
+- **FROST's transfer gap is mainly content, not a low-dimensional bias.** On seven of the eight datasets with a
   fine-tuned model, three bias parameters recover at most a fifth of the fine-tuning gain (0.02–0.19). DIEM is the
   exception in its point estimate only (0.44), and its interval is uninformative.
 - The expectation [hypothesis] held for Coutrot2 (0.04) and UCF Sports (0.09). It did not hold for the free-viewing
@@ -711,10 +713,10 @@ and the soundtrack. The tracks made face detection unnecessary.
 
 | Ground truth stored at | CC ceiling | NSS ceiling | SIM | KLD |
 |---|---|---|---|---|
-| 64×64 (SURGE-D's output grid) | 0.9989 | 7.58 | 0.971 | 0.005 |
+| 64×64 (FROST's output grid) | 0.9989 | 7.58 | 0.971 | 0.005 |
 | 32×32 | 0.9867 | 6.96 | 0.903 | 0.039 |
 | 16×16 (the encoder's token grid) | 0.9105 | 5.61 | 0.743 | 0.225 |
-| SURGE-D ViT-g (seed 0) | 0.5866 | 3.36 | 0.449 | 1.194 |
+| FROST ViT-g (seed 0) | 0.5866 | 3.36 | 0.449 | 1.194 |
 
 The output grid costs nothing, and even the 16×16 token grid would allow CC 0.91. Spatial resolution does not limit
 average CC at the current accuracy. Fine localisation matters more for NSS (ceiling 5.61 at 16², 7.58 at 64²).
@@ -812,7 +814,7 @@ Spearman ρ with per-video CC (val, 100 videos, existing scores, 95 % bootstrap 
 - After removing them, motion, cuts and gaze change have no association with the residual. Only off-centre gaze
   remains (ρ = +0.22 [+0.01, +0.42] between centre bias and residual).
 - Most per-video "failures" are videos whose ground truth is dispersed and unstable, not model errors.
-- SURGE-D's advantage over SalFoM does not depend on any of these attributes (all |ρ| ≤ 0.19, every interval
+- FROST's advantage over SalFoM does not depend on any of these attributes (all |ρ| ≤ 0.19, every interval
   includes 0).
 
 ### 7.4 Under-performing videos (holdout, qualitative) [Completed]
@@ -853,15 +855,15 @@ All three are cut-free and low-motion. The common factor is target size and posi
 |---|---|---|---|---|---|---|---|
 | SalFoM (released weights) | 0.5639 | 3.326 | 0.413 | 1.297 | 0.924 | 0.741 | ours |
 | SalFoM, its best blur (chosen on val) | 0.5741 | 3.265 | 0.401 | 1.280 | 0.928 | 0.756 | ours |
-| SURGE-D ViT-g, single | 0.6003 | 3.457 | 0.453 | 1.170 | 0.931 | 0.771 | ours |
-| SURGE-D ViT-g, 3-seed ensemble | 0.6029 | 3.486 | 0.457 | 1.160 | 0.931 | 0.768 | ours |
+| FROST ViT-g, single | 0.6003 | 3.457 | 0.453 | 1.170 | 0.931 | 0.771 | ours |
+| FROST ViT-g, 3-seed ensemble | 0.6029 | 3.486 | 0.457 | 1.160 | 0.931 | 0.768 | ours |
 | TMFI-Net | 0.554 | 3.201 | 0.428 | — | 0.924 | — | published |
 | THTD-Net | 0.553 | 3.188 | 0.425 | — | 0.924 | — | published |
 | ViNet-E | 0.549 | 3.134 | 0.409 | — | 0.922 | — | published |
 
 - Against SalFoM on identical frames: ViT-g single +0.036 CC [+0.026, +0.048]. Every seed exceeds SalFoM, and so does
   the causal three-seed ensemble (+0.029 [+0.019, +0.040] against SalFoM's best blur).
-- Against published validation numbers, computed with other code, SURGE-D is 0.046–0.049 CC higher. Published
+- Against published validation numbers, computed with other code, FROST is 0.046–0.049 CC higher. Published
   numbers for the same model differ by up to 0.03 between papers.
 - **UCF Sports:** competitive, not ahead. The ensemble's 0.735 is level with ViNet-A (0.734) and below ViNet-E
   (0.744).
@@ -1051,10 +1053,10 @@ predictor remains untested; the thesis's prediction-error result was negative.
   doi:10.5220/0012422800003660) reduces "temporal features' dimensions" gradually in its decoder. It performs
   comparably to multi-branch models on DHF1K, UCF Sports and Hollywood-2. 15C measures this design choice under
   control, for a frozen video encoder: removing the decoder's temporal mixing costs 0.024 CC (section 3).
-- For SURGE-D on DHF1K, a matched model trained on static clips loses 0.057 CC (15E2, section 4.2). On edited
+- For FROST on DHF1K, a matched model trained on static clips loses 0.057 CC (15E2, section 4.2). On edited
   footage such as DIEM, El-Jiz et al. found temporal fusion to hurt. No matched static control has been run there.
-- For SURGE-D the cut part does not hold: 15L shows that context from before a cut helps the frames after it
-  (section 7.2). Whatever hurts El-Jiz et al.'s temporal model on DIEM, it is not, for SURGE-D, the presence of
+- For FROST the cut part does not hold: 15L shows that context from before a cut helps the frames after it
+  (section 7.2). Whatever hurts El-Jiz et al.'s temporal model on DIEM, it is not, for FROST, the presence of
   cross-shot frames.
 
 **Gaze around cuts (vision science).**
@@ -1069,8 +1071,8 @@ predictor remains untested; the thesis's prediction-error result was negative.
   doi:10.3758/s13428-022-01949-7).
 - No saliency model found so far treats shot boundaries explicitly. Sliding-window models (TASED-Net, ICCV 2019,
   doi:10.1109/ICCV.2019.00248; ViNet, IROS 2021, doi:10.1109/IROS51168.2021.9635989; SalFoM, ICPR 2024,
-  doi:10.1007/978-3-031-78312-8_3; SURGE-D) feed cross-shot frames as context.
-- **Gap withdrawn.** The candidate gap "reset temporal context at cuts" is refuted for SURGE-D. Resetting costs
+  doi:10.1007/978-3-031-78312-8_3; FROST) feed cross-shot frames as context.
+- **Gap withdrawn.** The candidate gap "reset temporal context at cuts" is refuted for FROST. Resetting costs
   0.10–0.14 CC on post-cut frames, because gaze lags the cut by 2–6 frames (section 7.2). Any cut-aware design has
   to keep the previous shot for the first ≈10 frames. The time course itself (lag, then re-centring) is
   well described in vision science and is already exploited implicitly. No measurable post-cut deficit remains under
@@ -1086,13 +1088,13 @@ predictor remains untested; the thesis's prediction-error result was negative.
 - MoViNets (Kondratyuk et al., CVPR 2021, doi:10.1109/CVPR46437.2021.01576) introduce a stream buffer, "a mechanism
   to cache feature activations on the boundaries of subclips". For causal convolutions it replaces the padding with
   "the last few frames from a previous subclip", so that 3D CNNs process streams of any length with constant memory.
-  In SURGE-D the decoder's temporal benefit comes from its six temporal convolutions (15C2), so a buffer there
+  In FROST the decoder's temporal benefit comes from its six temporal convolutions (15C2), so a buffer there
   would need no change to the encoder.
 - LSTD-Net (Moradi et al., CVIU 2026, doi:10.1016/j.cviu.2026.104740) adds long- and short-term temporal modelling
   to a UMT foundation encoder. Its full text could not be accessed, so whether it carries state across clips is
   unverified.
 - A preprint (Wulff, Abawi, Allgeuer & Wermter, arXiv 2504.05913, 2025) reports that short-term context helps up to
-  a threshold, while longer-term context keeps helping. Within a clip, SURGE-D's benefit from past context also
+  a threshold, while longer-term context keeps helping. Within a clip, FROST's benefit from past context also
   saturates, after ≈0.4 s (section 4.1).
 - Video Depth Anything (Chen et al., CVPR 2025, doi:10.1109/CVPR52734.2025.02126) keeps its encoder frozen "to
   reduce training costs and preserve well-learned features". For long videos it feeds key frames from earlier windows
@@ -1119,7 +1121,7 @@ predictor remains untested; the thesis's prediction-error result was negative.
     combines them.
   - For detection, ViTDet (Li, Mao, Girshick & He, ECCV 2022, doi:10.1007/978-3-031-20077-9_17) found it "sufficient
     to build a simple feature pyramid from a single-scale feature map".
-  - SURGE-D's decoder builds a ViTDet-style pyramid from four taps, as DPT does. 15C points the way ViTDet did, for
+  - FROST's decoder builds a ViTDet-style pyramid from four taps, as DPT does. 15C points the way ViTDet did, for
     saliency from a frozen video encoder: the decoder fed only the last tap loses 0.0015 (inconclusive), and
     without the shallower taps and the top-down path it loses 0.004 (section 3).
 - No peer-reviewed probe of a frozen video world-model encoder for saliency was found. The closest, PredJSal (NTIRE
@@ -1162,7 +1164,7 @@ predictor remains untested; the thesis's prediction-error result was negative.
 - Active-speaker detectors exist: TalkNet (ACM MM 2021, doi:10.1145/3474085.3475587) and Light-ASD (CVPR 2023,
   doi:10.1109/CVPR52729.2023.02196).
 - Explicit speaker modelling is therefore established for multi-face video. What it adds on top of a strong frozen
-  visual encoder had not been measured. For SURGE-D, 15K now gives a first estimate: on MVVA, a speaker oracle adds
+  visual encoder had not been measured. For FROST, 15K now gives a first estimate: on MVVA, a speaker oracle adds
   +0.020 CC beyond a face oracle through re-weighting alone (section 6.2). With Light-ASD in place of the labels
   (15N), re-weighting adds +0.012–0.013 CC over all MVVA frames, with the weight fitted on MVVA.
 
@@ -1176,13 +1178,13 @@ predictor remains untested; the thesis's prediction-error result was negative.
 
 **Input size, fine detail and frame rate.**
 - Image classifiers trained with random-resized crops see objects at another apparent size at test time. A cheap
-  fine-tuning at the test resolution corrects this (Touvron, Vedaldi, Douze & Jégou, NeurIPS 2019). SURGE-D loses CC
+  fine-tuning at the test resolution corrects this (Touvron, Vedaldi, Douze & Jégou, NeurIPS 2019). FROST loses CC
   both below and above its training size (section 4.4). Trained at 384², it gains +0.0092 CC (F3, section 4.4). The
   test-time losses are therefore a train–test mismatch, and a larger input helps once the model is trained for it.
 - "Fixations from lower resolution images can predict fixations on higher resolution images", and inter-observer
   consistency rises with resolution "until around 16-64 pixels (1/2 to 2 cycles per degree) after which consistency
   remains relatively constant" (Judd, Durand & Torralba, JOV 2011, doi:10.1167/11.4.14). Where people look is thus
-  largely set by coarse content. Yet SURGE-D loses 0.052 CC under blur σ 8 (section 6.1) and gains 0.009 CC from a
+  largely set by coarse content. Yet FROST loses 0.052 CC under blur σ 8 (section 6.1) and gains 0.009 CC from a
   384² input (F3). The ground truth comes from sharp video, so part of the blur loss is information the blurred input
   no longer contains.
 - Multi-scale input in saliency models:
@@ -1193,7 +1195,7 @@ predictor remains untested; the thesis's prediction-error result was negative.
     low-resolution video context. The challenge report does not isolate the effect of that branch.
   - No controlled measurement of input resolution for video saliency from a frozen video encoder was found before
     F3.
-- SURGE-D loses 0.012–0.019 CC when its frame stride differs from training (section 4.3). Schiappa et al. (CVPR 2023,
+- FROST loses 0.012–0.019 CC when its frame stride differs from training (section 4.3). Schiappa et al. (CVPR 2023,
   below) found action-recognition models mostly robust to such changes.
 - Frame rate in video saliency: Cheon & Lee (Signal Processing: Image Communication 2015,
   doi:10.1016/j.image.2015.05.010) analysed gaze patterns and evaluated saliency models at several temporal
@@ -1220,7 +1222,7 @@ predictor remains untested; the thesis's prediction-error result was negative.
   doi:10.1007/s11263-021-01519-y) specialises a video saliency model to each dataset through domain-specific priors,
   smoothing and batch normalisation. For datasets without annotations, it learns general features with gradient
   reversal at several scales, and then performs comparably to supervised state-of-the-art models.
-- Video datasets were not part of Kümmerer et al.'s study. For SURGE-D, three such parameters recover only 0.02–0.19
+- Video datasets were not part of Kümmerer et al.'s study. For FROST, three such parameters recover only 0.02–0.19
   of the fine-tuning gain on seven of eight video datasets (15M, section 6.2). Its transfer gap is mainly content.
 
 **Robustness and evaluation.**
@@ -1244,7 +1246,7 @@ to test; the risk. GPU times are estimates from the measured epoch times (single
 | 2 | More diverse training content: mouse tracking and other datasets (G5 + G4) | small: at most ≈ +0.0035 per doubling | the transfer gap of 0.02–0.16 is content, so possibly large | moderate | ≈ 9 h | mouse maps differ from gaze (AViMoS chose a stronger centre in 15M); for images, more diverse data did not close the gap |
 | 3 | Rate- and size-robust decoding (G3) | none at the training condition | up to 0.012–0.019 off it | low to moderate | hours for the zero-cost check | datasets may lie close to the training rate |
 | 4 | Speaker-aware weighting (G6) | none (few conversations in DHF1K) | MVVA +0.012–0.013 with a detector | low | done for MVVA | needs resolvable faces |
-| 5 | Analysis: where SURGE-D's accuracy comes from (sections 3–7), and a video transfer gap that is content, not bias (15M) | — | — | moderate | done | 15M uses three parameters and one encoder |
+| 5 | Analysis: where FROST's accuracy comes from (sections 3–7), and a video transfer gap that is content, not bias (15M) | — | — | moderate | done | 15M uses three parameters and one encoder |
 
 Since this ranking, step 0 and P1a of 13.2 have run; the outcome is at the end of 13.2.
 
@@ -1253,7 +1255,7 @@ Since this ranking, step 0 and P1a of 13.2 have run; the outcome is at the end o
 **Recommendation: a stateful, higher-resolution decoder for a frozen video encoder (rank 1), with more diverse
 training content (rank 2) as the second line.**
 
-- SURGE-D's accuracy comes from the frozen encoder's spatio-temporal features, read by a non-linear decoder with
+- FROST's accuracy comes from the frozen encoder's spatio-temporal features, read by a non-linear decoder with
   temporal convolutions (V1, V3, 15C2, E2). Decoder details move CC by at most 0.004 (15C, 15D). Further gains must
   come from what the encoder sees and from how much of its output is used.
 - Both are measured. At 256² the encoder sees too little detail (L2: +0.009 at 384²). The default tiling throws away
@@ -1275,7 +1277,7 @@ training content (rank 2) as the second line.**
 **What the evidence advises against.** Further decoder variants, loss tweaks, audio features, surprise signals, a
 second encoder and dataset-bias calibration: each was tested, and none gave an established gain.
 
-**On beating the state of the art.** SURGE-D already exceeds SalFoM on DHF1K val under an identical protocol (+0.036
+**On beating the state of the art.** FROST already exceeds SalFoM on DHF1K val under an identical protocol (+0.036
 CC, section 8). The proposed direction would add about 0.009 on the holdout. An official claim still needs the DHF1K
 test-server result, and recent models whose results could not be verified were not compared.
 
@@ -1382,5 +1384,5 @@ the same in both conditions.
   the same seeds. Rule of 12E per dataset.
 
 ### 13.7 P6. A matched static control on DIEM
-- Tests, for SURGE-D, El-Jiz et al.'s finding that temporal fusion hurts on DIEM (WACV 2026): the fine-tuned video
+- Tests, for FROST, El-Jiz et al.'s finding that temporal fusion hurts on DIEM (WACV 2026): the fine-tuned video
   model against a static model fine-tuned the same way (the E2 recipe), DIEM fold 1, three seeds, rule of 12E.

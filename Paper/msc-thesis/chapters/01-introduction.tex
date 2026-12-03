@@ -101,10 +101,11 @@ where people look. Finally, the cost of recent models comes
 from running their encoder once for every output frame; how much computation a
 frozen encoder with a decoder that serves many frames per pass needs instead,
 and whether that cost can be reduced further without a loss of accuracy, are
-open questions. This thesis addresses these questions with a frozen
-\acrshort{V-JEPA}~2 encoder~\cite{murlabadia2026vjepa21}, a purpose-built
-decoder, and an evaluation on DHF1K whose decision rules were fixed in advance
-in a dated log.
+open questions. This thesis addresses these questions with FROST (saliency
+from a FROzen Self-supervised Transformer), a model that combines a frozen
+\acrshort{V-JEPA}~2 encoder~\cite{murlabadia2026vjepa21} with a purpose-built
+decoder, and with an evaluation on DHF1K whose decision rules were fixed in
+advance in a dated log.
 
 %----------------------------------------------------------------------------
 \section{Research Questions}\label{sec:questions}
@@ -125,8 +126,8 @@ This study answers the following research questions:
     with the re-scored models, and can that cost be reduced further without a
     loss of accuracy?
 \end{enumerate}
-The first question concerns accuracy, the second the hypothesis that gave the
-proposed model its name (\cref{sec:architecture}), and the third the
+The first question concerns accuracy, the second the hypothesis on which the
+project was first built (\cref{sec:surprise}), and the third the
 efficiency for which the model was designed to predict sixteen frames per
 forward pass.
 
@@ -200,7 +201,7 @@ computed by an evaluator checked against reference code, with the exception of
 models were tested with a paired bootstrap over videos, and every component
 that was tested was accepted or rejected by a rule written before the
 corresponding experiment (\cref{sec:design}). The computation per output frame
-was counted in floating-point operations and measured in time, for SURGE-D and
+was counted in floating-point operations and measured in time, for FROST and
 for the re-scored models, on the same graphics card (\cref{sec:cost-method}).
 
 %----------------------------------------------------------------------------
@@ -249,7 +250,7 @@ results, analysis) and how they extend existing knowledge.}
 
 The main contributions of this thesis are:
 \begin{itemize}
-  \item \textbf{SURGE-D}, a video saliency model that combines a frozen \acrshort{V-JEPA}~2
+  \item \textbf{FROST}, a video saliency model that combines a frozen \acrshort{V-JEPA}~2
     encoder with a light feature-pyramid decoder of factorised spatio-temporal
     convolutions and predicts maps for sixteen frames per forward pass. With
     7.4 million trained parameters, its three-seed \acrshort{ViT}-g ensemble reaches a
@@ -257,7 +258,7 @@ The main contributions of this thesis are:
     for SalFoM and 0.549 for TMFI-Net scored by the same evaluator, and is better
     than both on all six metrics with paired bootstrap intervals that exclude
     zero. It remains better when the baselines' maps receive the blur that suits
-    them best and when SURGE-D is restricted, like the baselines, to past frames.
+    them best and when FROST is restricted, like the baselines, to past frames.
     With the \acrshort{ViT}-L encoder, the size of SalFoM's, every model is more
     accurate than TMFI-Net, but only the ensemble is reliably more accurate than
     SalFoM.
@@ -271,7 +272,7 @@ The main contributions of this thesis are:
     given the error as an input learned to ignore it.
   \item \textbf{An analysis of computational cost}: in offline prediction,
     SalFoM needs about nine times the encoder computation per output frame of
-    SURGE-D with \acrshort{ViT}-g and, as released, more than twenty times its
+    FROST with \acrshort{ViT}-g and, as released, more than twenty times its
     measured time; TMFI-Net needs about twice the operations and nine to eleven
     times the time. The saving comes from serving sixteen output frames per
     forward pass, not from freezing the encoder, and it is

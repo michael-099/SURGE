@@ -113,7 +113,7 @@ def val_delta():
     ax.set_xlim(-1, len(d))
     ax.set_xticks([])
     ax.set_xlabel(f"DHF1K validation videos, sorted ({int((d > 0).sum())} of {len(d)} above zero)")
-    ax.set_ylabel(r"$\Delta$CC (SURGE-D $-$ SalFoM)")
+    ax.set_ylabel(r"$\Delta$CC (FROST $-$ SalFoM)")
     ax.grid(axis="y", alpha=0.25, lw=0.5)
     fig.savefig(OUT / "val_delta.pdf")
     plt.close(fig)
@@ -178,7 +178,7 @@ def qualitative():
         axes[i, 0].set_ylabel(f"{n}\n{tag_txt.get(r['tag'], r['tag'])}", fontsize=7)
         axes[i, 2].set_xlabel(f"CC {r['cc_salfom_frame']:.2f}", fontsize=7, labelpad=1)
         axes[i, 3].set_xlabel(f"CC {r['cc_ours_frame']:.2f}", fontsize=7, labelpad=1)
-    for j, t in enumerate(["Frame and fixations", "Ground truth", "SalFoM", "SURGE-D (ViT-g, ensemble)"]):
+    for j, t in enumerate(["Frame and fixations", "Ground truth", "SalFoM", "FROST (ViT-g, ensemble)"]):
         axes[0, j].set_title(t, fontsize=8)
     fig.subplots_adjust(wspace=0.03, hspace=0.32)
     fig.savefig(OUT / "qualitative.pdf", dpi=200)

@@ -1884,3 +1884,10 @@ Identical protocol, every 10th frame (TMFI-Net σ 12: CC 0.5504): **primary, cau
 +0.0474, s1 +0.0409, s2 +0.0421; causal ViT-L ensemble +0.0396, s0 +0.0338, s1 +0.0263, s2 +0.0288; every ΔCC
 interval above 0; all six metrics significant except causal ViT-L s2 on sAUC (+0.0091 [−0.0006, +0.0192]).
 RQ1: the statement made against SalFoM also holds against TMFI-Net, offline and under an identical protocol.
+
+## 18. Name of the model (2026-12-03)
+From 3 December 2026 the thesis and the reports call the model **FROST** (saliency from a FROzen Self-supervised
+Transformer). This log, the code (`surge/`) and the run folders keep the working name SURGE-D. DHF1K test archive with
+the new root folder: `D:/DHF1K_submission/FROST-vitg.zip` (`FROST/<video>/<frame>.png`; the 176,192 maps of
+`SURGE-D-vitg.zip`, identical CRC-32 and sizes, zip test passed), 2,660,515,379 bytes, SHA-256
+c32757dd260e7559ef0b1178bf8baeb8e7001e2ee7bea8566008f6c429d15d4b. This archive is the one to send.
