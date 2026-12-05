@@ -941,6 +941,12 @@ its \acrshort{UMT}-L encoder was counted in the same way on one
 $16\times224\times224$ clip, with a re-implementation loaded from the released
 checkpoint. TMFI-Net also predicts one map per pass; its released model, encoder
 and decoder, was counted on one $32\times224\times384$ clip.
+PredJSal~\cite{chaldaiopoulos2026predjsal}, whose code was not run, runs the
+\acrshort{ViT}-g encoder of FROST once per output frame on a
+$16\times256\times256$ clip, so the operations of its encoder were taken from
+the count for FROST; its temporal-attention module and decoder were not
+counted, and its time, memory, model size and training rate are those reported
+by its authors.
 
 Operation counts leave out memory traffic and the efficiency of an
 implementation, so the released SalFoM model and FROST were also timed on the

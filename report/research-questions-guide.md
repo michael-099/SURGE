@@ -4,7 +4,7 @@
 
 This guide teaches the reasoning behind each research question (RQ) of the thesis: what each question means, how the
 thesis tries to answer it, how each experiment produces evidence, and how strong that evidence is. It is based on the
-thesis, `Paper/msc-thesis/main.pdf` (119 pages, the version of 3 December 2026). Section (§), table, figure, equation
+thesis, `Paper/msc-thesis/main.pdf` (125 pages, the version of 5 December 2026). Section (§), table, figure, equation
 (Eq.) and algorithm numbers refer to that PDF. Where the thesis does not address something, the guide says so.
 An earlier version of this guide described five research questions. Design factors, transfer to other datasets and
 sound are no longer research questions; their results are in `research/log.md`.
@@ -358,6 +358,13 @@ ensemble reliably beats SalFoM. All of this holds on the validation set.
   than the two re-scored published models".
 - **The distinct contributions against PredJSal:** the encoder is frozen, one pass predicts sixteen frames, the
   comparison is paired and re-scored, and the predictor's error is tested directly.
+- **What FROST does have over PredJSal: cost (§5.6.2, Table 5.11).** Same encoder on the same 16 × 256² clip, but
+  PredJSal fine-tunes it and runs it once per output frame. By a derived count, PredJSal's encoder alone needs at least
+  15× the operations per output frame of offline FROST ViT-g (5.09 against 0.328 TFLOPs). FROST trains 7.39 M
+  parameters (0.7 %) in about 31 min within 10 GB. PredJSal fine-tunes about 1 B on a 64 GB A100: about 6 h on DHF1K,
+  estimated from its reported 2.9 it/s. It stores 4,229 MB per model, against FROST's 29.6 MB plus the unchanged
+  encoder. Say "by a derived count" and "offline": PredJSal was not run, and causally the two need about the same
+  operations.
 - **The video saliency challenges of 2024 and 2026** are discussed in §3.5. They use their own data and evaluation, so
   their scores are not comparable with the thesis's.
 
@@ -700,7 +707,29 @@ A causal model needs one pass per output frame, so the sixteen-fold saving is go
   times SalFoM's encoder computation and 0.75 to 1.17 times its time.
 - These causal comparisons are descriptive; the criterion concerned the offline model.
 
-#### Experiment 3.4: Two ways to halve the offline cost (§5.6.2, §5.6.3; Tables 5.11 and 5.12, Fig. 5.5)
+#### Experiment 3.4: Cost against PredJSal, derived (§5.6.2, Table 5.11)
+
+PredJSal uses the same ViT-g encoder on the same 16 × 256² clip, but fine-tunes it and runs it once per output frame.
+It was not run here: its encoder's operations come from FROST's count, its other figures from its paper.
+
+| | FROST ViT-g | PredJSal | Source of the PredJSal value |
+|---|---|---|---|
+| TFLOPs per output frame | 0.328 offline, 5.26 causal | at least 5.09 (encoder only) | derived |
+| Time per output frame, batch 8 | 7.6 ms (RTX A5000) | about 91 ms, i.e. 11 fps (A100) | reported |
+| Trained parameters | 7.39 M | about 1 B | reported |
+| Training, 3 epochs on DHF1K | about 31 min, 10 GB of 24 GB | about 6 h, on a 64 GB A100 | estimated from 2.9 it/s |
+| Size of a trained model | 29.6 MB + the unchanged encoder | 4,229 MB | reported |
+| DHF1K validation CC | 0.600 single, 0.603 ensemble | 0.610 (other code) | reported |
+
+- **15.5× is a lower bound.** PredJSal's temporal attention and its decoder (512 × 512 maps) are not counted.
+- **Times are not compared.** Different GPUs, and the paper does not describe its timing.
+- **Causally, there is no saving.** Causal FROST needs 5.26 TFLOPs for the whole model, about PredJSal's encoder alone.
+- **The two kinds of saving separate here.** Inference is cheaper because one pass serves sixteen frames. Training is
+  cheaper because the encoder is frozen (no gradients through it, 0.7 % of the parameters trained) and because an
+  epoch of FROST draws 4,320 clips against PredJSal's 21,351.
+- This comparison was not among the criteria fixed in advance.
+
+#### Experiment 3.5: Two ways to halve the offline cost (§5.6.3, §5.6.4; Tables 5.12 and 5.13, Fig. 5.5)
 
 | Change | Encoder | TFLOPs per frame | ΔCC [95 %] | 90 % interval | Outcome |
 |---|---|---|---|---|---|
@@ -718,7 +747,9 @@ A causal model needs one pass per output frame, so the sixteen-fold saving is go
 ### 3.4 The answer (§6.1)
 
 Offline, FROST ViT-g needs about a ninth of SalFoM's encoder computation and less than a twentieth of its time, and
-less than half of TMFI-Net's operations and a ninth to an eleventh of its time. The saving is lost in causal use.
+less than half of TMFI-Net's operations and a ninth to an eleventh of its time. Against PredJSal, which uses the same
+encoder, a derived count gives at most a fifteenth of its operations per output frame, and FROST trains 0.7 % of the
+parameters in about half an hour. The saving in inference is lost in causal use.
 Halving the offline cost again without a loss of accuracy is suggested, not established.
 
 > *Hypothetical example.* A bus that carries sixteen passengers may burn more fuel than a car and still use less per
@@ -730,10 +761,13 @@ Halving the offline cost again without a loss of accuracy is suggested, not esta
   implemented costs three times as much. Do not quote the ensemble's accuracy with a single model's cost.
 - **Two baselines only.** Lighter models that were not measured, such as ViNet-S, may be cheaper (§5.7).
 - **One graphics card,** and implementations differ.
-- **Where the saving comes from.** From sixteen frames per pass, not from freezing.
+- **Where the saving comes from.** In inference, from sixteen frames per pass, not from freezing. In training, freezing
+  does save: 0.7 % of the parameters are trained, within 10 GB (§5.6.2).
 - **Demonstrated.** The offline advantage in operations and time over both baselines; its loss in causal use.
+- **Derived, not measured.** The advantage of at least 15× over PredJSal; its times, memory and training figures are
+  its authors'.
 - **Suggested.** That either halving costs no accuracy.
-- **Unproven.** Combining the halvings; efficient causal prediction.
+- **Unproven.** Combining the halvings; efficient causal prediction; PredJSal's cost measured on the same GPU.
 
 ---
 
@@ -758,7 +792,8 @@ Surprise test (5.5.1) ----+       |
 | Causal control (§5.4.2) | RQ1, RQ3 | Makes the protocol identical; shows what it costs |
 | Re-scoring and timing TMFI-Net | RQ1, RQ3 | A second baseline for accuracy and for cost |
 | Error maps (§5.5.1) | RQ2 | Also decided that the model has no surprise branch |
-| Decoder state (§5.6.3) | RQ3 | Accuracy at half the cost |
+| Cost against PredJSal (§5.6.2) | RQ3 | Same encoder: separates the saving of sixteen frames per pass (inference) from that of freezing (training) |
+| Decoder state (§5.6.4) | RQ3 | Accuracy at half the cost |
 
 ### What remains open
 
@@ -766,7 +801,7 @@ Surprise test (5.5.1) ----+       |
 |---|---|---|
 | RQ1 | Yes on DHF1K validation against both baselines (ViT-g; at ViT-L, only the ensemble against SalFoM) | The official test set; PredJSal and other models; full fine-tuning |
 | RQ2 | The sign and size of the information, for one predictor | What the error measures; other measures of surprise |
-| RQ3 | The offline cost against both baselines; no saving in causal use | Halving without a loss; combining the halvings |
+| RQ3 | The offline cost against both baselines; no saving in causal use; against PredJSal, derived | Halving without a loss; combining the halvings; PredJSal's cost measured on the same GPU |
 
 ### One-line answers for a defence
 
@@ -774,7 +809,7 @@ Surprise test (5.5.1) ----+       |
 |---|---|---|---|
 | 1 | With ViT-g, yes, against both re-scored models | Causal ViT-g ensemble: +0.029 [+0.019, +0.040] over SalFoM and +0.052 [+0.038, +0.066] over TMFI-Net, at their best blur (Table 5.6) | Validation set; PredJSal reports higher scores and could not be re-scored |
 | 2 | The error carries information, but people look *away* from high error | U = +0.069 bits with weights −0.34 and −0.40 (Table 5.8); NSS −0.665 (Table 5.7) | One predictor; a feature-space error is not a change of belief |
-| 3 | Offline, about a ninth of SalFoM's and under half of TMFI-Net's operations; causally, no saving | 22–26× SalFoM's and 9–11× TMFI-Net's time against a criterion of 2× (§5.6.1) | The two halvings were inconclusive; single models, one card |
+| 3 | Offline, about a ninth of SalFoM's and under half of TMFI-Net's operations, and by a derived count at most a fifteenth of PredJSal's; causally, no saving | 22–26× SalFoM's and 9–11× TMFI-Net's time against a criterion of 2× (§5.6.1) | The two halvings were inconclusive; single models, one card; PredJSal not run |
 
 ---
 
@@ -806,3 +841,7 @@ Try to answer each question before reading the answer.
     needs 2.5 times the operations.
 12. **Did you write all your rules before seeing any result?** Before the runs they govern, yes. Not before every other
     result: the rules marked †, ‡ and § were written after the main results were known (Table 4.1).
+13. **Is FROST cheaper than PredJSal?** Offline, yes, by a derived count: PredJSal's encoder alone needs at least 15
+    times FROST's operations per output frame, and FROST trains 0.7 % of the parameters in about half an hour.
+    Causally, the operations are about the same. Nothing was measured side by side, and PredJSal reports higher
+    accuracy.

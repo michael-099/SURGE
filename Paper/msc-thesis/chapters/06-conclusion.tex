@@ -73,10 +73,14 @@ offline FROST with \acrshort{ViT}-g needs about a ninth of SalFoM's encoder
 computation per output frame and, as released, less than a twentieth of its
 time, which meets the criterion fixed before the timing by a wide margin. Against
 TMFI-Net, a much lighter model, it needs less than half the operations and a ninth
-to an eleventh of the time, which meets the same criterion. The
+to an eleventh of the time, which meets the same criterion. PredJSal, which
+fine-tunes the same encoder and was not run here, needs by a count derived
+from its description at least fifteen times the operations per output frame,
+and it trains about a billion parameters on a 64\,GB \acrshort{GPU}, where a
+FROST model trains 7.4 million in about half an hour on a 24\,GB one. The
 causal \acrshort{ViT}-g model, which needs one pass per output frame, needs nearly twice
-SalFoM's computation, although less time, and more operations and time than
-TMFI-Net. A temporal stride of four, tested
+SalFoM's computation, although less time, more operations and time than
+TMFI-Net, and about as many operations as PredJSal's encoder. A temporal stride of four, tested
 with \acrshort{ViT}-L, and a decoder state carried across windows that do not
 overlap, tested with \acrshort{ViT}-g, each halved the offline cost again and
 raised holdout \acrshort{CC} in every seed, by 0.003 and 0.004 on average;
@@ -103,8 +107,9 @@ a widely used model-loading library reads by default a mask token that
 pre-training never updated. Third, it analyses the computation that the
 approach needs: because one forward pass serves sixteen output frames, the
 model needs about a ninth of the encoder computation per output frame of SalFoM,
-although its encoder is larger, and less than half the operations of TMFI-Net;
-the saving is lost in
+although its encoder is larger, less than half the operations of TMFI-Net and,
+by a derived count, at most a fifteenth of those of PredJSal, which fine-tunes
+the same encoder; the saving is lost in
 causal prediction; and a sparser temporal stride and a decoder state carried
 across windows each halve the offline cost again, neither measurably less
 accurate than the model it would replace, although both outcomes were
@@ -127,7 +132,9 @@ footing. They depend on the dataset authors and were pending when the thesis
 was written. The comparison rests on two re-scored baselines, SalFoM and TMFI-Net.
 Re-scoring further published models under the same protocol would strengthen it,
 above all PredJSal, the most accurate published model built on the same encoder,
-once a version trained on DHF1K becomes available.
+once a version trained on DHF1K becomes available. Its cost was derived from
+its description and its authors' figures; counting and timing its released
+code on the same \acrshort{GPU} as FROST would make that comparison direct.
 
 \paragraph{Settling the cheaper configurations.} A temporal stride of four and
 a decoder state carried across windows each halved the offline computation per

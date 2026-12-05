@@ -274,9 +274,12 @@ The main contributions of this thesis are:
     SalFoM needs about nine times the encoder computation per output frame of
     FROST with \acrshort{ViT}-g and, as released, more than twenty times its
     measured time; TMFI-Net needs about twice the operations and nine to eleven
-    times the time. The saving comes from serving sixteen output frames per
-    forward pass, not from freezing the encoder, and it is
-    lost in causal prediction. A sparser temporal stride and a decoder state
+    times the time. PredJSal, which fine-tunes the same encoder and reports
+    slightly higher accuracy, needs by a derived count at least fifteen times
+    the operations, and it trains about a billion parameters, where FROST
+    trains 7.4 million in about half an hour. The saving in inference comes
+    from serving sixteen output frames per forward pass, not from freezing the
+    encoder, and it is lost in causal prediction. A sparser temporal stride and a decoder state
     carried from one window to the next each halve the offline computation
     again; neither was measurably less accurate than the model it would
     replace, although both outcomes were inconclusive under their rules.

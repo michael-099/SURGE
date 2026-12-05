@@ -34,7 +34,11 @@ combined with simple cues, added a little information with a negative weight; a
 decoder given the error as an input learned to ignore it. Offline, the model
 needs about a ninth of SalFoM's encoder computation per output frame and under
 a twentieth of its time, and less than half of TMFI-Net's operations and about a
-tenth of its time; causally, most of this saving is lost. A sparser temporal stride and a decoder state
+tenth of its time; causally, most of this saving is lost. Against PredJSal,
+which fine-tunes the same encoder and reports slightly higher scores with its
+own evaluation code, offline FROST needs, by a derived count, at most a
+fifteenth of PredJSal's operations per output frame, and it trains 7.4 million
+parameters in about half an hour where PredJSal trains about a billion. A sparser temporal stride and a decoder state
 carried across windows each halved the offline computation again; neither was
 measurably less accurate, but both outcomes were inconclusive under their
 rules. The thesis contributes a frozen-encoder saliency model, a negative

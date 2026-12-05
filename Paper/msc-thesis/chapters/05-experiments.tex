@@ -344,7 +344,9 @@ difference crosses evaluation code and cannot be paired. It may also favour
 PredJSal: its released training code keeps the checkpoint with the highest
 \acrshort{CC} on a validation folder, which its example configuration for DHF1K
 sets to the DHF1K validation set. The difference cannot be tested, because no
-PredJSal weights trained on DHF1K are public. The other published
+PredJSal weights trained on DHF1K are public. By a count derived from its
+description, PredJSal needs at least fifteen times the operations per output
+frame of offline FROST with \acrshort{ViT}-g (\cref{sec:cost-predjsal}). The other published
 validation scores in the lower block of \cref{tab:dhf1k} are lower than those of
 FROST; they were computed with other code, and the code of TMFI-Net agrees with
 the present evaluator to within 0.0003 \acrshort{CC} on the reference maps
@@ -806,7 +808,8 @@ The experiment does not distinguish the two.
 
 This section answers the third research question. It reports the operations
 and the measured time of FROST and of the two re-scored baselines, offline and
-causally, and then the
+causally, compares the cost of FROST in inference and training with that of
+PredJSal, and then reports the
 two changes that each halve the offline computation per output frame: a
 sparser temporal stride and a decoder state carried from one window to the
 next. The methods of measurement are described in \cref{sec:cost-method}.
@@ -925,6 +928,86 @@ times at batch 1, where its times varied widely (inter-quartile range 77.8 to
 118.4\,ms, against 92.3\,ms for TMFI-Net), so a difference at batch 1 is not
 established. These causal comparisons are descriptive; the
 criteria concerned the offline model only.
+
+\subsection{Cost Compared with PredJSal}\label{sec:cost-predjsal}
+
+PredJSal~\cite{chaldaiopoulos2026predjsal}, which reports higher DHF1K scores
+than FROST (\cref{tab:dhf1k}), uses the same \acrshort{ViT}-g encoder, but
+fine-tunes it and runs it once per output frame. Its code was not run here: its
+cost is derived from its description
+and from the figures that its authors report (\cref{sec:cost-method}), and the
+comparison was not among the criteria fixed in advance.
+\Cref{tab:cost-predjsal} summarises it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cost of FROST with \acrshort{ViT}-g and of PredJSal, which uses the
+  same encoder. The last column states whether a PredJSal value was reported by
+  its authors~\cite{chaldaiopoulos2026predjsal}, derived from \cref{tab:cost}
+  (encoder only) or estimated from its reported training rate. The times come
+  from different kinds of \acrshort{GPU}; the size of FROST excludes the
+  released encoder, which it leaves unchanged}\label{tab:cost-predjsal}
+  \small
+  \begin{tabular}{@{}lccl@{}}
+    \toprule
+    & \textbf{FROST \acrshort{ViT}-g} & \textbf{PredJSal} & \textbf{Source} \\
+    \midrule
+    Encoder                              & frozen               & fine-tuned         & reported \\
+    Trained parameters                   & 7.39\,M              & about 1\,B         & reported \\
+    Maps per forward pass                & 16 (causal: 1)       & 1                  & reported \\
+    \acrshort{TFLOPs} per output frame   & 0.328 (causal: 5.26) & at least 5.09      & derived \\
+    Time per output frame, batch 8       & 7.6\,ms, RTX A5000   & about 91\,ms, A100 & reported \\
+    \acrshort{GPU} for training          & RTX A5000, 24\,GB    & A100, 64\,GB       & reported \\
+    Training, 3 epochs on DHF1K          & 31\,min             & about 6\,h         & estimated \\
+    Size of a trained model              & 29.6\,MB             & 4,229\,MB          & reported \\
+    DHF1K validation \acrshort{CC}       & 0.600                & 0.610              & reported \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+PredJSal runs the encoder on a clip of 16 frames of $256\times256$ pixels, the
+input size of FROST, and predicts the map of the last frame, moving the clip by
+one frame for each output frame. Its encoder alone therefore needs the 5.09
+\acrshort{TFLOPs} per clip of \cref{tab:cost} for every output frame, 15.5
+times the 0.328 of offline FROST with \acrshort{ViT}-g. Its temporal-attention
+module and its decoder, which produces maps of $512\times512$ pixels, are not
+included, so the ratio is a lower bound. Its authors report about 11 frames per
+second for one model on an A100 \acrshort{GPU} at a batch size of eight, or
+about 91\,ms per output frame, and about 2.8 frames per second for the four
+models of their challenge entry. Offline FROST with \acrshort{ViT}-g took
+7.6\,ms per output frame at the same batch size (\cref{tab:timing}), but on
+another \acrshort{GPU} and by a timing procedure that the paper does not
+describe, so only the operation counts are compared. As with the re-scored
+models, the advantage is an offline one: a causal FROST model also needs one
+pass per output frame, 5.26 \acrshort{TFLOPs} for the whole model, about as
+much as PredJSal's encoder alone, and which of the two is cheaper causally
+depends on PredJSal's decoder, which was not counted.
+
+Training differs as well, and there the frozen encoder matters. FROST trains 7.39
+million parameters, 0.7\,\% of the model, and no gradients pass through the
+encoder; with \acrshort{ViT}-g, its three epochs took about 31 minutes on the
+RTX A5000 and fitted in 10\,GB of its 24\,GB of memory (\cref{sec:setup}).
+PredJSal fine-tunes all of its parameters, about a billion, on an A100
+\acrshort{GPU} with 64\,GB of memory, at a batch size of one and in mixed
+precision; its authors report 2.9 training iterations per second and 11 to 12
+hours for three epochs on the 1,100 training videos of the challenge. It trains
+on non-overlapping clips of 16 frames, of which the 600 DHF1K training videos
+contain 21,351, so at that rate its three epochs on DHF1K would take about six
+hours, some twelve times as long as those of FROST, on a different
+\acrshort{GPU}. The difference has two sources: an epoch of FROST draws 4,320
+clips, about a fifth as many, and FROST processed them at about seven clips per
+second, without gradients through the encoder, against PredJSal's 2.9. A
+fine-tuned model is also a complete copy of the encoder: PredJSal reports a size
+of 4,229\,MB per model, whereas a trained FROST model consists of 29.6\,MB of
+decoder weights used with the released encoder, so a model for a further seed
+or dataset adds only a decoder.
+
+On the DHF1K validation set, PredJSal's \acrshort{CC} is 0.010 higher than that
+of a single FROST \acrshort{ViT}-g model and 0.007 higher than that of the
+ensemble, computed with other evaluation code (\cref{sec:main-results}). By
+this unpaired comparison, FROST is slightly less accurate than PredJSal, with
+at most a fifteenth of its operations per output frame offline and about a
+twelfth of its training time.
 
 \subsection{A Sparser Temporal Stride}\label{sec:stride}
 
@@ -1078,7 +1161,8 @@ version in the one adaptation setting that was tried, low-rank adaptation of
 \acrshort{ViT}-L. This does not show that adaptation is of no use: PredJSal, which
 fine-tunes the \acrshort{ViT}-g encoder in full, reports slightly higher
 validation scores, with another decoder and another evaluator
-(\cref{sec:main-results}), and full fine-tuning was not
+(\cref{sec:main-results}), although at a much higher cost in training and in
+offline inference (\cref{sec:cost-predjsal}), and full fine-tuning was not
 tested here. Second, the gain does not depend on frames after the predicted one.
 Restricted to past frames, as the baselines are, the ensembles were still more
 accurate than the baselines with their best blur on the same frames (by $+0.029$
@@ -1135,7 +1219,18 @@ operations, and a ninth to an eleventh of its time. The ratios of time also
 reflect the implementations (\cref{sec:cost}). The saving does not carry
 over to causal prediction, in which every output frame needs its own pass: the
 causal \acrshort{ViT}-g model needs nearly twice SalFoM's encoder computation,
-although less time, and more operations and more time than TMFI-Net. Lighter
+although less time, and more operations and more time than TMFI-Net.
+Against PredJSal, which uses the same encoder, the two kinds of saving can be
+told apart (\cref{sec:cost-predjsal}). In inference, FROST is cheaper only
+offline, because one pass serves sixteen frames: by a derived count,
+PredJSal's encoder alone needs at least fifteen times the operations per
+output frame of offline FROST, and about as many as a causal FROST model. In
+training, the frozen encoder lets FROST train 0.7\,\% of the parameters within
+10\,GB of \acrshort{GPU} memory, and with fewer training clips, each cheaper to
+process, a model took about half an hour; PredJSal fine-tunes about a billion
+parameters on a 64\,GB \acrshort{GPU}, for about six hours on DHF1K by an
+estimate from its reported rate, and each of its models is a complete copy of
+the encoder. Lighter
 models that were not measured, such as ViNet-S~\cite{girmaji2025minimalistic},
 may be cheaper than FROST. Two changes each halved the offline cost again and raised
 holdout \acrshort{CC} in every seed: a temporal stride of four, tested with
