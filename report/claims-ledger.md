@@ -9,7 +9,7 @@ re-scored baselines, SalFoM and TMFI-Net. Codes keep their old letters and numbe
 **Updated 5 December 2026:** Q20 (cost against PredJSal) is new; the thesis gained §5.6.2 and Table 5.11, so the
 later sections and tables of §5.6 moved up by one.
 **Sources.**
-- The thesis, `Paper/msc-thesis/main.pdf` (125 pages). T and § numbers refer to it.
+- The thesis, `Paper/msc-thesis/main.pdf` (126 pages). T and § numbers refer to it.
 - `research/log.md` ("log 12E" means section 12E) for results that the thesis no longer reports: other datasets,
   audio, component ablations, the learning curve, the second encoder and the investigation of section 15.
   **Rows whose evidence is a log section are outside the thesis: do not cite them as thesis results.**

@@ -5,7 +5,7 @@
 
 This file lists every experiment of the project: the research question it served, why it was run, and what it found.
 
-- **Part 1** covers the experiments reported in the thesis (`Paper/msc-thesis/main.pdf`, 125 pages, version of
+- **Part 1** covers the experiments reported in the thesis (`Paper/msc-thesis/main.pdf`, 126 pages, version of
   5 December 2026), in the order of Chapter 5. Section (§), table and figure numbers refer to that PDF.
 - **Part 2** covers the experiments recorded only in `research/log.md` (cited as "log §N"). They served questions
   outside the three research questions and are not reported in the thesis.

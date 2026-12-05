@@ -153,7 +153,9 @@ assumption that saliency should correlate with prediction error, but the model
 uses only the encoder's features and the assumption is not tested. PredJSal
 reports a \acrshort{CC} of 0.606 and an \acrshort{NSS} of 3.538 on the official
 DHF1K test set, above those of SalFoM, and a \acrshort{CC} of 0.610 on the
-validation set with its own evaluation code. Its released weights are those of
+validation set with its own evaluation code. On UCF Sports, fine-tuned from its
+DHF1K model, it reports a \acrshort{CC} of 0.735, below the 0.744 of
+ViNet-E~\cite{girmaji2025minimalistic}. Its released weights are those of
 its challenge entry (\cref{sec:related-challenges}); no model trained on DHF1K
 is public, so it could not be re-scored for this thesis.
 
@@ -162,9 +164,11 @@ adapted to the saliency data, either by fine-tuning or by distillation;
 whether a frozen foundation encoder is sufficient, and how it compares with an
 adapted one, was not examined in the studies whose full texts could be
 consulted. Second, the sliding-window design runs the large encoder once for
-every output frame, which makes inference expensive; the authors of PredJSal
-list the cost of training and running its encoder of about a billion
-parameters among the limitations of their model~\cite{chaldaiopoulos2026predjsal}.
+every output frame, which makes inference expensive. The authors of PredJSal
+report about 11 frames per second for one model on an A100 \acrshort{GPU},
+train it on one such \acrshort{GPU} with 64\,GB of memory, and list the cost of
+training and running its encoder of about a billion parameters among the
+limitations of their model~\cite{chaldaiopoulos2026predjsal}.
 
 %----------------------------------------------------------------------------
 \section{Video Saliency Challenges, 2024--2026}\label{sec:related-challenges}
@@ -249,7 +253,7 @@ emerge from the review.
       & four video datasets & trained on few videos; large \\
     SalFoM~\cite{moradi2024salfom} & fine-tuned \acrshort{UMT}-L, heterogeneous decoder & DHF1K test, Hollywood-2, UCF
       & full fine-tuning; one encoder pass per output frame \\
-    PredJSal~\cite{chaldaiopoulos2026predjsal} & fine-tuned \acrshort{V-JEPA}~2 \acrshort{ViT}-g, 3D convolutional decoder & DHF1K, NTIRE 2026
+    PredJSal~\cite{chaldaiopoulos2026predjsal} & fine-tuned \acrshort{V-JEPA}~2 \acrshort{ViT}-g, 3D convolutional decoder & DHF1K, UCF, NTIRE 2026
       & full fine-tuning; one encoder pass per output frame; prediction error not tested \\
     Itti and Baldi~\cite{itti2009bayesian} & Bayesian surprise of low-level features & gaze in video
       & hand-crafted features, no learned predictor \\
@@ -272,8 +276,9 @@ authors of \acrshort{V-JEPA}, however, report that its features perform well
 without adapting the model's parameters~\cite{bardes2024revisiting}, and whether
 that holds for saliency prediction was not examined. The foundation-model
 approaches, moreover, run their encoder once for every output frame, so that
-their accuracy comes at a high computational cost per frame
-(\cref{sec:related-vfm}).
+their accuracy comes at a high computational cost per frame, and fine-tuning
+an encoder of about a billion parameters, as PredJSal does, also makes
+training expensive (\cref{sec:related-vfm}).
 
 Second, the evaluation practice of the field makes small differences hard to
 interpret. DHF1K results are reported on the validation or the test set,
@@ -293,7 +298,7 @@ models, SalFoM, a fine-tuned foundation encoder, and TMFI-Net, a video
 transformer trained for the task, under one evaluator with paired statistics,
 tests the encoder's own predictor as a source of attention cues, and measures
 the computation that the approach needs per output frame against that of
-the two models.
+the two models and, from its published description, that of PredJSal.
 It resembles SalFoM and PredJSal in building on a video foundation encoder and shares its
 multi-scale decoder design with much of the field; it differs in keeping the
 encoder frozen, in the multi-frame output, in examining the encoder's

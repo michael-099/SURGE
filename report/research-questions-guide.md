@@ -4,7 +4,7 @@
 
 This guide teaches the reasoning behind each research question (RQ) of the thesis: what each question means, how the
 thesis tries to answer it, how each experiment produces evidence, and how strong that evidence is. It is based on the
-thesis, `Paper/msc-thesis/main.pdf` (125 pages, the version of 5 December 2026). Section (§), table, figure, equation
+thesis, `Paper/msc-thesis/main.pdf` (126 pages, the version of 5 December 2026). Section (§), table, figure, equation
 (Eq.) and algorithm numbers refer to that PDF. Where the thesis does not address something, the guide says so.
 An earlier version of this guide described five research questions. Design factors, transfer to other datasets and
 sound are no longer research questions; their results are in `research/log.md`.

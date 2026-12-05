@@ -379,7 +379,10 @@ the last layer.
 
 A pretrained encoder can be used frozen, with only a task-specific head trained
 on top, or adapted to the task. Full fine-tuning updates all parameters and can
-overfit small datasets. It can also damage good features: Kumar et
+overfit small datasets. It is also costly: every parameter needs gradients and
+optimiser states during training, and every fine-tuned model is a complete copy
+of the network~\cite{houlsby2019parameter,hu2022lora}. It can also damage good
+features: Kumar et
 al.~\cite{kumar2022fine} showed that fine-tuning distorts pretrained features
 while the head is still being learned. Across ten benchmarks with distribution
 shift, it was on average about 2\,\% more accurate than training only a linear
@@ -437,7 +440,13 @@ and on task-driven data measure different things, and results on the
 task-driven datasets are usually obtained after fine-tuning on each. This
 thesis works with DHF1K, the free-viewing benchmark on which the two models that
 it is compared with, TMFI-Net and SalFoM, were both evaluated
-(\cref{sec:related-b,sec:related-vfm}).
+(\cref{sec:related-b,sec:related-vfm}). Both also report results on other
+datasets (SalFoM on Hollywood-2 and UCF Sports), and PredJSal, the closest
+related model, reports results on DHF1K and UCF Sports (\cref{tab:related}).
+The weights that the authors of TMFI-Net and SalFoM released, however, are
+those trained on DHF1K, so DHF1K is the only dataset on which the models can
+be scored under an identical protocol; on the others, only numbers computed
+with different evaluation code could be compared.
 
 %----------------------------------------------------------------------------
 \section{Evaluation Metrics}\label{sec:metrics}
