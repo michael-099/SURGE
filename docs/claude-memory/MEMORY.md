@@ -1,0 +1,3 @@
+- [Monitor tail locks files](monitor-tail-locks-files.md) — orphaned `tail -F` watchers lock logs on Windows; poll with grep instead
+- [SURGE project state](surge-project-state.md) — SURGE-D results, rules, safety setup; MSc thesis draft in Paper/msc-thesis (peer-reviewed-only sources)
+- [SURGE investigation](surge-investigation.md) — log §15–16 / report/investigation.md: user rules, results, P1a outcome, next decision
