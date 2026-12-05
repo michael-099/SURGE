@@ -1,0 +1,88 @@
+2026-11-08T07:06:37+03:00 train runs/vitg600_s0
+2026-11-08T07:59:52+03:00 train runs/vitg600_s1
+2026-11-08T08:52:39+03:00 train runs/vitg600_s2
+2026-11-08T10:45:39+03:00 11A decision: use600=0
+2026-11-08T10:45:40+03:00 .venv/Scripts/python.exe -u scripts/predict_dhf1k_test.py --run runs/vitg_s0 --run runs/vitg_s1 --run runs/vitg_s2 --ckpt best.pt --sigma 8 --first 601 --last 605 --out D:/DHF1K_submission/format_check_vitg
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 8/843 [00:00<00:11, 74.60it/s]Loading weights:   2%|▏         | 16/843 [00:00<00:23, 34.57it/s]Loading weights:   2%|▏         | 21/843 [00:00<00:22, 36.05it/s]Loading weights:   3%|▎         | 26/843 [00:00<00:27, 30.08it/s]Loading weights:   4%|▎         | 30/843 [00:00<00:30, 26.84it/s]Loading weights:   4%|▍         | 34/843 [00:01<00:33, 24.21it/s]Loading weights:   4%|▍         | 37/843 [00:01<00:42, 18.91it/s]Loading weights:   5%|▍         | 40/843 [00:01<00:39, 20.56it/s]Loading weights:   5%|▌         | 43/843 [00:01<00:42, 18.83it/s]Loading weights:   5%|▌         | 46/843 [00:01<00:38, 20.76it/s]Loading weights:   6%|▌         | 52/843 [00:01<00:29, 26.65it/s]Loading weights:   7%|▋         | 56/843 [00:02<00:29, 27.07it/s]Loading weights:   7%|▋         | 59/843 [00:02<00:30, 25.30it/s]Loading weights:   7%|▋         | 63/843 [00:02<00:30, 25.29it/s]Loading weights:   8%|▊         | 68/843 [00:02<00:27, 28.08it/s]Loading weights:   9%|▊         | 72/843 [00:02<00:28, 27.14it/s]Loading weights:   9%|▉         | 76/843 [00:02<00:26, 29.22it/s]Loading weights:   9%|▉         | 80/843 [00:03<00:28, 27.01it/s]Loading weights:  10%|█         | 87/843 [00:03<00:23, 32.37it/s]Loading weights:  11%|█▏        | 96/843 [00:03<00:16, 44.63it/s]Loading weights:  12%|█▏        | 101/843 [00:03<00:16, 45.63it/s]Loading weights:  13%|█▎        | 106/843 [00:03<00:16, 45.47it/s]Loading weights:  13%|█▎        | 111/843 [00:03<00:19, 36.63it/s]Loading weights:  14%|█▍        | 116/843 [00:03<00:24, 30.27it/s]Loading weights:  14%|█▍        | 121/843 [00:04<00:24, 29.80it/s]Loading weights:  15%|█▍        | 125/843 [00:04<00:25, 28.48it/s]Loading weights:  16%|█▌        | 131/843 [00:04<00:21, 32.99it/s]Loading weights:  16%|█▌        | 135/843 [00:04<00:21, 33.66it/s]Loading weights:  17%|█▋        | 146/843 [00:04<00:13, 50.98it/s]Loading weights:  19%|█▉        | 163/843 [00:04<00:08, 79.43it/s]Loading weights:  66%|██████▌   | 554/843 [00:04<00:00, 1039.33it/s]Loading weights: 100%|██████████| 843/843 [00:04<00:00, 174.14it/s] 
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 5/843 [00:00<00:19, 42.65it/s]Loading weights:   1%|▏         | 11/843 [00:00<00:19, 42.87it/s]Loading weights:   2%|▏         | 19/843 [00:00<00:16, 49.23it/s]Loading weights:   3%|▎         | 24/843 [00:00<00:17, 47.75it/s]Loading weights:   3%|▎         | 29/843 [00:00<00:21, 37.90it/s]Loading weights:   5%|▍         | 38/843 [00:00<00:17, 46.18it/s]Loading weights:   5%|▌         | 45/843 [00:00<00:16, 49.00it/s]Loading weights:   6%|▌         | 51/843 [00:01<00:16, 46.87it/s]Loading weights:   7%|▋         | 56/843 [00:01<00:22, 35.13it/s]Loading weights:   7%|▋         | 60/843 [00:01<00:23, 32.68it/s]Loading weights:   8%|▊         | 64/843 [00:01<00:24, 31.40it/s]Loading weights:   8%|▊         | 68/843 [00:01<00:24, 31.44it/s]Loading weights:   9%|▊         | 72/843 [00:01<00:26, 29.43it/s]Loading weights:   9%|▉         | 76/843 [00:02<00:24, 31.04it/s]Loading weights:   9%|▉         | 80/843 [00:02<00:24, 31.27it/s]Loading weights:  10%|▉         | 84/843 [00:02<00:23, 32.55it/s]Loading weights:  11%|█         | 91/843 [00:02<00:21, 34.18it/s]Loading weights:  11%|█▏        | 96/843 [00:02<00:21, 35.31it/s]Loading weights:  12%|█▏        | 104/843 [00:02<00:17, 41.95it/s]Loading weights:  13%|█▎        | 111/843 [00:02<00:16, 45.62it/s]Loading weights:  14%|█▍        | 117/843 [00:03<00:17, 41.68it/s]Loading weights:  14%|█▍        | 122/843 [00:03<00:18, 39.65it/s]Loading weights:  15%|█▌        | 127/843 [00:03<00:18, 38.22it/s]Loading weights:  16%|█▌        | 133/843 [00:03<00:18, 39.31it/s]Loading weights:  16%|█▋        | 137/843 [00:03<00:18, 38.53it/s]Loading weights:  17%|█▋        | 141/843 [00:03<00:25, 27.91it/s]Loading weights:  17%|█▋        | 145/843 [00:03<00:25, 27.53it/s]Loading weights:  18%|█▊        | 149/843 [00:04<00:33, 20.80it/s]Loading weights:  18%|█▊        | 152/843 [00:04<00:32, 21.10it/s]Loading weights:  18%|█▊        | 155/843 [00:04<00:31, 21.90it/s]Loading weights:  19%|█▊        | 158/843 [00:04<00:29, 23.07it/s]Loading weights:  19%|█▉        | 161/843 [00:04<00:30, 22.33it/s]Loading weights:  19%|█▉        | 164/843 [00:04<00:31, 21.89it/s]Loading weights:  22%|██▏       | 187/843 [00:05<00:10, 65.40it/s]Loading weights:  25%|██▍       | 209/843 [00:05<00:06, 98.97it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 159.98it/s]
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 8/843 [00:00<00:14, 58.61it/s]Loading weights:   2%|▏         | 14/843 [00:00<00:19, 41.66it/s]Loading weights:   2%|▏         | 19/843 [00:00<00:20, 39.79it/s]Loading weights:   3%|▎         | 24/843 [00:00<00:21, 37.93it/s]Loading weights:   3%|▎         | 28/843 [00:00<00:21, 37.42it/s]Loading weights:   4%|▍         | 33/843 [00:00<00:20, 39.72it/s]Loading weights:   5%|▌         | 43/843 [00:00<00:17, 46.76it/s]Loading weights:   6%|▌         | 48/843 [00:01<00:18, 43.01it/s]Loading weights:   6%|▋         | 53/843 [00:01<00:21, 36.62it/s]Loading weights:   7%|▋         | 57/843 [00:01<00:27, 28.64it/s]Loading weights:   7%|▋         | 61/843 [00:01<00:27, 28.88it/s]Loading weights:   8%|▊         | 65/843 [00:01<00:26, 28.99it/s]Loading weights:   8%|▊         | 69/843 [00:02<00:30, 25.35it/s]Loading weights:   9%|▊         | 72/843 [00:02<00:29, 26.01it/s]Loading weights:   9%|▉         | 76/843 [00:02<00:31, 24.24it/s]Loading weights:   9%|▉         | 79/843 [00:02<00:32, 23.24it/s]Loading weights:  10%|█         | 85/843 [00:02<00:27, 27.36it/s]Loading weights:  10%|█         | 88/843 [00:02<00:28, 26.72it/s]Loading weights:  11%|█         | 94/843 [00:02<00:27, 26.93it/s]Loading weights:  12%|█▏        | 99/843 [00:03<00:24, 30.89it/s]Loading weights:  12%|█▏        | 103/843 [00:03<00:27, 26.64it/s]Loading weights:  13%|█▎        | 107/843 [00:03<00:26, 27.85it/s]Loading weights:  13%|█▎        | 113/843 [00:03<00:23, 31.42it/s]Loading weights:  14%|█▍        | 118/843 [00:03<00:23, 30.96it/s]Loading weights:  14%|█▍        | 122/843 [00:03<00:22, 32.43it/s]Loading weights:  15%|█▌        | 130/843 [00:03<00:17, 40.69it/s]Loading weights:  16%|█▌        | 135/843 [00:04<00:19, 36.22it/s]Loading weights:  17%|█▋        | 141/843 [00:04<00:19, 36.74it/s]Loading weights:  17%|█▋        | 145/843 [00:04<00:34, 20.36it/s]Loading weights:  18%|█▊        | 148/843 [00:04<00:33, 20.70it/s]Loading weights:  21%|██        | 173/843 [00:05<00:11, 57.49it/s]Loading weights:  41%|████      | 345/843 [00:05<00:01, 362.03it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 162.13it/s]
+[1/5] 0601: 739 frames 640x360
+[2/5] 0602: 343 frames 640x360
+[3/5] 0603: 1103 frames 640x360
+[4/5] 0604: 744 frames 640x360
+[5/5] 0605: 677 frames 640x360
+done
+2026-11-08T10:48:31+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --maps D:/DHF1K_submission/format_check_vitg --split val --max-videos 5 --metrics cc,nss --out runs/dhf1k_submission_vitg/format_check.json
+[1/5] 0601 cc=0.7646 nss=5.6527
+[2/5] 0602 cc=0.6447 nss=3.5838
+[3/5] 0603 cc=0.4426 nss=2.1605
+[4/5] 0604 cc=0.7074 nss=4.2071
+[5/5] 0605 cc=0.6112 nss=3.3253
+MEAN cc=0.6341 nss=3.7859
+2026-11-08T10:49:42+03:00 .venv/Scripts/python.exe -
+per-video |dCC|: {'0601': 5e-05, '0602': 5e-05, '0603': 5e-05, '0604': 6e-05, '0605': 8e-05}
+2026-11-08T12:36:34+03:00 .venv/Scripts/python.exe -
+zip D:\DHF1K_submission\SURGE-D-vitg.zip 176192 files 2661220447 bytes sha256 0fe4e2e75853ee888251462f8d216918466bf7ed971b19dad50b39b86155fc4f
+2026-11-08T13:04:30+03:00 11B done
+2026-11-08T13:04:31+03:00 train runs/vitg_t32_s0
+2026-11-08T14:32:41+03:00 T32 gate FAILED (0.5902263209653043 < 0.5904); val not touched
+2026-11-08T14:32:42+03:00 11C done
+2026-11-08T19:50:10+03:00 queue_audio finished
+2026-11-08T19:50:10+03:00 11D done
+2026-11-08T19:50:10+03:00 train runs/g_ucf_s0
+2026-11-08T20:02:54+03:00 train runs/g_ucf_s1
+2026-11-08T20:15:43+03:00 train runs/g_ucf_s2
+2026-11-08T20:38:59+03:00 11E UCF done
+2026-11-08T20:39:06+03:00 train runs/g_stavis_diem_f1_s0
+2026-11-08T21:01:13+03:00 train runs/g_stavis_diem_f1_s1
+2026-11-08T21:22:56+03:00 train runs/g_stavis_diem_f1_s2
+2026-11-08T22:30:13+03:00 train runs/g_stavis_coutrot1_f1_s0
+2026-11-08T22:43:15+03:00 train runs/g_stavis_coutrot1_f1_s1
+2026-11-08T22:56:12+03:00 train runs/g_stavis_coutrot1_f1_s2
+2026-11-08T23:23:28+03:00 train runs/g_stavis_coutrot1_f2_s0
+2026-11-08T23:36:32+03:00 train runs/g_stavis_coutrot1_f2_s1
+2026-11-08T23:49:38+03:00 train runs/g_stavis_coutrot1_f2_s2
+2026-11-09T00:16:28+03:00 train runs/g_stavis_coutrot1_f3_s0
+2026-11-09T00:29:33+03:00 train runs/g_stavis_coutrot1_f3_s1
+2026-11-09T00:42:43+03:00 train runs/g_stavis_coutrot1_f3_s2
+2026-11-09T01:10:01+03:00 train runs/g_stavis_coutrot2_f1_s0
+2026-11-09T01:22:22+03:00 train runs/g_stavis_coutrot2_f1_s1
+2026-11-09T01:34:42+03:00 train runs/g_stavis_coutrot2_f1_s2
+2026-11-09T01:56:24+03:00 train runs/g_stavis_coutrot2_f2_s0
+2026-11-09T02:09:13+03:00 train runs/g_stavis_coutrot2_f2_s1
+2026-11-09T02:21:59+03:00 train runs/g_stavis_coutrot2_f2_s2
+2026-11-09T02:45:17+03:00 train runs/g_stavis_coutrot2_f3_s0
+2026-11-09T02:58:06+03:00 train runs/g_stavis_coutrot2_f3_s1
+2026-11-09T03:10:56+03:00 train runs/g_stavis_coutrot2_f3_s2
+2026-11-09T03:35:04+03:00 train runs/g_stavis_etmd_f1_s0
+2026-11-09T03:50:29+03:00 train runs/g_stavis_etmd_f1_s1
+2026-11-09T04:05:40+03:00 train runs/g_stavis_etmd_f1_s2
+2026-11-09T04:52:34+03:00 train runs/g_stavis_etmd_f2_s0
+2026-11-09T05:07:37+03:00 train runs/g_stavis_etmd_f2_s1
+2026-11-09T05:22:38+03:00 train runs/g_stavis_etmd_f2_s2
+2026-11-09T06:06:21+03:00 train runs/g_stavis_etmd_f3_s0
+2026-11-09T06:21:23+03:00 train runs/g_stavis_etmd_f3_s1
+2026-11-09T06:36:16+03:00 train runs/g_stavis_etmd_f3_s2
+2026-11-09T07:22:06+03:00 train runs/g_stavis_avad_f1_s0
+2026-11-09T07:34:38+03:00 train runs/g_stavis_avad_f1_s1
+2026-11-09T07:47:13+03:00 train runs/g_stavis_avad_f1_s2
+2026-11-09T08:07:57+03:00 train runs/g_stavis_avad_f2_s0
+2026-11-09T08:20:22+03:00 train runs/g_stavis_avad_f2_s1
+2026-11-09T08:32:47+03:00 train runs/g_stavis_avad_f2_s2
+2026-11-09T08:52:58+03:00 train runs/g_stavis_avad_f3_s0
+2026-11-09T09:05:32+03:00 train runs/g_stavis_avad_f3_s1
+2026-11-09T09:18:04+03:00 train runs/g_stavis_avad_f3_s2
+2026-11-09T09:38:22+03:00 train runs/g_stavis_summe_f1_s0
+2026-11-09T09:55:19+03:00 train runs/g_stavis_summe_f1_s1
+2026-11-09T10:12:11+03:00 train runs/g_stavis_summe_f1_s2
+2026-11-09T11:19:49+03:00 train runs/g_stavis_summe_f2_s0
+2026-11-09T11:40:35+03:00 train runs/g_stavis_summe_f2_s1
+2026-11-09T12:01:11+03:00 train runs/g_stavis_summe_f2_s2
+2026-11-09T13:17:28+03:00 train runs/g_stavis_summe_f3_s0
+2026-11-09T13:33:34+03:00 train runs/g_stavis_summe_f3_s1
+2026-11-09T13:49:42+03:00 train runs/g_stavis_summe_f3_s2
+2026-11-09T14:48:58+03:00 11E STAViS done
+2026-11-09T14:48:58+03:00 train runs/g_hollywood_s0
+2026-11-09T15:16:47+03:00 train runs/g_hollywood_s1
+2026-11-09T15:44:02+03:00 train runs/g_hollywood_s2
+2026-11-09T21:08:18+03:00 queue_next finished

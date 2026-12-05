@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   0%|          | 2/843 [00:00<01:04, 13.10it/s]Loading weights:   1%|          | 8/843 [00:00<00:33, 24.71it/s]Loading weights:   1%|1         | 11/843 [00:00<00:41, 19.87it/s]Loading weights:   2%|2         | 21/843 [00:00<00:23, 34.98it/s]Loading weights:   3%|2         | 25/843 [00:00<00:23, 34.38it/s]Loading weights:   4%|3         | 31/843 [00:00<00:21, 37.12it/s]Loading weights:   4%|4         | 35/843 [00:01<00:21, 37.11it/s]Loading weights:   5%|4         | 39/843 [00:01<00:21, 37.34it/s]Loading weights:   5%|5         | 45/843 [00:01<00:19, 41.40it/s]Loading weights:   6%|5         | 50/843 [00:01<00:21, 36.96it/s]Loading weights:   7%|6         | 56/843 [00:01<00:20, 38.90it/s]Loading weights:   7%|7         | 60/843 [00:01<00:27, 28.60it/s]Loading weights:   8%|8         | 70/843 [00:02<00:21, 35.82it/s]Loading weights:   9%|8         | 75/843 [00:02<00:25, 30.70it/s]Loading weights:   9%|9         | 79/843 [00:02<00:25, 30.39it/s]Loading weights:  10%|9         | 83/843 [00:02<00:25, 29.25it/s]Loading weights:  10%|#         | 87/843 [00:02<00:27, 27.94it/s]Loading weights:  11%|#         | 92/843 [00:02<00:24, 30.44it/s]Loading weights:  12%|#1        | 100/843 [00:03<00:19, 37.54it/s]Loading weights:  12%|#2        | 104/843 [00:03<00:20, 35.30it/s]Loading weights:  13%|#2        | 108/843 [00:03<00:21, 33.86it/s]Loading weights:  14%|#3        | 118/843 [00:03<00:16, 45.11it/s]Loading weights:  15%|#4        | 123/843 [00:03<00:17, 41.49it/s]Loading weights:  15%|#5        | 128/843 [00:03<00:22, 32.43it/s]Loading weights:  16%|#5        | 133/843 [00:03<00:20, 34.56it/s]Loading weights:  16%|#6        | 137/843 [00:04<00:22, 30.81it/s]Loading weights:  17%|#6        | 141/843 [00:04<00:22, 31.53it/s]Loading weights:  17%|#7        | 145/843 [00:04<00:22, 31.11it/s]Loading weights:  18%|#7        | 149/843 [00:04<00:22, 30.75it/s]Loading weights:  19%|#8        | 159/843 [00:04<00:17, 39.81it/s]Loading weights:  19%|#9        | 163/843 [00:04<00:25, 27.08it/s]Loading weights:  20%|#9        | 167/843 [00:05<00:23, 28.17it/s]Loading weights:  20%|##        | 172/843 [00:05<00:21, 31.35it/s]Loading weights:  25%|##5       | 214/843 [00:05<00:05, 111.89it/s]Loading weights:  40%|###9      | 333/843 [00:05<00:01, 358.55it/s]Loading weights: 100%|##########| 843/843 [00:05<00:00, 153.83it/s]
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]Loading weights:   1%|          | 4/439 [00:00<00:13, 31.53it/s]Loading weights:   2%|2         | 10/439 [00:00<00:10, 41.98it/s]Loading weights:   5%|4         | 20/439 [00:00<00:06, 61.97it/s]Loading weights:   6%|6         | 28/439 [00:00<00:08, 46.45it/s]Loading weights:   8%|7         | 34/439 [00:00<00:08, 49.17it/s]Loading weights:  23%|##2       | 99/439 [00:00<00:01, 205.89it/s]Loading weights:  28%|##8       | 124/439 [00:01<00:03, 91.32it/s]Loading weights:  32%|###2      | 142/439 [00:01<00:03, 91.45it/s]Loading weights:  36%|###5      | 158/439 [00:01<00:03, 89.05it/s]Loading weights:  57%|#####7    | 251/439 [00:01<00:00, 221.83it/s]Loading weights: 100%|##########| 439/439 [00:01<00:00, 228.52it/s]
+2026-11-12 19:19:40 expert dinov2_l: 304.4M frozen parameters
+2026-11-12 19:19:42 params: decoder 9.75M, LoRA 0.00M, backbone 1034.6M
+2026-11-12 19:22:04 ep 0 step 50/1620 loss 3.0459 cc 0.4604 nss 2.552 2.8 clips/s mem 13.7G
+2026-11-12 19:23:26 ep 0 step 100/1620 loss 2.6317 cc 0.5194 nss 2.959 3.6 clips/s mem 13.7G
+2026-11-12 19:24:49 ep 0 step 150/1620 loss 2.4645 cc 0.5414 nss 3.099 3.9 clips/s mem 13.7G
+2026-11-12 19:26:12 ep 0 step 200/1620 loss 2.3797 cc 0.5519 nss 3.164 4.1 clips/s mem 13.7G
+2026-11-12 19:27:34 ep 0 step 250/1620 loss 2.3389 cc 0.5565 nss 3.192 4.3 clips/s mem 13.7G
+2026-11-12 19:28:57 ep 0 step 300/1620 loss 2.2882 cc 0.5641 nss 3.240 4.3 clips/s mem 13.7G
+2026-11-12 19:30:19 ep 0 step 350/1620 loss 2.2321 cc 0.5719 nss 3.292 4.4 clips/s mem 13.7G
+2026-11-12 19:31:42 ep 0 step 400/1620 loss 2.1920 cc 0.5771 nss 3.324 4.5 clips/s mem 13.7G
+2026-11-12 19:33:04 ep 0 step 450/1620 loss 2.1600 cc 0.5818 nss 3.353 4.5 clips/s mem 13.7G
+2026-11-12 19:34:27 ep 0 step 500/1620 loss 2.1370 cc 0.5850 nss 3.372 4.5 clips/s mem 13.7G
+2026-11-12 19:35:34 epoch 0 done in 15.8 min
+2026-11-12 19:44:49 epoch 0 holdout cc=0.5815 nss=3.2920 sim=0.4246 kld=1.2186 (9.3 min)
+2026-11-12 19:44:50 new best holdout CC 0.5815 at epoch 0
+2026-11-12 19:45:07 ep 1 step 550/1620 loss 1.8468 cc 0.6238 nss 3.492 4.6 clips/s mem 13.7G
+2026-11-12 19:46:31 ep 1 step 600/1620 loss 1.8178 cc 0.6332 nss 3.637 4.7 clips/s mem 13.7G
+2026-11-12 19:47:55 ep 1 step 650/1620 loss 1.8127 cc 0.6326 nss 3.671 4.8 clips/s mem 13.7G
+2026-11-12 19:49:18 ep 1 step 700/1620 loss 1.7765 cc 0.6385 nss 3.739 4.8 clips/s mem 13.7G
+2026-11-12 19:50:42 ep 1 step 750/1620 loss 1.7705 cc 0.6398 nss 3.758 4.8 clips/s mem 13.7G
+2026-11-12 19:52:06 ep 1 step 800/1620 loss 1.7620 cc 0.6405 nss 3.757 4.8 clips/s mem 13.7G
+2026-11-12 19:53:29 ep 1 step 850/1620 loss 1.7453 cc 0.6430 nss 3.766 4.8 clips/s mem 13.7G
+2026-11-12 19:54:53 ep 1 step 900/1620 loss 1.7424 cc 0.6426 nss 3.755 4.8 clips/s mem 13.7G
+2026-11-12 19:56:17 ep 1 step 950/1620 loss 1.7277 cc 0.6452 nss 3.778 4.8 clips/s mem 13.7G
+2026-11-12 19:57:40 ep 1 step 1000/1620 loss 1.7242 cc 0.6460 nss 3.775 4.8 clips/s mem 13.7G
+2026-11-12 19:59:04 ep 1 step 1050/1620 loss 1.7152 cc 0.6474 nss 3.784 4.8 clips/s mem 13.7G
+2026-11-12 19:59:54 epoch 1 done in 15.1 min
+2026-11-12 20:08:28 epoch 1 holdout cc=0.5932 nss=3.3845 sim=0.4457 kld=1.1792 (8.6 min)
+2026-11-12 20:08:28 new best holdout CC 0.5932 at epoch 1
+2026-11-12 20:09:04 ep 2 step 1100/1620 loss 1.5145 cc 0.6814 nss 4.065 4.5 clips/s mem 13.7G
+2026-11-12 20:10:28 ep 2 step 1150/1620 loss 1.5455 cc 0.6782 nss 4.010 4.7 clips/s mem 13.7G
+2026-11-12 20:11:51 ep 2 step 1200/1620 loss 1.4974 cc 0.6854 nss 4.062 4.7 clips/s mem 13.7G
+2026-11-12 20:13:15 ep 2 step 1250/1620 loss 1.4942 cc 0.6863 nss 4.067 4.7 clips/s mem 13.7G
+2026-11-12 20:14:39 ep 2 step 1300/1620 loss 1.4986 cc 0.6853 nss 4.054 4.8 clips/s mem 13.7G
+2026-11-12 20:16:02 ep 2 step 1350/1620 loss 1.4862 cc 0.6864 nss 4.063 4.8 clips/s mem 13.7G
+2026-11-12 20:17:26 ep 2 step 1400/1620 loss 1.4724 cc 0.6882 nss 4.076 4.8 clips/s mem 13.7G
+2026-11-12 20:18:49 ep 2 step 1450/1620 loss 1.4694 cc 0.6889 nss 4.088 4.8 clips/s mem 13.7G
+2026-11-12 20:20:13 ep 2 step 1500/1620 loss 1.4701 cc 0.6882 nss 4.081 4.8 clips/s mem 13.7G
+2026-11-12 20:21:37 ep 2 step 1550/1620 loss 1.4718 cc 0.6882 nss 4.078 4.8 clips/s mem 13.7G
+2026-11-12 20:23:01 ep 2 step 1600/1620 loss 1.4710 cc 0.6883 nss 4.078 4.8 clips/s mem 13.7G
+2026-11-12 20:23:34 epoch 2 done in 15.1 min
+2026-11-12 20:31:51 epoch 2 holdout cc=0.5883 nss=3.3961 sim=0.4528 kld=1.1882 (8.3 min)
+2026-11-12 20:31:51 training finished

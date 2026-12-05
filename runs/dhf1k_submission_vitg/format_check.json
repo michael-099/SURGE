@@ -1,0 +1,49 @@
+{
+ "mean": {
+  "cc": 0.6340818960324095,
+  "nss": 3.7858882314152567
+ },
+ "per_video": {
+  "0601": {
+   "cc": 0.7645638734437684,
+   "nss": 5.652706349547189
+  },
+  "0602": {
+   "cc": 0.6446814255668945,
+   "nss": 3.583781479304009
+  },
+  "0603": {
+   "cc": 0.44255733299840955,
+   "nss": 2.160530591938186
+  },
+  "0604": {
+   "cc": 0.7073635429284935,
+   "nss": 4.2071427340130585
+  },
+  "0605": {
+   "cc": 0.6112433052244816,
+   "nss": 3.3252800022738427
+  }
+ },
+ "frames": 3606,
+ "videos": 5,
+ "seconds": 65.4937117099762,
+ "args": {
+  "run": [],
+  "ckpt": "best.pt",
+  "maps": "D:/DHF1K_submission/format_check_vitg",
+  "dataset": "dhf1k",
+  "root": null,
+  "split": "val",
+  "metrics": "cc,nss",
+  "sigma": 0.0,
+  "frame_step": 1,
+  "flip_tta": false,
+  "max_videos": 5,
+  "audio_rotate": false,
+  "workers": 16,
+  "batch": 4,
+  "save_maps": null,
+  "out": "runs/dhf1k_submission_vitg/format_check.json"
+ }
+}

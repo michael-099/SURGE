@@ -1,0 +1,4 @@
+| Dataset | Visual | Maps (matched) | Maps (rotated) | Maps - visual [95 % CI, videos] | Matched - rotated [95 % CI] | Helps? |
+|---|---|---|---|---|---|---|
+| coutrot2 | 0.8203 | 0.8220 | 0.8213 | +0.0017 [+0.0001, +0.0036] | +0.0007 [-0.0002, +0.0021] | no |
+STAGE1 FAIL

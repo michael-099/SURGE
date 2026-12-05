@@ -1,0 +1,42 @@
+2026-11-17 11:55:15 variant R: {'kind': 'decoder', 'dec': {}, 'train': {}} params 7.386M epochs 3 lr 0.0003
+2026-11-17 11:55:15 variant Rall: {'kind': 'decoder', 'dec': {}, 'train': {}, 'loss': 'all', 'tiling': 'all16'} params 7.386M epochs 3 lr 0.0003
+2026-11-17 11:55:15 variant S: {'kind': 'decoder', 'dec': {'norm_per_frame': True}, 'train': {}, 'loss': 'all', 'stream': True, 'tiling': 'all16'} params 7.386M epochs 3 lr 0.0003
+2026-11-17 11:57:28 ep 0 step 50/1620 R=3.0505 Rall=3.0788 S=3.0931 3.1 clips/s mem 10.3G
+2026-11-17 11:58:40 ep 0 step 100/1620 R=2.6597 Rall=2.6942 S=2.7028 4.0 clips/s mem 10.3G
+2026-11-17 11:59:53 ep 0 step 150/1620 R=2.5373 Rall=2.5660 S=2.5704 4.4 clips/s mem 10.3G
+2026-11-17 12:01:06 ep 0 step 200/1620 R=2.4393 Rall=2.4725 S=2.4672 4.6 clips/s mem 10.3G
+2026-11-17 12:02:18 ep 0 step 250/1620 R=2.3692 Rall=2.4025 S=2.3875 4.8 clips/s mem 10.3G
+2026-11-17 12:03:31 ep 0 step 300/1620 R=2.3164 Rall=2.3476 S=2.3291 4.9 clips/s mem 10.3G
+2026-11-17 12:04:43 ep 0 step 350/1620 R=2.2838 Rall=2.3077 S=2.2878 5.0 clips/s mem 10.3G
+2026-11-17 12:05:56 ep 0 step 400/1620 R=2.2536 Rall=2.2777 S=2.2577 5.0 clips/s mem 10.3G
+2026-11-17 12:07:09 ep 0 step 450/1620 R=2.2229 Rall=2.2487 S=2.2262 5.1 clips/s mem 10.3G
+2026-11-17 12:08:22 ep 0 step 500/1620 R=2.1941 Rall=2.2208 S=2.1978 5.1 clips/s mem 10.3G
+2026-11-17 12:09:22 epoch 0 trained in 14.1 min (3 decoders)
+2026-11-17 12:18:54 epoch 0 holdout (9.5 min): R=0.5630 Rall=0.5596 S=0.5656
+2026-11-17 12:19:11 ep 1 step 550/1620 R=1.9345 Rall=2.0081 S=1.9792 4.9 clips/s mem 10.3G
+2026-11-17 12:20:25 ep 1 step 600/1620 R=1.8441 Rall=1.8926 S=1.8735 5.3 clips/s mem 10.3G
+2026-11-17 12:21:40 ep 1 step 650/1620 R=1.8247 Rall=1.8701 S=1.8528 5.3 clips/s mem 10.3G
+2026-11-17 12:22:54 ep 1 step 700/1620 R=1.8418 Rall=1.8853 S=1.8682 5.3 clips/s mem 10.3G
+2026-11-17 12:24:09 ep 1 step 750/1620 R=1.8314 Rall=1.8684 S=1.8496 5.3 clips/s mem 10.3G
+2026-11-17 12:25:23 ep 1 step 800/1620 R=1.8263 Rall=1.8669 S=1.8470 5.4 clips/s mem 10.3G
+2026-11-17 12:26:37 ep 1 step 850/1620 R=1.8059 Rall=1.8463 S=1.8258 5.4 clips/s mem 10.3G
+2026-11-17 12:27:52 ep 1 step 900/1620 R=1.8045 Rall=1.8452 S=1.8228 5.4 clips/s mem 10.3G
+2026-11-17 12:29:06 ep 1 step 950/1620 R=1.8028 Rall=1.8420 S=1.8211 5.4 clips/s mem 10.3G
+2026-11-17 12:30:21 ep 1 step 1000/1620 R=1.8011 Rall=1.8400 S=1.8181 5.4 clips/s mem 10.3G
+2026-11-17 12:31:36 ep 1 step 1050/1620 R=1.7921 Rall=1.8314 S=1.8095 5.4 clips/s mem 10.3G
+2026-11-17 12:32:21 epoch 1 trained in 13.4 min (3 decoders)
+2026-11-17 12:41:50 epoch 1 holdout (9.5 min): R=0.5797 Rall=0.5799 S=0.5871
+2026-11-17 12:42:21 ep 2 step 1100/1620 R=1.5642 Rall=1.5938 S=1.5742 5.1 clips/s mem 10.3G
+2026-11-17 12:43:36 ep 2 step 1150/1620 R=1.5189 Rall=1.5684 S=1.5480 5.3 clips/s mem 10.3G
+2026-11-17 12:44:51 ep 2 step 1200/1620 R=1.5450 Rall=1.5871 S=1.5690 5.3 clips/s mem 10.3G
+2026-11-17 12:46:05 ep 2 step 1250/1620 R=1.5379 Rall=1.5874 S=1.5692 5.3 clips/s mem 10.3G
+2026-11-17 12:47:20 ep 2 step 1300/1620 R=1.5445 Rall=1.5967 S=1.5808 5.3 clips/s mem 10.3G
+2026-11-17 12:48:34 ep 2 step 1350/1620 R=1.5695 Rall=1.6150 S=1.5996 5.3 clips/s mem 10.3G
+2026-11-17 12:49:49 ep 2 step 1400/1620 R=1.5884 Rall=1.6357 S=1.6213 5.3 clips/s mem 10.3G
+2026-11-17 12:51:03 ep 2 step 1450/1620 R=1.5885 Rall=1.6362 S=1.6231 5.4 clips/s mem 10.3G
+2026-11-17 12:52:18 ep 2 step 1500/1620 R=1.5864 Rall=1.6346 S=1.6217 5.4 clips/s mem 10.3G
+2026-11-17 12:53:33 ep 2 step 1550/1620 R=1.5841 Rall=1.6319 S=1.6189 5.4 clips/s mem 10.3G
+2026-11-17 12:54:48 ep 2 step 1600/1620 R=1.5851 Rall=1.6333 S=1.6209 5.3 clips/s mem 10.3G
+2026-11-17 12:55:18 epoch 2 trained in 13.5 min (3 decoders)
+2026-11-17 13:04:45 epoch 2 holdout (9.4 min): R=0.5819 Rall=0.5796 S=0.5868
+2026-11-17 13:04:45 all variants finished

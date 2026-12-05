@@ -1,0 +1,889 @@
+2026-11-09T18:01:21+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/g_hollywood_s0 --run runs/g_hollywood_s1 --run runs/g_hollywood_s2 --dataset hollywood_vig --split val --metrics all --sigma 12.0 --out runs/g_other/hollywood_ens.json
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   0%|          | 2/843 [00:00<00:53, 15.67it/s]Loading weights:   1%|          | 10/843 [00:00<00:22, 37.84it/s]Loading weights:   2%|▏         | 14/843 [00:00<00:22, 37.10it/s]Loading weights:   2%|▏         | 19/843 [00:00<00:22, 36.22it/s]Loading weights:   3%|▎         | 27/843 [00:00<00:18, 43.25it/s]Loading weights:   4%|▍         | 32/843 [00:00<00:19, 40.71it/s]Loading weights:   4%|▍         | 37/843 [00:01<00:29, 27.63it/s]Loading weights:   5%|▍         | 41/843 [00:01<00:29, 27.20it/s]Loading weights:   5%|▌         | 45/843 [00:01<00:27, 28.73it/s]Loading weights:   6%|▌         | 51/843 [00:01<00:25, 31.30it/s]Loading weights:   7%|▋         | 55/843 [00:01<00:32, 24.19it/s]Loading weights:   7%|▋         | 60/843 [00:01<00:28, 27.19it/s]Loading weights:   8%|▊         | 64/843 [00:02<00:28, 27.10it/s]Loading weights:   9%|▊         | 72/843 [00:02<00:23, 32.32it/s]Loading weights:   9%|▉         | 80/843 [00:02<00:18, 40.95it/s]Loading weights:  10%|█         | 85/843 [00:02<00:21, 35.90it/s]Loading weights:  11%|█         | 89/843 [00:02<00:22, 33.75it/s]Loading weights:  11%|█▏        | 95/843 [00:02<00:20, 36.07it/s]Loading weights:  12%|█▏        | 101/843 [00:03<00:18, 40.35it/s]Loading weights:  13%|█▎        | 110/843 [00:03<00:14, 49.24it/s]Loading weights:  14%|█▍        | 116/843 [00:03<00:14, 50.08it/s]Loading weights:  14%|█▍        | 122/843 [00:03<00:17, 40.25it/s]Loading weights:  15%|█▌        | 127/843 [00:03<00:18, 38.82it/s]Loading weights:  16%|█▌        | 135/843 [00:03<00:15, 45.27it/s]Loading weights:  17%|█▋        | 140/843 [00:03<00:16, 43.49it/s]Loading weights:  17%|█▋        | 145/843 [00:03<00:16, 42.32it/s]Loading weights:  18%|█▊        | 150/843 [00:04<00:17, 39.70it/s]Loading weights:  18%|█▊        | 155/843 [00:04<00:18, 36.54it/s]Loading weights:  19%|█▉        | 159/843 [00:04<00:20, 32.65it/s]Loading weights:  19%|█▉        | 163/843 [00:04<00:21, 31.26it/s]Loading weights:  20%|█▉        | 167/843 [00:04<00:26, 25.27it/s]Loading weights:  20%|██        | 170/843 [00:04<00:27, 24.29it/s]Loading weights:  21%|██        | 173/843 [00:05<00:34, 19.45it/s]Loading weights:  21%|██        | 176/843 [00:05<00:35, 18.83it/s]Loading weights:  23%|██▎       | 192/843 [00:05<00:14, 45.25it/s]Loading weights:  30%|███       | 254/843 [00:05<00:03, 164.96it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 148.94it/s]
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 9/843 [00:00<00:11, 71.27it/s]Loading weights:   2%|▏         | 17/843 [00:00<00:16, 51.18it/s]Loading weights:   3%|▎         | 23/843 [00:00<00:18, 44.41it/s]Loading weights:   3%|▎         | 28/843 [00:00<00:17, 45.53it/s]Loading weights:   4%|▍         | 33/843 [00:00<00:17, 46.40it/s]Loading weights:   5%|▍         | 39/843 [00:00<00:17, 45.29it/s]Loading weights:   5%|▌         | 44/843 [00:00<00:17, 45.86it/s]Loading weights:   6%|▌         | 49/843 [00:01<00:19, 40.95it/s]Loading weights:   6%|▋         | 54/843 [00:01<00:23, 33.61it/s]Loading weights:   7%|▋         | 58/843 [00:01<00:27, 28.94it/s]Loading weights:   8%|▊         | 67/843 [00:01<00:20, 38.55it/s]Loading weights:   9%|▉         | 74/843 [00:01<00:17, 42.94it/s]Loading weights:   9%|▉         | 79/843 [00:01<00:19, 39.37it/s]Loading weights:  10%|▉         | 84/843 [00:02<00:19, 39.40it/s]Loading weights:  11%|█         | 90/843 [00:02<00:19, 38.85it/s]Loading weights:  11%|█         | 94/843 [00:02<00:19, 38.10it/s]Loading weights:  12%|█▏        | 104/843 [00:02<00:15, 46.35it/s]Loading weights:  13%|█▎        | 110/843 [00:02<00:15, 46.54it/s]Loading weights:  14%|█▎        | 115/843 [00:02<00:17, 41.54it/s]Loading weights:  14%|█▍        | 120/843 [00:02<00:20, 36.02it/s]Loading weights:  15%|█▍        | 124/843 [00:03<00:19, 36.06it/s]Loading weights:  15%|█▌        | 128/843 [00:03<00:20, 34.86it/s]Loading weights:  16%|█▌        | 134/843 [00:03<00:18, 38.82it/s]Loading weights:  16%|█▋        | 138/843 [00:03<00:18, 39.04it/s]Loading weights:  17%|█▋        | 145/843 [00:03<00:15, 45.30it/s]Loading weights:  18%|█▊        | 150/843 [00:03<00:15, 45.84it/s]Loading weights:  19%|█▊        | 157/843 [00:03<00:14, 46.88it/s]Loading weights:  19%|█▉        | 162/843 [00:04<00:22, 30.71it/s]Loading weights:  20%|██        | 170/843 [00:04<00:20, 33.56it/s]Loading weights:  21%|██        | 174/843 [00:04<00:20, 31.97it/s]Loading weights:  21%|██        | 178/843 [00:04<00:22, 29.29it/s]Loading weights:  22%|██▏       | 183/843 [00:04<00:19, 33.30it/s]Loading weights:  22%|██▏       | 189/843 [00:04<00:16, 38.78it/s]Loading weights:  23%|██▎       | 194/843 [00:04<00:15, 40.66it/s]Loading weights:  24%|██▎       | 199/843 [00:05<00:17, 36.62it/s]Loading weights:  26%|██▋       | 222/843 [00:05<00:07, 79.90it/s]Loading weights:  29%|██▉       | 245/843 [00:05<00:05, 114.61it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 156.40it/s]
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 5/843 [00:00<00:16, 49.96it/s]Loading weights:   1%|          | 10/843 [00:00<00:31, 26.54it/s]Loading weights:   2%|▏         | 15/843 [00:00<00:28, 28.58it/s]Loading weights:   2%|▏         | 19/843 [00:00<00:32, 25.26it/s]Loading weights:   3%|▎         | 23/843 [00:00<00:29, 28.21it/s]Loading weights:   3%|▎         | 29/843 [00:00<00:26, 30.50it/s]Loading weights:   4%|▍         | 33/843 [00:01<00:29, 27.83it/s]Loading weights:   5%|▍         | 38/843 [00:01<00:25, 31.87it/s]Loading weights:   5%|▌         | 43/843 [00:01<00:24, 32.80it/s]Loading weights:   6%|▌         | 47/843 [00:01<00:25, 31.36it/s]Loading weights:   6%|▌         | 51/843 [00:01<00:28, 27.89it/s]Loading weights:   7%|▋         | 59/843 [00:01<00:20, 39.05it/s]Loading weights:   8%|▊         | 64/843 [00:02<00:21, 35.48it/s]Loading weights:   8%|▊         | 68/843 [00:02<00:22, 34.37it/s]Loading weights:   9%|▉         | 77/843 [00:02<00:17, 44.45it/s]Loading weights:  10%|█         | 85/843 [00:02<00:15, 49.74it/s]Loading weights:  11%|█         | 91/843 [00:02<00:19, 37.74it/s]Loading weights:  11%|█▏        | 96/843 [00:02<00:22, 33.49it/s]Loading weights:  12%|█▏        | 100/843 [00:03<00:24, 29.78it/s]Loading weights:  13%|█▎        | 106/843 [00:03<00:21, 34.56it/s]Loading weights:  13%|█▎        | 110/843 [00:03<00:25, 28.43it/s]Loading weights:  14%|█▎        | 114/843 [00:03<00:27, 26.12it/s]Loading weights:  15%|█▍        | 123/843 [00:03<00:20, 34.38it/s]Loading weights:  15%|█▌        | 128/843 [00:03<00:19, 36.62it/s]Loading weights:  16%|█▌        | 132/843 [00:03<00:19, 36.42it/s]Loading weights:  16%|█▌        | 136/843 [00:04<00:24, 29.08it/s]Loading weights:  17%|█▋        | 140/843 [00:04<00:24, 28.77it/s]Loading weights:  17%|█▋        | 144/843 [00:04<00:22, 30.41it/s]Loading weights:  18%|█▊        | 149/843 [00:04<00:21, 31.73it/s]Loading weights:  18%|█▊        | 155/843 [00:04<00:18, 37.29it/s]Loading weights:  19%|█▉        | 160/843 [00:04<00:19, 34.23it/s]Loading weights:  19%|█▉        | 164/843 [00:04<00:20, 33.53it/s]Loading weights:  20%|█▉        | 168/843 [00:05<00:22, 29.71it/s]Loading weights:  21%|██▏       | 180/843 [00:05<00:13, 48.66it/s]Loading weights:  39%|███▉      | 330/843 [00:05<00:01, 382.25it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 156.18it/s]
+[1/884] actioncliptest00001 cc=0.7921 nss=5.0060 sim=0.6237 kld=0.5803 auc_j=0.9765 sauc=0.8444
+[2/884] actioncliptest00002 cc=0.7393 nss=4.7077 sim=0.5769 kld=0.7104 auc_j=0.9737 sauc=0.8419
+[3/884] actioncliptest00003 cc=0.7832 nss=4.4278 sim=0.5818 kld=0.6365 auc_j=0.9751 sauc=0.8917
+[4/884] actioncliptest00004 cc=0.8289 nss=4.7571 sim=0.6232 kld=0.7782 auc_j=0.9600 sauc=0.8213
+[5/884] actioncliptest00005 cc=0.6659 nss=3.0255 sim=0.4889 kld=0.8415 auc_j=0.9564 sauc=0.7210
+[6/884] actioncliptest00006 cc=0.7172 nss=4.3299 sim=0.5730 kld=0.8266 auc_j=0.9613 sauc=0.7855
+[7/884] actioncliptest00007 cc=0.7624 nss=4.4999 sim=0.5732 kld=0.6934 auc_j=0.9727 sauc=0.8383
+[8/884] actioncliptest00008 cc=0.6803 nss=3.8715 sim=0.5074 kld=0.8867 auc_j=0.9596 sauc=0.8829
+[9/884] actioncliptest00009 cc=0.7933 nss=4.5540 sim=0.5911 kld=0.6652 auc_j=0.9761 sauc=0.9037
+[10/884] actioncliptest00010 cc=0.7689 nss=4.7618 sim=0.5729 kld=0.6841 auc_j=0.9725 sauc=0.7947
+[11/884] actioncliptest00011 cc=0.6564 nss=3.3873 sim=0.5179 kld=0.9483 auc_j=0.9508 sauc=0.7507
+[12/884] actioncliptest00012 cc=0.7173 nss=3.6476 sim=0.5514 kld=0.7791 auc_j=0.9553 sauc=0.7809
+[13/884] actioncliptest00013 cc=0.7390 nss=4.2267 sim=0.5556 kld=0.7966 auc_j=0.9672 sauc=0.8280
+[14/884] actioncliptest00014 cc=0.8083 nss=4.2405 sim=0.6339 kld=0.4772 auc_j=0.9801 sauc=0.8523
+[15/884] actioncliptest00015 cc=0.6834 nss=3.2706 sim=0.5094 kld=1.0164 auc_j=0.9339 sauc=0.8300
+[16/884] actioncliptest00016 cc=0.5466 nss=2.8112 sim=0.4281 kld=1.1899 auc_j=0.9307 sauc=0.7981
+[17/884] actioncliptest00017 cc=0.5276 nss=2.6565 sim=0.4090 kld=1.1945 auc_j=0.9360 sauc=0.8301
+[18/884] actioncliptest00018 cc=0.6734 nss=2.8522 sim=0.5211 kld=0.8837 auc_j=0.9440 sauc=0.7693
+[19/884] actioncliptest00019 cc=0.6349 nss=3.0918 sim=0.4773 kld=1.0757 auc_j=0.9259 sauc=0.7317
+[20/884] actioncliptest00020 cc=0.6765 nss=3.5269 sim=0.4919 kld=0.9909 auc_j=0.9520 sauc=0.8410
+[21/884] actioncliptest00021 cc=0.7334 nss=3.7391 sim=0.5700 kld=0.7930 auc_j=0.9562 sauc=0.7962
+[22/884] actioncliptest00022 cc=0.6881 nss=3.1673 sim=0.5330 kld=0.8800 auc_j=0.9488 sauc=0.7828
+[23/884] actioncliptest00023 cc=0.5875 nss=2.5141 sim=0.4377 kld=1.0434 auc_j=0.9407 sauc=0.8296
+[24/884] actioncliptest00024 cc=0.7293 nss=3.6399 sim=0.5851 kld=0.7306 auc_j=0.9571 sauc=0.7735
+[25/884] actioncliptest00025 cc=0.4748 nss=2.6043 sim=0.3776 kld=1.3624 auc_j=0.9264 sauc=0.7169
+[26/884] actioncliptest00026 cc=0.7202 nss=3.3580 sim=0.5564 kld=0.7785 auc_j=0.9524 sauc=0.8114
+[27/884] actioncliptest00027 cc=0.7441 nss=4.1126 sim=0.5558 kld=0.7793 auc_j=0.9656 sauc=0.8387
+[28/884] actioncliptest00028 cc=0.6388 nss=3.7166 sim=0.5260 kld=0.8260 auc_j=0.9665 sauc=0.8117
+[29/884] actioncliptest00029 cc=0.8238 nss=4.7905 sim=0.6134 kld=0.5249 auc_j=0.9823 sauc=0.9086
+[30/884] actioncliptest00030 cc=0.8166 nss=4.9054 sim=0.6371 kld=0.5143 auc_j=0.9830 sauc=0.8878
+[31/884] actioncliptest00031 cc=0.6244 nss=3.7000 sim=0.4628 kld=1.0162 auc_j=0.9645 sauc=0.8787
+[32/884] actioncliptest00032 cc=0.6637 nss=3.1379 sim=0.4844 kld=0.9248 auc_j=0.9503 sauc=0.7791
+[33/884] actioncliptest00033 cc=0.7507 nss=4.0656 sim=0.5546 kld=0.6680 auc_j=0.9715 sauc=0.8773
+[34/884] actioncliptest00034 cc=0.8388 nss=4.8330 sim=0.6005 kld=0.5268 auc_j=0.9864 sauc=0.9109
+[35/884] actioncliptest00035 cc=0.6625 nss=3.6964 sim=0.4841 kld=0.8667 auc_j=0.9699 sauc=0.8694
+[36/884] actioncliptest00036 cc=0.8063 nss=5.1944 sim=0.5847 kld=0.6983 auc_j=0.9766 sauc=0.9115
+[37/884] actioncliptest00037 cc=0.6674 nss=3.8215 sim=0.4894 kld=0.9948 auc_j=0.9584 sauc=0.8038
+[38/884] actioncliptest00038 cc=0.5868 nss=2.7989 sim=0.4563 kld=1.0927 auc_j=0.9309 sauc=0.6468
+[39/884] actioncliptest00039 cc=0.6030 nss=3.5766 sim=0.4437 kld=1.2345 auc_j=0.9381 sauc=0.8121
+[40/884] actioncliptest00040 cc=0.6794 nss=4.5167 sim=0.4947 kld=0.8979 auc_j=0.9718 sauc=0.9169
+[41/884] actioncliptest00041 cc=0.6795 nss=3.8590 sim=0.4839 kld=0.9005 auc_j=0.9684 sauc=0.8709
+[42/884] actioncliptest00042 cc=0.7095 nss=4.4036 sim=0.5144 kld=0.8715 auc_j=0.9713 sauc=0.8813
+[43/884] actioncliptest00043 cc=0.7086 nss=4.2924 sim=0.5220 kld=0.8270 auc_j=0.9687 sauc=0.8465
+[44/884] actioncliptest00044 cc=0.6947 nss=4.2106 sim=0.4958 kld=0.8741 auc_j=0.9710 sauc=0.8992
+[45/884] actioncliptest00045 cc=0.5629 nss=3.3582 sim=0.4391 kld=1.2216 auc_j=0.9323 sauc=0.7435
+[46/884] actioncliptest00046 cc=0.6215 nss=3.5999 sim=0.4493 kld=1.0062 auc_j=0.9663 sauc=0.8653
+[47/884] actioncliptest00047 cc=0.4759 nss=2.2396 sim=0.3556 kld=1.4858 auc_j=0.9040 sauc=0.6480
+[48/884] actioncliptest00048 cc=0.7100 nss=3.9116 sim=0.5376 kld=0.7951 auc_j=0.9683 sauc=0.8613
+[49/884] actioncliptest00049 cc=0.6478 nss=3.8409 sim=0.4221 kld=1.1729 auc_j=0.9559 sauc=0.8986
+[50/884] actioncliptest00050 cc=0.6830 nss=3.4142 sim=0.4936 kld=1.1099 auc_j=0.9411 sauc=0.7981
+[51/884] actioncliptest00051 cc=0.7437 nss=4.7213 sim=0.4795 kld=0.8512 auc_j=0.9747 sauc=0.8714
+[52/884] actioncliptest00052 cc=0.4654 nss=2.7910 sim=0.3336 kld=1.4417 auc_j=0.9474 sauc=0.8451
+[53/884] actioncliptest00053 cc=0.7679 nss=4.7296 sim=0.5347 kld=0.7175 auc_j=0.9769 sauc=0.8832
+[54/884] actioncliptest00054 cc=0.6061 nss=3.1440 sim=0.4591 kld=1.0432 auc_j=0.9572 sauc=0.7935
+[55/884] actioncliptest00055 cc=0.7574 nss=4.7591 sim=0.5601 kld=0.7690 auc_j=0.9670 sauc=0.8479
+[56/884] actioncliptest00056 cc=0.6532 nss=3.7252 sim=0.4824 kld=1.0444 auc_j=0.9460 sauc=0.7471
+[57/884] actioncliptest00057 cc=0.7508 nss=3.9995 sim=0.5665 kld=0.7514 auc_j=0.9655 sauc=0.8739
+[58/884] actioncliptest00058 cc=0.6395 nss=3.0080 sim=0.4816 kld=0.9979 auc_j=0.9424 sauc=0.7819
+[59/884] actioncliptest00059 cc=0.6005 nss=3.6319 sim=0.4308 kld=1.1765 auc_j=0.9493 sauc=0.8589
+[60/884] actioncliptest00060 cc=0.5414 nss=2.6305 sim=0.4312 kld=1.1897 auc_j=0.9335 sauc=0.7545
+[61/884] actioncliptest00061 cc=0.6427 nss=3.6812 sim=0.4535 kld=1.1064 auc_j=0.9563 sauc=0.7847
+[62/884] actioncliptest00062 cc=0.6488 nss=3.6263 sim=0.4774 kld=0.9467 auc_j=0.9608 sauc=0.8200
+[63/884] actioncliptest00063 cc=0.7227 nss=4.7015 sim=0.5622 kld=0.7115 auc_j=0.9717 sauc=0.8655
+[64/884] actioncliptest00064 cc=0.7233 nss=3.9318 sim=0.5210 kld=0.8339 auc_j=0.9668 sauc=0.9037
+[65/884] actioncliptest00065 cc=0.6253 nss=3.1631 sim=0.4455 kld=1.0068 auc_j=0.9569 sauc=0.8354
+[66/884] actioncliptest00066 cc=0.7289 nss=4.4407 sim=0.5237 kld=0.7815 auc_j=0.9729 sauc=0.8856
+[67/884] actioncliptest00067 cc=0.7843 nss=5.3034 sim=0.5612 kld=0.7364 auc_j=0.9774 sauc=0.8834
+[68/884] actioncliptest00068 cc=0.9133 nss=6.3440 sim=0.6885 kld=0.4136 auc_j=0.9882 sauc=0.8656
+[69/884] actioncliptest00069 cc=0.6364 nss=3.1769 sim=0.4911 kld=0.9706 auc_j=0.9507 sauc=0.7852
+[70/884] actioncliptest00070 cc=0.7309 nss=4.4685 sim=0.4822 kld=0.8738 auc_j=0.9708 sauc=0.8720
+[71/884] actioncliptest00071 cc=0.7999 nss=5.6323 sim=0.5533 kld=0.8181 auc_j=0.9702 sauc=0.8218
+[72/884] actioncliptest00072 cc=0.8195 nss=5.1954 sim=0.6038 kld=0.5336 auc_j=0.9854 sauc=0.9033
+[73/884] actioncliptest00073 cc=0.4511 nss=2.1725 sim=0.3520 kld=1.5102 auc_j=0.8913 sauc=0.6868
+[74/884] actioncliptest00074 cc=0.6488 nss=3.7453 sim=0.4788 kld=0.9273 auc_j=0.9703 sauc=0.8560
+[75/884] actioncliptest00075 cc=0.5816 nss=3.3323 sim=0.4336 kld=1.1597 auc_j=0.9485 sauc=0.7935
+[76/884] actioncliptest00076 cc=0.7345 nss=4.5599 sim=0.5211 kld=0.8388 auc_j=0.9733 sauc=0.8530
+[77/884] actioncliptest00077 cc=0.6925 nss=4.3001 sim=0.4518 kld=0.9639 auc_j=0.9647 sauc=0.8434
+[78/884] actioncliptest00078 cc=0.5433 nss=2.7706 sim=0.3897 kld=1.2628 auc_j=0.9372 sauc=0.8566
+[79/884] actioncliptest00079 cc=0.6182 nss=3.1524 sim=0.4692 kld=0.9495 auc_j=0.9520 sauc=0.6231
+[80/884] actioncliptest00080 cc=0.6458 nss=2.9448 sim=0.4912 kld=0.8837 auc_j=0.9587 sauc=0.7013
+[81/884] actioncliptest00081 cc=0.6082 nss=2.9707 sim=0.4322 kld=1.0565 auc_j=0.9505 sauc=0.6937
+[82/884] actioncliptest00082 cc=0.7068 nss=4.7787 sim=0.4619 kld=0.9307 auc_j=0.9773 sauc=0.9424
+[83/884] actioncliptest00083 cc=0.7337 nss=5.4361 sim=0.4482 kld=0.9217 auc_j=0.9856 sauc=0.8784
+[84/884] actioncliptest00084 cc=0.7318 nss=4.6784 sim=0.5164 kld=0.8071 auc_j=0.9730 sauc=0.8939
+[85/884] actioncliptest00085 cc=0.5416 nss=2.9098 sim=0.3599 kld=1.3926 auc_j=0.9401 sauc=0.7662
+[86/884] actioncliptest00086 cc=0.7446 nss=4.0646 sim=0.5463 kld=0.7058 auc_j=0.9737 sauc=0.8410
+[87/884] actioncliptest00087 cc=0.6538 nss=3.7261 sim=0.5072 kld=0.8491 auc_j=0.9690 sauc=0.8763
+[88/884] actioncliptest00088 cc=0.7692 nss=5.1743 sim=0.5863 kld=0.6904 auc_j=0.9807 sauc=0.8937
+[89/884] actioncliptest00089 cc=0.6487 nss=3.4917 sim=0.5097 kld=1.0261 auc_j=0.9330 sauc=0.7196
+[90/884] actioncliptest00090 cc=0.7461 nss=4.5291 sim=0.5985 kld=0.7081 auc_j=0.9640 sauc=0.8318
+[91/884] actioncliptest00091 cc=0.7917 nss=5.2377 sim=0.6256 kld=0.6278 auc_j=0.9676 sauc=0.8820
+[92/884] actioncliptest00092 cc=0.7707 nss=5.0606 sim=0.5942 kld=0.8121 auc_j=0.9620 sauc=0.8188
+[93/884] actioncliptest00093 cc=0.7307 nss=3.9663 sim=0.5630 kld=0.7804 auc_j=0.9689 sauc=0.8493
+[94/884] actioncliptest00094 cc=0.7753 nss=3.6890 sim=0.6052 kld=0.6568 auc_j=0.9618 sauc=0.8287
+[95/884] actioncliptest00095 cc=0.7492 nss=4.8839 sim=0.5594 kld=0.7970 auc_j=0.9685 sauc=0.8557
+[96/884] actioncliptest00096 cc=0.8944 nss=5.6128 sim=0.7186 kld=0.3748 auc_j=0.9837 sauc=0.9042
+[97/884] actioncliptest00097 cc=0.6444 nss=2.8991 sim=0.4589 kld=0.9353 auc_j=0.9555 sauc=0.8774
+[98/884] actioncliptest00098 cc=0.7968 nss=5.6083 sim=0.6055 kld=0.6650 auc_j=0.9724 sauc=0.8999
+[99/884] actioncliptest00099 cc=0.8331 nss=5.8134 sim=0.6336 kld=0.6813 auc_j=0.9710 sauc=0.8810
+[100/884] actioncliptest00100 cc=0.8540 nss=4.8148 sim=0.6780 kld=0.5388 auc_j=0.9740 sauc=0.8471
+[101/884] actioncliptest00101 cc=0.6945 nss=3.6415 sim=0.5576 kld=0.7550 auc_j=0.9478 sauc=0.8042
+[102/884] actioncliptest00102 cc=0.7340 nss=3.6680 sim=0.5737 kld=0.7459 auc_j=0.9600 sauc=0.7463
+[103/884] actioncliptest00103 cc=0.7067 nss=3.8096 sim=0.5526 kld=1.1798 auc_j=0.9320 sauc=0.7638
+[104/884] actioncliptest00104 cc=0.5318 nss=2.5329 sim=0.4484 kld=1.0962 auc_j=0.9306 sauc=0.7431
+[105/884] actioncliptest00105 cc=0.7463 nss=4.9118 sim=0.5351 kld=0.8677 auc_j=0.9519 sauc=0.8445
+[106/884] actioncliptest00106 cc=0.6710 nss=4.4462 sim=0.4958 kld=0.8397 auc_j=0.9703 sauc=0.8717
+[107/884] actioncliptest00107 cc=0.8746 nss=5.5233 sim=0.6865 kld=0.7044 auc_j=0.9629 sauc=0.8930
+[108/884] actioncliptest00108 cc=0.7545 nss=4.3581 sim=0.5383 kld=0.7366 auc_j=0.9681 sauc=0.8633
+[109/884] actioncliptest00109 cc=0.7540 nss=3.8982 sim=0.5617 kld=0.9048 auc_j=0.9415 sauc=0.8007
+[110/884] actioncliptest00110 cc=0.8001 nss=3.9106 sim=0.6332 kld=0.6486 auc_j=0.9647 sauc=0.8217
+[111/884] actioncliptest00111 cc=0.6469 nss=4.0191 sim=0.5001 kld=0.9006 auc_j=0.9486 sauc=0.7701
+[112/884] actioncliptest00112 cc=0.8755 nss=5.6946 sim=0.6753 kld=0.4255 auc_j=0.9842 sauc=0.9084
+[113/884] actioncliptest00113 cc=0.7602 nss=4.3083 sim=0.6336 kld=0.6073 auc_j=0.9694 sauc=0.8004
+[114/884] actioncliptest00114 cc=0.7926 nss=4.4000 sim=0.6216 kld=0.6305 auc_j=0.9609 sauc=0.8439
+[115/884] actioncliptest00115 cc=0.6842 nss=3.6022 sim=0.5273 kld=0.7649 auc_j=0.9542 sauc=0.8087
+[116/884] actioncliptest00116 cc=0.7602 nss=3.6940 sim=0.5761 kld=0.6798 auc_j=0.9526 sauc=0.8196
+[117/884] actioncliptest00117 cc=0.7192 nss=3.3441 sim=0.5567 kld=0.7408 auc_j=0.9480 sauc=0.7771
+[118/884] actioncliptest00118 cc=0.6448 nss=3.1634 sim=0.5076 kld=0.9281 auc_j=0.9238 sauc=0.7533
+[119/884] actioncliptest00119 cc=0.5547 nss=2.4969 sim=0.4265 kld=1.1628 auc_j=0.9091 sauc=0.6708
+[120/884] actioncliptest00120 cc=0.7494 nss=3.9771 sim=0.5701 kld=0.7027 auc_j=0.9572 sauc=0.8084
+[121/884] actioncliptest00121 cc=0.7539 nss=4.2231 sim=0.5728 kld=0.8006 auc_j=0.9508 sauc=0.7730
+[122/884] actioncliptest00122 cc=0.7740 nss=3.8327 sim=0.6141 kld=0.5484 auc_j=0.9691 sauc=0.8357
+[123/884] actioncliptest00123 cc=0.6058 nss=3.0563 sim=0.5035 kld=1.0228 auc_j=0.9354 sauc=0.7085
+[124/884] actioncliptest00124 cc=0.6934 nss=3.1005 sim=0.5520 kld=0.7692 auc_j=0.9557 sauc=0.8459
+[125/884] actioncliptest00125 cc=0.8769 nss=4.8870 sim=0.6840 kld=0.4338 auc_j=0.9786 sauc=0.9042
+[126/884] actioncliptest00126 cc=0.7857 nss=3.9409 sim=0.6185 kld=0.6760 auc_j=0.9633 sauc=0.8324
+[127/884] actioncliptest00127 cc=0.7879 nss=5.7964 sim=0.5978 kld=0.6407 auc_j=0.9773 sauc=0.9177
+[128/884] actioncliptest00128 cc=0.8165 nss=4.7012 sim=0.6366 kld=0.7871 auc_j=0.9555 sauc=0.7970
+[129/884] actioncliptest00129 cc=0.8635 nss=5.0353 sim=0.6826 kld=0.5882 auc_j=0.9683 sauc=0.8533
+[130/884] actioncliptest00130 cc=0.5968 nss=3.4209 sim=0.4272 kld=1.1423 auc_j=0.9486 sauc=0.7872
+[131/884] actioncliptest00131 cc=0.5043 nss=2.8545 sim=0.3873 kld=1.2518 auc_j=0.9603 sauc=0.8171
+[132/884] actioncliptest00132 cc=0.7961 nss=5.1780 sim=0.5835 kld=0.6491 auc_j=0.9773 sauc=0.9591
+[133/884] actioncliptest00133 cc=0.6954 nss=3.8156 sim=0.5276 kld=0.9257 auc_j=0.9578 sauc=0.8209
+[134/884] actioncliptest00134 cc=0.7478 nss=3.9090 sim=0.5652 kld=0.7012 auc_j=0.9680 sauc=0.8109
+[135/884] actioncliptest00135 cc=0.7265 nss=3.9157 sim=0.5438 kld=0.9931 auc_j=0.9414 sauc=0.7883
+[136/884] actioncliptest00136 cc=0.7521 nss=4.4387 sim=0.5366 kld=0.7406 auc_j=0.9691 sauc=0.8404
+[137/884] actioncliptest00137 cc=0.7708 nss=5.0411 sim=0.5667 kld=0.8373 auc_j=0.9694 sauc=0.8512
+[138/884] actioncliptest00138 cc=0.8181 nss=4.6960 sim=0.6351 kld=0.5369 auc_j=0.9758 sauc=0.8301
+[139/884] actioncliptest00139 cc=0.7735 nss=4.0154 sim=0.6019 kld=1.0069 auc_j=0.9343 sauc=0.7290
+[140/884] actioncliptest00140 cc=0.6732 nss=3.0746 sim=0.4918 kld=0.8366 auc_j=0.9659 sauc=0.8361
+[141/884] actioncliptest00141 cc=0.7901 nss=4.2842 sim=0.6124 kld=0.6664 auc_j=0.9644 sauc=0.7956
+[142/884] actioncliptest00142 cc=0.6438 nss=3.6631 sim=0.4746 kld=1.0628 auc_j=0.9312 sauc=0.7964
+[143/884] actioncliptest00143 cc=0.7920 nss=4.6922 sim=0.5651 kld=0.7741 auc_j=0.9648 sauc=0.8588
+[144/884] actioncliptest00144 cc=0.6402 nss=3.7455 sim=0.4722 kld=1.0030 auc_j=0.9517 sauc=0.8951
+[145/884] actioncliptest00145 cc=0.6917 nss=3.7466 sim=0.5397 kld=0.9418 auc_j=0.9461 sauc=0.8545
+[146/884] actioncliptest00146 cc=0.7734 nss=4.6559 sim=0.5913 kld=0.6911 auc_j=0.9733 sauc=0.8275
+[147/884] actioncliptest00147 cc=0.7103 nss=3.8924 sim=0.5516 kld=0.7389 auc_j=0.9668 sauc=0.7566
+[148/884] actioncliptest00148 cc=0.8027 nss=3.9892 sim=0.6150 kld=0.5241 auc_j=0.9770 sauc=0.8318
+[149/884] actioncliptest00149 cc=0.7818 nss=4.4612 sim=0.5747 kld=0.6828 auc_j=0.9743 sauc=0.8732
+[150/884] actioncliptest00150 cc=0.8943 nss=6.4029 sim=0.6756 kld=0.5213 auc_j=0.9787 sauc=0.9170
+[151/884] actioncliptest00151 cc=0.7567 nss=4.4024 sim=0.5725 kld=0.7294 auc_j=0.9653 sauc=0.8531
+[152/884] actioncliptest00152 cc=0.7404 nss=3.8835 sim=0.5471 kld=0.6763 auc_j=0.9718 sauc=0.8325
+[153/884] actioncliptest00153 cc=0.7149 nss=3.6421 sim=0.5278 kld=0.7531 auc_j=0.9684 sauc=0.8642
+[154/884] actioncliptest00154 cc=0.5930 nss=3.1927 sim=0.4803 kld=1.0326 auc_j=0.9558 sauc=0.6039
+[155/884] actioncliptest00155 cc=0.8640 nss=5.0416 sim=0.6479 kld=0.5965 auc_j=0.9760 sauc=0.8432
+[156/884] actioncliptest00156 cc=0.8388 nss=5.1342 sim=0.6047 kld=0.6619 auc_j=0.9697 sauc=0.8704
+[157/884] actioncliptest00157 cc=0.6866 nss=3.5935 sim=0.5512 kld=0.8557 auc_j=0.9549 sauc=0.8073
+[158/884] actioncliptest00158 cc=0.8392 nss=4.7434 sim=0.6343 kld=0.7076 auc_j=0.9585 sauc=0.8955
+[159/884] actioncliptest00159 cc=0.7549 nss=4.5002 sim=0.5753 kld=0.8734 auc_j=0.9590 sauc=0.8570
+[160/884] actioncliptest00160 cc=0.7418 nss=4.4193 sim=0.5682 kld=1.0612 auc_j=0.9412 sauc=0.7696
+[161/884] actioncliptest00161 cc=0.7286 nss=4.1185 sim=0.5610 kld=0.6894 auc_j=0.9751 sauc=0.8863
+[162/884] actioncliptest00162 cc=0.8464 nss=4.9551 sim=0.6599 kld=0.7854 auc_j=0.9493 sauc=0.7789
+[163/884] actioncliptest00163 cc=0.7503 nss=4.6047 sim=0.5924 kld=0.6596 auc_j=0.9697 sauc=0.8440
+[164/884] actioncliptest00164 cc=0.6088 nss=2.9091 sim=0.4694 kld=0.9795 auc_j=0.9472 sauc=0.8392
+[165/884] actioncliptest00165 cc=0.7460 nss=3.9659 sim=0.5783 kld=0.7636 auc_j=0.9586 sauc=0.8145
+[166/884] actioncliptest00166 cc=0.7400 nss=3.9592 sim=0.5459 kld=0.7598 auc_j=0.9675 sauc=0.8473
+[167/884] actioncliptest00167 cc=0.6147 nss=2.7706 sim=0.4841 kld=1.0130 auc_j=0.9330 sauc=0.7609
+[168/884] actioncliptest00168 cc=0.7070 nss=3.6498 sim=0.5434 kld=0.7638 auc_j=0.9633 sauc=0.8585
+[169/884] actioncliptest00169 cc=0.7261 nss=4.0515 sim=0.5590 kld=0.8310 auc_j=0.9548 sauc=0.8119
+[170/884] actioncliptest00170 cc=0.6103 nss=2.8179 sim=0.4579 kld=0.9911 auc_j=0.9427 sauc=0.8747
+[171/884] actioncliptest00171 cc=0.5108 nss=2.2202 sim=0.4176 kld=1.3978 auc_j=0.9056 sauc=0.6947
+[172/884] actioncliptest00172 cc=0.5864 nss=2.5681 sim=0.4583 kld=1.1532 auc_j=0.9110 sauc=0.6847
+[173/884] actioncliptest00173 cc=0.6842 nss=3.5602 sim=0.5283 kld=0.7844 auc_j=0.9567 sauc=0.8434
+[174/884] actioncliptest00174 cc=0.7238 nss=3.9714 sim=0.5399 kld=0.7211 auc_j=0.9710 sauc=0.8434
+[175/884] actioncliptest00175 cc=0.7558 nss=4.2480 sim=0.5411 kld=0.7683 auc_j=0.9688 sauc=0.8263
+[176/884] actioncliptest00176 cc=0.7448 nss=3.6450 sim=0.5595 kld=0.8412 auc_j=0.9492 sauc=0.7590
+[177/884] actioncliptest00177 cc=0.6186 nss=3.2746 sim=0.4651 kld=1.1164 auc_j=0.9399 sauc=0.7290
+[178/884] actioncliptest00178 cc=0.4804 nss=2.2382 sim=0.3887 kld=1.5594 auc_j=0.8578 sauc=0.6696
+[179/884] actioncliptest00179 cc=0.7076 nss=3.5660 sim=0.5345 kld=0.8820 auc_j=0.9541 sauc=0.7929
+[180/884] actioncliptest00180 cc=0.7455 nss=4.6422 sim=0.5602 kld=0.7723 auc_j=0.9644 sauc=0.8617
+[181/884] actioncliptest00181 cc=0.6444 nss=2.8124 sim=0.4989 kld=0.8908 auc_j=0.9463 sauc=0.7509
+[182/884] actioncliptest00182 cc=0.6511 nss=3.7717 sim=0.5124 kld=0.9498 auc_j=0.9503 sauc=0.7807
+[183/884] actioncliptest00183 cc=0.6530 nss=3.7604 sim=0.4737 kld=1.1737 auc_j=0.9335 sauc=0.7769
+[184/884] actioncliptest00184 cc=0.5252 nss=2.6974 sim=0.4188 kld=1.2619 auc_j=0.9196 sauc=0.7559
+[185/884] actioncliptest00185 cc=0.6624 nss=3.6135 sim=0.5351 kld=1.1955 auc_j=0.9316 sauc=0.6993
+[186/884] actioncliptest00186 cc=0.7159 nss=4.6714 sim=0.5841 kld=0.7458 auc_j=0.9480 sauc=0.7633
+[187/884] actioncliptest00187 cc=0.5996 nss=3.4478 sim=0.4266 kld=1.3383 auc_j=0.9035 sauc=0.7610
+[188/884] actioncliptest00188 cc=0.8190 nss=4.6670 sim=0.6314 kld=0.6764 auc_j=0.9673 sauc=0.8259
+[189/884] actioncliptest00189 cc=0.6517 nss=4.0220 sim=0.4855 kld=1.1204 auc_j=0.9590 sauc=0.8691
+[190/884] actioncliptest00190 cc=0.7712 nss=4.4859 sim=0.5723 kld=0.7404 auc_j=0.9618 sauc=0.8533
+[191/884] actioncliptest00191 cc=0.5620 nss=2.3432 sim=0.4519 kld=1.0864 auc_j=0.9320 sauc=0.7350
+[192/884] actioncliptest00192 cc=0.4281 nss=1.7123 sim=0.3664 kld=1.4112 auc_j=0.8777 sauc=0.7201
+[193/884] actioncliptest00193 cc=0.6693 nss=3.1935 sim=0.5233 kld=1.0583 auc_j=0.9353 sauc=0.7231
+[194/884] actioncliptest00194 cc=0.7556 nss=4.4841 sim=0.6101 kld=0.7146 auc_j=0.9722 sauc=0.7780
+[195/884] actioncliptest00195 cc=0.6838 nss=3.8390 sim=0.5114 kld=0.8022 auc_j=0.9675 sauc=0.8855
+[196/884] actioncliptest00196 cc=0.6319 nss=3.0276 sim=0.4819 kld=0.9408 auc_j=0.9531 sauc=0.7607
+[197/884] actioncliptest00197 cc=0.6485 nss=3.8471 sim=0.4984 kld=0.9280 auc_j=0.9574 sauc=0.8299
+[198/884] actioncliptest00198 cc=0.7658 nss=4.6205 sim=0.5393 kld=0.7136 auc_j=0.9746 sauc=0.9056
+[199/884] actioncliptest00199 cc=0.5872 nss=2.6766 sim=0.4671 kld=0.9294 auc_j=0.9494 sauc=0.7872
+[200/884] actioncliptest00200 cc=0.7343 nss=4.0940 sim=0.5536 kld=0.7923 auc_j=0.9666 sauc=0.8367
+[201/884] actioncliptest00201 cc=0.7883 nss=4.7131 sim=0.6094 kld=0.5924 auc_j=0.9806 sauc=0.8528
+[202/884] actioncliptest00202 cc=0.7009 nss=3.8460 sim=0.5374 kld=0.8468 auc_j=0.9543 sauc=0.8862
+[203/884] actioncliptest00203 cc=0.7182 nss=4.0019 sim=0.5327 kld=0.8026 auc_j=0.9631 sauc=0.8737
+[204/884] actioncliptest00204 cc=0.7710 nss=4.1993 sim=0.5536 kld=0.6835 auc_j=0.9751 sauc=0.9094
+[205/884] actioncliptest00205 cc=0.6400 nss=3.4346 sim=0.4964 kld=1.0864 auc_j=0.9311 sauc=0.8094
+[206/884] actioncliptest00206 cc=0.4156 nss=2.0908 sim=0.3598 kld=1.3765 auc_j=0.9326 sauc=0.6227
+[207/884] actioncliptest00207 cc=0.6433 nss=3.3683 sim=0.5218 kld=1.0090 auc_j=0.9431 sauc=0.7584
+[208/884] actioncliptest00208 cc=0.5891 nss=2.9725 sim=0.4217 kld=1.1148 auc_j=0.9497 sauc=0.7504
+[209/884] actioncliptest00209 cc=0.8140 nss=4.7769 sim=0.6164 kld=0.5901 auc_j=0.9775 sauc=0.8833
+[210/884] actioncliptest00210 cc=0.7446 nss=4.3490 sim=0.5620 kld=0.6816 auc_j=0.9713 sauc=0.8835
+[211/884] actioncliptest00211 cc=0.6641 nss=3.8310 sim=0.4902 kld=0.9664 auc_j=0.9535 sauc=0.8332
+[212/884] actioncliptest00212 cc=0.7658 nss=4.6003 sim=0.5669 kld=0.6747 auc_j=0.9768 sauc=0.8378
+[213/884] actioncliptest00213 cc=0.7991 nss=4.6208 sim=0.5854 kld=0.6327 auc_j=0.9770 sauc=0.8700
+[214/884] actioncliptest00214 cc=0.6391 nss=3.7239 sim=0.4716 kld=1.0626 auc_j=0.9497 sauc=0.8238
+[215/884] actioncliptest00215 cc=0.5654 nss=2.6814 sim=0.4430 kld=1.0469 auc_j=0.9418 sauc=0.7464
+[216/884] actioncliptest00216 cc=0.5953 nss=2.9247 sim=0.4553 kld=1.0834 auc_j=0.9461 sauc=0.7860
+[217/884] actioncliptest00217 cc=0.5785 nss=3.5818 sim=0.4398 kld=1.1067 auc_j=0.9545 sauc=0.8261
+[218/884] actioncliptest00218 cc=0.5080 nss=2.5515 sim=0.3760 kld=1.2514 auc_j=0.9460 sauc=0.8853
+[219/884] actioncliptest00219 cc=0.7258 nss=3.9181 sim=0.5494 kld=0.7191 auc_j=0.9680 sauc=0.8185
+[220/884] actioncliptest00220 cc=0.5528 nss=2.2719 sim=0.4298 kld=1.1797 auc_j=0.9194 sauc=0.6032
+[221/884] actioncliptest00221 cc=0.4863 nss=1.9461 sim=0.3924 kld=1.2272 auc_j=0.9184 sauc=0.6910
+[222/884] actioncliptest00222 cc=0.7495 nss=3.9823 sim=0.5816 kld=0.6967 auc_j=0.9668 sauc=0.7931
+[223/884] actioncliptest00223 cc=0.7230 nss=4.8006 sim=0.5272 kld=0.8369 auc_j=0.9657 sauc=0.8751
+[224/884] actioncliptest00224 cc=0.7378 nss=4.6588 sim=0.5418 kld=0.6883 auc_j=0.9730 sauc=0.8954
+[225/884] actioncliptest00225 cc=0.6150 nss=3.1526 sim=0.4525 kld=1.0941 auc_j=0.9469 sauc=0.6864
+[226/884] actioncliptest00226 cc=0.7560 nss=4.4625 sim=0.5576 kld=0.7040 auc_j=0.9711 sauc=0.8974
+[227/884] actioncliptest00227 cc=0.5742 nss=4.0945 sim=0.3994 kld=1.2783 auc_j=0.9531 sauc=0.8030
+[228/884] actioncliptest00228 cc=0.5539 nss=2.8359 sim=0.3895 kld=1.2703 auc_j=0.9520 sauc=0.8156
+[229/884] actioncliptest00229 cc=0.5369 nss=3.0495 sim=0.3689 kld=1.2934 auc_j=0.9534 sauc=0.8760
+[230/884] actioncliptest00230 cc=0.4457 nss=2.5483 sim=0.3167 kld=1.5977 auc_j=0.9250 sauc=0.7425
+[231/884] actioncliptest00231 cc=0.5392 nss=3.2779 sim=0.3871 kld=1.2697 auc_j=0.9591 sauc=0.7638
+[232/884] actioncliptest00232 cc=0.7425 nss=5.7236 sim=0.5170 kld=1.0837 auc_j=0.9630 sauc=0.8522
+[233/884] actioncliptest00233 cc=0.5312 nss=2.9669 sim=0.3604 kld=1.3409 auc_j=0.9539 sauc=0.7681
+[234/884] actioncliptest00234 cc=0.5688 nss=3.2697 sim=0.3765 kld=1.2437 auc_j=0.9590 sauc=0.8712
+[235/884] actioncliptest00235 cc=0.6019 nss=3.8593 sim=0.4031 kld=1.2621 auc_j=0.9487 sauc=0.7645
+[236/884] actioncliptest00236 cc=0.6292 nss=4.5381 sim=0.3777 kld=1.2644 auc_j=0.9632 sauc=0.8544
+[237/884] actioncliptest00237 cc=0.6121 nss=3.9702 sim=0.3865 kld=1.3051 auc_j=0.9531 sauc=0.8361
+[238/884] actioncliptest00238 cc=0.6328 nss=4.1747 sim=0.4665 kld=1.1880 auc_j=0.9537 sauc=0.8554
+[239/884] actioncliptest00239 cc=0.5557 nss=3.4159 sim=0.3934 kld=1.3394 auc_j=0.9483 sauc=0.7989
+[240/884] actioncliptest00240 cc=0.5540 nss=3.2951 sim=0.3808 kld=1.3136 auc_j=0.9478 sauc=0.7391
+[241/884] actioncliptest00241 cc=0.5202 nss=3.2194 sim=0.3568 kld=1.5621 auc_j=0.9294 sauc=0.7764
+[242/884] actioncliptest00242 cc=0.6653 nss=5.3047 sim=0.4684 kld=1.0888 auc_j=0.9754 sauc=0.8067
+[243/884] actioncliptest00243 cc=0.6254 nss=3.7710 sim=0.4256 kld=1.0084 auc_j=0.9678 sauc=0.8821
+[244/884] actioncliptest00244 cc=0.6213 nss=3.9999 sim=0.4359 kld=1.1971 auc_j=0.9579 sauc=0.7926
+[245/884] actioncliptest00245 cc=0.5464 nss=3.6820 sim=0.3352 kld=1.3607 auc_j=0.9679 sauc=0.8307
+[246/884] actioncliptest00246 cc=0.6190 nss=3.9005 sim=0.4209 kld=1.2525 auc_j=0.9519 sauc=0.8331
+[247/884] actioncliptest00247 cc=0.6807 nss=4.7934 sim=0.4764 kld=1.1670 auc_j=0.9556 sauc=0.7882
+[248/884] actioncliptest00248 cc=0.6888 nss=4.4334 sim=0.4773 kld=0.9180 auc_j=0.9752 sauc=0.8481
+[249/884] actioncliptest00249 cc=0.6024 nss=3.4425 sim=0.4356 kld=1.3037 auc_j=0.9330 sauc=0.7767
+[250/884] actioncliptest00250 cc=0.6393 nss=3.1911 sim=0.4773 kld=1.0569 auc_j=0.9536 sauc=0.7745
+[251/884] actioncliptest00251 cc=0.5577 nss=3.3907 sim=0.3873 kld=1.3336 auc_j=0.9462 sauc=0.7952
+[252/884] actioncliptest00252 cc=0.7342 nss=5.9395 sim=0.4797 kld=0.9687 auc_j=0.9771 sauc=0.9203
+[253/884] actioncliptest00253 cc=0.5625 nss=2.7968 sim=0.4629 kld=1.1455 auc_j=0.9443 sauc=0.7554
+[254/884] actioncliptest00254 cc=0.6502 nss=4.5426 sim=0.4973 kld=1.1452 auc_j=0.9674 sauc=0.8471
+[255/884] actioncliptest00255 cc=0.7304 nss=5.2990 sim=0.4824 kld=0.9301 auc_j=0.9765 sauc=0.9462
+[256/884] actioncliptest00256 cc=0.6977 nss=4.2208 sim=0.4816 kld=1.0356 auc_j=0.9610 sauc=0.8078
+[257/884] actioncliptest00257 cc=0.7647 nss=5.3931 sim=0.5594 kld=0.7470 auc_j=0.9749 sauc=0.8847
+[258/884] actioncliptest00258 cc=0.6108 nss=3.7306 sim=0.4522 kld=1.1712 auc_j=0.9614 sauc=0.7499
+[259/884] actioncliptest00259 cc=0.6721 nss=3.6523 sim=0.4886 kld=0.9768 auc_j=0.9587 sauc=0.8370
+[260/884] actioncliptest00260 cc=0.6830 nss=3.9880 sim=0.5030 kld=1.1834 auc_j=0.9421 sauc=0.7584
+[261/884] actioncliptest00261 cc=0.6844 nss=5.2055 sim=0.4637 kld=1.1142 auc_j=0.9610 sauc=0.8629
+[262/884] actioncliptest00262 cc=0.7157 nss=4.4179 sim=0.5176 kld=0.9740 auc_j=0.9602 sauc=0.7793
+[263/884] actioncliptest00263 cc=0.6135 nss=3.8048 sim=0.4256 kld=1.0942 auc_j=0.9616 sauc=0.7696
+[264/884] actioncliptest00264 cc=0.7196 nss=4.8592 sim=0.4904 kld=0.9233 auc_j=0.9686 sauc=0.8521
+[265/884] actioncliptest00265 cc=0.7558 nss=5.6868 sim=0.5189 kld=0.8288 auc_j=0.9769 sauc=0.8690
+[266/884] actioncliptest00266 cc=0.6771 nss=4.2750 sim=0.4570 kld=1.0498 auc_j=0.9588 sauc=0.8313
+[267/884] actioncliptest00267 cc=0.6432 nss=4.3669 sim=0.4324 kld=1.0680 auc_j=0.9666 sauc=0.9153
+[268/884] actioncliptest00268 cc=0.5794 nss=3.8338 sim=0.3979 kld=1.2330 auc_j=0.9563 sauc=0.7774
+[269/884] actioncliptest00269 cc=0.7462 nss=4.5047 sim=0.5724 kld=0.7335 auc_j=0.9719 sauc=0.8721
+[270/884] actioncliptest00270 cc=0.6348 nss=4.0519 sim=0.4427 kld=1.2754 auc_j=0.9351 sauc=0.7605
+[271/884] actioncliptest00271 cc=0.6324 nss=4.0113 sim=0.4840 kld=1.0293 auc_j=0.9601 sauc=0.8094
+[272/884] actioncliptest00272 cc=0.7276 nss=5.4124 sim=0.4744 kld=0.9555 auc_j=0.9744 sauc=0.8549
+[273/884] actioncliptest00273 cc=0.5275 nss=3.3918 sim=0.3900 kld=1.3755 auc_j=0.9516 sauc=0.7715
+[274/884] actioncliptest00274 cc=0.7452 nss=5.0127 sim=0.5280 kld=0.8780 auc_j=0.9719 sauc=0.8839
+[275/884] actioncliptest00275 cc=0.6905 nss=4.5853 sim=0.4968 kld=0.9199 auc_j=0.9697 sauc=0.8380
+[276/884] actioncliptest00276 cc=0.6684 nss=4.3760 sim=0.4645 kld=1.0422 auc_j=0.9672 sauc=0.8266
+[277/884] actioncliptest00277 cc=0.7031 nss=4.3130 sim=0.5138 kld=0.8692 auc_j=0.9698 sauc=0.8654
+[278/884] actioncliptest00278 cc=0.7867 nss=5.7788 sim=0.5786 kld=0.6612 auc_j=0.9780 sauc=0.8743
+[279/884] actioncliptest00279 cc=0.6073 nss=3.2845 sim=0.4699 kld=1.2048 auc_j=0.9510 sauc=0.6958
+[280/884] actioncliptest00280 cc=0.7522 nss=4.8382 sim=0.5249 kld=0.8087 auc_j=0.9768 sauc=0.8896
+[281/884] actioncliptest00281 cc=0.6972 nss=3.9073 sim=0.5405 kld=0.7620 auc_j=0.9746 sauc=0.7444
+[282/884] actioncliptest00282 cc=0.6605 nss=4.2506 sim=0.4608 kld=1.1197 auc_j=0.9556 sauc=0.7322
+[283/884] actioncliptest00283 cc=0.6986 nss=5.1370 sim=0.4859 kld=1.0475 auc_j=0.9517 sauc=0.8265
+[284/884] actioncliptest00284 cc=0.6318 nss=3.6092 sim=0.4634 kld=1.1455 auc_j=0.9538 sauc=0.8356
+[285/884] actioncliptest00285 cc=0.6164 nss=3.6915 sim=0.4293 kld=1.3112 auc_j=0.9450 sauc=0.7896
+[286/884] actioncliptest00286 cc=0.6567 nss=4.5715 sim=0.4632 kld=1.0670 auc_j=0.9651 sauc=0.8122
+[287/884] actioncliptest00287 cc=0.6415 nss=3.4244 sim=0.4507 kld=1.0154 auc_j=0.9605 sauc=0.7994
+[288/884] actioncliptest00288 cc=0.5702 nss=3.2596 sim=0.4115 kld=1.2112 auc_j=0.9449 sauc=0.8285
+[289/884] actioncliptest00289 cc=0.6872 nss=3.9179 sim=0.4890 kld=0.9643 auc_j=0.9582 sauc=0.7821
+[290/884] actioncliptest00290 cc=0.7765 nss=4.9663 sim=0.5417 kld=0.7675 auc_j=0.9787 sauc=0.8171
+[291/884] actioncliptest00291 cc=0.6530 nss=4.0864 sim=0.4917 kld=0.9642 auc_j=0.9650 sauc=0.8230
+[292/884] actioncliptest00292 cc=0.6213 nss=3.7105 sim=0.4204 kld=1.1376 auc_j=0.9554 sauc=0.8259
+[293/884] actioncliptest00293 cc=0.6109 nss=3.9583 sim=0.4265 kld=1.1693 auc_j=0.9544 sauc=0.8112
+[294/884] actioncliptest00294 cc=0.7109 nss=5.1210 sim=0.4885 kld=0.8713 auc_j=0.9817 sauc=0.9144
+[295/884] actioncliptest00295 cc=0.7286 nss=5.0011 sim=0.5214 kld=0.8331 auc_j=0.9757 sauc=0.8512
+[296/884] actioncliptest00296 cc=0.7066 nss=4.2371 sim=0.5066 kld=0.8357 auc_j=0.9720 sauc=0.8111
+[297/884] actioncliptest00297 cc=0.6324 nss=3.6342 sim=0.4683 kld=1.1059 auc_j=0.9510 sauc=0.7568
+[298/884] actioncliptest00298 cc=0.7067 nss=4.4308 sim=0.5164 kld=0.9274 auc_j=0.9605 sauc=0.8768
+[299/884] actioncliptest00299 cc=0.4829 nss=2.4844 sim=0.3463 kld=1.3586 auc_j=0.9377 sauc=0.8035
+[300/884] actioncliptest00300 cc=0.6035 nss=3.0395 sim=0.4411 kld=1.0081 auc_j=0.9538 sauc=0.8311
+[301/884] actioncliptest00301 cc=0.6924 nss=4.1365 sim=0.5056 kld=0.8483 auc_j=0.9688 sauc=0.8587
+[302/884] actioncliptest00302 cc=0.6158 nss=3.2519 sim=0.4696 kld=1.0043 auc_j=0.9481 sauc=0.7244
+[303/884] actioncliptest00303 cc=0.6055 nss=3.1335 sim=0.4584 kld=1.0419 auc_j=0.9496 sauc=0.7510
+[304/884] actioncliptest00304 cc=0.5706 nss=3.4753 sim=0.4264 kld=1.0785 auc_j=0.9572 sauc=0.8588
+[305/884] actioncliptest00305 cc=0.6506 nss=3.4649 sim=0.4302 kld=0.9676 auc_j=0.9661 sauc=0.8845
+[306/884] actioncliptest00306 cc=0.6888 nss=3.5916 sim=0.4777 kld=0.9416 auc_j=0.9521 sauc=0.7327
+[307/884] actioncliptest00307 cc=0.6669 nss=3.7397 sim=0.5138 kld=0.8542 auc_j=0.9545 sauc=0.8053
+[308/884] actioncliptest00308 cc=0.6145 nss=3.2897 sim=0.4455 kld=1.0595 auc_j=0.9478 sauc=0.7843
+[309/884] actioncliptest00309 cc=0.4919 nss=1.9184 sim=0.4071 kld=1.0847 auc_j=0.9283 sauc=0.6888
+[310/884] actioncliptest00310 cc=0.7081 nss=4.7676 sim=0.5011 kld=0.8944 auc_j=0.9717 sauc=0.8533
+[311/884] actioncliptest00311 cc=0.5587 nss=2.5779 sim=0.4447 kld=1.0711 auc_j=0.9453 sauc=0.6191
+[312/884] actioncliptest00312 cc=0.5310 nss=2.3848 sim=0.3985 kld=1.2131 auc_j=0.9339 sauc=0.7021
+[313/884] actioncliptest00313 cc=0.6245 nss=2.9600 sim=0.4364 kld=1.0362 auc_j=0.9444 sauc=0.7390
+[314/884] actioncliptest00314 cc=0.6192 nss=2.7971 sim=0.4373 kld=1.0108 auc_j=0.9515 sauc=0.7787
+[315/884] actioncliptest00315 cc=0.6801 nss=4.0195 sim=0.5210 kld=0.8316 auc_j=0.9684 sauc=0.8052
+[316/884] actioncliptest00316 cc=0.7360 nss=4.2541 sim=0.5227 kld=0.7579 auc_j=0.9752 sauc=0.9035
+[317/884] actioncliptest00317 cc=0.5095 nss=2.7061 sim=0.4053 kld=1.4876 auc_j=0.9106 sauc=0.6951
+[318/884] actioncliptest00318 cc=0.5562 nss=2.8036 sim=0.3874 kld=1.2342 auc_j=0.9276 sauc=0.8151
+[319/884] actioncliptest00319 cc=0.5865 nss=3.3522 sim=0.3985 kld=1.2654 auc_j=0.9490 sauc=0.7943
+[320/884] actioncliptest00320 cc=0.7806 nss=4.7967 sim=0.5497 kld=0.7757 auc_j=0.9696 sauc=0.8272
+[321/884] actioncliptest00321 cc=0.6700 nss=3.7511 sim=0.4787 kld=1.0157 auc_j=0.9464 sauc=0.8015
+[322/884] actioncliptest00322 cc=0.6505 nss=3.8039 sim=0.4783 kld=1.1272 auc_j=0.9461 sauc=0.7838
+[323/884] actioncliptest00323 cc=0.6485 nss=3.0083 sim=0.5028 kld=0.9603 auc_j=0.9439 sauc=0.7179
+[324/884] actioncliptest00324 cc=0.7345 nss=4.1920 sim=0.4857 kld=0.8690 auc_j=0.9774 sauc=0.8763
+[325/884] actioncliptest00325 cc=0.5657 nss=2.6625 sim=0.4129 kld=1.1176 auc_j=0.9496 sauc=0.8772
+[326/884] actioncliptest00326 cc=0.7301 nss=3.7150 sim=0.5143 kld=0.8033 auc_j=0.9673 sauc=0.9072
+[327/884] actioncliptest00327 cc=0.7423 nss=3.7350 sim=0.5334 kld=0.7665 auc_j=0.9713 sauc=0.8687
+[328/884] actioncliptest00328 cc=0.8467 nss=4.9786 sim=0.6175 kld=0.5825 auc_j=0.9791 sauc=0.8695
+[329/884] actioncliptest00329 cc=0.5264 nss=2.5575 sim=0.4190 kld=1.2067 auc_j=0.9188 sauc=0.6941
+[330/884] actioncliptest00330 cc=0.8374 nss=5.6612 sim=0.6014 kld=0.5374 auc_j=0.9889 sauc=0.9037
+[331/884] actioncliptest00331 cc=0.7963 nss=5.3539 sim=0.5943 kld=0.7474 auc_j=0.9655 sauc=0.8575
+[332/884] actioncliptest00332 cc=0.7572 nss=4.7800 sim=0.5415 kld=0.7301 auc_j=0.9788 sauc=0.7848
+[333/884] actioncliptest00333 cc=0.8193 nss=5.6453 sim=0.5956 kld=0.6887 auc_j=0.9755 sauc=0.8733
+[334/884] actioncliptest00334 cc=0.7458 nss=4.1490 sim=0.5411 kld=0.8079 auc_j=0.9636 sauc=0.8606
+[335/884] actioncliptest00335 cc=0.6673 nss=3.8839 sim=0.5083 kld=0.9969 auc_j=0.9522 sauc=0.8573
+[336/884] actioncliptest00336 cc=0.6981 nss=3.8938 sim=0.5056 kld=0.8764 auc_j=0.9623 sauc=0.8837
+[337/884] actioncliptest00337 cc=0.4504 nss=2.1380 sim=0.3557 kld=1.4287 auc_j=0.9201 sauc=0.6086
+[338/884] actioncliptest00338 cc=0.8280 nss=5.8133 sim=0.5948 kld=0.6234 auc_j=0.9842 sauc=0.8811
+[339/884] actioncliptest00339 cc=0.8545 nss=6.1233 sim=0.6101 kld=0.5671 auc_j=0.9868 sauc=0.9109
+[340/884] actioncliptest00340 cc=0.8641 nss=5.5412 sim=0.6465 kld=0.5184 auc_j=0.9833 sauc=0.9328
+[341/884] actioncliptest00341 cc=0.7733 nss=4.2144 sim=0.5699 kld=0.8346 auc_j=0.9612 sauc=0.8598
+[342/884] actioncliptest00342 cc=0.6718 nss=3.0722 sim=0.5074 kld=0.9434 auc_j=0.9447 sauc=0.7975
+[343/884] actioncliptest00343 cc=0.8108 nss=5.4951 sim=0.6129 kld=0.5792 auc_j=0.9816 sauc=0.8894
+[344/884] actioncliptest00344 cc=0.7494 nss=3.9401 sim=0.5054 kld=0.7815 auc_j=0.9725 sauc=0.9125
+[345/884] actioncliptest00345 cc=0.4608 nss=1.9761 sim=0.3971 kld=1.2318 auc_j=0.9317 sauc=0.6990
+[346/884] actioncliptest00346 cc=0.6756 nss=3.6614 sim=0.5427 kld=0.7970 auc_j=0.9619 sauc=0.8335
+[347/884] actioncliptest00347 cc=0.6424 nss=2.8818 sim=0.4779 kld=0.9525 auc_j=0.9527 sauc=0.8300
+[348/884] actioncliptest00348 cc=0.7599 nss=3.9116 sim=0.5773 kld=0.6973 auc_j=0.9642 sauc=0.7992
+[349/884] actioncliptest00349 cc=0.7754 nss=3.8768 sim=0.5728 kld=0.7002 auc_j=0.9689 sauc=0.8631
+[350/884] actioncliptest00350 cc=0.7825 nss=4.4824 sim=0.5214 kld=0.7023 auc_j=0.9810 sauc=0.7745
+[351/884] actioncliptest00351 cc=0.7884 nss=4.6370 sim=0.5920 kld=0.7035 auc_j=0.9733 sauc=0.8177
+[352/884] actioncliptest00352 cc=0.7296 nss=3.3155 sim=0.5495 kld=0.7851 auc_j=0.9584 sauc=0.8589
+[353/884] actioncliptest00353 cc=0.5098 nss=2.2821 sim=0.4248 kld=1.3798 auc_j=0.9105 sauc=0.7103
+[354/884] actioncliptest00354 cc=0.7070 nss=3.6492 sim=0.5239 kld=0.8870 auc_j=0.9508 sauc=0.8524
+[355/884] actioncliptest00355 cc=0.7648 nss=4.1604 sim=0.5736 kld=0.7586 auc_j=0.9649 sauc=0.8012
+[356/884] actioncliptest00356 cc=0.7461 nss=4.5863 sim=0.5271 kld=0.8735 auc_j=0.9524 sauc=0.7692
+[357/884] actioncliptest00357 cc=0.8331 nss=4.9612 sim=0.6220 kld=0.5770 auc_j=0.9768 sauc=0.8631
+[358/884] actioncliptest00358 cc=0.5910 nss=3.5070 sim=0.4699 kld=1.2150 auc_j=0.9279 sauc=0.7429
+[359/884] actioncliptest00359 cc=0.5702 nss=2.8684 sim=0.4345 kld=1.2528 auc_j=0.9199 sauc=0.7511
+[360/884] actioncliptest00360 cc=0.6575 nss=3.2969 sim=0.4804 kld=1.0971 auc_j=0.9384 sauc=0.7809
+[361/884] actioncliptest00361 cc=0.7117 nss=3.9805 sim=0.5107 kld=0.7722 auc_j=0.9734 sauc=0.8350
+[362/884] actioncliptest00362 cc=0.7782 nss=4.0190 sim=0.5919 kld=0.6724 auc_j=0.9660 sauc=0.8124
+[363/884] actioncliptest00363 cc=0.6007 nss=2.4307 sim=0.4609 kld=0.9899 auc_j=0.9429 sauc=0.7711
+[364/884] actioncliptest00364 cc=0.5253 nss=2.4990 sim=0.4149 kld=1.1664 auc_j=0.9313 sauc=0.8157
+[365/884] actioncliptest00365 cc=0.7321 nss=3.5867 sim=0.5149 kld=0.7616 auc_j=0.9649 sauc=0.8234
+[366/884] actioncliptest00366 cc=0.7036 nss=3.8234 sim=0.5231 kld=0.8550 auc_j=0.9598 sauc=0.8257
+[367/884] actioncliptest00367 cc=0.3645 nss=1.7043 sim=0.3341 kld=1.4910 auc_j=0.9138 sauc=0.7533
+[368/884] actioncliptest00368 cc=0.8629 nss=5.9627 sim=0.6315 kld=0.5322 auc_j=0.9815 sauc=0.9001
+[369/884] actioncliptest00369 cc=0.6874 nss=3.6517 sim=0.4978 kld=0.8157 auc_j=0.9681 sauc=0.9020
+[370/884] actioncliptest00370 cc=0.8226 nss=4.5809 sim=0.5987 kld=0.5677 auc_j=0.9799 sauc=0.9183
+[371/884] actioncliptest00371 cc=0.6994 nss=3.3991 sim=0.5125 kld=0.8685 auc_j=0.9556 sauc=0.8351
+[372/884] actioncliptest00372 cc=0.6490 nss=3.2618 sim=0.4836 kld=0.8358 auc_j=0.9649 sauc=0.8896
+[373/884] actioncliptest00373 cc=0.7314 nss=3.8552 sim=0.5499 kld=0.7247 auc_j=0.9657 sauc=0.8209
+[374/884] actioncliptest00374 cc=0.8575 nss=5.2576 sim=0.6392 kld=0.5892 auc_j=0.9726 sauc=0.8770
+[375/884] actioncliptest00375 cc=0.6864 nss=3.5513 sim=0.5240 kld=0.8138 auc_j=0.9560 sauc=0.7721
+[376/884] actioncliptest00376 cc=0.6624 nss=3.2025 sim=0.5309 kld=0.9112 auc_j=0.9423 sauc=0.6656
+[377/884] actioncliptest00377 cc=0.7275 nss=3.2148 sim=0.5659 kld=0.7063 auc_j=0.9605 sauc=0.8423
+[378/884] actioncliptest00378 cc=0.6331 nss=2.8626 sim=0.4509 kld=1.2225 auc_j=0.9226 sauc=0.8273
+[379/884] actioncliptest00379 cc=0.6022 nss=2.6952 sim=0.4921 kld=1.0321 auc_j=0.9276 sauc=0.7152
+[380/884] actioncliptest00380 cc=0.6667 nss=4.2147 sim=0.4937 kld=1.0846 auc_j=0.9346 sauc=0.8688
+[381/884] actioncliptest00381 cc=0.8529 nss=5.0548 sim=0.6256 kld=0.5152 auc_j=0.9828 sauc=0.9303
+[382/884] actioncliptest00382 cc=0.7002 nss=3.0745 sim=0.5252 kld=0.8714 auc_j=0.9475 sauc=0.7774
+[383/884] actioncliptest00383 cc=0.7797 nss=3.8075 sim=0.5794 kld=0.6232 auc_j=0.9707 sauc=0.8392
+[384/884] actioncliptest00384 cc=0.8389 nss=5.1251 sim=0.6095 kld=0.6124 auc_j=0.9740 sauc=0.8772
+[385/884] actioncliptest00385 cc=0.5588 nss=2.1799 sim=0.4614 kld=1.0763 auc_j=0.9153 sauc=0.7446
+[386/884] actioncliptest00386 cc=0.4286 nss=1.4798 sim=0.3778 kld=1.2449 auc_j=0.8968 sauc=0.6324
+[387/884] actioncliptest00387 cc=0.6916 nss=3.1947 sim=0.5193 kld=0.9351 auc_j=0.9392 sauc=0.7912
+[388/884] actioncliptest00388 cc=0.6274 nss=2.9134 sim=0.4721 kld=1.0564 auc_j=0.9357 sauc=0.7917
+[389/884] actioncliptest00389 cc=0.6706 nss=3.7410 sim=0.4779 kld=0.9496 auc_j=0.9638 sauc=0.8286
+[390/884] actioncliptest00390 cc=0.5485 nss=2.3715 sim=0.4387 kld=1.1651 auc_j=0.9229 sauc=0.7037
+[391/884] actioncliptest00391 cc=0.7186 nss=3.5566 sim=0.5542 kld=0.7605 auc_j=0.9607 sauc=0.7305
+[392/884] actioncliptest00392 cc=0.6986 nss=4.2727 sim=0.4807 kld=0.8673 auc_j=0.9724 sauc=0.8300
+[393/884] actioncliptest00393 cc=0.7589 nss=4.1229 sim=0.5830 kld=0.7023 auc_j=0.9698 sauc=0.8839
+[394/884] actioncliptest00394 cc=0.5837 nss=2.6983 sim=0.4641 kld=1.0756 auc_j=0.9388 sauc=0.7198
+[395/884] actioncliptest00395 cc=0.6292 nss=2.7392 sim=0.4827 kld=0.8707 auc_j=0.9522 sauc=0.7811
+[396/884] actioncliptest00396 cc=0.7523 nss=4.6796 sim=0.5339 kld=0.7700 auc_j=0.9719 sauc=0.9167
+[397/884] actioncliptest00397 cc=0.6156 nss=3.4538 sim=0.4727 kld=1.2210 auc_j=0.9237 sauc=0.7333
+[398/884] actioncliptest00398 cc=0.6459 nss=3.5295 sim=0.4820 kld=0.9774 auc_j=0.9583 sauc=0.6746
+[399/884] actioncliptest00399 cc=0.7857 nss=4.4400 sim=0.5546 kld=0.7483 auc_j=0.9711 sauc=0.8692
+[400/884] actioncliptest00400 cc=0.5850 nss=2.6882 sim=0.3978 kld=1.1747 auc_j=0.9227 sauc=0.7394
+[401/884] actioncliptest00401 cc=0.6534 nss=3.1650 sim=0.5160 kld=0.8629 auc_j=0.9481 sauc=0.7639
+[402/884] actioncliptest00402 cc=0.5654 nss=2.8237 sim=0.4362 kld=1.0582 auc_j=0.9367 sauc=0.7291
+[403/884] actioncliptest00403 cc=0.6605 nss=3.0683 sim=0.4905 kld=0.9148 auc_j=0.9476 sauc=0.7908
+[404/884] actioncliptest00404 cc=0.6263 nss=2.7368 sim=0.4579 kld=0.9669 auc_j=0.9527 sauc=0.7606
+[405/884] actioncliptest00405 cc=0.6623 nss=3.2322 sim=0.4972 kld=0.9304 auc_j=0.9420 sauc=0.7810
+[406/884] actioncliptest00406 cc=0.6472 nss=2.9332 sim=0.5128 kld=0.8462 auc_j=0.9527 sauc=0.8632
+[407/884] actioncliptest00407 cc=0.7477 nss=3.7122 sim=0.5592 kld=0.6580 auc_j=0.9737 sauc=0.8944
+[408/884] actioncliptest00408 cc=0.7336 nss=3.7056 sim=0.5330 kld=0.8377 auc_j=0.9604 sauc=0.8291
+[409/884] actioncliptest00409 cc=0.7110 nss=3.3039 sim=0.5151 kld=0.7916 auc_j=0.9654 sauc=0.7582
+[410/884] actioncliptest00410 cc=0.6394 nss=3.0572 sim=0.4777 kld=0.9388 auc_j=0.9497 sauc=0.7361
+[411/884] actioncliptest00411 cc=0.4971 nss=2.0711 sim=0.3921 kld=1.4243 auc_j=0.8977 sauc=0.6076
+[412/884] actioncliptest00412 cc=0.6492 nss=3.6198 sim=0.5108 kld=0.8416 auc_j=0.9636 sauc=0.8421
+[413/884] actioncliptest00413 cc=0.6413 nss=3.4070 sim=0.4907 kld=1.0375 auc_j=0.9432 sauc=0.7592
+[414/884] actioncliptest00414 cc=0.5052 nss=1.9956 sim=0.4140 kld=1.2685 auc_j=0.9003 sauc=0.6364
+[415/884] actioncliptest00415 cc=0.6578 nss=3.0843 sim=0.5315 kld=0.9549 auc_j=0.9411 sauc=0.7737
+[416/884] actioncliptest00416 cc=0.6773 nss=3.3920 sim=0.5081 kld=0.8470 auc_j=0.9602 sauc=0.8316
+[417/884] actioncliptest00417 cc=0.4236 nss=1.9266 sim=0.3733 kld=1.5353 auc_j=0.8783 sauc=0.6585
+[418/884] actioncliptest00418 cc=0.5990 nss=2.9464 sim=0.4467 kld=1.1139 auc_j=0.9399 sauc=0.7637
+[419/884] actioncliptest00419 cc=0.3980 nss=1.7323 sim=0.3495 kld=1.4628 auc_j=0.8875 sauc=0.6596
+[420/884] actioncliptest00420 cc=0.7218 nss=4.1465 sim=0.5499 kld=0.9070 auc_j=0.9508 sauc=0.7492
+[421/884] actioncliptest00421 cc=0.6615 nss=3.1009 sim=0.4789 kld=0.9481 auc_j=0.9441 sauc=0.7406
+[422/884] actioncliptest00422 cc=0.6193 nss=2.5260 sim=0.4836 kld=0.9357 auc_j=0.9411 sauc=0.7359
+[423/884] actioncliptest00423 cc=0.5463 nss=2.3389 sim=0.4238 kld=1.1230 auc_j=0.9328 sauc=0.6891
+[424/884] actioncliptest00424 cc=0.7315 nss=3.6238 sim=0.5333 kld=0.7557 auc_j=0.9646 sauc=0.7708
+[425/884] actioncliptest00425 cc=0.7015 nss=3.5424 sim=0.4978 kld=0.9251 auc_j=0.9597 sauc=0.8249
+[426/884] actioncliptest00426 cc=0.6204 nss=2.7463 sim=0.4455 kld=0.9846 auc_j=0.9472 sauc=0.7926
+[427/884] actioncliptest00427 cc=0.7670 nss=4.0447 sim=0.5714 kld=0.7435 auc_j=0.9657 sauc=0.7551
+[428/884] actioncliptest00428 cc=0.6225 nss=3.7708 sim=0.4223 kld=1.1116 auc_j=0.9560 sauc=0.8708
+[429/884] actioncliptest00429 cc=0.5839 nss=3.2302 sim=0.4297 kld=1.2288 auc_j=0.9406 sauc=0.8348
+[430/884] actioncliptest00430 cc=0.6785 nss=3.4641 sim=0.4812 kld=0.9081 auc_j=0.9617 sauc=0.8081
+[431/884] actioncliptest00431 cc=0.6681 nss=3.9341 sim=0.4483 kld=0.9687 auc_j=0.9670 sauc=0.8683
+[432/884] actioncliptest00432 cc=0.5484 nss=2.7788 sim=0.4225 kld=1.3329 auc_j=0.9225 sauc=0.7280
+[433/884] actioncliptest00433 cc=0.6303 nss=3.6063 sim=0.4464 kld=1.0844 auc_j=0.9528 sauc=0.7432
+[434/884] actioncliptest00434 cc=0.5259 nss=2.6743 sim=0.3782 kld=1.3306 auc_j=0.9264 sauc=0.7475
+[435/884] actioncliptest00435 cc=0.7176 nss=3.8167 sim=0.5581 kld=0.7817 auc_j=0.9659 sauc=0.7871
+[436/884] actioncliptest00436 cc=0.8233 nss=4.8515 sim=0.6239 kld=0.6849 auc_j=0.9724 sauc=0.8447
+[437/884] actioncliptest00437 cc=0.7426 nss=4.8832 sim=0.5400 kld=0.7377 auc_j=0.9784 sauc=0.8455
+[438/884] actioncliptest00438 cc=0.5996 nss=2.8758 sim=0.4481 kld=1.0404 auc_j=0.9467 sauc=0.7749
+[439/884] actioncliptest00439 cc=0.7020 nss=4.5105 sim=0.5000 kld=0.9106 auc_j=0.9722 sauc=0.8716
+[440/884] actioncliptest00440 cc=0.7951 nss=5.9711 sim=0.4949 kld=0.8248 auc_j=0.9825 sauc=0.9055
+[441/884] actioncliptest00441 cc=0.6816 nss=4.2102 sim=0.4661 kld=0.9236 auc_j=0.9677 sauc=0.8822
+[442/884] actioncliptest00442 cc=0.7490 nss=4.4709 sim=0.5129 kld=0.8417 auc_j=0.9699 sauc=0.8794
+[443/884] actioncliptest00443 cc=0.5638 nss=2.9352 sim=0.4102 kld=1.4126 auc_j=0.9141 sauc=0.7649
+[444/884] actioncliptest00444 cc=0.7540 nss=3.9516 sim=0.5396 kld=0.8265 auc_j=0.9626 sauc=0.8284
+[445/884] actioncliptest00445 cc=0.6396 nss=3.1760 sim=0.4522 kld=0.9967 auc_j=0.9594 sauc=0.8083
+[446/884] actioncliptest00446 cc=0.6297 nss=4.0039 sim=0.4386 kld=1.1560 auc_j=0.9518 sauc=0.8128
+[447/884] actioncliptest00447 cc=0.6465 nss=3.3607 sim=0.4855 kld=1.0422 auc_j=0.9455 sauc=0.7197
+[448/884] actioncliptest00448 cc=0.5989 nss=2.9762 sim=0.4333 kld=1.0772 auc_j=0.9482 sauc=0.7946
+[449/884] actioncliptest00449 cc=0.6984 nss=4.2999 sim=0.5345 kld=0.9827 auc_j=0.9539 sauc=0.8297
+[450/884] actioncliptest00450 cc=0.5907 nss=3.3245 sim=0.4306 kld=1.1805 auc_j=0.9521 sauc=0.8083
+[451/884] actioncliptest00451 cc=0.5591 nss=3.1487 sim=0.3885 kld=1.3355 auc_j=0.9300 sauc=0.8017
+[452/884] actioncliptest00452 cc=0.6606 nss=3.4343 sim=0.4796 kld=0.9606 auc_j=0.9613 sauc=0.7999
+[453/884] actioncliptest00453 cc=0.5967 nss=3.3340 sim=0.4203 kld=1.1202 auc_j=0.9595 sauc=0.8528
+[454/884] actioncliptest00454 cc=0.6300 nss=3.4185 sim=0.4217 kld=1.0154 auc_j=0.9648 sauc=0.8665
+[455/884] actioncliptest00455 cc=0.5773 nss=3.0760 sim=0.4097 kld=1.1340 auc_j=0.9486 sauc=0.7260
+[456/884] actioncliptest00456 cc=0.6661 nss=4.2154 sim=0.4482 kld=1.0667 auc_j=0.9569 sauc=0.8484
+[457/884] actioncliptest00457 cc=0.5607 nss=3.5810 sim=0.3636 kld=1.3251 auc_j=0.9566 sauc=0.8425
+[458/884] actioncliptest00458 cc=0.6317 nss=3.4617 sim=0.4359 kld=1.0603 auc_j=0.9551 sauc=0.8707
+[459/884] actioncliptest00459 cc=0.8449 nss=5.3464 sim=0.6292 kld=0.5940 auc_j=0.9790 sauc=0.8675
+[460/884] actioncliptest00460 cc=0.6411 nss=3.7900 sim=0.4130 kld=1.0896 auc_j=0.9584 sauc=0.7968
+[461/884] actioncliptest00461 cc=0.7064 nss=3.9736 sim=0.4786 kld=0.9193 auc_j=0.9669 sauc=0.7857
+[462/884] actioncliptest00462 cc=0.8195 nss=5.0691 sim=0.5789 kld=0.6302 auc_j=0.9801 sauc=0.9033
+[463/884] actioncliptest00463 cc=0.7261 nss=4.8526 sim=0.4709 kld=0.8719 auc_j=0.9773 sauc=0.9116
+[464/884] actioncliptest00464 cc=0.7199 nss=4.8086 sim=0.4993 kld=0.8094 auc_j=0.9841 sauc=0.8912
+[465/884] actioncliptest00465 cc=0.7616 nss=4.7661 sim=0.5526 kld=0.7027 auc_j=0.9776 sauc=0.8759
+[466/884] actioncliptest00466 cc=0.5994 nss=3.2936 sim=0.4441 kld=1.1584 auc_j=0.9286 sauc=0.6157
+[467/884] actioncliptest00467 cc=0.7328 nss=5.1532 sim=0.4728 kld=0.9431 auc_j=0.9703 sauc=0.8962
+[468/884] actioncliptest00468 cc=0.6556 nss=3.8989 sim=0.4790 kld=1.0162 auc_j=0.9555 sauc=0.8257
+[469/884] actioncliptest00469 cc=0.7414 nss=4.4294 sim=0.5519 kld=0.7499 auc_j=0.9710 sauc=0.8280
+[470/884] actioncliptest00470 cc=0.5120 nss=2.9450 sim=0.4098 kld=1.2387 auc_j=0.9553 sauc=0.8355
+[471/884] actioncliptest00471 cc=0.6229 nss=3.6410 sim=0.4384 kld=1.0771 auc_j=0.9476 sauc=0.7496
+[472/884] actioncliptest00472 cc=0.6503 nss=3.5460 sim=0.4480 kld=1.0036 auc_j=0.9599 sauc=0.8223
+[473/884] actioncliptest00473 cc=0.6505 nss=3.7137 sim=0.4922 kld=0.9718 auc_j=0.9572 sauc=0.7414
+[474/884] actioncliptest00474 cc=0.6056 nss=3.4971 sim=0.4184 kld=1.1242 auc_j=0.9634 sauc=0.8753
+[475/884] actioncliptest00475 cc=0.7165 nss=4.7136 sim=0.5084 kld=0.8251 auc_j=0.9757 sauc=0.8800
+[476/884] actioncliptest00476 cc=0.5740 nss=2.9510 sim=0.4186 kld=1.1237 auc_j=0.9469 sauc=0.7912
+[477/884] actioncliptest00477 cc=0.7892 nss=5.1279 sim=0.5290 kld=0.8065 auc_j=0.9724 sauc=0.8899
+[478/884] actioncliptest00478 cc=0.6075 nss=3.9892 sim=0.4252 kld=1.1797 auc_j=0.9631 sauc=0.8505
+[479/884] actioncliptest00479 cc=0.7458 nss=4.5630 sim=0.5282 kld=0.7924 auc_j=0.9778 sauc=0.8786
+[480/884] actioncliptest00480 cc=0.7398 nss=4.2693 sim=0.5248 kld=0.7532 auc_j=0.9726 sauc=0.8731
+[481/884] actioncliptest00481 cc=0.5486 nss=2.6302 sim=0.3654 kld=1.3048 auc_j=0.9405 sauc=0.8143
+[482/884] actioncliptest00482 cc=0.6030 nss=2.9878 sim=0.4365 kld=1.0403 auc_j=0.9543 sauc=0.7772
+[483/884] actioncliptest00483 cc=0.6561 nss=3.6390 sim=0.4421 kld=1.0330 auc_j=0.9590 sauc=0.8379
+[484/884] actioncliptest00484 cc=0.6481 nss=3.9891 sim=0.4463 kld=1.0334 auc_j=0.9707 sauc=0.8446
+[485/884] actioncliptest00485 cc=0.6761 nss=4.3198 sim=0.4225 kld=1.0410 auc_j=0.9751 sauc=0.8809
+[486/884] actioncliptest00486 cc=0.7037 nss=3.9123 sim=0.4790 kld=0.8935 auc_j=0.9712 sauc=0.8658
+[487/884] actioncliptest00487 cc=0.7315 nss=4.2440 sim=0.5100 kld=0.8195 auc_j=0.9717 sauc=0.8469
+[488/884] actioncliptest00488 cc=0.7010 nss=4.3513 sim=0.4452 kld=0.9387 auc_j=0.9814 sauc=0.9027
+[489/884] actioncliptest00489 cc=0.6882 nss=4.3443 sim=0.4446 kld=1.0787 auc_j=0.9609 sauc=0.8821
+[490/884] actioncliptest00490 cc=0.7737 nss=5.2208 sim=0.5151 kld=0.7688 auc_j=0.9836 sauc=0.8682
+[491/884] actioncliptest00491 cc=0.8362 nss=5.6585 sim=0.5643 kld=0.6683 auc_j=0.9814 sauc=0.8681
+[492/884] actioncliptest00492 cc=0.7711 nss=5.1780 sim=0.5303 kld=0.7364 auc_j=0.9791 sauc=0.8743
+[493/884] actioncliptest00493 cc=0.7335 nss=4.7889 sim=0.4686 kld=0.8996 auc_j=0.9763 sauc=0.8930
+[494/884] actioncliptest00494 cc=0.5100 nss=2.4585 sim=0.3914 kld=1.2076 auc_j=0.9427 sauc=0.7043
+[495/884] actioncliptest00495 cc=0.5790 nss=2.9839 sim=0.3940 kld=1.1981 auc_j=0.9516 sauc=0.8225
+[496/884] actioncliptest00496 cc=0.6862 nss=3.3101 sim=0.4721 kld=0.8758 auc_j=0.9618 sauc=0.8151
+[497/884] actioncliptest00497 cc=0.6551 nss=3.9421 sim=0.4665 kld=1.1123 auc_j=0.9573 sauc=0.8553
+[498/884] actioncliptest00498 cc=0.6550 nss=3.9692 sim=0.4863 kld=0.9209 auc_j=0.9760 sauc=0.8312
+[499/884] actioncliptest00499 cc=0.6447 nss=3.6030 sim=0.4691 kld=1.0546 auc_j=0.9584 sauc=0.7893
+[500/884] actioncliptest00500 cc=0.6101 nss=3.4067 sim=0.4628 kld=1.0050 auc_j=0.9594 sauc=0.8889
+[501/884] actioncliptest00501 cc=0.6727 nss=3.9956 sim=0.4867 kld=1.0335 auc_j=0.9574 sauc=0.8299
+[502/884] actioncliptest00502 cc=0.7520 nss=4.1325 sim=0.5609 kld=0.7826 auc_j=0.9681 sauc=0.7566
+[503/884] actioncliptest00503 cc=0.7600 nss=5.4497 sim=0.5161 kld=0.7495 auc_j=0.9876 sauc=0.9346
+[504/884] actioncliptest00504 cc=0.7831 nss=4.7239 sim=0.5684 kld=0.6785 auc_j=0.9786 sauc=0.8589
+[505/884] actioncliptest00505 cc=0.6414 nss=4.2171 sim=0.4412 kld=0.9971 auc_j=0.9701 sauc=0.8162
+[506/884] actioncliptest00506 cc=0.5638 nss=2.7161 sim=0.3905 kld=1.2126 auc_j=0.9481 sauc=0.7383
+[507/884] actioncliptest00507 cc=0.6618 nss=3.0654 sim=0.4744 kld=0.9336 auc_j=0.9613 sauc=0.8316
+[508/884] actioncliptest00508 cc=0.4892 nss=2.3633 sim=0.3609 kld=1.3387 auc_j=0.9377 sauc=0.7550
+[509/884] actioncliptest00509 cc=0.7908 nss=5.0745 sim=0.5790 kld=0.7393 auc_j=0.9730 sauc=0.8962
+[510/884] actioncliptest00510 cc=0.6863 nss=4.3647 sim=0.5101 kld=0.9307 auc_j=0.9550 sauc=0.8019
+[511/884] actioncliptest00511 cc=0.7434 nss=4.4085 sim=0.5101 kld=0.8422 auc_j=0.9733 sauc=0.8575
+[512/884] actioncliptest00512 cc=0.6249 nss=3.1609 sim=0.4716 kld=0.9627 auc_j=0.9535 sauc=0.7506
+[513/884] actioncliptest00513 cc=0.7195 nss=4.0160 sim=0.5295 kld=0.8687 auc_j=0.9651 sauc=0.8086
+[514/884] actioncliptest00514 cc=0.5885 nss=3.2318 sim=0.4330 kld=1.1779 auc_j=0.9490 sauc=0.8745
+[515/884] actioncliptest00515 cc=0.5960 nss=3.3981 sim=0.4148 kld=1.0985 auc_j=0.9640 sauc=0.8440
+[516/884] actioncliptest00516 cc=0.6491 nss=3.3572 sim=0.4620 kld=0.9460 auc_j=0.9606 sauc=0.7829
+[517/884] actioncliptest00517 cc=0.6649 nss=3.5676 sim=0.4503 kld=0.9171 auc_j=0.9763 sauc=0.9338
+[518/884] actioncliptest00518 cc=0.6146 nss=3.6177 sim=0.4174 kld=1.0244 auc_j=0.9715 sauc=0.8842
+[519/884] actioncliptest00519 cc=0.7439 nss=4.2450 sim=0.4929 kld=0.8432 auc_j=0.9716 sauc=0.8116
+[520/884] actioncliptest00520 cc=0.8057 nss=4.6975 sim=0.5590 kld=0.6230 auc_j=0.9846 sauc=0.9039
+[521/884] actioncliptest00521 cc=0.5774 nss=3.0254 sim=0.4049 kld=1.2301 auc_j=0.9424 sauc=0.7615
+[522/884] actioncliptest00522 cc=0.7842 nss=4.6652 sim=0.5951 kld=0.9992 auc_j=0.9363 sauc=0.8287
+[523/884] actioncliptest00523 cc=0.5921 nss=2.4564 sim=0.4803 kld=0.9850 auc_j=0.9354 sauc=0.7676
+[524/884] actioncliptest00524 cc=0.5761 nss=2.6889 sim=0.4739 kld=1.1368 auc_j=0.9181 sauc=0.6809
+[525/884] actioncliptest00525 cc=0.6978 nss=3.4029 sim=0.5126 kld=0.8315 auc_j=0.9562 sauc=0.8136
+[526/884] actioncliptest00526 cc=0.6917 nss=3.2415 sim=0.5105 kld=0.7951 auc_j=0.9631 sauc=0.8232
+[527/884] actioncliptest00527 cc=0.7549 nss=4.0401 sim=0.5569 kld=0.7471 auc_j=0.9665 sauc=0.8622
+[528/884] actioncliptest00528 cc=0.6983 nss=3.9522 sim=0.5447 kld=0.8750 auc_j=0.9627 sauc=0.8466
+[529/884] actioncliptest00529 cc=0.8113 nss=4.0914 sim=0.6269 kld=0.6348 auc_j=0.9659 sauc=0.8503
+[530/884] actioncliptest00530 cc=0.6325 nss=3.0664 sim=0.4743 kld=1.0003 auc_j=0.9459 sauc=0.8240
+[531/884] actioncliptest00531 cc=0.6630 nss=2.9860 sim=0.4733 kld=0.9615 auc_j=0.9427 sauc=0.8071
+[532/884] actioncliptest00532 cc=0.7488 nss=3.8985 sim=0.5974 kld=0.6694 auc_j=0.9612 sauc=0.8351
+[533/884] actioncliptest00533 cc=0.8678 nss=5.0179 sim=0.6567 kld=0.4352 auc_j=0.9851 sauc=0.9005
+[534/884] actioncliptest00534 cc=0.7306 nss=3.5840 sim=0.5445 kld=0.7197 auc_j=0.9652 sauc=0.8437
+[535/884] actioncliptest00535 cc=0.8043 nss=5.1671 sim=0.5726 kld=0.7050 auc_j=0.9751 sauc=0.8891
+[536/884] actioncliptest00536 cc=0.7800 nss=4.9906 sim=0.5787 kld=0.7027 auc_j=0.9743 sauc=0.8726
+[537/884] actioncliptest00537 cc=0.6413 nss=3.3348 sim=0.4840 kld=0.9873 auc_j=0.9529 sauc=0.8308
+[538/884] actioncliptest00538 cc=0.5835 nss=3.6426 sim=0.4214 kld=1.2028 auc_j=0.9481 sauc=0.8531
+[539/884] actioncliptest00539 cc=0.6148 nss=2.8720 sim=0.4660 kld=0.9917 auc_j=0.9435 sauc=0.7770
+[540/884] actioncliptest00540 cc=0.6443 nss=3.0846 sim=0.5102 kld=0.8120 auc_j=0.9604 sauc=0.7963
+[541/884] actioncliptest00541 cc=0.6674 nss=3.5856 sim=0.4989 kld=0.8670 auc_j=0.9640 sauc=0.8197
+[542/884] actioncliptest00542 cc=0.7554 nss=4.6336 sim=0.5177 kld=0.7835 auc_j=0.9742 sauc=0.9109
+[543/884] actioncliptest00543 cc=0.6352 nss=3.5935 sim=0.4658 kld=0.9984 auc_j=0.9523 sauc=0.7589
+[544/884] actioncliptest00544 cc=0.6174 nss=3.0388 sim=0.4626 kld=0.9770 auc_j=0.9544 sauc=0.7497
+[545/884] actioncliptest00545 cc=0.8472 nss=4.8474 sim=0.6695 kld=0.4982 auc_j=0.9786 sauc=0.8254
+[546/884] actioncliptest00546 cc=0.7562 nss=4.6107 sim=0.5294 kld=0.7182 auc_j=0.9804 sauc=0.8827
+[547/884] actioncliptest00547 cc=0.8155 nss=4.4225 sim=0.6317 kld=0.5557 auc_j=0.9752 sauc=0.8670
+[548/884] actioncliptest00548 cc=0.7038 nss=3.9311 sim=0.5187 kld=0.8591 auc_j=0.9599 sauc=0.7806
+[549/884] actioncliptest00549 cc=0.6170 nss=3.3374 sim=0.4544 kld=1.0022 auc_j=0.9564 sauc=0.7149
+[550/884] actioncliptest00550 cc=0.6737 nss=3.8832 sim=0.4977 kld=0.9146 auc_j=0.9557 sauc=0.7892
+[551/884] actioncliptest00551 cc=0.6077 nss=3.1603 sim=0.4191 kld=1.2531 auc_j=0.9503 sauc=0.7894
+[552/884] actioncliptest00552 cc=0.6601 nss=2.9104 sim=0.4799 kld=0.8865 auc_j=0.9562 sauc=0.7709
+[553/884] actioncliptest00553 cc=0.6579 nss=3.4289 sim=0.4595 kld=1.1056 auc_j=0.9533 sauc=0.8295
+[554/884] actioncliptest00554 cc=0.6005 nss=2.7977 sim=0.4700 kld=1.0228 auc_j=0.9353 sauc=0.6760
+[555/884] actioncliptest00555 cc=0.6358 nss=3.1493 sim=0.4778 kld=0.9374 auc_j=0.9491 sauc=0.7745
+[556/884] actioncliptest00556 cc=0.5762 nss=2.8452 sim=0.4164 kld=1.1493 auc_j=0.9413 sauc=0.7690
+[557/884] actioncliptest00557 cc=0.6750 nss=3.3334 sim=0.4902 kld=0.8719 auc_j=0.9625 sauc=0.8277
+[558/884] actioncliptest00558 cc=0.5755 nss=2.6503 sim=0.4489 kld=1.2390 auc_j=0.9268 sauc=0.7170
+[559/884] actioncliptest00559 cc=0.6410 nss=3.0104 sim=0.4755 kld=0.8835 auc_j=0.9572 sauc=0.6985
+[560/884] actioncliptest00560 cc=0.7811 nss=4.9174 sim=0.5438 kld=0.6693 auc_j=0.9808 sauc=0.8944
+[561/884] actioncliptest00561 cc=0.6633 nss=3.4035 sim=0.4859 kld=0.8650 auc_j=0.9639 sauc=0.8584
+[562/884] actioncliptest00562 cc=0.6127 nss=2.9747 sim=0.4560 kld=1.0302 auc_j=0.9430 sauc=0.7916
+[563/884] actioncliptest00563 cc=0.6181 nss=3.2391 sim=0.4463 kld=1.0175 auc_j=0.9588 sauc=0.7821
+[564/884] actioncliptest00564 cc=0.7266 nss=3.8246 sim=0.5303 kld=1.0028 auc_j=0.9447 sauc=0.7262
+[565/884] actioncliptest00565 cc=0.7892 nss=4.4580 sim=0.6028 kld=0.6091 auc_j=0.9699 sauc=0.8584
+[566/884] actioncliptest00566 cc=0.6632 nss=3.0119 sim=0.5126 kld=0.8978 auc_j=0.9484 sauc=0.7564
+[567/884] actioncliptest00567 cc=0.7278 nss=4.3774 sim=0.5698 kld=0.7262 auc_j=0.9668 sauc=0.8493
+[568/884] actioncliptest00568 cc=0.8402 nss=5.2906 sim=0.6586 kld=0.5484 auc_j=0.9764 sauc=0.9210
+[569/884] actioncliptest00569 cc=0.8519 nss=4.6954 sim=0.6552 kld=0.6298 auc_j=0.9646 sauc=0.7726
+[570/884] actioncliptest00570 cc=0.8141 nss=4.5837 sim=0.6493 kld=0.5878 auc_j=0.9670 sauc=0.8990
+[571/884] actioncliptest00571 cc=0.7209 nss=4.2161 sim=0.5615 kld=0.7324 auc_j=0.9667 sauc=0.8430
+[572/884] actioncliptest00572 cc=0.6746 nss=3.7065 sim=0.5016 kld=0.8817 auc_j=0.9549 sauc=0.8541
+[573/884] actioncliptest00573 cc=0.6404 nss=3.4829 sim=0.5128 kld=1.0931 auc_j=0.9347 sauc=0.6945
+[574/884] actioncliptest00574 cc=0.7012 nss=3.3598 sim=0.5300 kld=0.8277 auc_j=0.9521 sauc=0.8633
+[575/884] actioncliptest00575 cc=0.7176 nss=3.5473 sim=0.5504 kld=0.7960 auc_j=0.9536 sauc=0.8160
+[576/884] actioncliptest00576 cc=0.6978 nss=3.4754 sim=0.5576 kld=0.8363 auc_j=0.9420 sauc=0.7544
+[577/884] actioncliptest00577 cc=0.6588 nss=3.0717 sim=0.5269 kld=0.8610 auc_j=0.9447 sauc=0.8104
+[578/884] actioncliptest00578 cc=0.6790 nss=2.8156 sim=0.5298 kld=0.7622 auc_j=0.9467 sauc=0.7663
+[579/884] actioncliptest00579 cc=0.7087 nss=3.5194 sim=0.5534 kld=0.9675 auc_j=0.9302 sauc=0.8291
+[580/884] actioncliptest00580 cc=0.7895 nss=4.2519 sim=0.5980 kld=0.7451 auc_j=0.9506 sauc=0.8444
+[581/884] actioncliptest00581 cc=0.6986 nss=3.4282 sim=0.5574 kld=0.7755 auc_j=0.9485 sauc=0.7762
+[582/884] actioncliptest00582 cc=0.8753 nss=5.0493 sim=0.6975 kld=0.3634 auc_j=0.9845 sauc=0.9227
+[583/884] actioncliptest00583 cc=0.7883 nss=3.6374 sim=0.6358 kld=0.4777 auc_j=0.9736 sauc=0.8707
+[584/884] actioncliptest00584 cc=0.8285 nss=4.0496 sim=0.6477 kld=0.4990 auc_j=0.9737 sauc=0.8534
+[585/884] actioncliptest00585 cc=0.7860 nss=4.0123 sim=0.6103 kld=0.5362 auc_j=0.9782 sauc=0.9542
+[586/884] actioncliptest00586 cc=0.7103 nss=3.7791 sim=0.5295 kld=0.7287 auc_j=0.9719 sauc=0.8413
+[587/884] actioncliptest00587 cc=0.6845 nss=2.6916 sim=0.5169 kld=0.7829 auc_j=0.9476 sauc=0.7558
+[588/884] actioncliptest00588 cc=0.7449 nss=3.5135 sim=0.5812 kld=0.6755 auc_j=0.9661 sauc=0.8931
+[589/884] actioncliptest00589 cc=0.7755 nss=4.1213 sim=0.5804 kld=0.6315 auc_j=0.9674 sauc=0.8627
+[590/884] actioncliptest00590 cc=0.7818 nss=4.4131 sim=0.5745 kld=0.6195 auc_j=0.9753 sauc=0.8889
+[591/884] actioncliptest00591 cc=0.8732 nss=5.0209 sim=0.6862 kld=0.4527 auc_j=0.9807 sauc=0.9018
+[592/884] actioncliptest00592 cc=0.5621 nss=2.6639 sim=0.4549 kld=1.3442 auc_j=0.8664 sauc=0.7000
+[593/884] actioncliptest00593 cc=0.7440 nss=3.3567 sim=0.6004 kld=0.7322 auc_j=0.9514 sauc=0.8337
+[594/884] actioncliptest00594 cc=0.7935 nss=4.0292 sim=0.6160 kld=0.5274 auc_j=0.9754 sauc=0.8703
+[595/884] actioncliptest00595 cc=0.8130 nss=5.2695 sim=0.6097 kld=0.8197 auc_j=0.9615 sauc=0.8859
+[596/884] actioncliptest00596 cc=0.7568 nss=3.3476 sim=0.5754 kld=0.6280 auc_j=0.9665 sauc=0.8363
+[597/884] actioncliptest00597 cc=0.7101 nss=3.2499 sim=0.5312 kld=0.7887 auc_j=0.9588 sauc=0.7717
+[598/884] actioncliptest00598 cc=0.6529 nss=2.6654 sim=0.5100 kld=1.0216 auc_j=0.9165 sauc=0.7057
+[599/884] actioncliptest00599 cc=0.6509 nss=3.4464 sim=0.5384 kld=1.1018 auc_j=0.9263 sauc=0.7686
+[600/884] actioncliptest00600 cc=0.6024 nss=2.4897 sim=0.4798 kld=1.0135 auc_j=0.9332 sauc=0.7097
+[601/884] actioncliptest00601 cc=0.6344 nss=2.9428 sim=0.5043 kld=0.9676 auc_j=0.9512 sauc=0.7718
+[602/884] actioncliptest00602 cc=0.7718 nss=3.8416 sim=0.5945 kld=0.6050 auc_j=0.9677 sauc=0.8769
+[603/884] actioncliptest00603 cc=0.7543 nss=3.9668 sim=0.5437 kld=0.7620 auc_j=0.9634 sauc=0.8488
+[604/884] actioncliptest00604 cc=0.7219 nss=4.3103 sim=0.5456 kld=0.7327 auc_j=0.9723 sauc=0.8442
+[605/884] actioncliptest00605 cc=0.7292 nss=3.9637 sim=0.5555 kld=0.7824 auc_j=0.9612 sauc=0.8056
+[606/884] actioncliptest00606 cc=0.5920 nss=2.7725 sim=0.5027 kld=1.0996 auc_j=0.9160 sauc=0.7289
+[607/884] actioncliptest00607 cc=0.8371 nss=5.2363 sim=0.6180 kld=0.5461 auc_j=0.9827 sauc=0.8665
+[608/884] actioncliptest00608 cc=0.5962 nss=3.2912 sim=0.4655 kld=1.0740 auc_j=0.9299 sauc=0.7572
+[609/884] actioncliptest00609 cc=0.6849 nss=3.7842 sim=0.5255 kld=0.7629 auc_j=0.9674 sauc=0.8070
+[610/884] actioncliptest00610 cc=0.7122 nss=3.9223 sim=0.5176 kld=0.8485 auc_j=0.9602 sauc=0.8195
+[611/884] actioncliptest00611 cc=0.7306 nss=4.0155 sim=0.5345 kld=0.7594 auc_j=0.9672 sauc=0.8066
+[612/884] actioncliptest00612 cc=0.7434 nss=4.1070 sim=0.5361 kld=0.8148 auc_j=0.9551 sauc=0.8702
+[613/884] actioncliptest00613 cc=0.6752 nss=3.2876 sim=0.5349 kld=0.8489 auc_j=0.9404 sauc=0.7661
+[614/884] actioncliptest00614 cc=0.5021 nss=1.9765 sim=0.4225 kld=1.1730 auc_j=0.9164 sauc=0.7148
+[615/884] actioncliptest00615 cc=0.5836 nss=2.4500 sim=0.4425 kld=1.0333 auc_j=0.9381 sauc=0.7177
+[616/884] actioncliptest00616 cc=0.7435 nss=4.5081 sim=0.5568 kld=0.8532 auc_j=0.9472 sauc=0.7885
+[617/884] actioncliptest00617 cc=0.7809 nss=3.7081 sim=0.6007 kld=0.6225 auc_j=0.9656 sauc=0.8468
+[618/884] actioncliptest00618 cc=0.8006 nss=4.1410 sim=0.6044 kld=0.6178 auc_j=0.9715 sauc=0.8680
+[619/884] actioncliptest00619 cc=0.8554 nss=4.9920 sim=0.6549 kld=0.4663 auc_j=0.9814 sauc=0.8196
+[620/884] actioncliptest00620 cc=0.5549 nss=2.3898 sim=0.4534 kld=1.0464 auc_j=0.9320 sauc=0.7533
+[621/884] actioncliptest00621 cc=0.6704 nss=3.3551 sim=0.5405 kld=0.7804 auc_j=0.9590 sauc=0.7583
+[622/884] actioncliptest00622 cc=0.6045 nss=2.6452 sim=0.4950 kld=1.0040 auc_j=0.9324 sauc=0.8087
+[623/884] actioncliptest00623 cc=0.7045 nss=3.9463 sim=0.5481 kld=0.9572 auc_j=0.9393 sauc=0.7441
+[624/884] actioncliptest00624 cc=0.7086 nss=3.5507 sim=0.5487 kld=0.8012 auc_j=0.9564 sauc=0.7991
+[625/884] actioncliptest00625 cc=0.7896 nss=5.0261 sim=0.6137 kld=0.8106 auc_j=0.9630 sauc=0.8716
+[626/884] actioncliptest00626 cc=0.7346 nss=3.6163 sim=0.5549 kld=0.7431 auc_j=0.9561 sauc=0.7353
+[627/884] actioncliptest00627 cc=0.7740 nss=4.1788 sim=0.6032 kld=0.6656 auc_j=0.9627 sauc=0.8248
+[628/884] actioncliptest00628 cc=0.8514 nss=5.3605 sim=0.6504 kld=0.6314 auc_j=0.9701 sauc=0.8348
+[629/884] actioncliptest00629 cc=0.7466 nss=4.5820 sim=0.5734 kld=0.6220 auc_j=0.9826 sauc=0.8849
+[630/884] actioncliptest00630 cc=0.7188 nss=3.4091 sim=0.5563 kld=0.7439 auc_j=0.9551 sauc=0.7658
+[631/884] actioncliptest00631 cc=0.7869 nss=4.6177 sim=0.6058 kld=0.6249 auc_j=0.9673 sauc=0.8613
+[632/884] actioncliptest00632 cc=0.6962 nss=3.9561 sim=0.5086 kld=0.9160 auc_j=0.9461 sauc=0.8287
+[633/884] actioncliptest00633 cc=0.7791 nss=5.2499 sim=0.5754 kld=0.6783 auc_j=0.9754 sauc=0.8599
+[634/884] actioncliptest00634 cc=0.6452 nss=3.2757 sim=0.5136 kld=0.9116 auc_j=0.9533 sauc=0.8396
+[635/884] actioncliptest00635 cc=0.6307 nss=3.4706 sim=0.5134 kld=0.8442 auc_j=0.9585 sauc=0.8018
+[636/884] actioncliptest00636 cc=0.7776 nss=4.0003 sim=0.5869 kld=0.7161 auc_j=0.9600 sauc=0.7751
+[637/884] actioncliptest00637 cc=0.8198 nss=4.8938 sim=0.6049 kld=0.5477 auc_j=0.9801 sauc=0.8918
+[638/884] actioncliptest00638 cc=0.7956 nss=4.8350 sim=0.6300 kld=0.5614 auc_j=0.9770 sauc=0.8579
+[639/884] actioncliptest00639 cc=0.7512 nss=3.7947 sim=0.5891 kld=0.9148 auc_j=0.9429 sauc=0.7791
+[640/884] actioncliptest00640 cc=0.7163 nss=3.3501 sim=0.5309 kld=0.7822 auc_j=0.9564 sauc=0.8589
+[641/884] actioncliptest00641 cc=0.6896 nss=3.7072 sim=0.5111 kld=0.9009 auc_j=0.9454 sauc=0.7700
+[642/884] actioncliptest00642 cc=0.7065 nss=3.8718 sim=0.5131 kld=0.7788 auc_j=0.9712 sauc=0.8803
+[643/884] actioncliptest00643 cc=0.7674 nss=4.1869 sim=0.6023 kld=0.7799 auc_j=0.9628 sauc=0.8831
+[644/884] actioncliptest00644 cc=0.6776 nss=3.0825 sim=0.5380 kld=0.8021 auc_j=0.9533 sauc=0.7714
+[645/884] actioncliptest00645 cc=0.8081 nss=5.1128 sim=0.6115 kld=0.5707 auc_j=0.9768 sauc=0.8548
+[646/884] actioncliptest00646 cc=0.8482 nss=5.7259 sim=0.6552 kld=0.5240 auc_j=0.9766 sauc=0.9297
+[647/884] actioncliptest00647 cc=0.6424 nss=3.1213 sim=0.4988 kld=1.0197 auc_j=0.9394 sauc=0.7538
+[648/884] actioncliptest00648 cc=0.7790 nss=4.6053 sim=0.6079 kld=0.6913 auc_j=0.9627 sauc=0.8372
+[649/884] actioncliptest00649 cc=0.8226 nss=4.2934 sim=0.6474 kld=0.5544 auc_j=0.9703 sauc=0.8347
+[650/884] actioncliptest00650 cc=0.5715 nss=2.7438 sim=0.4690 kld=1.0353 auc_j=0.9200 sauc=0.7513
+[651/884] actioncliptest00651 cc=0.6339 nss=2.8220 sim=0.4625 kld=1.1204 auc_j=0.9309 sauc=0.8036
+[652/884] actioncliptest00652 cc=0.6926 nss=3.5966 sim=0.5293 kld=0.8747 auc_j=0.9498 sauc=0.8117
+[653/884] actioncliptest00653 cc=0.7636 nss=4.0664 sim=0.5751 kld=0.7082 auc_j=0.9623 sauc=0.8201
+[654/884] actioncliptest00654 cc=0.7773 nss=4.2737 sim=0.5954 kld=0.7167 auc_j=0.9584 sauc=0.8839
+[655/884] actioncliptest00655 cc=0.6356 nss=3.2239 sim=0.5160 kld=1.0154 auc_j=0.9324 sauc=0.6793
+[656/884] actioncliptest00656 cc=0.8574 nss=5.3635 sim=0.6643 kld=0.4925 auc_j=0.9787 sauc=0.8731
+[657/884] actioncliptest00657 cc=0.6922 nss=3.2245 sim=0.5641 kld=0.8440 auc_j=0.9409 sauc=0.7669
+[658/884] actioncliptest00658 cc=0.6891 nss=3.4030 sim=0.5396 kld=0.7486 auc_j=0.9549 sauc=0.8011
+[659/884] actioncliptest00659 cc=0.6812 nss=3.4085 sim=0.5447 kld=0.7466 auc_j=0.9605 sauc=0.7985
+[660/884] actioncliptest00660 cc=0.7583 nss=3.9534 sim=0.5852 kld=0.6494 auc_j=0.9726 sauc=0.8834
+[661/884] actioncliptest00661 cc=0.5255 nss=2.3735 sim=0.4330 kld=1.1113 auc_j=0.9348 sauc=0.7958
+[662/884] actioncliptest00662 cc=0.6124 nss=3.9433 sim=0.4461 kld=1.1678 auc_j=0.9484 sauc=0.7738
+[663/884] actioncliptest00663 cc=0.7091 nss=3.8827 sim=0.5356 kld=0.8781 auc_j=0.9415 sauc=0.7951
+[664/884] actioncliptest00664 cc=0.7430 nss=4.3343 sim=0.5579 kld=0.8132 auc_j=0.9662 sauc=0.8353
+[665/884] actioncliptest00665 cc=0.7320 nss=4.1529 sim=0.5695 kld=0.7835 auc_j=0.9644 sauc=0.8473
+[666/884] actioncliptest00666 cc=0.7548 nss=4.9997 sim=0.5351 kld=0.7226 auc_j=0.9858 sauc=0.9085
+[667/884] actioncliptest00667 cc=0.6744 nss=3.7685 sim=0.5010 kld=0.8974 auc_j=0.9553 sauc=0.8815
+[668/884] actioncliptest00668 cc=0.6386 nss=4.0122 sim=0.4779 kld=1.0541 auc_j=0.9506 sauc=0.8101
+[669/884] actioncliptest00669 cc=0.6534 nss=3.7467 sim=0.5005 kld=0.9425 auc_j=0.9601 sauc=0.8146
+[670/884] actioncliptest00670 cc=0.7991 nss=5.0326 sim=0.5783 kld=0.6293 auc_j=0.9782 sauc=0.8553
+[671/884] actioncliptest00671 cc=0.5928 nss=3.1034 sim=0.4456 kld=1.0483 auc_j=0.9523 sauc=0.7677
+[672/884] actioncliptest00672 cc=0.7244 nss=4.7137 sim=0.5025 kld=0.9137 auc_j=0.9650 sauc=0.8483
+[673/884] actioncliptest00673 cc=0.6966 nss=4.2348 sim=0.4630 kld=0.9168 auc_j=0.9721 sauc=0.8799
+[674/884] actioncliptest00674 cc=0.7185 nss=4.1884 sim=0.5673 kld=0.8507 auc_j=0.9593 sauc=0.8192
+[675/884] actioncliptest00675 cc=0.6970 nss=4.7931 sim=0.4899 kld=0.9203 auc_j=0.9742 sauc=0.8461
+[676/884] actioncliptest00676 cc=0.7068 nss=4.2422 sim=0.5083 kld=1.0202 auc_j=0.9520 sauc=0.7947
+[677/884] actioncliptest00677 cc=0.7003 nss=4.1185 sim=0.4951 kld=1.0114 auc_j=0.9551 sauc=0.8266
+[678/884] actioncliptest00678 cc=0.7399 nss=4.0964 sim=0.5291 kld=0.8228 auc_j=0.9712 sauc=0.8860
+[679/884] actioncliptest00679 cc=0.6287 nss=3.1836 sim=0.4825 kld=1.4517 auc_j=0.9083 sauc=0.7357
+[680/884] actioncliptest00680 cc=0.6666 nss=3.7746 sim=0.4963 kld=0.8508 auc_j=0.9690 sauc=0.8152
+[681/884] actioncliptest00681 cc=0.6711 nss=3.8395 sim=0.4967 kld=0.9863 auc_j=0.9554 sauc=0.8278
+[682/884] actioncliptest00682 cc=0.5673 nss=3.3128 sim=0.4452 kld=1.2409 auc_j=0.9140 sauc=0.6936
+[683/884] actioncliptest00683 cc=0.6211 nss=3.5839 sim=0.4392 kld=1.0401 auc_j=0.9605 sauc=0.8691
+[684/884] actioncliptest00684 cc=0.7987 nss=5.1289 sim=0.5721 kld=0.8283 auc_j=0.9660 sauc=0.8344
+[685/884] actioncliptest00685 cc=0.6615 nss=3.6263 sim=0.4527 kld=0.9324 auc_j=0.9666 sauc=0.8556
+[686/884] actioncliptest00686 cc=0.6354 nss=3.6862 sim=0.4761 kld=1.0890 auc_j=0.9526 sauc=0.7744
+[687/884] actioncliptest00687 cc=0.6655 nss=4.1463 sim=0.4493 kld=1.1249 auc_j=0.9472 sauc=0.8396
+[688/884] actioncliptest00688 cc=0.7844 nss=4.9439 sim=0.5883 kld=0.6860 auc_j=0.9778 sauc=0.8648
+[689/884] actioncliptest00689 cc=0.6071 nss=3.2293 sim=0.4644 kld=1.0304 auc_j=0.9469 sauc=0.8027
+[690/884] actioncliptest00690 cc=0.5651 nss=3.3904 sim=0.4138 kld=1.3073 auc_j=0.9294 sauc=0.7853
+[691/884] actioncliptest00691 cc=0.6206 nss=3.2578 sim=0.4602 kld=1.1285 auc_j=0.9446 sauc=0.8718
+[692/884] actioncliptest00692 cc=0.5075 nss=2.6200 sim=0.3814 kld=1.3043 auc_j=0.9319 sauc=0.7992
+[693/884] actioncliptest00693 cc=0.6067 nss=3.0004 sim=0.4537 kld=1.2422 auc_j=0.9297 sauc=0.7848
+[694/884] actioncliptest00694 cc=0.8038 nss=6.0194 sim=0.5850 kld=0.8230 auc_j=0.9660 sauc=0.8633
+[695/884] actioncliptest00695 cc=0.5913 nss=3.2975 sim=0.4367 kld=1.1048 auc_j=0.9488 sauc=0.7298
+[696/884] actioncliptest00696 cc=0.5773 nss=3.1237 sim=0.4499 kld=1.1129 auc_j=0.9425 sauc=0.7399
+[697/884] actioncliptest00697 cc=0.4356 nss=2.1569 sim=0.3635 kld=1.4127 auc_j=0.9210 sauc=0.6505
+[698/884] actioncliptest00698 cc=0.4857 nss=2.8766 sim=0.3513 kld=1.5416 auc_j=0.9262 sauc=0.7676
+[699/884] actioncliptest00699 cc=0.6803 nss=3.3922 sim=0.4952 kld=0.8318 auc_j=0.9654 sauc=0.8592
+[700/884] actioncliptest00700 cc=0.6832 nss=4.0210 sim=0.5115 kld=1.0555 auc_j=0.9543 sauc=0.8008
+[701/884] actioncliptest00701 cc=0.8517 nss=5.4285 sim=0.6415 kld=0.4952 auc_j=0.9846 sauc=0.9239
+[702/884] actioncliptest00702 cc=0.6215 nss=3.6098 sim=0.4664 kld=1.0203 auc_j=0.9556 sauc=0.8422
+[703/884] actioncliptest00703 cc=0.7269 nss=4.8771 sim=0.5161 kld=0.8052 auc_j=0.9816 sauc=0.9380
+[704/884] actioncliptest00704 cc=0.4529 nss=2.0775 sim=0.3627 kld=1.3704 auc_j=0.9215 sauc=0.6195
+[705/884] actioncliptest00705 cc=0.5640 nss=3.3543 sim=0.4089 kld=1.1653 auc_j=0.9572 sauc=0.8336
+[706/884] actioncliptest00706 cc=0.7355 nss=3.8817 sim=0.5384 kld=0.7804 auc_j=0.9654 sauc=0.8437
+[707/884] actioncliptest00707 cc=0.8094 nss=4.9959 sim=0.6208 kld=0.5632 auc_j=0.9770 sauc=0.9088
+[708/884] actioncliptest00708 cc=0.6713 nss=3.3156 sim=0.5011 kld=0.8362 auc_j=0.9645 sauc=0.8242
+[709/884] actioncliptest00709 cc=0.7297 nss=3.6947 sim=0.5544 kld=0.7275 auc_j=0.9568 sauc=0.8029
+[710/884] actioncliptest00710 cc=0.8396 nss=5.1725 sim=0.6360 kld=0.5300 auc_j=0.9817 sauc=0.8920
+[711/884] actioncliptest00711 cc=0.7892 nss=4.6172 sim=0.5840 kld=0.6654 auc_j=0.9734 sauc=0.9383
+[712/884] actioncliptest00712 cc=0.7197 nss=3.6005 sim=0.5880 kld=0.6808 auc_j=0.9583 sauc=0.7596
+[713/884] actioncliptest00713 cc=0.6771 nss=3.5771 sim=0.5283 kld=0.7813 auc_j=0.9592 sauc=0.8502
+[714/884] actioncliptest00714 cc=0.7847 nss=4.0077 sim=0.6190 kld=0.5639 auc_j=0.9672 sauc=0.7521
+[715/884] actioncliptest00715 cc=0.7954 nss=5.1251 sim=0.6580 kld=0.5347 auc_j=0.9805 sauc=0.8486
+[716/884] actioncliptest00716 cc=0.7642 nss=4.0749 sim=0.6126 kld=0.6931 auc_j=0.9564 sauc=0.8583
+[717/884] actioncliptest00717 cc=0.5852 nss=2.9680 sim=0.4635 kld=0.9590 auc_j=0.9464 sauc=0.8612
+[718/884] actioncliptest00718 cc=0.8102 nss=4.4179 sim=0.6074 kld=0.6229 auc_j=0.9694 sauc=0.8508
+[719/884] actioncliptest00719 cc=0.7533 nss=4.1106 sim=0.5571 kld=0.6574 auc_j=0.9752 sauc=0.8555
+[720/884] actioncliptest00720 cc=0.6757 nss=4.5363 sim=0.4849 kld=0.9366 auc_j=0.9626 sauc=0.8441
+[721/884] actioncliptest00721 cc=0.6806 nss=3.7954 sim=0.5038 kld=0.9350 auc_j=0.9477 sauc=0.8191
+[722/884] actioncliptest00722 cc=0.8296 nss=5.0341 sim=0.6213 kld=0.5127 auc_j=0.9841 sauc=0.9196
+[723/884] actioncliptest00723 cc=0.6636 nss=2.9563 sim=0.4830 kld=0.8777 auc_j=0.9567 sauc=0.7958
+[724/884] actioncliptest00724 cc=0.7966 nss=4.5470 sim=0.6124 kld=0.6045 auc_j=0.9709 sauc=0.8611
+[725/884] actioncliptest00725 cc=0.6478 nss=3.1103 sim=0.5470 kld=0.7703 auc_j=0.9502 sauc=0.7235
+[726/884] actioncliptest00726 cc=0.5972 nss=2.8360 sim=0.4913 kld=1.1099 auc_j=0.9277 sauc=0.7160
+[727/884] actioncliptest00727 cc=0.8739 nss=6.0716 sim=0.6736 kld=0.4362 auc_j=0.9850 sauc=0.9281
+[728/884] actioncliptest00728 cc=0.8761 nss=5.9395 sim=0.6899 kld=0.4640 auc_j=0.9786 sauc=0.9249
+[729/884] actioncliptest00729 cc=0.8191 nss=4.2505 sim=0.6434 kld=0.5572 auc_j=0.9702 sauc=0.8579
+[730/884] actioncliptest00730 cc=0.8320 nss=5.2173 sim=0.6050 kld=0.5399 auc_j=0.9888 sauc=0.9479
+[731/884] actioncliptest00731 cc=0.7457 nss=3.7907 sim=0.5727 kld=0.6473 auc_j=0.9645 sauc=0.9142
+[732/884] actioncliptest00732 cc=0.6618 nss=3.4650 sim=0.4812 kld=0.9732 auc_j=0.9501 sauc=0.8282
+[733/884] actioncliptest00733 cc=0.8055 nss=4.8480 sim=0.6122 kld=0.6661 auc_j=0.9686 sauc=0.8988
+[734/884] actioncliptest00734 cc=0.8244 nss=4.4496 sim=0.6403 kld=0.5927 auc_j=0.9692 sauc=0.8991
+[735/884] actioncliptest00735 cc=0.7588 nss=5.1065 sim=0.5539 kld=0.7622 auc_j=0.9724 sauc=0.8442
+[736/884] actioncliptest00736 cc=0.7641 nss=5.0435 sim=0.5401 kld=0.9283 auc_j=0.9588 sauc=0.8222
+[737/884] actioncliptest00737 cc=0.6166 nss=3.5499 sim=0.4756 kld=1.0603 auc_j=0.9608 sauc=0.7158
+[738/884] actioncliptest00738 cc=0.6636 nss=3.7485 sim=0.4937 kld=0.9375 auc_j=0.9623 sauc=0.7662
+[739/884] actioncliptest00739 cc=0.4633 nss=2.2794 sim=0.3184 kld=1.4309 auc_j=0.9436 sauc=0.7435
+[740/884] actioncliptest00740 cc=0.6312 nss=3.4489 sim=0.4741 kld=1.0288 auc_j=0.9511 sauc=0.7338
+[741/884] actioncliptest00741 cc=0.5397 nss=2.7530 sim=0.3819 kld=1.2251 auc_j=0.9485 sauc=0.7701
+[742/884] actioncliptest00742 cc=0.5259 nss=2.7587 sim=0.3990 kld=1.1931 auc_j=0.9489 sauc=0.7598
+[743/884] actioncliptest00743 cc=0.6948 nss=3.8122 sim=0.4923 kld=0.7998 auc_j=0.9762 sauc=0.8973
+[744/884] actioncliptest00744 cc=0.7198 nss=4.2519 sim=0.5282 kld=0.7738 auc_j=0.9701 sauc=0.8339
+[745/884] actioncliptest00745 cc=0.6940 nss=4.6872 sim=0.4875 kld=0.8381 auc_j=0.9792 sauc=0.9107
+[746/884] actioncliptest00746 cc=0.4829 nss=2.4448 sim=0.3732 kld=1.3003 auc_j=0.9366 sauc=0.8166
+[747/884] actioncliptest00747 cc=0.7556 nss=5.2046 sim=0.5131 kld=0.8065 auc_j=0.9798 sauc=0.9155
+[748/884] actioncliptest00748 cc=0.7257 nss=5.0862 sim=0.5204 kld=0.8275 auc_j=0.9716 sauc=0.8329
+[749/884] actioncliptest00749 cc=0.6189 nss=3.0097 sim=0.4844 kld=0.9166 auc_j=0.9613 sauc=0.6931
+[750/884] actioncliptest00750 cc=0.6874 nss=4.0564 sim=0.4957 kld=0.8604 auc_j=0.9719 sauc=0.8421
+[751/884] actioncliptest00751 cc=0.6760 nss=3.5575 sim=0.4504 kld=1.0120 auc_j=0.9609 sauc=0.8572
+[752/884] actioncliptest00752 cc=0.6494 nss=4.7231 sim=0.4149 kld=1.0883 auc_j=0.9748 sauc=0.9125
+[753/884] actioncliptest00753 cc=0.6956 nss=4.1204 sim=0.5020 kld=0.8991 auc_j=0.9653 sauc=0.8232
+[754/884] actioncliptest00754 cc=0.7535 nss=5.3035 sim=0.5242 kld=0.7440 auc_j=0.9831 sauc=0.9295
+[755/884] actioncliptest00755 cc=0.7246 nss=4.5445 sim=0.4669 kld=0.9496 auc_j=0.9673 sauc=0.8133
+[756/884] actioncliptest00756 cc=0.6645 nss=3.8756 sim=0.4962 kld=0.9298 auc_j=0.9629 sauc=0.8227
+[757/884] actioncliptest00757 cc=0.6157 nss=3.1227 sim=0.4492 kld=1.0395 auc_j=0.9542 sauc=0.7963
+[758/884] actioncliptest00758 cc=0.7342 nss=4.4526 sim=0.5231 kld=0.9104 auc_j=0.9639 sauc=0.8860
+[759/884] actioncliptest00759 cc=0.5420 nss=2.8506 sim=0.4046 kld=1.3663 auc_j=0.9267 sauc=0.7438
+[760/884] actioncliptest00760 cc=0.5311 nss=2.9944 sim=0.3715 kld=1.4217 auc_j=0.9375 sauc=0.7950
+[761/884] actioncliptest00761 cc=0.6975 nss=4.4720 sim=0.4348 kld=1.0330 auc_j=0.9713 sauc=0.9081
+[762/884] actioncliptest00762 cc=0.5252 nss=2.9032 sim=0.3445 kld=1.5223 auc_j=0.9328 sauc=0.7466
+[763/884] actioncliptest00763 cc=0.5332 nss=3.0650 sim=0.3703 kld=1.3234 auc_j=0.9502 sauc=0.7939
+[764/884] actioncliptest00764 cc=0.5840 nss=3.9419 sim=0.3781 kld=1.3593 auc_j=0.9457 sauc=0.8482
+[765/884] actioncliptest00765 cc=0.5672 nss=3.2078 sim=0.3917 kld=1.3965 auc_j=0.9351 sauc=0.8269
+[766/884] actioncliptest00766 cc=0.5984 nss=3.4369 sim=0.4351 kld=1.2963 auc_j=0.9434 sauc=0.7002
+[767/884] actioncliptest00767 cc=0.6319 nss=4.0353 sim=0.4021 kld=1.2360 auc_j=0.9506 sauc=0.8236
+[768/884] actioncliptest00768 cc=0.6020 nss=4.1039 sim=0.3873 kld=1.3401 auc_j=0.9387 sauc=0.8301
+[769/884] actioncliptest00769 cc=0.7131 nss=4.5580 sim=0.4811 kld=0.8986 auc_j=0.9777 sauc=0.9193
+[770/884] actioncliptest00770 cc=0.7237 nss=4.6209 sim=0.4571 kld=0.9709 auc_j=0.9785 sauc=0.9357
+[771/884] actioncliptest00771 cc=0.7335 nss=4.8250 sim=0.4832 kld=0.9895 auc_j=0.9677 sauc=0.8611
+[772/884] actioncliptest00772 cc=0.5188 nss=2.9022 sim=0.3575 kld=1.4777 auc_j=0.9351 sauc=0.7175
+[773/884] actioncliptest00773 cc=0.6154 nss=3.8835 sim=0.4317 kld=1.2861 auc_j=0.9415 sauc=0.7262
+[774/884] actioncliptest00774 cc=0.5065 nss=2.6220 sim=0.3514 kld=1.5299 auc_j=0.9215 sauc=0.7482
+[775/884] actioncliptest00775 cc=0.6050 nss=3.4137 sim=0.4279 kld=1.2130 auc_j=0.9453 sauc=0.7947
+[776/884] actioncliptest00776 cc=0.5901 nss=3.3985 sim=0.4024 kld=1.3152 auc_j=0.9348 sauc=0.7980
+[777/884] actioncliptest00777 cc=0.8116 nss=6.8374 sim=0.5214 kld=0.8764 auc_j=0.9786 sauc=0.8674
+[778/884] actioncliptest00778 cc=0.5139 nss=3.2033 sim=0.3718 kld=1.3421 auc_j=0.9538 sauc=0.7810
+[779/884] actioncliptest00779 cc=0.3532 nss=1.9855 sim=0.2608 kld=1.8630 auc_j=0.9098 sauc=0.7225
+[780/884] actioncliptest00780 cc=0.7145 nss=5.0561 sim=0.4952 kld=0.9339 auc_j=0.9730 sauc=0.8498
+[781/884] actioncliptest00781 cc=0.7537 nss=4.7539 sim=0.5168 kld=0.8062 auc_j=0.9748 sauc=0.8317
+[782/884] actioncliptest00782 cc=0.7606 nss=4.9549 sim=0.5032 kld=0.8992 auc_j=0.9743 sauc=0.8823
+[783/884] actioncliptest00783 cc=0.6891 nss=3.9609 sim=0.4912 kld=0.9239 auc_j=0.9630 sauc=0.8159
+[784/884] actioncliptest00784 cc=0.5729 nss=3.5196 sim=0.3744 kld=1.3837 auc_j=0.9397 sauc=0.7686
+[785/884] actioncliptest00785 cc=0.5477 nss=2.9416 sim=0.3706 kld=1.4056 auc_j=0.9281 sauc=0.7542
+[786/884] actioncliptest00786 cc=0.7532 nss=5.1779 sim=0.5001 kld=0.9187 auc_j=0.9744 sauc=0.8967
+[787/884] actioncliptest00787 cc=0.4878 nss=2.3570 sim=0.3799 kld=1.3860 auc_j=0.9301 sauc=0.6340
+[788/884] actioncliptest00788 cc=0.7280 nss=4.4058 sim=0.5070 kld=0.8637 auc_j=0.9758 sauc=0.9207
+[789/884] actioncliptest00789 cc=0.6563 nss=4.0220 sim=0.4660 kld=1.1994 auc_j=0.9504 sauc=0.7523
+[790/884] actioncliptest00790 cc=0.5423 nss=3.1953 sim=0.3885 kld=1.3491 auc_j=0.9366 sauc=0.8074
+[791/884] actioncliptest00791 cc=0.6417 nss=3.7584 sim=0.4581 kld=1.2408 auc_j=0.9401 sauc=0.7730
+[792/884] actioncliptest00792 cc=0.6354 nss=3.5493 sim=0.4290 kld=1.4542 auc_j=0.9218 sauc=0.7819
+[793/884] actioncliptest00793 cc=0.4911 nss=2.4366 sim=0.4002 kld=1.2137 auc_j=0.9351 sauc=0.7240
+[794/884] actioncliptest00794 cc=0.7781 nss=5.0260 sim=0.5946 kld=0.6752 auc_j=0.9745 sauc=0.8683
+[795/884] actioncliptest00795 cc=0.6771 nss=3.3610 sim=0.4975 kld=1.0631 auc_j=0.9347 sauc=0.8482
+[796/884] actioncliptest00796 cc=0.7357 nss=3.9762 sim=0.5397 kld=0.8318 auc_j=0.9591 sauc=0.8487
+[797/884] actioncliptest00797 cc=0.5370 nss=2.5189 sim=0.4313 kld=1.1676 auc_j=0.9328 sauc=0.7440
+[798/884] actioncliptest00798 cc=0.5726 nss=2.5326 sim=0.4422 kld=1.1138 auc_j=0.9408 sauc=0.7286
+[799/884] actioncliptest00799 cc=0.5632 nss=2.6046 sim=0.4214 kld=1.0889 auc_j=0.9386 sauc=0.7744
+[800/884] actioncliptest00800 cc=0.6619 nss=3.4096 sim=0.5030 kld=1.1080 auc_j=0.9293 sauc=0.7544
+[801/884] actioncliptest00801 cc=0.8263 nss=4.9349 sim=0.5926 kld=0.6034 auc_j=0.9783 sauc=0.9106
+[802/884] actioncliptest00802 cc=0.7534 nss=3.9778 sim=0.5719 kld=0.6482 auc_j=0.9733 sauc=0.8105
+[803/884] actioncliptest00803 cc=0.7592 nss=4.2029 sim=0.5549 kld=0.6967 auc_j=0.9748 sauc=0.8115
+[804/884] actioncliptest00804 cc=0.6839 nss=3.6046 sim=0.4828 kld=0.8601 auc_j=0.9636 sauc=0.8665
+[805/884] actioncliptest00805 cc=0.6894 nss=4.2187 sim=0.4877 kld=0.9324 auc_j=0.9603 sauc=0.8282
+[806/884] actioncliptest00806 cc=0.6315 nss=2.9681 sim=0.4570 kld=1.0735 auc_j=0.9397 sauc=0.7811
+[807/884] actioncliptest00807 cc=0.6277 nss=3.3173 sim=0.4720 kld=1.1006 auc_j=0.9419 sauc=0.7702
+[808/884] actioncliptest00808 cc=0.5206 nss=2.5853 sim=0.4124 kld=1.3300 auc_j=0.9298 sauc=0.6238
+[809/884] actioncliptest00809 cc=0.8444 nss=5.9859 sim=0.6119 kld=0.5534 auc_j=0.9830 sauc=0.8833
+[810/884] actioncliptest00810 cc=0.6790 nss=3.9408 sim=0.4954 kld=0.9732 auc_j=0.9545 sauc=0.8657
+[811/884] actioncliptest00811 cc=0.6763 nss=3.7618 sim=0.4991 kld=0.9445 auc_j=0.9594 sauc=0.7908
+[812/884] actioncliptest00812 cc=0.5649 nss=3.4314 sim=0.4102 kld=1.2528 auc_j=0.9425 sauc=0.7405
+[813/884] actioncliptest00813 cc=0.6152 nss=3.1495 sim=0.4785 kld=1.0808 auc_j=0.9424 sauc=0.8038
+[814/884] actioncliptest00814 cc=0.8406 nss=6.6205 sim=0.6005 kld=0.5582 auc_j=0.9907 sauc=0.9315
+[815/884] actioncliptest00815 cc=0.7520 nss=4.8142 sim=0.5308 kld=0.7610 auc_j=0.9819 sauc=0.8861
+[816/884] actioncliptest00816 cc=0.6264 nss=3.8125 sim=0.4357 kld=1.1367 auc_j=0.9589 sauc=0.8128
+[817/884] actioncliptest00817 cc=0.7609 nss=6.1057 sim=0.5494 kld=0.7623 auc_j=0.9813 sauc=0.9126
+[818/884] actioncliptest00818 cc=0.8195 nss=7.0524 sim=0.5886 kld=0.6408 auc_j=0.9877 sauc=0.9591
+[819/884] actioncliptest00819 cc=0.6946 nss=4.2202 sim=0.4833 kld=1.0274 auc_j=0.9633 sauc=0.8453
+[820/884] actioncliptest00820 cc=0.7859 nss=5.8431 sim=0.5464 kld=0.7277 auc_j=0.9848 sauc=0.8623
+[821/884] actioncliptest00821 cc=0.7348 nss=5.8676 sim=0.5312 kld=0.7774 auc_j=0.9846 sauc=0.8550
+[822/884] actioncliptest00822 cc=0.7581 nss=5.3838 sim=0.5319 kld=0.7165 auc_j=0.9861 sauc=0.9180
+[823/884] actioncliptest00823 cc=0.7147 nss=4.8338 sim=0.4961 kld=0.8428 auc_j=0.9797 sauc=0.8780
+[824/884] actioncliptest00824 cc=0.6893 nss=4.3545 sim=0.4822 kld=0.9836 auc_j=0.9689 sauc=0.8963
+[825/884] actioncliptest00825 cc=0.7462 nss=5.6683 sim=0.5172 kld=0.7886 auc_j=0.9827 sauc=0.9254
+[826/884] actioncliptest00826 cc=0.7763 nss=5.6970 sim=0.5566 kld=0.8579 auc_j=0.9732 sauc=0.8861
+[827/884] actioncliptest00827 cc=0.6910 nss=4.7953 sim=0.5124 kld=0.8515 auc_j=0.9785 sauc=0.8606
+[828/884] actioncliptest00828 cc=0.6454 nss=4.5768 sim=0.4568 kld=0.9961 auc_j=0.9699 sauc=0.8087
+[829/884] actioncliptest00829 cc=0.8093 nss=5.4828 sim=0.5744 kld=0.6376 auc_j=0.9860 sauc=0.9359
+[830/884] actioncliptest00830 cc=0.8204 nss=4.1858 sim=0.6462 kld=0.4891 auc_j=0.9754 sauc=0.9321
+[831/884] actioncliptest00831 cc=0.7761 nss=4.3405 sim=0.5944 kld=0.6520 auc_j=0.9695 sauc=0.8685
+[832/884] actioncliptest00832 cc=0.8034 nss=4.9896 sim=0.5725 kld=0.6322 auc_j=0.9812 sauc=0.9290
+[833/884] actioncliptest00833 cc=0.8624 nss=5.3856 sim=0.6598 kld=0.5399 auc_j=0.9787 sauc=0.9140
+[834/884] actioncliptest00834 cc=0.7681 nss=4.2165 sim=0.6192 kld=0.6681 auc_j=0.9686 sauc=0.8715
+[835/884] actioncliptest00835 cc=0.8304 nss=5.5616 sim=0.6468 kld=0.5944 auc_j=0.9765 sauc=0.9128
+[836/884] actioncliptest00836 cc=0.7810 nss=4.7155 sim=0.6071 kld=0.5954 auc_j=0.9807 sauc=0.8759
+[837/884] actioncliptest00837 cc=0.8412 nss=4.9067 sim=0.6715 kld=0.5200 auc_j=0.9743 sauc=0.8940
+[838/884] actioncliptest00838 cc=0.7610 nss=4.3560 sim=0.5942 kld=0.6525 auc_j=0.9714 sauc=0.9208
+[839/884] actioncliptest00839 cc=0.8095 nss=4.9609 sim=0.6174 kld=0.5224 auc_j=0.9830 sauc=0.8608
+[840/884] actioncliptest00840 cc=0.7856 nss=4.7382 sim=0.6331 kld=0.5800 auc_j=0.9744 sauc=0.8294
+[841/884] actioncliptest00841 cc=0.7443 nss=3.3720 sim=0.6066 kld=0.6397 auc_j=0.9646 sauc=0.7660
+[842/884] actioncliptest00842 cc=0.8525 nss=5.1128 sim=0.6610 kld=0.5429 auc_j=0.9787 sauc=0.8832
+[843/884] actioncliptest00843 cc=0.7116 nss=3.4653 sim=0.5680 kld=0.7725 auc_j=0.9521 sauc=0.7506
+[844/884] actioncliptest00844 cc=0.8355 nss=4.7253 sim=0.6589 kld=0.5652 auc_j=0.9704 sauc=0.8359
+[845/884] actioncliptest00845 cc=0.7739 nss=4.0350 sim=0.5830 kld=0.6428 auc_j=0.9698 sauc=0.8533
+[846/884] actioncliptest00846 cc=0.7967 nss=4.4298 sim=0.6114 kld=0.5730 auc_j=0.9750 sauc=0.9102
+[847/884] actioncliptest00847 cc=0.8609 nss=5.8886 sim=0.6448 kld=0.4828 auc_j=0.9814 sauc=0.9377
+[848/884] actioncliptest00848 cc=0.8966 nss=5.2057 sim=0.7350 kld=0.4479 auc_j=0.9757 sauc=0.8524
+[849/884] actioncliptest00849 cc=0.7885 nss=5.0548 sim=0.5992 kld=0.5957 auc_j=0.9786 sauc=0.9143
+[850/884] actioncliptest00850 cc=0.8480 nss=5.2397 sim=0.6540 kld=0.6511 auc_j=0.9682 sauc=0.8436
+[851/884] actioncliptest00851 cc=0.6816 nss=3.7568 sim=0.5067 kld=0.8625 auc_j=0.9695 sauc=0.8771
+[852/884] actioncliptest00852 cc=0.6410 nss=3.0548 sim=0.4835 kld=1.0206 auc_j=0.9407 sauc=0.7952
+[853/884] actioncliptest00853 cc=0.7298 nss=4.7850 sim=0.5184 kld=0.8205 auc_j=0.9712 sauc=0.8735
+[854/884] actioncliptest00854 cc=0.8220 nss=5.1824 sim=0.6152 kld=0.5493 auc_j=0.9824 sauc=0.9024
+[855/884] actioncliptest00855 cc=0.8337 nss=4.7789 sim=0.6485 kld=0.6414 auc_j=0.9676 sauc=0.8433
+[856/884] actioncliptest00856 cc=0.5479 nss=2.7537 sim=0.4459 kld=1.2173 auc_j=0.9148 sauc=0.7228
+[857/884] actioncliptest00857 cc=0.7239 nss=3.8683 sim=0.5472 kld=0.7560 auc_j=0.9598 sauc=0.8286
+[858/884] actioncliptest00858 cc=0.7311 nss=4.3438 sim=0.5384 kld=0.7649 auc_j=0.9700 sauc=0.8545
+[859/884] actioncliptest00859 cc=0.8028 nss=5.2375 sim=0.5752 kld=0.6004 auc_j=0.9833 sauc=0.9270
+[860/884] actioncliptest00860 cc=0.7667 nss=4.8292 sim=0.5533 kld=0.7405 auc_j=0.9767 sauc=0.8726
+[861/884] actioncliptest00861 cc=0.8150 nss=5.9081 sim=0.6059 kld=0.7910 auc_j=0.9694 sauc=0.9064
+[862/884] actioncliptest00862 cc=0.7332 nss=4.1463 sim=0.5389 kld=0.7516 auc_j=0.9710 sauc=0.8661
+[863/884] actioncliptest00863 cc=0.7377 nss=3.9131 sim=0.5764 kld=0.9397 auc_j=0.9514 sauc=0.8761
+[864/884] actioncliptest00864 cc=0.6833 nss=3.6973 sim=0.5058 kld=0.9248 auc_j=0.9606 sauc=0.8352
+[865/884] actioncliptest00865 cc=0.8196 nss=5.3487 sim=0.6067 kld=0.5834 auc_j=0.9832 sauc=0.8791
+[866/884] actioncliptest00866 cc=0.7648 nss=4.4801 sim=0.5601 kld=0.7827 auc_j=0.9681 sauc=0.8581
+[867/884] actioncliptest00867 cc=0.7619 nss=5.1470 sim=0.5777 kld=0.6592 auc_j=0.9735 sauc=0.9111
+[868/884] actioncliptest00868 cc=0.7504 nss=4.2813 sim=0.5227 kld=0.7691 auc_j=0.9716 sauc=0.8539
+[869/884] actioncliptest00869 cc=0.7486 nss=3.8829 sim=0.5422 kld=0.7515 auc_j=0.9688 sauc=0.8258
+[870/884] actioncliptest00870 cc=0.7799 nss=4.5582 sim=0.5858 kld=0.6389 auc_j=0.9735 sauc=0.8059
+[871/884] actioncliptest00871 cc=0.6154 nss=2.7368 sim=0.4652 kld=0.9768 auc_j=0.9365 sauc=0.7801
+[872/884] actioncliptest00872 cc=0.7486 nss=4.2229 sim=0.5590 kld=0.9632 auc_j=0.9469 sauc=0.7834
+[873/884] actioncliptest00873 cc=0.6789 nss=3.4519 sim=0.5034 kld=0.9035 auc_j=0.9565 sauc=0.7754
+[874/884] actioncliptest00874 cc=0.7039 nss=4.1496 sim=0.5198 kld=0.8434 auc_j=0.9663 sauc=0.8087
+[875/884] actioncliptest00875 cc=0.6880 nss=3.8162 sim=0.5064 kld=0.8732 auc_j=0.9649 sauc=0.8183
+[876/884] actioncliptest00876 cc=0.7822 nss=5.8161 sim=0.5310 kld=0.7221 auc_j=0.9869 sauc=0.9235
+[877/884] actioncliptest00877 cc=0.8260 nss=5.4503 sim=0.6248 kld=0.6896 auc_j=0.9678 sauc=0.8895
+[878/884] actioncliptest00878 cc=0.8269 nss=5.1894 sim=0.6156 kld=0.5526 auc_j=0.9807 sauc=0.8994
+[879/884] actioncliptest00879 cc=0.7336 nss=3.7886 sim=0.5643 kld=0.9248 auc_j=0.9479 sauc=0.7874
+[880/884] actioncliptest00880 cc=0.5664 nss=2.8153 sim=0.4447 kld=1.0548 auc_j=0.9381 sauc=0.8004
+[881/884] actioncliptest00881 cc=0.7051 nss=3.1441 sim=0.5587 kld=0.8869 auc_j=0.9444 sauc=0.7618
+[882/884] actioncliptest00882 cc=0.6881 nss=3.4567 sim=0.5313 kld=1.1492 auc_j=0.9404 sauc=0.8118
+[883/884] actioncliptest00883 cc=0.7496 nss=4.0687 sim=0.5513 kld=0.8051 auc_j=0.9585 sauc=0.8426
+[884/884] actioncliptest00884 cc=0.7558 nss=4.0185 sim=0.5474 kld=0.7543 auc_j=0.9672 sauc=0.8054
+MEAN cc=0.6882 nss=3.9072 sim=0.5104 kld=0.9106 auc_j=0.9577 sauc=0.8199

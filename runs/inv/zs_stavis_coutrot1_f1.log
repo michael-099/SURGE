@@ -1,0 +1,23 @@
+2026-11-16T21:07:35+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/vitg_s0 --metrics cc,nss,sim,kld --dataset coutrot1_f1 --split val --sigma 8 --frame-step 5 --save-small runs/inv/zs_small/stavis_coutrot1_f1 --out runs/review/inv/zs_stavis_coutrot1_f1.json
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 5/843 [00:00<00:25, 33.26it/s]Loading weights:   1%|          | 9/843 [00:00<00:30, 27.41it/s]Loading weights:   1%|▏         | 12/843 [00:00<00:30, 27.26it/s]Loading weights:   3%|▎         | 22/843 [00:00<00:19, 43.16it/s]Loading weights:   3%|▎         | 27/843 [00:00<00:28, 28.47it/s]Loading weights:   4%|▎         | 31/843 [00:01<00:46, 17.45it/s]Loading weights:   4%|▍         | 35/843 [00:01<00:44, 18.29it/s]Loading weights:   5%|▍         | 42/843 [00:01<00:32, 24.52it/s]Loading weights:   6%|▌         | 52/843 [00:01<00:22, 35.08it/s]Loading weights:   7%|▋         | 60/843 [00:02<00:30, 26.08it/s]Loading weights:   8%|▊         | 64/843 [00:02<00:33, 23.25it/s]Loading weights:   9%|▊         | 73/843 [00:02<00:29, 26.38it/s]Loading weights:   9%|▉         | 77/843 [00:03<00:34, 22.06it/s]Loading weights:   9%|▉         | 80/843 [00:03<00:41, 18.61it/s]Loading weights:  11%|█         | 89/843 [00:03<00:29, 25.91it/s]Loading weights:  11%|█         | 93/843 [00:03<00:31, 24.16it/s]Loading weights:  11%|█▏        | 96/843 [00:03<00:32, 22.96it/s]Loading weights:  12%|█▏        | 99/843 [00:04<00:35, 20.93it/s]Loading weights:  12%|█▏        | 102/843 [00:04<00:39, 18.98it/s]Loading weights:  13%|█▎        | 108/843 [00:04<00:41, 17.56it/s]Loading weights:  13%|█▎        | 110/843 [00:04<00:45, 16.13it/s]Loading weights:  13%|█▎        | 112/843 [00:05<00:45, 16.12it/s]Loading weights:  16%|█▋        | 137/843 [00:05<00:12, 56.28it/s]Loading weights:  20%|█▉        | 166/843 [00:05<00:06, 100.14it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 159.21it/s]
+[1/20] clip4 cc=0.4880 nss=1.6429 sim=0.4048 kld=1.6946
+[2/20] clip5 cc=0.6680 nss=3.4345 sim=0.4841 kld=0.9783
+[3/20] clip10 cc=0.8883 nss=7.8070 sim=0.6734 kld=0.6765
+[4/20] clip14 cc=0.6004 nss=2.2391 sim=0.5068 kld=1.0172
+[5/20] clip15 cc=0.6440 nss=3.6943 sim=0.4515 kld=1.1485
+[6/20] clip16 cc=0.5221 nss=2.2034 sim=0.4587 kld=1.2863
+[7/20] clip17 cc=0.5896 nss=3.4313 sim=0.4168 kld=1.2315
+[8/20] clip22 cc=0.5412 nss=2.9521 sim=0.3745 kld=1.3603
+[9/20] clip24 cc=0.4821 nss=2.0353 sim=0.3981 kld=1.5130
+[10/20] clip26 cc=0.5128 nss=1.8551 sim=0.4453 kld=1.2215
+[11/20] clip32 cc=0.4652 nss=1.3366 sim=0.4270 kld=1.3592
+[12/20] clip37 cc=0.3810 nss=1.1178 sim=0.3923 kld=1.4101
+[13/20] clip38 cc=0.4146 nss=1.2648 sim=0.4071 kld=1.5455
+[14/20] clip39 cc=0.7155 nss=3.2423 sim=0.5371 kld=0.9210
+[15/20] clip44 cc=0.5540 nss=1.5831 sim=0.4836 kld=1.0233
+[16/20] clip47 cc=0.7284 nss=4.8388 sim=0.5365 kld=0.7856
+[17/20] clip48 cc=0.5886 nss=2.7671 sim=0.4913 kld=0.9206
+[18/20] clip50 cc=0.6426 nss=3.2081 sim=0.4987 kld=0.9458
+[19/20] clip56 cc=0.5914 nss=3.7646 sim=0.4449 kld=1.0943
+[20/20] clip58 cc=0.7328 nss=3.3730 sim=0.5515 kld=0.7279
+MEAN cc=0.5875 nss=2.8896 sim=0.4692 kld=1.1431

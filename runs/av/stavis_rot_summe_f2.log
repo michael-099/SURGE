@@ -1,0 +1,11 @@
+2026-11-08T19:08:13+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_summe_f2 --dataset summe_f2 --split val --metrics all --sigma 16.0 --audio-rotate --out runs/av/stavis_rot_summe_f2.json
+audio rotated: [('Cooking', 'Bus_in_Rock_Tunnel'), ('Bus_in_Rock_Tunnel', 'Uncut_Evening_Flight'), ('Uncut_Evening_Flight', 'playing_ball'), ('playing_ball', 'Paintball'), ('Paintball', 'Air_Force_One'), ('Air_Force_One', 'car_over_camera'), ('car_over_camera', 'Cooking')]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|▏         | 8/587 [00:00<00:09, 62.55it/s]Loading weights:   3%|▎         | 15/587 [00:00<00:13, 42.58it/s]Loading weights:   4%|▎         | 21/587 [00:00<00:12, 45.98it/s]Loading weights:   4%|▍         | 26/587 [00:00<00:14, 39.69it/s]Loading weights:   5%|▌         | 31/587 [00:00<00:15, 35.95it/s]Loading weights:   7%|▋         | 40/587 [00:00<00:11, 47.03it/s]Loading weights:   8%|▊         | 48/587 [00:01<00:10, 53.20it/s]Loading weights:   9%|▉         | 54/587 [00:01<00:10, 49.14it/s]Loading weights:  10%|█         | 60/587 [00:01<00:11, 45.31it/s]Loading weights:  11%|█         | 65/587 [00:01<00:11, 43.56it/s]Loading weights:  12%|█▏        | 70/587 [00:01<00:12, 41.88it/s]Loading weights:  16%|█▌        | 92/587 [00:01<00:05, 84.21it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 330.25it/s]
+[1/7] Cooking cc=0.6178 nss=3.9845 sim=0.4521 kld=1.1369 auc_j=0.9408 sauc=0.7620
+[2/7] Bus_in_Rock_Tunnel cc=0.5260 nss=2.4153 sim=0.4324 kld=1.4257 auc_j=0.8887 sauc=0.7258
+[3/7] Uncut_Evening_Flight cc=0.5685 nss=2.3842 sim=0.4584 kld=1.1379 auc_j=0.9136 sauc=0.7842
+[4/7] playing_ball cc=0.5789 nss=3.5244 sim=0.4396 kld=1.1941 auc_j=0.9380 sauc=0.7846
+[5/7] Paintball cc=0.4628 nss=2.3321 sim=0.3775 kld=1.4299 auc_j=0.8769 sauc=0.6831
+[6/7] Air_Force_One cc=0.6992 nss=4.3370 sim=0.5296 kld=1.0967 auc_j=0.9460 sauc=0.8184
+[7/7] car_over_camera cc=0.6130 nss=3.2912 sim=0.4320 kld=1.1955 auc_j=0.9194 sauc=0.6836
+MEAN cc=0.5809 nss=3.1812 sim=0.4460 kld=1.2310 auc_j=0.9176 sauc=0.7488

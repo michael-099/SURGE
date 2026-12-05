@@ -1,0 +1,44 @@
+2026-11-16T15:21:04+03:00 .venv/Scripts/python.exe -u scripts/train.py --config configs/main_b1.yaml --set run_dir=runs/inv_384_s1 train.seed=1 model.backbone=vjepa2_g train.epochs=3 train.warmup_epochs=0.25 data.size=[384,384]
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   0%|          | 4/843 [00:00<00:23, 36.06it/s]Loading weights:   1%|          | 8/843 [00:00<00:34, 23.92it/s]Loading weights:   1%|▏         | 11/843 [00:00<00:42, 19.80it/s]Loading weights:   3%|▎         | 27/843 [00:00<00:17, 47.92it/s]Loading weights:   4%|▍         | 32/843 [00:00<00:17, 45.40it/s]Loading weights:   5%|▍         | 40/843 [00:00<00:15, 52.46it/s]Loading weights:   5%|▌         | 46/843 [00:01<00:15, 50.91it/s]Loading weights:   6%|▌         | 52/843 [00:01<00:18, 41.84it/s]Loading weights:   7%|▋         | 57/843 [00:01<00:23, 33.38it/s]Loading weights:   7%|▋         | 61/843 [00:01<00:27, 28.68it/s]Loading weights:   8%|▊         | 65/843 [00:01<00:28, 27.72it/s]Loading weights:   8%|▊         | 68/843 [00:01<00:29, 26.19it/s]Loading weights:   8%|▊         | 71/843 [00:02<00:29, 26.11it/s]Loading weights:   9%|▉         | 74/843 [00:02<00:34, 22.50it/s]Loading weights:   9%|▉         | 77/843 [00:02<00:35, 21.42it/s]Loading weights:  10%|▉         | 84/843 [00:02<00:27, 27.29it/s]Loading weights:  11%|█         | 90/843 [00:02<00:24, 30.94it/s]Loading weights:  12%|█▏        | 98/843 [00:02<00:18, 39.53it/s]Loading weights:  12%|█▏        | 105/843 [00:03<00:16, 45.27it/s]Loading weights:  13%|█▎        | 111/843 [00:03<00:16, 44.19it/s]Loading weights:  14%|█▍        | 116/843 [00:03<00:17, 41.33it/s]Loading weights:  14%|█▍        | 121/843 [00:03<00:23, 31.00it/s]Loading weights:  15%|█▍        | 126/843 [00:03<00:26, 26.68it/s]Loading weights:  16%|█▌        | 134/843 [00:03<00:21, 33.47it/s]Loading weights:  16%|█▋        | 138/843 [00:04<00:21, 32.07it/s]Loading weights:  17%|█▋        | 143/843 [00:04<00:20, 33.59it/s]Loading weights:  17%|█▋        | 147/843 [00:04<00:27, 25.21it/s]Loading weights:  18%|█▊        | 151/843 [00:04<00:32, 21.34it/s]Loading weights:  18%|█▊        | 154/843 [00:04<00:31, 21.80it/s]Loading weights:  19%|█▊        | 157/843 [00:05<00:37, 18.11it/s]Loading weights:  24%|██▍       | 202/843 [00:05<00:07, 89.56it/s]Loading weights:  26%|██▋       | 222/843 [00:05<00:05, 108.46it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 153.17it/s]
+2026-11-16 15:21:27 params: decoder 7.39M, LoRA 0.00M, backbone 1034.6M
+2026-11-16 15:24:52 ep 0 step 50/1620 loss 3.0855 cc 0.4555 nss 2.590 2.0 clips/s mem 17.5G
+2026-11-16 15:27:16 ep 0 step 100/1620 loss 2.6659 cc 0.5136 nss 2.986 2.3 clips/s mem 17.5G
+2026-11-16 15:29:40 ep 0 step 150/1620 loss 2.4959 cc 0.5358 nss 3.124 2.4 clips/s mem 17.5G
+2026-11-16 15:32:04 ep 0 step 200/1620 loss 2.4175 cc 0.5465 nss 3.187 2.5 clips/s mem 17.5G
+2026-11-16 15:34:28 ep 0 step 250/1620 loss 2.3771 cc 0.5511 nss 3.214 2.6 clips/s mem 17.5G
+2026-11-16 15:36:52 ep 0 step 300/1620 loss 2.3326 cc 0.5576 nss 3.254 2.6 clips/s mem 17.5G
+2026-11-16 15:39:16 ep 0 step 350/1620 loss 2.2766 cc 0.5653 nss 3.305 2.6 clips/s mem 17.5G
+2026-11-16 15:41:40 ep 0 step 400/1620 loss 2.2381 cc 0.5704 nss 3.337 2.6 clips/s mem 17.5G
+2026-11-16 15:44:04 ep 0 step 450/1620 loss 2.2074 cc 0.5751 nss 3.367 2.7 clips/s mem 17.5G
+2026-11-16 15:46:28 ep 0 step 500/1620 loss 2.1848 cc 0.5783 nss 3.387 2.7 clips/s mem 17.5G
+2026-11-16 15:48:24 epoch 0 done in 26.9 min
+2026-11-16 16:02:17 epoch 0 holdout cc=0.5798 nss=3.3366 sim=0.4270 kld=1.2225 (13.9 min)
+2026-11-16 16:02:17 new best holdout CC 0.5798 at epoch 0
+2026-11-16 16:02:50 ep 1 step 550/1620 loss 1.8883 cc 0.6139 nss 3.483 2.4 clips/s mem 17.5G
+2026-11-16 16:05:15 ep 1 step 600/1620 loss 1.8955 cc 0.6192 nss 3.601 2.7 clips/s mem 17.5G
+2026-11-16 16:07:39 ep 1 step 650/1620 loss 1.8919 cc 0.6194 nss 3.629 2.7 clips/s mem 17.5G
+2026-11-16 16:10:03 ep 1 step 700/1620 loss 1.8622 cc 0.6244 nss 3.692 2.7 clips/s mem 17.5G
+2026-11-16 16:12:28 ep 1 step 750/1620 loss 1.8505 cc 0.6273 nss 3.721 2.8 clips/s mem 17.5G
+2026-11-16 16:14:52 ep 1 step 800/1620 loss 1.8342 cc 0.6295 nss 3.728 2.8 clips/s mem 17.5G
+2026-11-16 16:17:16 ep 1 step 850/1620 loss 1.8203 cc 0.6315 nss 3.734 2.8 clips/s mem 17.5G
+2026-11-16 16:19:41 ep 1 step 900/1620 loss 1.8232 cc 0.6302 nss 3.718 2.8 clips/s mem 17.5G
+2026-11-16 16:22:05 ep 1 step 950/1620 loss 1.8110 cc 0.6324 nss 3.738 2.8 clips/s mem 17.5G
+2026-11-16 16:24:29 ep 1 step 1000/1620 loss 1.8101 cc 0.6324 nss 3.730 2.8 clips/s mem 17.5G
+2026-11-16 16:26:54 ep 1 step 1050/1620 loss 1.8003 cc 0.6340 nss 3.741 2.8 clips/s mem 17.5G
+2026-11-16 16:28:21 epoch 1 done in 26.1 min
+2026-11-16 16:42:12 epoch 1 holdout cc=0.5951 nss=3.4272 sim=0.4459 kld=1.1745 (13.9 min)
+2026-11-16 16:42:12 new best holdout CC 0.5951 at epoch 1
+2026-11-16 16:43:14 ep 2 step 1100/1620 loss 1.6333 cc 0.6595 nss 3.968 2.6 clips/s mem 17.5G
+2026-11-16 16:45:39 ep 2 step 1150/1620 loss 1.6683 cc 0.6572 nss 3.921 2.7 clips/s mem 17.5G
+2026-11-16 16:48:03 ep 2 step 1200/1620 loss 1.6104 cc 0.6659 nss 3.979 2.7 clips/s mem 17.5G
+2026-11-16 16:50:27 ep 2 step 1250/1620 loss 1.6132 cc 0.6657 nss 3.973 2.7 clips/s mem 17.5G
+2026-11-16 16:52:52 ep 2 step 1300/1620 loss 1.6208 cc 0.6642 nss 3.957 2.8 clips/s mem 17.5G
+2026-11-16 16:55:16 ep 2 step 1350/1620 loss 1.6115 cc 0.6649 nss 3.961 2.8 clips/s mem 17.5G
+2026-11-16 16:57:40 ep 2 step 1400/1620 loss 1.5975 cc 0.6667 nss 3.973 2.8 clips/s mem 17.5G
+2026-11-16 17:00:05 ep 2 step 1450/1620 loss 1.5919 cc 0.6677 nss 3.988 2.8 clips/s mem 17.5G
+2026-11-16 17:02:29 ep 2 step 1500/1620 loss 1.5898 cc 0.6676 nss 3.984 2.8 clips/s mem 17.5G
+2026-11-16 17:04:52 ep 2 step 1550/1620 loss 1.5908 cc 0.6679 nss 3.981 2.8 clips/s mem 17.5G
+2026-11-16 17:07:16 ep 2 step 1600/1620 loss 1.5902 cc 0.6679 nss 3.981 2.8 clips/s mem 17.5G
+2026-11-16 17:08:14 epoch 2 done in 26.0 min
+2026-11-16 17:22:54 epoch 2 holdout cc=0.5926 nss=3.4411 sim=0.4559 kld=1.1767 (14.7 min)
+2026-11-16 17:22:54 training finished

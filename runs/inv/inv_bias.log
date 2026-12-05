@@ -1,0 +1,31 @@
+2026-11-16T23:00:30+03:00 env CUDA_VISIBLE_DEVICES= .venv/Scripts/python.exe -u scripts/inv_bias.py
+  ucf fold 0: m=0.0 gamma=0.75 kappa=0.0  fit CC 0.6352 -> 0.6451
+  ucf fold 1: m=0.5 gamma=0.75 kappa=-2.0  fit CC 0.6069 -> 0.6214
+ucf        zs 0.6217 adapted 0.6318 diff +0.0101 [+0.0048, +0.0155]  ft 0.7305 (ft-zs +0.1088) share +0.09 [+0.05, +0.14]
+  diem fold 0: m=1.5 gamma=0.75 kappa=1.0  fit CC 0.6687 -> 0.6831
+  diem fold 1: m=1.0 gamma=0.75 kappa=2.0  fit CC 0.7019 -> 0.7127
+diem       zs 0.6916 adapted 0.7014 diff +0.0098 [+0.0029, +0.0177]  ft 0.7138 (ft-zs +0.0222) share +0.44 [-1.00, +2.15]
+  coutrot1 fold 0: m=1.0 gamma=1.0 kappa=-2.0  fit CC 0.6090 -> 0.6145
+  coutrot1 fold 1: m=1.0 gamma=1.0 kappa=-2.0  fit CC 0.6119 -> 0.6174
+coutrot1   zs 0.6136 adapted 0.6192 diff +0.0056 [+0.0033, +0.0081]  ft 0.6484 (ft-zs +0.0348) share +0.16 [+0.11, +0.25]
+  coutrot2 fold 0: m=1.5 gamma=1.5 kappa=1.0  fit CC 0.6345 -> 0.6495
+  coutrot2 fold 1: m=1.5 gamma=1.5 kappa=-2.0  fit CC 0.6607 -> 0.6738
+coutrot2   zs 0.6620 adapted 0.6676 diff +0.0056 [-0.0040, +0.0148]  ft 0.8203 (ft-zs +0.1583) share +0.04 [-0.02, +0.11]
+  etmd fold 0: m=0.5 gamma=0.75 kappa=-1.0  fit CC 0.5869 -> 0.5926
+  etmd fold 1: m=0.5 gamma=0.75 kappa=-2.0  fit CC 0.5993 -> 0.6057
+etmd       zs 0.5925 adapted 0.5979 diff +0.0054 [+0.0001, +0.0107]  ft 0.6722 (ft-zs +0.0797) share +0.07 [+0.00, +0.12]
+  avad fold 0: m=0.0 gamma=0.75 kappa=2.0  fit CC 0.7255 -> 0.7270
+  avad fold 1: m=0.0 gamma=0.75 kappa=4.0  fit CC 0.6639 -> 0.6800
+avad       zs 0.6946 adapted 0.7013 diff +0.0067 [+0.0006, +0.0129]  ft 0.7306 (ft-zs +0.0360) share +0.19 [+0.02, +0.35]
+  summe fold 0: m=1.0 gamma=1.0 kappa=-1.0  fit CC 0.5695 -> 0.5700
+  summe fold 1: m=0.0 gamma=0.75 kappa=-1.0  fit CC 0.5266 -> 0.5295
+summe      zs 0.5560 adapted 0.5565 diff +0.0005 [-0.0028, +0.0033]  ft 0.5860 (ft-zs +0.0299) share +0.02 [-0.11, +0.11]
+  hollywood fold 0: m=1.0 gamma=0.75 kappa=-2.0  fit CC 0.5982 -> 0.6075
+  hollywood fold 1: m=1.0 gamma=0.75 kappa=-1.0  fit CC 0.6013 -> 0.6098
+hollywood  zs 0.6330 adapted 0.6404 diff +0.0074 [+0.0065, +0.0084]  ft 0.6844 (ft-zs +0.0514) share +0.14 [+0.13, +0.16]
+  avimos fold 0: m=0.0 gamma=1.0 kappa=4.0  fit CC 0.6881 -> 0.6975
+  avimos fold 1: m=0.0 gamma=1.0 kappa=8.0  fit CC 0.6730 -> 0.6888
+avimos     zs 0.6799 adapted 0.6904 diff +0.0104 [+0.0071, +0.0136]
+  mvva fold 0: m=0.5 gamma=1.0 kappa=-2.0  fit CC 0.7180 -> 0.7212
+  mvva fold 1: m=0.5 gamma=1.0 kappa=-2.0  fit CC 0.7280 -> 0.7312
+mvva       zs 0.7261 adapted 0.7294 diff +0.0033 [+0.0022, +0.0046]

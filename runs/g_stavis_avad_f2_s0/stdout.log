@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   0%|          | 4/843 [00:00<00:25, 32.42it/s]Loading weights:   1%|          | 10/843 [00:00<00:21, 38.61it/s]Loading weights:   2%|▏         | 14/843 [00:00<00:24, 33.52it/s]Loading weights:   2%|▏         | 18/843 [00:00<00:34, 23.85it/s]Loading weights:   2%|▏         | 21/843 [00:00<00:37, 21.70it/s]Loading weights:   3%|▎         | 24/843 [00:00<00:38, 21.27it/s]Loading weights:   3%|▎         | 27/843 [00:01<00:35, 22.97it/s]Loading weights:   4%|▎         | 30/843 [00:01<00:44, 18.30it/s]Loading weights:   4%|▍         | 34/843 [00:01<00:36, 22.47it/s]Loading weights:   5%|▍         | 40/843 [00:01<00:30, 26.48it/s]Loading weights:   5%|▌         | 45/843 [00:01<00:31, 25.26it/s]Loading weights:   6%|▌         | 51/843 [00:01<00:26, 29.68it/s]Loading weights:   7%|▋         | 58/843 [00:02<00:20, 37.82it/s]Loading weights:   8%|▊         | 66/843 [00:02<00:17, 44.68it/s]Loading weights:   8%|▊         | 71/843 [00:02<00:26, 29.05it/s]Loading weights:   9%|▉         | 75/843 [00:02<00:25, 30.71it/s]Loading weights:  10%|▉         | 81/843 [00:02<00:20, 36.42it/s]Loading weights:  10%|█         | 86/843 [00:02<00:19, 38.42it/s]Loading weights:  11%|█         | 91/843 [00:03<00:22, 32.90it/s]Loading weights:  12%|█▏        | 97/843 [00:03<00:21, 35.01it/s]Loading weights:  13%|█▎        | 106/843 [00:03<00:16, 44.85it/s]Loading weights:  13%|█▎        | 113/843 [00:03<00:15, 47.68it/s]Loading weights:  14%|█▍        | 119/843 [00:03<00:16, 43.02it/s]Loading weights:  15%|█▍        | 124/843 [00:03<00:18, 39.42it/s]Loading weights:  15%|█▌        | 129/843 [00:03<00:19, 37.03it/s]Loading weights:  16%|█▌        | 133/843 [00:04<00:21, 32.44it/s]Loading weights:  16%|█▋        | 137/843 [00:04<00:22, 31.25it/s]Loading weights:  17%|█▋        | 141/843 [00:04<00:22, 31.19it/s]Loading weights:  17%|█▋        | 145/843 [00:04<00:22, 30.44it/s]Loading weights:  18%|█▊        | 151/843 [00:04<00:19, 36.33it/s]Loading weights:  19%|█▊        | 157/843 [00:04<00:17, 38.13it/s]Loading weights:  19%|█▉        | 162/843 [00:04<00:17, 39.90it/s]Loading weights:  20%|█▉        | 167/843 [00:05<00:19, 34.68it/s]Loading weights:  21%|██        | 174/843 [00:05<00:17, 38.82it/s]Loading weights:  23%|██▎       | 195/843 [00:05<00:08, 76.56it/s]Loading weights:  26%|██▌       | 220/843 [00:05<00:05, 118.53it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 152.17it/s]
+2026-11-09 08:08:21 decoder initialized from runs/vitg_s0/best.pt
+2026-11-09 08:08:21 params: decoder 7.39M, LoRA 0.00M, backbone 1034.6M
+2026-11-09 08:10:08 ep 0 step 50/567 loss 1.2384 cc 0.7357 nss 4.181 3.8 clips/s mem 10.0G
+2026-11-09 08:11:02 ep 0 step 100/567 loss 1.0538 cc 0.7641 nss 4.398 5.0 clips/s mem 10.0G
+2026-11-09 08:11:58 ep 0 step 150/567 loss 0.9463 cc 0.7783 nss 4.561 5.5 clips/s mem 10.0G
+2026-11-09 08:12:41 epoch 0 done in 4.3 min
+2026-11-09 08:12:53 epoch 0 holdout cc=0.7766 nss=5.2189 sim=0.6139 kld=0.7163 (0.2 min)
+2026-11-09 08:12:53 new best holdout CC 0.7766 at epoch 0
+2026-11-09 08:13:07 ep 1 step 200/567 loss 0.6534 cc 0.8162 nss 4.814 6.3 clips/s mem 10.0G
+2026-11-09 08:14:02 ep 1 step 250/567 loss 0.6350 cc 0.8189 nss 4.967 7.1 clips/s mem 10.0G
+2026-11-09 08:14:57 ep 1 step 300/567 loss 0.5680 cc 0.8310 nss 5.096 7.2 clips/s mem 10.0G
+2026-11-09 08:15:52 ep 1 step 350/567 loss 0.5584 cc 0.8330 nss 5.124 7.2 clips/s mem 10.0G
+2026-11-09 08:16:23 epoch 1 done in 3.5 min
+2026-11-09 08:16:36 epoch 1 holdout cc=0.7626 nss=5.3216 sim=0.6136 kld=0.7563 (0.2 min)
+2026-11-09 08:17:02 ep 2 step 400/567 loss 0.3236 cc 0.8646 nss 5.703 6.7 clips/s mem 10.0G
+2026-11-09 08:17:57 ep 2 step 450/567 loss 0.4111 cc 0.8542 nss 5.380 7.1 clips/s mem 10.0G
+2026-11-09 08:18:53 ep 2 step 500/567 loss 0.4010 cc 0.8553 nss 5.437 7.2 clips/s mem 10.0G
+2026-11-09 08:19:48 ep 2 step 550/567 loss 0.3999 cc 0.8558 nss 5.421 7.2 clips/s mem 10.0G
+2026-11-09 08:20:06 epoch 2 done in 3.5 min
+2026-11-09 08:20:19 epoch 2 holdout cc=0.7591 nss=5.2440 sim=0.6064 kld=0.7818 (0.2 min)
+2026-11-09 08:20:19 training finished

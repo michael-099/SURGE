@@ -1,0 +1,41 @@
+part 1: 300 videos, 454040 face-frames, talking 0.313, score>0 0.194; AUC pooled 0.878, per-video mean 0.885; top-1 0.883 vs chance 0.386 (112723 frames)
+checks: {'max_base_cc_diff': 0.0, 'max_closed_form_diff': 7.105427357601002e-15, 'label_mask_mismatches': 0}
+{
+ "videos": 279,
+ "frames": 23102,
+ "base": 0.7240012446050127,
+ "face": 0.7285592219873454,
+ "label_speaker": 0.7482075072909887,
+ "detector_speaker": 0.7385248759320243,
+ "detector_minus_base": {
+  "mean": 0.014523631327011621,
+  "ci95": [
+   0.012210720325699245,
+   0.01688321117450711
+  ]
+ },
+ "detector_minus_face": {
+  "mean": 0.009965653944678965,
+  "ci95": [
+   0.007608289618965866,
+   0.012317764691356413
+  ]
+ },
+ "label_minus_face": {
+  "mean": 0.019648285303643376,
+  "ci95": [
+   0.016342205916801966,
+   0.02292341226435402
+  ]
+ },
+ "share_realised": {
+  "mean": 0.5072022209913165,
+  "ci95": [
+   0.41946523512048084,
+   0.5956752047942911
+  ]
+ },
+ "det_talking_faces_per_frame": 0.6757856462643927
+}
+{'face_weight': 0.5, 'label_speaker_weights': (0.0, 1.0), 'detector_weights': (0.0, 1.0), 'test_videos': 139}
+{'face_weight': 0.5, 'label_speaker_weights': (0.0, 1.0), 'detector_weights': (0.0, 1.0), 'test_videos': 140}

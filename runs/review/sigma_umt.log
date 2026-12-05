@@ -1,0 +1,68 @@
+2026-11-10T19:36:08+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/g1_umt_l --out runs/review/sigma_umt.json
+predicted 0028
+predicted 0031
+predicted 0043
+predicted 0048
+predicted 0050
+predicted 0056
+predicted 0057
+predicted 0070
+predicted 0073
+predicted 0101
+predicted 0112
+predicted 0114
+predicted 0131
+predicted 0132
+predicted 0155
+predicted 0160
+predicted 0167
+predicted 0174
+predicted 0175
+predicted 0189
+predicted 0191
+predicted 0208
+predicted 0236
+predicted 0251
+predicted 0258
+predicted 0262
+predicted 0275
+predicted 0280
+predicted 0304
+predicted 0305
+predicted 0315
+predicted 0321
+predicted 0336
+predicted 0346
+predicted 0356
+predicted 0387
+predicted 0404
+predicted 0411
+predicted 0421
+predicted 0434
+predicted 0442
+predicted 0447
+predicted 0457
+predicted 0459
+predicted 0468
+predicted 0481
+predicted 0485
+predicted 0490
+predicted 0492
+predicted 0498
+predicted 0510
+predicted 0516
+predicted 0522
+predicted 0529
+predicted 0531
+predicted 0548
+predicted 0560
+predicted 0574
+predicted 0578
+predicted 0583
+sigma 0.0: cc=0.5464 nss=3.1006 sim=0.4157 kld=1.3232
+sigma 4.0: cc=0.5469 nss=3.0970 sim=0.4150 kld=1.3212
+sigma 8.0: cc=0.5474 nss=3.0826 sim=0.4126 kld=1.3179
+sigma 12.0: cc=0.5467 nss=3.0537 sim=0.4079 kld=1.3173
+sigma 16.0: cc=0.5438 nss=3.0095 sim=0.4005 kld=1.3229
+sigma 24.0: cc=0.5310 nss=2.8839 sim=0.3790 kld=1.3569
+BEST SIGMA 8.0

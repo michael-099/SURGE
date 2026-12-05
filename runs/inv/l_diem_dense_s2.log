@@ -1,0 +1,20 @@
+2026-11-15T21:32:42+03:00 .venv/Scripts/python.exe -u scripts/probe_eval.py --run runs/g_stavis_diem_f1_s2 --dataset diem_f1 --split val --tiling dense --per-frame --out runs/review/inv/l_diem_dense_s2.json
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 5/843 [00:00<00:35, 23.40it/s]Loading weights:   2%|▏         | 20/843 [00:00<00:14, 56.99it/s]Loading weights:   3%|▎         | 29/843 [00:00<00:14, 57.90it/s]Loading weights:   5%|▍         | 40/843 [00:00<00:14, 55.32it/s]Loading weights:   5%|▌         | 46/843 [00:00<00:17, 46.72it/s]Loading weights:   6%|▌         | 51/843 [00:01<00:19, 40.14it/s]Loading weights:   7%|▋         | 56/843 [00:01<00:24, 32.77it/s]Loading weights:   7%|▋         | 60/843 [00:01<00:24, 31.74it/s]Loading weights:   8%|▊         | 64/843 [00:01<00:26, 29.81it/s]Loading weights:   8%|▊         | 68/843 [00:01<00:29, 26.37it/s]Loading weights:   9%|▊         | 73/843 [00:01<00:25, 30.11it/s]Loading weights:   9%|▉         | 79/843 [00:02<00:25, 29.67it/s]Loading weights:  10%|█         | 86/843 [00:02<00:25, 29.90it/s]Loading weights:  11%|█         | 90/843 [00:02<00:29, 25.49it/s]Loading weights:  11%|█▏        | 96/843 [00:02<00:25, 29.48it/s]Loading weights:  12%|█▏        | 102/843 [00:02<00:22, 33.03it/s]Loading weights:  13%|█▎        | 106/843 [00:03<00:23, 30.80it/s]Loading weights:  13%|█▎        | 113/843 [00:03<00:19, 37.19it/s]Loading weights:  14%|█▍        | 122/843 [00:03<00:18, 39.52it/s]Loading weights:  15%|█▌        | 127/843 [00:03<00:21, 34.04it/s]Loading weights:  16%|█▌        | 133/843 [00:03<00:21, 33.60it/s]Loading weights:  16%|█▋        | 137/843 [00:03<00:20, 34.09it/s]Loading weights:  18%|█▊        | 152/843 [00:04<00:12, 57.16it/s]Loading weights:  19%|█▉        | 159/843 [00:04<00:13, 51.66it/s]Loading weights:  20%|█▉        | 165/843 [00:04<00:19, 34.22it/s]Loading weights:  20%|██        | 170/843 [00:05<00:28, 23.38it/s]Loading weights:  24%|██▎       | 199/843 [00:05<00:11, 57.22it/s]Loading weights:  27%|██▋       | 224/843 [00:05<00:07, 86.40it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 158.99it/s]
+[1/17] BBC_life_in_cold_blood_1278x710 cc=0.7350 nss=2.7932 sim=0.6000 kld=0.6001
+[2/17] BBC_wildlife_serpent_1280x704 cc=0.7374 nss=2.5013 sim=0.5912 kld=0.6368
+[3/17] DIY_SOS_1280x712 cc=0.8027 nss=3.4337 sim=0.6314 kld=0.5302
+[4/17] advert_bbc4_bees_1024x576 cc=0.7691 nss=2.4266 sim=0.5986 kld=0.6525
+[5/17] advert_bbc4_library_1024x576 cc=0.5203 nss=1.8977 sim=0.4396 kld=1.1522
+[6/17] advert_iphone_1272x720 cc=0.7247 nss=2.9739 sim=0.5772 kld=0.6507
+[7/17] harry_potter_6_trailer_1280x544 cc=0.8550 nss=3.8112 sim=0.7007 kld=0.3798
+[8/17] music_gummybear_880x720 cc=0.4168 nss=1.6017 sim=0.3870 kld=1.3392
+[9/17] music_trailer_nine_inch_nails_1280x720 cc=0.6518 nss=2.9474 sim=0.5228 kld=0.8627
+[10/17] nightlife_in_mozambique_1280x580 cc=0.8107 nss=2.8007 sim=0.6685 kld=0.4401
+[11/17] one_show_1280x712 cc=0.8941 nss=5.1907 sim=0.7174 kld=0.3712
+[12/17] pingpong_angle_shot_960x720 cc=0.6603 nss=2.3842 sim=0.5432 kld=0.7208
+[13/17] pingpong_no_bodies_960x720 cc=0.7089 nss=2.0934 sim=0.5770 kld=0.6513
+[14/17] sport_scramblers_1280x720 cc=0.7941 nss=3.7414 sim=0.6248 kld=0.5350
+[15/17] sport_wimbledon_federer_final_1280x704 cc=0.7328 nss=3.0113 sim=0.5533 kld=0.7438
+[16/17] tv_uni_challenge_final_1280x712 cc=0.7528 nss=3.3203 sim=0.6070 kld=0.6215
+[17/17] university_forum_construction_ionic_1280x720 cc=0.7166 nss=2.0616 sim=0.5990 kld=0.6322
+MEAN cc=0.7225 nss=2.8818 sim=0.5846 kld=0.6777 passes/frame=0.2002 (14.6 min)

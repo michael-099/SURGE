@@ -1,0 +1,52 @@
+2026-11-16T06:32:41+03:00 .venv/Scripts/python.exe -u scripts/train_multi.py --config configs/main_b1.yaml --set run_dir=runs/inv_c_s2 train.seed=2 model.backbone=vjepa2_g train.epochs=3 train.warmup_epochs=0.25 data.size=[256,256] --variants R,V1,V2,V3,V4,V5,V6,lr1e-4,lr9e-4,nocc,nonss
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   0%|          | 3/843 [00:00<00:53, 15.74it/s]Loading weights:   1%|          | 7/843 [00:00<00:38, 21.86it/s]Loading weights:   1%|          | 10/843 [00:00<00:44, 18.52it/s]Loading weights:   2%|▏         | 14/843 [00:00<00:37, 22.24it/s]Loading weights:   2%|▏         | 17/843 [00:00<00:43, 19.20it/s]Loading weights:   2%|▏         | 21/843 [00:01<00:41, 20.00it/s]Loading weights:   3%|▎         | 24/843 [00:01<00:43, 18.64it/s]Loading weights:   4%|▎         | 30/843 [00:01<00:33, 24.21it/s]Loading weights:   4%|▍         | 37/843 [00:01<00:25, 31.38it/s]Loading weights:   6%|▌         | 47/843 [00:01<00:20, 38.81it/s]Loading weights:   6%|▌         | 51/843 [00:01<00:22, 35.38it/s]Loading weights:   7%|▋         | 58/843 [00:02<00:30, 25.96it/s]Loading weights:   8%|▊         | 68/843 [00:02<00:22, 34.13it/s]Loading weights:   9%|▉         | 74/843 [00:02<00:20, 36.88it/s]Loading weights:   9%|▉         | 79/843 [00:02<00:22, 34.61it/s]Loading weights:  10%|█         | 87/843 [00:02<00:21, 35.36it/s]Loading weights:  11%|█         | 92/843 [00:03<00:20, 37.26it/s]Loading weights:  11%|█▏        | 96/843 [00:03<00:23, 32.04it/s]Loading weights:  12%|█▏        | 104/843 [00:03<00:19, 37.16it/s]Loading weights:  13%|█▎        | 111/843 [00:03<00:17, 40.70it/s]Loading weights:  14%|█▍        | 116/843 [00:03<00:22, 32.07it/s]Loading weights:  14%|█▍        | 122/843 [00:03<00:21, 33.24it/s]Loading weights:  15%|█▌        | 128/843 [00:04<00:18, 38.08it/s]Loading weights:  16%|█▌        | 133/843 [00:04<00:23, 29.97it/s]Loading weights:  18%|█▊        | 149/843 [00:04<00:13, 52.72it/s]Loading weights:  21%|██        | 174/843 [00:04<00:07, 89.01it/s]Loading weights:  94%|█████████▎| 789/843 [00:04<00:00, 1410.96it/s]Loading weights: 100%|██████████| 843/843 [00:04<00:00, 180.07it/s] 
+2026-11-16 06:33:05 variant R: {'kind': 'decoder', 'dec': {}, 'train': {}} params 7.386M epochs 3 lr 0.0003
+2026-11-16 06:33:05 variant V1: {'kind': 'linear', 'dec': {}, 'train': {}} params 0.006M epochs 3 lr 0.0003
+2026-11-16 06:33:05 variant V2: {'kind': 'decoder', 'dec': {'tap_mode': 'last'}, 'train': {}} params 7.386M epochs 3 lr 0.0003
+2026-11-16 06:33:05 variant V3: {'kind': 'decoder', 'dec': {'temporal': False}, 'train': {}} params 6.599M epochs 3 lr 0.0003
+2026-11-16 06:33:05 variant V4: {'kind': 'decoder', 'dec': {'topdown': False}, 'train': {}} params 2.725M epochs 3 lr 0.0003
+2026-11-16 06:33:05 variant V5: {'kind': 'decoder', 'dec': {'c': 64}, 'train': {}} params 0.734M epochs 3 lr 0.0003
+2026-11-16 06:33:05 variant V6: {'kind': 'decoder', 'dec': {'prior': False, 'aux': False}, 'train': {}} params 7.385M epochs 3 lr 0.0003
+2026-11-16 06:33:05 variant lr1e-4: {'kind': 'decoder', 'dec': {}, 'train': {'lr': 0.0001}} params 7.386M epochs 3 lr 0.0001
+2026-11-16 06:33:05 variant lr9e-4: {'kind': 'decoder', 'dec': {}, 'train': {'lr': 0.0009}} params 7.386M epochs 3 lr 0.0009
+2026-11-16 06:33:05 variant nocc: {'kind': 'decoder', 'dec': {}, 'train': {'w_cc': 0.0}} params 7.386M epochs 3 lr 0.0003
+2026-11-16 06:33:05 variant nonss: {'kind': 'decoder', 'dec': {}, 'train': {'w_nss': 0.0}} params 7.386M epochs 3 lr 0.0003
+2026-11-16 06:36:07 ep 0 step 50/1620 R=3.0646 V1=2.7750 V2=3.1206 V3=3.1521 V4=2.5451 V5=3.5791 2.2 clips/s mem 10.9G
+2026-11-16 06:38:05 ep 0 step 100/1620 R=2.6693 V1=2.4680 V2=2.7149 V3=2.8067 V4=2.2047 V5=3.0089 2.7 clips/s mem 10.9G
+2026-11-16 06:40:02 ep 0 step 150/1620 R=2.5076 V1=2.2285 V2=2.5328 V3=2.6580 V4=2.0539 V5=2.7264 2.9 clips/s mem 10.9G
+2026-11-16 06:42:00 ep 0 step 200/1620 R=2.4071 V1=2.0644 V2=2.4248 V3=2.5531 V4=1.9668 V5=2.5566 3.0 clips/s mem 10.9G
+2026-11-16 06:43:57 ep 0 step 250/1620 R=2.3428 V1=1.9737 V2=2.3612 V3=2.4975 V4=1.9118 V5=2.4538 3.1 clips/s mem 10.9G
+2026-11-16 06:45:55 ep 0 step 300/1620 R=2.2806 V1=1.8998 V2=2.2938 V3=2.4363 V4=1.8563 V5=2.3693 3.1 clips/s mem 10.9G
+2026-11-16 06:47:52 ep 0 step 350/1620 R=2.2370 V1=1.8550 V2=2.2516 V3=2.3964 V4=1.8219 V5=2.3121 3.2 clips/s mem 10.9G
+2026-11-16 06:49:50 ep 0 step 400/1620 R=2.2036 V1=1.8174 V2=2.2193 V3=2.3640 V4=1.7941 V5=2.2704 3.2 clips/s mem 10.9G
+2026-11-16 06:51:48 ep 0 step 450/1620 R=2.1844 V1=1.7933 V2=2.1979 V3=2.3508 V4=1.7787 V5=2.2397 3.2 clips/s mem 10.9G
+2026-11-16 06:53:46 ep 0 step 500/1620 R=2.1657 V1=1.7717 V2=2.1794 V3=2.3317 V4=1.7626 V5=2.2149 3.2 clips/s mem 10.9G
+2026-11-16 06:55:26 epoch 0 trained in 22.3 min (11 decoders)
+2026-11-16 07:06:03 epoch 0 holdout (10.6 min): R=0.5751 V1=0.5039 V2=0.5721 V3=0.5504 V4=0.5704 V5=0.5753 V6=0.5732 lr1e-4=0.5723 lr9e-4=0.5717 nocc=0.5753 nonss=0.5748
+2026-11-16 07:06:30 ep 1 step 550/1620 R=1.9486 V1=1.5839 V2=1.9236 V3=2.1309 V4=1.5604 V5=1.9485 3.1 clips/s mem 10.9G
+2026-11-16 07:08:33 ep 1 step 600/1620 R=1.8695 V1=1.5074 V2=1.8556 V3=2.0239 V4=1.5055 V5=1.8530 3.2 clips/s mem 10.9G
+2026-11-16 07:10:36 ep 1 step 650/1620 R=1.8254 V1=1.5037 V2=1.8252 V3=1.9786 V4=1.4730 V5=1.8127 3.2 clips/s mem 10.9G
+2026-11-16 07:12:39 ep 1 step 700/1620 R=1.8123 V1=1.5019 V2=1.8132 V3=1.9646 V4=1.4645 V5=1.8037 3.2 clips/s mem 10.9G
+2026-11-16 07:14:42 ep 1 step 750/1620 R=1.7870 V1=1.4799 V2=1.7839 V3=1.9344 V4=1.4403 V5=1.7805 3.2 clips/s mem 10.9G
+2026-11-16 07:16:45 ep 1 step 800/1620 R=1.7911 V1=1.4790 V2=1.7871 V3=1.9375 V4=1.4440 V5=1.7844 3.2 clips/s mem 10.9G
+2026-11-16 07:18:48 ep 1 step 850/1620 R=1.8031 V1=1.4896 V2=1.7987 V3=1.9505 V4=1.4554 V5=1.7958 3.2 clips/s mem 10.9G
+2026-11-16 07:20:51 ep 1 step 900/1620 R=1.7962 V1=1.4882 V2=1.7879 V3=1.9443 V4=1.4494 V5=1.7899 3.2 clips/s mem 10.9G
+2026-11-16 07:22:54 ep 1 step 950/1620 R=1.7909 V1=1.4862 V2=1.7831 V3=1.9353 V4=1.4455 V5=1.7871 3.2 clips/s mem 10.9G
+2026-11-16 07:24:57 ep 1 step 1000/1620 R=1.7855 V1=1.4819 V2=1.7767 V3=1.9283 V4=1.4412 V5=1.7832 3.2 clips/s mem 10.9G
+2026-11-16 07:27:02 ep 1 step 1050/1620 R=1.7760 V1=1.4771 V2=1.7673 V3=1.9168 V4=1.4337 V5=1.7754 3.2 clips/s mem 10.9G
+2026-11-16 07:28:16 epoch 1 trained in 22.2 min (11 decoders)
+2026-11-16 07:38:53 epoch 1 holdout (10.6 min): R=0.5835 V1=0.5130 V2=0.5833 V3=0.5621 V4=0.5788 V5=0.5787 V6=0.5856 lr1e-4=0.5786 lr9e-4=0.5831 nocc=0.5831 nonss=0.5851
+2026-11-16 07:39:44 ep 2 step 1100/1620 R=1.5439 V1=1.4199 V2=1.5036 V3=1.6787 V4=1.2394 V5=1.5613 3.2 clips/s mem 10.9G
+2026-11-16 07:41:46 ep 2 step 1150/1620 R=1.5563 V1=1.4546 V2=1.5080 V3=1.6668 V4=1.2525 V5=1.5944 3.2 clips/s mem 10.9G
+2026-11-16 07:43:49 ep 2 step 1200/1620 R=1.5662 V1=1.4323 V2=1.5128 V3=1.6645 V4=1.2565 V5=1.5965 3.2 clips/s mem 10.9G
+2026-11-16 07:45:52 ep 2 step 1250/1620 R=1.5471 V1=1.4221 V2=1.4896 V3=1.6398 V4=1.2385 V5=1.5755 3.2 clips/s mem 10.9G
+2026-11-16 07:47:53 ep 2 step 1300/1620 R=1.5434 V1=1.4235 V2=1.4892 V3=1.6438 V4=1.2370 V5=1.5773 3.3 clips/s mem 10.9G
+2026-11-16 07:49:49 ep 2 step 1350/1620 R=1.5522 V1=1.4345 V2=1.4949 V3=1.6548 V4=1.2431 V5=1.5878 3.3 clips/s mem 10.9G
+2026-11-16 07:51:44 ep 2 step 1400/1620 R=1.5537 V1=1.4373 V2=1.4953 V3=1.6570 V4=1.2438 V5=1.5896 3.3 clips/s mem 10.9G
+2026-11-16 07:53:39 ep 2 step 1450/1620 R=1.5551 V1=1.4432 V2=1.4956 V3=1.6563 V4=1.2445 V5=1.5928 3.3 clips/s mem 10.9G
+2026-11-16 07:55:35 ep 2 step 1500/1620 R=1.5549 V1=1.4483 V2=1.4946 V3=1.6549 V4=1.2443 V5=1.5949 3.4 clips/s mem 10.9G
+2026-11-16 07:57:31 ep 2 step 1550/1620 R=1.5545 V1=1.4507 V2=1.4934 V3=1.6532 V4=1.2442 V5=1.5950 3.4 clips/s mem 10.9G
+2026-11-16 07:59:31 ep 2 step 1600/1620 R=1.5446 V1=1.4448 V2=1.4823 V3=1.6441 V4=1.2363 V5=1.5871 3.4 clips/s mem 10.9G
+2026-11-16 08:00:21 epoch 2 trained in 21.5 min (11 decoders)
+2026-11-16 08:11:40 epoch 2 holdout (11.3 min): R=0.5825 V1=0.5142 V2=0.5819 V3=0.5599 V4=0.5779 V5=0.5809 V6=0.5820 lr1e-4=0.5767 lr9e-4=0.5844 nocc=0.5829 nonss=0.5832
+2026-11-16 08:11:41 all variants finished

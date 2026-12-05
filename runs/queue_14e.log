@@ -1,0 +1,12 @@
+2026-11-13T14:48:49+03:00 queue 14D finished; starting 14E
+2026-11-13T14:51:34+03:00 smoke test passed
+2026-11-13T14:51:34+03:00 start runs/pg_g_s0
+2026-11-13T17:49:16+03:00 end runs/pg_g_s0 exit 0
+2026-11-13T17:49:16+03:00 seed 0 holdout CC 0.5857453400199296 < 0.5896: not continued (rule 14E)
+2026-11-13T17:49:16+03:00 holdout pg_g_s0
+2026-11-13T18:09:43+03:00 holdout pg_g_s0 exit 0
+2026-11-13T18:09:43+03:00 holdout pg_g_s0_rot
+2026-11-13T18:29:44+03:00 holdout pg_g_s0_rot exit 0
+2026-11-13T18:29:44+03:00 holdout pg_g_s0_zero
+2026-11-13T18:49:47+03:00 holdout pg_g_s0_zero exit 0
+2026-11-13T18:49:47+03:00 queue 14E done

@@ -1,0 +1,25 @@
+2026-11-07T13:31:18+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_ft_coutrot1_f2 --run runs/stavis_ft_coutrot1_f2_s1 --run runs/stavis_ft_coutrot1_f2_s2 --dataset coutrot1_f2 --split val --metrics all --sigma 12.0 --out runs/ens/stavis_coutrot1_f2.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 10/587 [00:00<00:08, 70.32it/s]Loading weights:   3%|▎         | 20/587 [00:00<00:08, 69.48it/s]Loading weights:   5%|▌         | 31/587 [00:00<00:06, 81.75it/s]Loading weights:   7%|▋         | 40/587 [00:00<00:08, 67.42it/s]Loading weights:   8%|▊         | 48/587 [00:00<00:09, 57.28it/s]Loading weights:  10%|▉         | 56/587 [00:00<00:09, 58.25it/s]Loading weights:  11%|█         | 63/587 [00:01<00:09, 52.84it/s]Loading weights:  12%|█▏        | 69/587 [00:01<00:09, 54.20it/s]Loading weights:  13%|█▎        | 76/587 [00:01<00:09, 56.04it/s]Loading weights:  14%|█▍        | 85/587 [00:01<00:07, 62.94it/s]Loading weights:  16%|█▌        | 94/587 [00:01<00:07, 62.31it/s]Loading weights:  19%|█▊        | 109/587 [00:01<00:05, 82.81it/s]Loading weights:  23%|██▎       | 135/587 [00:01<00:03, 121.78it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 327.33it/s]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 11/587 [00:00<00:06, 89.39it/s]Loading weights:   4%|▎         | 22/587 [00:00<00:06, 92.89it/s]Loading weights:   5%|▌         | 32/587 [00:00<00:06, 84.71it/s]Loading weights:   7%|▋         | 41/587 [00:00<00:08, 64.34it/s]Loading weights:   8%|▊         | 48/587 [00:00<00:09, 56.84it/s]Loading weights:  10%|▉         | 56/587 [00:00<00:09, 55.33it/s]Loading weights:  12%|█▏        | 68/587 [00:01<00:08, 62.85it/s]Loading weights:  13%|█▎        | 76/587 [00:01<00:08, 63.42it/s]Loading weights:  14%|█▍        | 83/587 [00:01<00:09, 55.15it/s]Loading weights:  16%|█▌        | 93/587 [00:01<00:07, 64.00it/s]Loading weights:  17%|█▋        | 100/587 [00:01<00:08, 59.09it/s]Loading weights:  20%|█▉        | 116/587 [00:01<00:05, 80.90it/s]Loading weights:  22%|██▏       | 129/587 [00:01<00:05, 90.45it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 313.89it/s]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|▏         | 8/587 [00:00<00:08, 72.10it/s]Loading weights:   3%|▎         | 16/587 [00:00<00:10, 54.41it/s]Loading weights:   4%|▍         | 24/587 [00:00<00:09, 60.71it/s]Loading weights:   5%|▌         | 32/587 [00:00<00:08, 64.92it/s]Loading weights:   7%|▋         | 39/587 [00:00<00:09, 55.67it/s]Loading weights:   8%|▊         | 46/587 [00:00<00:09, 57.96it/s]Loading weights:   9%|▉         | 53/587 [00:00<00:11, 47.35it/s]Loading weights:  10%|█         | 59/587 [00:01<00:12, 42.93it/s]Loading weights:  12%|█▏        | 70/587 [00:01<00:09, 56.23it/s]Loading weights:  13%|█▎        | 77/587 [00:01<00:09, 54.73it/s]Loading weights:  14%|█▍        | 83/587 [00:01<00:10, 49.76it/s]Loading weights:  15%|█▌        | 90/587 [00:01<00:09, 52.50it/s]Loading weights:  17%|█▋        | 102/587 [00:01<00:07, 65.41it/s]Loading weights:  22%|██▏       | 128/587 [00:01<00:04, 112.15it/s]Loading weights:  42%|████▏     | 246/587 [00:02<00:00, 388.17it/s]Loading weights: 100%|██████████| 587/587 [00:02<00:00, 289.08it/s]
+[1/20] clip1 cc=0.6803 nss=3.2061 sim=0.4521 kld=0.9518 auc_j=0.9495 sauc=0.8018
+[2/20] clip3 cc=0.8259 nss=5.1298 sim=0.5943 kld=0.6196 auc_j=0.9644 sauc=0.8585
+[3/20] clip7 cc=0.7826 nss=3.8576 sim=0.5844 kld=1.0594 auc_j=0.8984 sauc=0.7588
+[4/20] clip8 cc=0.6429 nss=4.4418 sim=0.4227 kld=1.1759 auc_j=0.9340 sauc=0.8122
+[5/20] clip11 cc=0.6963 nss=3.1501 sim=0.5288 kld=0.8761 auc_j=0.9201 sauc=0.7843
+[6/20] clip25 cc=0.5379 nss=2.3633 sim=0.4154 kld=1.1991 auc_j=0.8781 sauc=0.7684
+[7/20] clip27 cc=0.7455 nss=3.8039 sim=0.5682 kld=0.7390 auc_j=0.9482 sauc=0.8000
+[8/20] clip28 cc=0.6798 nss=2.9897 sim=0.5333 kld=0.7452 auc_j=0.9404 sauc=0.8485
+[9/20] clip29 cc=0.6245 nss=2.5664 sim=0.4979 kld=0.8301 auc_j=0.9330 sauc=0.8313
+[10/20] clip30 cc=0.6202 nss=3.3951 sim=0.4297 kld=1.0899 auc_j=0.9289 sauc=0.7332
+[11/20] clip31 cc=0.4409 nss=1.1949 sim=0.4225 kld=1.2111 auc_j=0.8069 sauc=0.5233
+[12/20] clip33 cc=0.4314 nss=1.2142 sim=0.3824 kld=1.2136 auc_j=0.8077 sauc=0.6038
+[13/20] clip36 cc=0.7396 nss=2.5235 sim=0.5232 kld=0.8343 auc_j=0.8831 sauc=0.6897
+[14/20] clip42 cc=0.3720 nss=1.0090 sim=0.3946 kld=1.4099 auc_j=0.7511 sauc=0.4536
+[15/20] clip43 cc=0.4366 nss=1.1771 sim=0.4017 kld=1.1811 auc_j=0.7968 sauc=0.4468
+[16/20] clip49 cc=0.7285 nss=4.6599 sim=0.5692 kld=0.7367 auc_j=0.9631 sauc=0.8405
+[17/20] clip52 cc=0.8812 nss=5.2628 sim=0.6355 kld=0.5490 auc_j=0.9686 sauc=0.8779
+[18/20] clip54 cc=0.8265 nss=4.8038 sim=0.6470 kld=0.6245 auc_j=0.9597 sauc=0.9087
+[19/20] clip55 cc=0.7742 nss=4.1131 sim=0.5961 kld=0.7558 auc_j=0.9486 sauc=0.8490
+[20/20] clip57 cc=0.6827 nss=4.1654 sim=0.5481 kld=0.9068 auc_j=0.9489 sauc=0.7859
+MEAN cc=0.6575 nss=3.2514 sim=0.5074 kld=0.9354 auc_j=0.9065 sauc=0.7488

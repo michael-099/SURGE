@@ -1,0 +1,12 @@
+2026-11-08T19:41:11+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_summe_f3 --dataset summe_f3 --split val --metrics all --sigma 12.0 --audio-rotate --out runs/av/stavis_rot_summe_f3.json
+audio rotated: [('Base_jumping', 'Bike_Polo'), ('Bike_Polo', 'paluma_jump'), ('paluma_jump', 'Kids_playing_in_leaves'), ('Kids_playing_in_leaves', 'Eiffel_Tower'), ('Eiffel_Tower', 'Statue_of_Liberty'), ('Statue_of_Liberty', 'Excavators_river_crossing'), ('Excavators_river_crossing', 'Jumps'), ('Jumps', 'Base_jumping')]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|▏         | 8/587 [00:00<00:10, 55.81it/s]Loading weights:   3%|▎         | 20/587 [00:00<00:06, 84.29it/s]Loading weights:   5%|▍         | 29/587 [00:00<00:09, 60.00it/s]Loading weights:   6%|▌         | 36/587 [00:00<00:09, 56.00it/s]Loading weights:   7%|▋         | 43/587 [00:00<00:09, 58.00it/s]Loading weights:   9%|▊         | 50/587 [00:00<00:09, 56.25it/s]Loading weights:  11%|█         | 64/587 [00:00<00:06, 76.86it/s]Loading weights:  13%|█▎        | 76/587 [00:01<00:06, 77.55it/s]Loading weights:  14%|█▍        | 85/587 [00:01<00:07, 67.06it/s]Loading weights:  16%|█▌        | 94/587 [00:01<00:06, 70.55it/s]Loading weights:  18%|█▊        | 104/587 [00:01<00:06, 75.93it/s]Loading weights:  19%|█▉        | 112/587 [00:01<00:06, 74.33it/s]Loading weights:  21%|██        | 124/587 [00:01<00:05, 81.57it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 321.21it/s]
+[1/8] Base_jumping cc=0.5679 nss=2.9062 sim=0.4126 kld=1.2296 auc_j=0.9104 sauc=0.7339
+[2/8] Bike_Polo cc=0.5262 nss=2.6012 sim=0.4081 kld=1.2431 auc_j=0.9186 sauc=0.7837
+[3/8] paluma_jump cc=0.6506 nss=4.4178 sim=0.4508 kld=1.1962 auc_j=0.9347 sauc=0.7786
+[4/8] Kids_playing_in_leaves cc=0.6394 nss=3.9812 sim=0.4830 kld=0.9754 auc_j=0.9576 sauc=0.8377
+[5/8] Eiffel_Tower cc=0.5743 nss=2.5814 sim=0.4202 kld=1.1347 auc_j=0.9282 sauc=0.7947
+[6/8] Statue_of_Liberty cc=0.5837 nss=3.0324 sim=0.4575 kld=1.1574 auc_j=0.9317 sauc=0.7116
+[7/8] Excavators_river_crossing cc=0.5789 nss=2.7562 sim=0.4101 kld=1.1805 auc_j=0.9224 sauc=0.7240
+[8/8] Jumps cc=0.6722 nss=4.9165 sim=0.5107 kld=0.9188 auc_j=0.9656 sauc=0.8324
+MEAN cc=0.5991 nss=3.3991 sim=0.4441 kld=1.1295 auc_j=0.9336 sauc=0.7746

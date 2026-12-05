@@ -1,0 +1,19 @@
+2026-11-08T18:03:53+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_avad_f3 --dataset avad_f3 --split val --metrics all --sigma 12.0 --audio-rotate --out runs/av/stavis_rot_avad_f3.json
+audio rotated: [('V40_Guitar5', 'V16_Drummer2'), ('V16_Drummer2', 'V30_Dog3'), ('V30_Dog3', 'V7_Basketball2'), ('V7_Basketball2', 'V42_Violin2'), ('V42_Violin2', 'V28_Dog1'), ('V28_Dog1', 'V5_Interview2'), ('V5_Interview2', 'V21_Tap1'), ('V21_Tap1', 'V37_Guitar2'), ('V37_Guitar2', 'V26_Piano2'), ('V26_Piano2', 'V43_Violin3'), ('V43_Violin3', 'V19_Singing1'), ('V19_Singing1', 'V4_Interview1'), ('V4_Interview1', 'V20_Singing2'), ('V20_Singing2', 'V12_Conservation1'), ('V12_Conservation1', 'V40_Guitar5')]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 6/587 [00:00<00:11, 48.85it/s]Loading weights:   2%|▏         | 11/587 [00:00<00:11, 49.46it/s]Loading weights:   3%|▎         | 20/587 [00:00<00:09, 59.88it/s]Loading weights:   5%|▌         | 32/587 [00:00<00:07, 71.46it/s]Loading weights:   7%|▋         | 41/587 [00:00<00:07, 70.77it/s]Loading weights:   8%|▊         | 48/587 [00:00<00:08, 60.48it/s]Loading weights:   9%|▉         | 55/587 [00:00<00:10, 52.75it/s]Loading weights:  11%|█         | 62/587 [00:01<00:09, 55.46it/s]Loading weights:  12%|█▏        | 68/587 [00:01<00:09, 53.24it/s]Loading weights:  13%|█▎        | 79/587 [00:01<00:08, 63.27it/s]Loading weights:  16%|█▌        | 91/587 [00:01<00:06, 75.32it/s]Loading weights:  17%|█▋        | 99/587 [00:01<00:06, 70.16it/s]Loading weights:  19%|█▊        | 109/587 [00:01<00:06, 77.02it/s]Loading weights:  21%|██        | 122/587 [00:01<00:05, 88.31it/s]Loading weights:  23%|██▎       | 137/587 [00:01<00:04, 99.66it/s]Loading weights:  48%|████▊     | 283/587 [00:01<00:00, 461.44it/s]Loading weights: 100%|██████████| 587/587 [00:02<00:00, 292.23it/s]
+[1/15] V40_Guitar5 cc=0.5826 nss=2.5306 sim=0.4896 kld=0.9864 auc_j=0.9148 sauc=0.7727
+[2/15] V16_Drummer2 cc=0.7298 nss=3.3813 sim=0.5403 kld=0.8382 auc_j=0.9288 sauc=0.7187
+[3/15] V30_Dog3 cc=0.3813 nss=1.4836 sim=0.3625 kld=1.5319 auc_j=0.8699 sauc=0.5616
+[4/15] V7_Basketball2 cc=0.6522 nss=2.6301 sim=0.5331 kld=0.8133 auc_j=0.9350 sauc=0.6616
+[5/15] V42_Violin2 cc=0.7681 nss=4.2413 sim=0.5723 kld=1.1091 auc_j=0.9204 sauc=0.7959
+[6/15] V28_Dog1 cc=0.9156 nss=7.5408 sim=0.7058 kld=0.3450 auc_j=0.9874 sauc=0.9225
+[7/15] V5_Interview2 cc=0.8171 nss=5.2404 sim=0.5610 kld=0.7854 auc_j=0.9526 sauc=0.8512
+[8/15] V21_Tap1 cc=0.4767 nss=2.0513 sim=0.4045 kld=1.3631 auc_j=0.8681 sauc=0.7142
+[9/15] V37_Guitar2 cc=0.8518 nss=4.6728 sim=0.5973 kld=0.6065 auc_j=0.9601 sauc=0.7436
+[10/15] V26_Piano2 cc=0.6496 nss=3.0170 sim=0.5228 kld=1.1119 auc_j=0.9048 sauc=0.6045
+[11/15] V43_Violin3 cc=0.7410 nss=3.7295 sim=0.5526 kld=0.9695 auc_j=0.9276 sauc=0.7288
+[12/15] V19_Singing1 cc=0.8531 nss=5.7482 sim=0.6751 kld=0.6445 auc_j=0.9660 sauc=0.7516
+[13/15] V4_Interview1 cc=0.8388 nss=5.0668 sim=0.6391 kld=0.7107 auc_j=0.9506 sauc=0.8069
+[14/15] V20_Singing2 cc=0.8981 nss=5.7781 sim=0.6861 kld=0.6263 auc_j=0.9558 sauc=0.8234
+[15/15] V12_Conservation1 cc=0.7577 nss=4.0581 sim=0.5773 kld=0.7483 auc_j=0.9511 sauc=0.9028
+MEAN cc=0.7276 nss=4.0780 sim=0.5613 kld=0.8793 auc_j=0.9329 sauc=0.7573

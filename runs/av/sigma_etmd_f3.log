@@ -1,0 +1,10 @@
+2026-11-08T17:16:57+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/stavis_av_etmd_f3 --dataset etmd_f3 --split holdout --frame-step 2 --out runs/av/sigma_etmd_f3.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 13/587 [00:00<00:06, 90.99it/s]Loading weights:   4%|▍         | 23/587 [00:00<00:07, 73.80it/s]Loading weights:   5%|▌         | 31/587 [00:00<00:09, 58.44it/s]Loading weights:   6%|▋         | 38/587 [00:00<00:10, 54.04it/s]Loading weights:   7%|▋         | 44/587 [00:00<00:10, 54.05it/s]Loading weights:   9%|▊         | 50/587 [00:00<00:09, 54.35it/s]Loading weights:  10%|▉         | 58/587 [00:01<00:09, 54.58it/s]Loading weights:  11%|█         | 64/587 [00:01<00:10, 50.38it/s]Loading weights:  13%|█▎        | 74/587 [00:01<00:09, 56.68it/s]Loading weights:  14%|█▍        | 85/587 [00:01<00:07, 67.88it/s]Loading weights:  16%|█▌        | 92/587 [00:01<00:07, 63.16it/s]Loading weights:  19%|█▉        | 112/587 [00:01<00:04, 96.14it/s]Loading weights:  23%|██▎       | 133/587 [00:01<00:03, 122.09it/s]Loading weights:  99%|█████████▉| 582/587 [00:01<00:00, 1243.54it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 315.60it/s] 
+predicted CHI_1_color
+sigma 0.0: cc=0.6775 nss=3.6341 sim=0.5331 kld=0.9379
+sigma 4.0: cc=0.6787 nss=3.6297 sim=0.5336 kld=0.9344
+sigma 8.0: cc=0.6816 nss=3.6155 sim=0.5344 kld=0.9261
+sigma 12.0: cc=0.6845 nss=3.5880 sim=0.5339 kld=0.9166
+sigma 16.0: cc=0.6861 nss=3.5466 sim=0.5309 kld=0.9097
+sigma 24.0: cc=0.6830 nss=3.4287 sim=0.5157 kld=0.9136
+BEST SIGMA 16.0

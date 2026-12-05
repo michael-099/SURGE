@@ -1,0 +1,24 @@
+2026-11-08T15:42:51+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_coutrot1_f3 --dataset coutrot1_f3 --split val --metrics all --sigma 12.0 --audio-rotate --out runs/av/stavis_rot_coutrot1_f3.json
+audio rotated: [('clip2', 'clip6'), ('clip6', 'clip9'), ('clip9', 'clip12'), ('clip12', 'clip13'), ('clip13', 'clip18'), ('clip18', 'clip19'), ('clip19', 'clip20'), ('clip20', 'clip21'), ('clip21', 'clip23'), ('clip23', 'clip34'), ('clip34', 'clip35'), ('clip35', 'clip40'), ('clip40', 'clip41'), ('clip41', 'clip45'), ('clip45', 'clip46'), ('clip46', 'clip51'), ('clip51', 'clip53'), ('clip53', 'clip59'), ('clip59', 'clip60'), ('clip60', 'clip2')]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|▏         | 8/587 [00:00<00:08, 65.23it/s]Loading weights:   3%|▎         | 16/587 [00:00<00:07, 72.08it/s]Loading weights:   5%|▍         | 27/587 [00:00<00:06, 85.45it/s]Loading weights:   6%|▌         | 36/587 [00:00<00:06, 81.55it/s]Loading weights:   8%|▊         | 45/587 [00:00<00:07, 72.99it/s]Loading weights:   9%|▉         | 54/587 [00:00<00:06, 76.68it/s]Loading weights:  11%|█         | 62/587 [00:00<00:07, 74.26it/s]Loading weights:  12%|█▏        | 70/587 [00:00<00:07, 70.51it/s]Loading weights:  13%|█▎        | 78/587 [00:01<00:07, 64.90it/s]Loading weights:  14%|█▍        | 85/587 [00:01<00:07, 64.01it/s]Loading weights:  16%|█▌        | 93/587 [00:01<00:07, 64.45it/s]Loading weights:  17%|█▋        | 100/587 [00:01<00:07, 62.00it/s]Loading weights:  19%|█▊        | 110/587 [00:01<00:06, 69.42it/s]Loading weights:  21%|██▏       | 125/587 [00:01<00:05, 88.03it/s]Loading weights:  26%|██▌       | 153/587 [00:01<00:03, 135.58it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 314.23it/s]
+[1/20] clip2 cc=0.2538 nss=0.8853 sim=0.2858 kld=2.0419 auc_j=0.8330 sauc=0.5557
+[2/20] clip6 cc=0.7150 nss=4.2561 sim=0.5179 kld=0.8986 auc_j=0.9485 sauc=0.8666
+[3/20] clip9 cc=0.6509 nss=3.8261 sim=0.4786 kld=0.9285 auc_j=0.9618 sauc=0.8901
+[4/20] clip12 cc=0.8222 nss=6.7271 sim=0.5683 kld=0.7053 auc_j=0.9749 sauc=0.9183
+[5/20] clip13 cc=0.8048 nss=3.9087 sim=0.6196 kld=0.7938 auc_j=0.9338 sauc=0.7837
+[6/20] clip18 cc=0.5445 nss=2.2651 sim=0.4023 kld=1.3213 auc_j=0.8505 sauc=0.7785
+[7/20] clip19 cc=0.6372 nss=3.1435 sim=0.4755 kld=1.0287 auc_j=0.9263 sauc=0.7645
+[8/20] clip20 cc=0.5490 nss=2.1764 sim=0.4389 kld=1.0701 auc_j=0.8979 sauc=0.7366
+[9/20] clip21 cc=0.6136 nss=3.2019 sim=0.4140 kld=1.1563 auc_j=0.9305 sauc=0.8194
+[10/20] clip23 cc=0.5138 nss=2.2668 sim=0.3809 kld=1.2751 auc_j=0.8847 sauc=0.7268
+[11/20] clip34 cc=0.7038 nss=3.3476 sim=0.4402 kld=0.9718 auc_j=0.9421 sauc=0.7972
+[12/20] clip35 cc=0.6020 nss=1.9115 sim=0.4401 kld=1.0837 auc_j=0.8437 sauc=0.6290
+[13/20] clip40 cc=0.5416 nss=1.5766 sim=0.4418 kld=1.0163 auc_j=0.8598 sauc=0.7326
+[14/20] clip41 cc=0.5572 nss=1.6960 sim=0.4475 kld=1.0727 auc_j=0.8331 sauc=0.6047
+[15/20] clip45 cc=0.5607 nss=1.5252 sim=0.4480 kld=0.9589 auc_j=0.8594 sauc=0.6617
+[16/20] clip46 cc=0.8197 nss=5.1578 sim=0.6347 kld=0.5479 auc_j=0.9732 sauc=0.9315
+[17/20] clip51 cc=0.7663 nss=4.3926 sim=0.5578 kld=0.7250 auc_j=0.9555 sauc=0.8882
+[18/20] clip53 cc=0.7616 nss=4.1046 sim=0.5750 kld=0.7052 auc_j=0.9561 sauc=0.8289
+[19/20] clip59 cc=0.8556 nss=4.7264 sim=0.6482 kld=0.5723 auc_j=0.9627 sauc=0.8921
+[20/20] clip60 cc=0.8083 nss=4.4050 sim=0.6155 kld=0.5850 auc_j=0.9656 sauc=0.9067
+MEAN cc=0.6541 nss=3.2750 sim=0.4915 kld=0.9729 auc_j=0.9147 sauc=0.7856

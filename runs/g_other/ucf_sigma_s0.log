@@ -1,0 +1,19 @@
+2026-11-08T20:28:28+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/g_ucf_s0 --dataset ucf --split holdout --frame-step 1 --out runs/g_other/ucf_sigma_s0.json
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|▏         | 12/843 [00:00<00:07, 107.27it/s]Loading weights:   3%|▎         | 23/843 [00:00<00:10, 80.79it/s] Loading weights:   4%|▍         | 32/843 [00:00<00:17, 45.45it/s]Loading weights:   5%|▍         | 38/843 [00:00<00:16, 48.27it/s]Loading weights:   5%|▌         | 44/843 [00:00<00:15, 50.03it/s]Loading weights:   6%|▌         | 50/843 [00:00<00:15, 51.77it/s]Loading weights:   7%|▋         | 56/843 [00:01<00:18, 43.64it/s]Loading weights:   7%|▋         | 62/843 [00:01<00:17, 45.09it/s]Loading weights:   8%|▊         | 67/843 [00:01<00:19, 38.83it/s]Loading weights:   9%|▊         | 72/843 [00:01<00:22, 34.37it/s]Loading weights:   9%|▉         | 76/843 [00:01<00:21, 35.09it/s]Loading weights:   9%|▉         | 80/843 [00:01<00:21, 36.20it/s]Loading weights:  10%|█         | 87/843 [00:01<00:18, 40.24it/s]Loading weights:  11%|█         | 92/843 [00:02<00:24, 30.31it/s]Loading weights:  11%|█▏        | 96/843 [00:02<00:23, 31.58it/s]Loading weights:  12%|█▏        | 100/843 [00:02<00:26, 28.37it/s]Loading weights:  12%|█▏        | 104/843 [00:02<00:25, 28.68it/s]Loading weights:  13%|█▎        | 108/843 [00:02<00:33, 22.18it/s]Loading weights:  13%|█▎        | 113/843 [00:03<00:28, 25.90it/s]Loading weights:  14%|█▍        | 116/843 [00:03<00:32, 22.06it/s]Loading weights:  14%|█▍        | 119/843 [00:03<00:31, 23.09it/s]Loading weights:  14%|█▍        | 122/843 [00:03<00:32, 22.49it/s]Loading weights:  15%|█▌        | 128/843 [00:03<00:23, 29.79it/s]Loading weights:  16%|█▌        | 132/843 [00:03<00:23, 30.29it/s]Loading weights:  16%|█▌        | 136/843 [00:03<00:22, 31.67it/s]Loading weights:  17%|█▋        | 140/843 [00:04<00:23, 29.50it/s]Loading weights:  17%|█▋        | 144/843 [00:04<00:31, 22.52it/s]Loading weights:  18%|█▊        | 149/843 [00:04<00:25, 26.80it/s]Loading weights:  19%|█▊        | 156/843 [00:04<00:20, 32.85it/s]Loading weights:  19%|█▉        | 161/843 [00:04<00:20, 32.95it/s]Loading weights:  20%|█▉        | 167/843 [00:04<00:19, 34.89it/s]Loading weights:  21%|██        | 176/843 [00:04<00:14, 46.12it/s]Loading weights:  22%|██▏       | 182/843 [00:05<00:17, 37.12it/s]Loading weights:  22%|██▏       | 187/843 [00:05<00:17, 38.15it/s]Loading weights:  25%|██▍       | 210/843 [00:05<00:07, 79.34it/s]Loading weights:  26%|██▌       | 221/843 [00:05<00:07, 84.36it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 149.94it/s]
+predicted Golf-Swing-Front-004
+predicted Golf-Swing-Front-008
+predicted Golf-Swing-Side-003
+predicted Run-Side-009
+predicted Swing-Bench-019
+predicted Swing-Bench-020
+predicted Swing-SideAngle-007
+predicted Swing-SideAngle-013
+predicted Walk-Front-020
+predicted Walk-Front-022
+sigma 0.0: cc=0.7728 nss=4.9779 sim=0.6046 kld=0.6842
+sigma 4.0: cc=0.7739 nss=4.9478 sim=0.6046 kld=0.6826
+sigma 8.0: cc=0.7755 nss=4.8592 sim=0.6035 kld=0.6807
+sigma 12.0: cc=0.7754 nss=4.7239 sim=0.5991 kld=0.6834
+sigma 16.0: cc=0.7718 nss=4.5593 sim=0.5902 kld=0.6947
+sigma 24.0: cc=0.7525 nss=4.1956 sim=0.5595 kld=0.7475
+BEST SIGMA 8.0

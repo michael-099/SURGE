@@ -1,0 +1,19 @@
+2026-11-17T13:55:17+03:00 env CUDA_VISIBLE_DEVICES= .venv/Scripts/python.exe -u scripts/inv_summary.py --part p1
+step 0 (runs/vitg_s0, test time, descriptive)
+  all16 - default            cc 0.5803  diff -0.0063  95% [-0.0090, -0.0038]  90% [-0.0085, -0.0042]  -> effect
+  all16+stream - default     cc 0.5880  diff +0.0014  95% [-0.0010, +0.0039]  90% [-0.0006, +0.0035]  -> inconclusive
+  all16+stream - all16       cc 0.5880  diff +0.0077  95% [+0.0049, +0.0106]  90% [+0.0053, +0.0101]  -> effect
+  positions_plain: pos 0-1 0.5284, pos 8-9 0.6014, deficit +0.0730
+  positions_stream: pos 0-1 0.5837, pos 8-9 0.6009, deficit +0.0173
+P1a seeds [0, 1, 2]; best epochs {'R': [2, 1, 2], 'Rall': [2, 1, 1], 'S': [2, 2, 1]}
+primary: S - default tiling  cc 0.5898  diff +0.0044  95% [-0.0009, +0.0098]  90% [+0.0001, +0.0089]  -> inconclusive  per seed +0.0076, +0.0012, +0.0043  NSS +0.041
+S - R (same run)             cc 0.5898  diff +0.0051  95% [+0.0022, +0.0083]  90% [+0.0027, +0.0077]  -> effect  per seed +0.0050, +0.0051, +0.0052  NSS +0.037
+S - Rall                     cc 0.5898  diff +0.0089  95% [+0.0052, +0.0127]  90% [+0.0058, +0.0120]  -> effect  per seed +0.0116, +0.0079, +0.0072  NSS +0.067
+Rall - R (same run)          cc 0.5809  diff -0.0038  95% [-0.0078, +0.0008]  90% [-0.0072, -0.0000]  -> inconclusive  per seed -0.0067, -0.0027, -0.0020  NSS -0.030
+R - default tiling of runs/v cc 0.5847  diff -0.0007  95% [-0.0060, +0.0046]  90% [-0.0051, +0.0036]  -> inconclusive  per seed +0.0027, -0.0039, -0.0010  NSS +0.004
+S: buffer on - off (desc.)   cc 0.5898  diff +0.0084  95% [+0.0060, +0.0108]  90% [+0.0064, +0.0105]  -> effect
+R: all16 - default (desc.)   cc 0.5780  diff -0.0067  95% [-0.0094, -0.0040]  90% [-0.0090, -0.0045]  -> effect
+  S_stream: pos 0-1 0.5833, pos 8-9 0.6017, passes/frame 0.0322
+  S_nostream: pos 0-1 0.5448, pos 8-9 0.6010, passes/frame 0.0322
+  Rall: pos 0-1 0.5457, pos 8-9 0.5995, passes/frame 0.0322
+  R_all16: pos 0-1 0.5250, pos 8-9 0.5990, passes/frame 0.0322

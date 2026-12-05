@@ -1,0 +1,69 @@
+2026-11-11T09:45:00+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/causal_l_s0 --frame-step 10 --out runs/review/causal_l_sigma_s0.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   0%|          | 2/587 [00:00<00:37, 15.73it/s]Loading weights:   1%|▏         | 8/587 [00:00<00:15, 36.98it/s]Loading weights:   2%|▏         | 12/587 [00:00<00:18, 30.71it/s]Loading weights:   3%|▎         | 18/587 [00:00<00:16, 35.25it/s]Loading weights:   5%|▍         | 28/587 [00:00<00:10, 52.10it/s]Loading weights:   6%|▌         | 36/587 [00:00<00:09, 57.81it/s]Loading weights:   7%|▋         | 43/587 [00:00<00:09, 54.87it/s]Loading weights:   9%|▊         | 51/587 [00:01<00:10, 51.23it/s]Loading weights:  10%|▉         | 57/587 [00:01<00:10, 50.12it/s]Loading weights:  11%|█         | 65/587 [00:01<00:09, 55.91it/s]Loading weights:  12%|█▏        | 71/587 [00:01<00:12, 42.20it/s]Loading weights:  18%|█▊        | 105/587 [00:01<00:04, 102.90it/s]Loading weights:  25%|██▌       | 147/587 [00:01<00:02, 170.43it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 320.32it/s]
+predicted 0028
+predicted 0031
+predicted 0043
+predicted 0048
+predicted 0050
+predicted 0056
+predicted 0057
+predicted 0070
+predicted 0073
+predicted 0101
+predicted 0112
+predicted 0114
+predicted 0131
+predicted 0132
+predicted 0155
+predicted 0160
+predicted 0167
+predicted 0174
+predicted 0175
+predicted 0189
+predicted 0191
+predicted 0208
+predicted 0236
+predicted 0251
+predicted 0258
+predicted 0262
+predicted 0275
+predicted 0280
+predicted 0304
+predicted 0305
+predicted 0315
+predicted 0321
+predicted 0336
+predicted 0346
+predicted 0356
+predicted 0387
+predicted 0404
+predicted 0411
+predicted 0421
+predicted 0434
+predicted 0442
+predicted 0447
+predicted 0457
+predicted 0459
+predicted 0468
+predicted 0481
+predicted 0485
+predicted 0490
+predicted 0492
+predicted 0498
+predicted 0510
+predicted 0516
+predicted 0522
+predicted 0529
+predicted 0531
+predicted 0548
+predicted 0560
+predicted 0574
+predicted 0578
+predicted 0583
+sigma 0.0: cc=0.5721 nss=3.2740 sim=0.4455 kld=1.2416
+sigma 4.0: cc=0.5729 nss=3.2710 sim=0.4450 kld=1.2383
+sigma 8.0: cc=0.5741 nss=3.2572 sim=0.4428 kld=1.2323
+sigma 12.0: cc=0.5741 nss=3.2280 sim=0.4379 kld=1.2288
+sigma 16.0: cc=0.5718 nss=3.1819 sim=0.4298 kld=1.2319
+sigma 24.0: cc=0.5590 nss=3.0477 sim=0.4056 kld=1.2641
+BEST SIGMA 8.0

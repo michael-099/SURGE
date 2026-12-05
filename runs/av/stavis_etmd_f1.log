@@ -1,0 +1,7 @@
+2026-11-08T16:33:17+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_etmd_f1 --dataset etmd_f1 --split val --metrics all --sigma 12.0 --out runs/av/stavis_etmd_f1.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 10/587 [00:00<00:06, 85.77it/s]Loading weights:   3%|▎         | 19/587 [00:00<00:09, 58.62it/s]Loading weights:   4%|▍         | 26/587 [00:00<00:10, 52.46it/s]Loading weights:   5%|▌         | 32/587 [00:00<00:12, 43.22it/s]Loading weights:   7%|▋         | 40/587 [00:00<00:10, 50.80it/s]Loading weights:   8%|▊         | 46/587 [00:00<00:11, 45.55it/s]Loading weights:   9%|▉         | 52/587 [00:01<00:11, 46.65it/s]Loading weights:  10%|▉         | 58/587 [00:01<00:11, 46.73it/s]Loading weights:  12%|█▏        | 68/587 [00:01<00:08, 58.21it/s]Loading weights:  13%|█▎        | 75/587 [00:01<00:08, 57.16it/s]Loading weights:  14%|█▍        | 81/587 [00:01<00:08, 57.45it/s]Loading weights:  19%|█▊        | 109/587 [00:01<00:04, 115.53it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 341.80it/s]
+[1/4] CHI_1_color cc=0.6875 nss=3.5575 sim=0.5291 kld=0.9059 auc_j=0.9497 sauc=0.7519
+[2/4] CHI_2_color cc=0.7063 nss=3.7527 sim=0.5360 kld=0.8053 auc_j=0.9610 sauc=0.7906
+[3/4] GLA_1_color cc=0.6741 nss=3.7996 sim=0.4979 kld=0.9775 auc_j=0.9468 sauc=0.7438
+[4/4] GLA_2_color cc=0.6228 nss=3.2032 sim=0.4574 kld=1.0174 auc_j=0.9488 sauc=0.7120
+MEAN cc=0.6727 nss=3.5782 sim=0.5051 kld=0.9265 auc_j=0.9516 sauc=0.7496

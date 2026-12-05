@@ -1,0 +1,15 @@
+2026-11-08T14:45:15+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/stavis_av_diem_f1 --dataset diem_f1 --split holdout --frame-step 5 --out runs/av/sigma_diem_f1.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/587 [00:00<00:12, 46.56it/s]Loading weights:   3%|▎         | 19/587 [00:00<00:08, 68.06it/s]Loading weights:   5%|▍         | 27/587 [00:00<00:08, 68.07it/s]Loading weights:   6%|▋         | 37/587 [00:00<00:07, 75.85it/s]Loading weights:   8%|▊         | 45/587 [00:00<00:07, 68.13it/s]Loading weights:   9%|▉         | 55/587 [00:00<00:07, 68.80it/s]Loading weights:  11%|█         | 63/587 [00:00<00:08, 63.37it/s]Loading weights:  12%|█▏        | 70/587 [00:01<00:09, 55.48it/s]Loading weights:  13%|█▎        | 76/587 [00:01<00:09, 53.23it/s]Loading weights:  14%|█▍        | 82/587 [00:01<00:11, 45.15it/s]Loading weights:  15%|█▌        | 89/587 [00:01<00:09, 50.02it/s]Loading weights:  16%|█▋        | 96/587 [00:01<00:08, 54.61it/s]Loading weights:  20%|██        | 119/587 [00:01<00:05, 92.43it/s]Loading weights:  24%|██▍       | 140/587 [00:01<00:03, 118.66it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 305.23it/s]
+predicted arctic_bears_1066x710
+predicted basketball_of_sorts_960x720
+predicted home_movie_Charlie_bit_my_finger_again_960x720
+predicted hummingbirds_narrator_960x720
+predicted movie_trailer_ice_age_3_1280x690
+predicted sport_wimbledon_baltacha_1280x704
+sigma 0.0: cc=0.7479 nss=2.9830 sim=0.6037 kld=0.5999
+sigma 4.0: cc=0.7480 nss=2.9792 sim=0.6033 kld=0.6001
+sigma 8.0: cc=0.7477 nss=2.9662 sim=0.6018 kld=0.6012
+sigma 12.0: cc=0.7465 nss=2.9435 sim=0.5989 kld=0.6046
+sigma 16.0: cc=0.7439 nss=2.9108 sim=0.5940 kld=0.6116
+sigma 24.0: cc=0.7329 nss=2.8185 sim=0.5780 kld=0.6396
+BEST SIGMA 4.0

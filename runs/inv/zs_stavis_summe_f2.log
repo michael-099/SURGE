@@ -1,0 +1,10 @@
+2026-11-16T21:46:32+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/vitg_s0 --metrics cc,nss,sim,kld --dataset summe_f2 --split val --sigma 8 --frame-step 5 --save-small runs/inv/zs_small/stavis_summe_f2 --out runs/review/inv/zs_stavis_summe_f2.json
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 5/843 [00:00<00:31, 26.51it/s]Loading weights:   1%|          | 8/843 [00:00<00:55, 14.98it/s]Loading weights:   2%|▏         | 15/843 [00:00<00:32, 25.81it/s]Loading weights:   2%|▏         | 20/843 [00:01<00:54, 15.06it/s]Loading weights:   3%|▎         | 25/843 [00:01<00:43, 18.87it/s]Loading weights:   3%|▎         | 29/843 [00:01<00:38, 21.01it/s]Loading weights:   4%|▍         | 33/843 [00:01<00:36, 22.43it/s]Loading weights:   4%|▍         | 36/843 [00:02<01:02, 12.93it/s]Loading weights:   5%|▍         | 42/843 [00:02<00:52, 15.16it/s]Loading weights:   6%|▌         | 49/843 [00:02<00:37, 21.42it/s]Loading weights:   7%|▋         | 55/843 [00:02<00:31, 24.98it/s]Loading weights:   7%|▋         | 60/843 [00:02<00:30, 25.89it/s]Loading weights:   8%|▊         | 66/843 [00:03<00:30, 25.23it/s]Loading weights:   9%|▊         | 73/843 [00:03<00:26, 28.59it/s]Loading weights:   9%|▉         | 77/843 [00:03<00:26, 29.36it/s]Loading weights:  10%|▉         | 81/843 [00:03<00:31, 23.83it/s]Loading weights:  10%|▉         | 84/843 [00:04<00:55, 13.79it/s]Loading weights:  13%|█▎        | 112/843 [00:04<00:16, 44.84it/s]Loading weights:  16%|█▌        | 136/843 [00:04<00:09, 71.70it/s]Loading weights: 100%|██████████| 843/843 [00:04<00:00, 182.43it/s]
+[1/7] Cooking cc=0.5673 nss=3.6206 sim=0.4353 kld=1.3223
+[2/7] Bus_in_Rock_Tunnel cc=0.4743 nss=2.1170 sim=0.3942 kld=1.4642
+[3/7] Uncut_Evening_Flight cc=0.5314 nss=2.2172 sim=0.4453 kld=1.2914
+[4/7] playing_ball cc=0.5570 nss=3.3713 sim=0.4334 kld=1.2300
+[5/7] Paintball cc=0.4370 nss=2.2198 sim=0.3716 kld=1.5640
+[6/7] Air_Force_One cc=0.6368 nss=3.9754 sim=0.4902 kld=1.3960
+[7/7] car_over_camera cc=0.5980 nss=3.1844 sim=0.4313 kld=1.2528
+MEAN cc=0.5431 nss=2.9580 sim=0.4288 kld=1.3601

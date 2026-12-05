@@ -1,0 +1,4 @@
+static model - video (cc)    cc 0.5280  diff -0.0574  95% [-0.0697, -0.0452]  90% [-0.0676, -0.0472]  -> effect
+static model - video (nss)   nss 2.9949  diff -0.3660  95% [-0.4455, -0.2895]  90% [-0.4314, -0.3015]  -> effect
+static model - video (sim)   sim 0.4035  diff -0.0472  95% [-0.0588, -0.0362]  90% [-0.0568, -0.0377]  -> effect
+static model - video (kld)   kld 1.3751  diff +0.1737  95% [+0.1367, +0.2106]  90% [+0.1424, +0.2044]  -> effect

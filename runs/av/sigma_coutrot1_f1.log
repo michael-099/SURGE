@@ -1,0 +1,13 @@
+2026-11-08T15:10:21+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/stavis_av_coutrot1_f1 --dataset coutrot1_f1 --split holdout --frame-step 2 --out runs/av/sigma_coutrot1_f1.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 7/587 [00:00<00:09, 63.00it/s]Loading weights:   3%|▎         | 20/587 [00:00<00:05, 94.68it/s]Loading weights:   5%|▌         | 30/587 [00:00<00:07, 77.34it/s]Loading weights:   7%|▋         | 43/587 [00:00<00:07, 76.99it/s]Loading weights:   9%|▊         | 51/587 [00:00<00:07, 68.60it/s]Loading weights:  10%|▉         | 58/587 [00:00<00:11, 46.57it/s]Loading weights:  11%|█         | 65/587 [00:01<00:10, 48.60it/s]Loading weights:  14%|█▍        | 81/587 [00:01<00:07, 67.77it/s]Loading weights:  15%|█▌        | 89/587 [00:01<00:07, 69.49it/s]Loading weights:  17%|█▋        | 97/587 [00:01<00:07, 65.40it/s]Loading weights:  18%|█▊        | 108/587 [00:01<00:06, 74.12it/s]Loading weights:  22%|██▏       | 129/587 [00:01<00:04, 104.94it/s]Loading weights:  75%|███████▌  | 441/587 [00:01<00:00, 871.48it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 321.58it/s]
+predicted clip2
+predicted clip18
+predicted clip23
+predicted clip52
+sigma 0.0: cc=0.5641 nss=2.7600 sim=0.4392 kld=1.2449
+sigma 4.0: cc=0.5648 nss=2.7530 sim=0.4390 kld=1.2431
+sigma 8.0: cc=0.5659 nss=2.7271 sim=0.4380 kld=1.2393
+sigma 12.0: cc=0.5662 nss=2.6861 sim=0.4355 kld=1.2360
+sigma 16.0: cc=0.5649 nss=2.6332 sim=0.4313 kld=1.2354
+sigma 24.0: cc=0.5559 nss=2.5021 sim=0.4175 kld=1.2472
+BEST SIGMA 12.0

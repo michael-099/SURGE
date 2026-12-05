@@ -1,0 +1,9 @@
+2026-11-08T15:55:25+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_coutrot2_f1 --dataset coutrot2_f1 --split val --metrics all --sigma 8.0 --audio-rotate --out runs/av/stavis_rot_coutrot2_f1.json
+audio rotated: [('clip4', 'clip15'), ('clip15', 'clip11'), ('clip11', 'clip14'), ('clip14', 'clip2'), ('clip2', 'clip4')]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 7/587 [00:00<00:12, 45.59it/s]Loading weights:   3%|▎         | 16/587 [00:00<00:08, 66.73it/s]Loading weights:   4%|▍         | 24/587 [00:00<00:09, 57.20it/s]Loading weights:   6%|▌         | 33/587 [00:00<00:08, 66.34it/s]Loading weights:   7%|▋         | 41/587 [00:00<00:08, 62.30it/s]Loading weights:   8%|▊         | 48/587 [00:00<00:11, 46.50it/s]Loading weights:   9%|▉         | 55/587 [00:01<00:10, 50.51it/s]Loading weights:  11%|█         | 64/587 [00:01<00:09, 57.82it/s]Loading weights:  12%|█▏        | 72/587 [00:01<00:08, 60.41it/s]Loading weights:  14%|█▍        | 82/587 [00:01<00:07, 66.54it/s]Loading weights:  16%|█▌        | 93/587 [00:01<00:06, 71.34it/s]Loading weights:  18%|█▊        | 103/587 [00:01<00:06, 76.34it/s]Loading weights:  21%|██▏       | 126/587 [00:01<00:04, 113.00it/s]Loading weights:  24%|██▍       | 140/587 [00:01<00:03, 118.90it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 313.25it/s]
+[1/5] clip4 cc=0.7567 nss=7.0040 sim=0.5313 kld=0.8489 auc_j=0.9665 sauc=0.7668
+[2/5] clip15 cc=0.7938 nss=7.1050 sim=0.5711 kld=0.6954 auc_j=0.9741 sauc=0.7634
+[3/5] clip11 cc=0.7820 nss=6.3296 sim=0.5798 kld=0.8058 auc_j=0.9521 sauc=0.5740
+[4/5] clip14 cc=0.7754 nss=6.8755 sim=0.5810 kld=0.7451 auc_j=0.9715 sauc=0.7487
+[5/5] clip2 cc=0.8804 nss=7.1954 sim=0.6412 kld=0.5859 auc_j=0.9663 sauc=0.7681
+MEAN cc=0.7977 nss=6.9019 sim=0.5809 kld=0.7362 auc_j=0.9661 sauc=0.7242

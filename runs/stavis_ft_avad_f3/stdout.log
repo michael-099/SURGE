@@ -1,0 +1,23 @@
+2026-11-06T12:25:03+03:00 .venv/Scripts/python.exe -u scripts/train.py --config configs/ucf_ft.yaml --set run_dir=runs/stavis_ft_avad_f3 data.dataset=avad_f3 data.root=D:/Datasets train.init_from=runs/main_b1_s0/best.pt train.stage=1 train.epochs=3 train.warmup_epochs=0.25 train.clips_per_video=56 eval.frame_step=2 model.backbone=vjepa2_l data.size=[256,256]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 10/587 [00:00<00:06, 94.81it/s]Loading weights:   3%|▎         | 20/587 [00:00<00:08, 69.27it/s]Loading weights:   5%|▌         | 31/587 [00:00<00:07, 78.59it/s]Loading weights:   8%|▊         | 46/587 [00:00<00:05, 98.26it/s]Loading weights:  11%|█         | 62/587 [00:00<00:04, 113.67it/s]Loading weights:  13%|█▎        | 74/587 [00:00<00:04, 111.83it/s]Loading weights:  15%|█▌        | 89/587 [00:00<00:04, 119.00it/s]Loading weights:  17%|█▋        | 102/587 [00:01<00:04, 97.07it/s]Loading weights:  20%|█▉        | 116/587 [00:01<00:04, 103.35it/s]Loading weights:  25%|██▌       | 148/587 [00:01<00:02, 155.59it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 434.75it/s]
+2026-11-06 12:25:21 decoder initialized from runs/main_b1_s0/best.pt
+2026-11-06 12:25:21 params: decoder 6.99M, LoRA 0.00M, backbone 326.0M
+2026-11-06 12:26:35 ep 0 step 50/567 loss 1.1710 cc 0.7348 nss 4.339 5.4 clips/s mem 7.2G
+2026-11-06 12:27:01 ep 0 step 100/567 loss 0.9660 cc 0.7675 nss 4.684 8.0 clips/s mem 7.2G
+2026-11-06 12:27:27 ep 0 step 150/567 loss 0.8771 cc 0.7812 nss 4.835 9.6 clips/s mem 7.2G
+2026-11-06 12:27:47 epoch 0 done in 2.4 min
+2026-11-06 12:27:58 epoch 0 holdout cc=0.7088 nss=3.8035 sim=0.5368 kld=0.8843 (0.2 min)
+2026-11-06 12:27:58 new best holdout CC 0.7088 at epoch 0
+2026-11-06 12:28:06 ep 1 step 200/567 loss 0.6035 cc 0.8196 nss 4.990 10.3 clips/s mem 7.2G
+2026-11-06 12:28:33 ep 1 step 250/567 loss 0.5162 cc 0.8331 nss 5.391 14.0 clips/s mem 7.2G
+2026-11-06 12:28:59 ep 1 step 300/567 loss 0.4999 cc 0.8359 nss 5.401 14.5 clips/s mem 7.2G
+2026-11-06 12:29:25 ep 1 step 350/567 loss 0.4851 cc 0.8368 nss 5.456 14.7 clips/s mem 7.2G
+2026-11-06 12:29:40 epoch 1 done in 1.7 min
+2026-11-06 12:29:50 epoch 1 holdout cc=0.6876 nss=3.6177 sim=0.5222 kld=0.9018 (0.2 min)
+2026-11-06 12:30:04 ep 2 step 400/567 loss 0.3631 cc 0.8502 nss 5.744 12.4 clips/s mem 7.2G
+2026-11-06 12:30:30 ep 2 step 450/567 loss 0.3401 cc 0.8560 nss 5.789 14.3 clips/s mem 7.2G
+2026-11-06 12:30:57 ep 2 step 500/567 loss 0.3214 cc 0.8590 nss 5.857 14.7 clips/s mem 7.2G
+2026-11-06 12:31:23 ep 2 step 550/567 loss 0.3263 cc 0.8575 nss 5.844 14.8 clips/s mem 7.2G
+2026-11-06 12:31:32 epoch 2 done in 1.7 min
+2026-11-06 12:31:43 epoch 2 holdout cc=0.6772 nss=3.5051 sim=0.5115 kld=0.9298 (0.2 min)
+2026-11-06 12:31:44 training finished

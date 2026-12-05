@@ -1,0 +1,45 @@
+2026-11-17T01:33:09+03:00 .venv/Scripts/python.exe -u scripts/train_multi.py --config configs/main_b1.yaml --set run_dir=runs/inv_c2_s1 train.seed=1 model.backbone=vjepa2_g train.epochs=3 train.warmup_epochs=0.25 data.size=[256,256] --variants R,V3,V3a,V3b
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|▏         | 12/843 [00:00<00:07, 110.05it/s]Loading weights:   3%|▎         | 24/843 [00:00<00:21, 38.10it/s] Loading weights:   4%|▍         | 32/843 [00:00<00:20, 40.55it/s]Loading weights:   5%|▍         | 39/843 [00:00<00:18, 42.77it/s]Loading weights:   5%|▌         | 45/843 [00:01<00:27, 28.66it/s]Loading weights:   6%|▌         | 49/843 [00:01<00:27, 28.91it/s]Loading weights:   6%|▋         | 53/843 [00:01<00:29, 26.64it/s]Loading weights:   7%|▋         | 57/843 [00:01<00:27, 28.26it/s]Loading weights:   7%|▋         | 62/843 [00:01<00:26, 29.85it/s]Loading weights:   8%|▊         | 68/843 [00:02<00:23, 32.64it/s]Loading weights:   9%|▊         | 72/843 [00:02<00:23, 33.18it/s]Loading weights:   9%|▉         | 79/843 [00:02<00:21, 35.78it/s]Loading weights:  10%|▉         | 83/843 [00:02<00:22, 33.13it/s]Loading weights:  11%|█         | 89/843 [00:02<00:20, 37.43it/s]Loading weights:  11%|█         | 93/843 [00:02<00:21, 35.65it/s]Loading weights:  12%|█▏        | 97/843 [00:02<00:26, 27.64it/s]Loading weights:  12%|█▏        | 103/843 [00:03<00:24, 30.52it/s]Loading weights:  13%|█▎        | 107/843 [00:03<00:24, 29.84it/s]Loading weights:  13%|█▎        | 111/843 [00:03<00:27, 26.42it/s]Loading weights:  14%|█▍        | 117/843 [00:03<00:27, 26.37it/s]Loading weights:  14%|█▍        | 120/843 [00:03<00:32, 22.14it/s]Loading weights:  15%|█▍        | 123/843 [00:04<00:31, 22.63it/s]Loading weights:  15%|█▍        | 126/843 [00:04<00:31, 22.56it/s]Loading weights:  16%|█▌        | 133/843 [00:04<00:23, 30.01it/s]Loading weights:  17%|█▋        | 140/843 [00:04<00:20, 34.49it/s]Loading weights:  20%|██        | 170/843 [00:04<00:07, 89.63it/s]Loading weights:  24%|██▍       | 205/843 [00:04<00:04, 145.47it/s]Loading weights: 100%|██████████| 843/843 [00:04<00:00, 177.79it/s]
+2026-11-17 01:33:34 variant R: {'kind': 'decoder', 'dec': {}, 'train': {}} params 7.386M epochs 3 lr 0.0003
+2026-11-17 01:33:34 variant V3: {'kind': 'decoder', 'dec': {'temporal': False}, 'train': {}} params 6.599M epochs 3 lr 0.0003
+2026-11-17 01:33:34 variant V3a: {'kind': 'decoder', 'dec': {'temporal': False, 'norm_per_frame': False}, 'train': {}} params 6.599M epochs 3 lr 0.0003
+2026-11-17 01:33:34 variant V3b: {'kind': 'decoder', 'dec': {'norm_per_frame': True}, 'train': {}} params 7.386M epochs 3 lr 0.0003
+2026-11-17 01:35:52 ep 0 step 50/1620 R=3.0279 V3=3.1277 V3a=3.0919 V3b=3.0037 3.0 clips/s mem 10.4G
+2026-11-17 01:37:11 ep 0 step 100/1620 R=2.6129 V3=2.7620 V3a=2.7380 V3b=2.6037 3.7 clips/s mem 10.4G
+2026-11-17 01:38:31 ep 0 step 150/1620 R=2.4566 V3=2.6192 V3a=2.6021 V3b=2.4530 4.1 clips/s mem 10.4G
+2026-11-17 01:39:50 ep 0 step 200/1620 R=2.3794 V3=2.5420 V3a=2.5254 V3b=2.3812 4.3 clips/s mem 10.4G
+2026-11-17 01:41:09 ep 0 step 250/1620 R=2.3417 V3=2.5085 V3a=2.4963 V3b=2.3415 4.4 clips/s mem 10.4G
+2026-11-17 01:42:29 ep 0 step 300/1620 R=2.2944 V3=2.4628 V3a=2.4537 V3b=2.2942 4.5 clips/s mem 10.4G
+2026-11-17 01:43:48 ep 0 step 350/1620 R=2.2432 V3=2.4116 V3a=2.4036 V3b=2.2412 4.6 clips/s mem 10.4G
+2026-11-17 01:45:07 ep 0 step 400/1620 R=2.2091 V3=2.3811 V3a=2.3727 V3b=2.2072 4.6 clips/s mem 10.4G
+2026-11-17 01:46:26 ep 0 step 450/1620 R=2.1818 V3=2.3525 V3a=2.3446 V3b=2.1796 4.7 clips/s mem 10.4G
+2026-11-17 01:47:45 ep 0 step 500/1620 R=2.1612 V3=2.3270 V3a=2.3198 V3b=2.1591 4.7 clips/s mem 10.4G
+2026-11-17 01:48:52 epoch 0 trained in 15.3 min (4 decoders)
+2026-11-17 01:56:15 epoch 0 holdout (7.4 min): R=0.5765 V3=0.5466 V3a=0.5470 V3b=0.5784
+2026-11-17 01:56:34 ep 1 step 550/1620 R=1.8965 V3=2.0653 V3a=2.0575 V3b=1.8881 4.3 clips/s mem 10.4G
+2026-11-17 01:57:57 ep 1 step 600/1620 R=1.8580 V3=2.0275 V3a=2.0199 V3b=1.8637 4.7 clips/s mem 10.4G
+2026-11-17 01:59:19 ep 1 step 650/1620 R=1.8643 V3=2.0099 V3a=2.0089 V3b=1.8661 4.8 clips/s mem 10.4G
+2026-11-17 02:00:42 ep 1 step 700/1620 R=1.8321 V3=1.9735 V3a=1.9733 V3b=1.8330 4.8 clips/s mem 10.4G
+2026-11-17 02:02:04 ep 1 step 750/1620 R=1.8245 V3=1.9573 V3a=1.9568 V3b=1.8237 4.8 clips/s mem 10.4G
+2026-11-17 02:03:27 ep 1 step 800/1620 R=1.8151 V3=1.9454 V3a=1.9447 V3b=1.8143 4.8 clips/s mem 10.4G
+2026-11-17 02:04:49 ep 1 step 850/1620 R=1.7997 V3=1.9310 V3a=1.9306 V3b=1.7998 4.8 clips/s mem 10.4G
+2026-11-17 02:06:12 ep 1 step 900/1620 R=1.7985 V3=1.9311 V3a=1.9311 V3b=1.7982 4.8 clips/s mem 10.4G
+2026-11-17 02:07:34 ep 1 step 950/1620 R=1.7850 V3=1.9209 V3a=1.9215 V3b=1.7845 4.8 clips/s mem 10.4G
+2026-11-17 02:08:57 ep 1 step 1000/1620 R=1.7845 V3=1.9184 V3a=1.9191 V3b=1.7833 4.8 clips/s mem 10.4G
+2026-11-17 02:10:20 ep 1 step 1050/1620 R=1.7757 V3=1.9049 V3a=1.9052 V3b=1.7734 4.8 clips/s mem 10.4G
+2026-11-17 02:11:10 epoch 1 trained in 14.9 min (4 decoders)
+2026-11-17 02:18:32 epoch 1 holdout (7.4 min): R=0.5893 V3=0.5634 V3a=0.5635 V3b=0.5895
+2026-11-17 02:19:07 ep 2 step 1100/1620 R=1.5928 V3=1.6917 V3a=1.6882 V3b=1.5930 4.7 clips/s mem 10.4G
+2026-11-17 02:20:29 ep 2 step 1150/1620 R=1.6159 V3=1.7272 V3a=1.7251 V3b=1.6167 4.8 clips/s mem 10.4G
+2026-11-17 02:21:52 ep 2 step 1200/1620 R=1.5654 V3=1.6682 V3a=1.6678 V3b=1.5665 4.8 clips/s mem 10.4G
+2026-11-17 02:23:15 ep 2 step 1250/1620 R=1.5628 V3=1.6579 V3a=1.6611 V3b=1.5640 4.8 clips/s mem 10.4G
+2026-11-17 02:24:37 ep 2 step 1300/1620 R=1.5695 V3=1.6664 V3a=1.6704 V3b=1.5695 4.8 clips/s mem 10.4G
+2026-11-17 02:26:00 ep 2 step 1350/1620 R=1.5556 V3=1.6551 V3a=1.6569 V3b=1.5571 4.8 clips/s mem 10.4G
+2026-11-17 02:27:22 ep 2 step 1400/1620 R=1.5425 V3=1.6390 V3a=1.6412 V3b=1.5445 4.8 clips/s mem 10.4G
+2026-11-17 02:28:45 ep 2 step 1450/1620 R=1.5370 V3=1.6347 V3a=1.6375 V3b=1.5395 4.8 clips/s mem 10.4G
+2026-11-17 02:30:07 ep 2 step 1500/1620 R=1.5384 V3=1.6355 V3a=1.6379 V3b=1.5399 4.8 clips/s mem 10.4G
+2026-11-17 02:31:30 ep 2 step 1550/1620 R=1.5392 V3=1.6369 V3a=1.6384 V3b=1.5406 4.8 clips/s mem 10.4G
+2026-11-17 02:32:53 ep 2 step 1600/1620 R=1.5386 V3=1.6352 V3a=1.6368 V3b=1.5397 4.8 clips/s mem 10.4G
+2026-11-17 02:33:26 epoch 2 trained in 14.9 min (4 decoders)
+2026-11-17 02:40:47 epoch 2 holdout (7.3 min): R=0.5859 V3=0.5604 V3a=0.5621 V3b=0.5867
+2026-11-17 02:40:48 all variants finished

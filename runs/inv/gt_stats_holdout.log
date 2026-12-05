@@ -1,0 +1,77 @@
+0028 106 cuts 0
+0031 113 cuts 0
+0043 114 cuts 0
+0048 126 cuts 0
+0050 116 cuts 5
+0056 180 cuts 0
+0057 132 cuts 7
+0070 114 cuts 0
+0073 137 cuts 4
+0101 133 cuts 0
+0112 70 cuts 0
+0114 52 cuts 0
+0131 97 cuts 0
+0132 108 cuts 0
+0155 95 cuts 0
+0160 165 cuts 0
+0167 105 cuts 0
+0174 83 cuts 0
+0175 162 cuts 0
+0189 87 cuts 3
+0191 106 cuts 3
+0208 72 cuts 0
+0236 88 cuts 2
+0251 155 cuts 2
+0258 43 cuts 0
+0262 117 cuts 7
+0275 119 cuts 0
+0280 62 cuts 0
+0304 60 cuts 0
+0305 91 cuts 2
+0315 84 cuts 0
+0321 155 cuts 0
+0336 67 cuts 0
+0346 46 cuts 0
+0356 73 cuts 0
+0387 86 cuts 0
+0404 120 cuts 0
+0411 119 cuts 0
+0421 156 cuts 3
+0434 77 cuts 0
+0442 125 cuts 1
+0447 74 cuts 0
+0457 108 cuts 0
+0459 152 cuts 7
+0468 183 cuts 0
+0481 57 cuts 0
+0485 89 cuts 0
+0490 162 cuts 0
+0492 87 cuts 0
+0498 96 cuts 0
+0510 173 cuts 0
+0516 232 cuts 0
+0522 66 cuts 1
+0529 124 cuts 0
+0531 145 cuts 3
+0548 114 cuts 0
+0560 87 cuts 0
+0574 147 cuts 3
+0578 95 cuts 5
+0583 102 cuts 2
+ceil16_cc    mean over videos 0.9105
+ceil16_nss   mean over videos 5.6067
+ceil16_sim   mean over videos 0.7431
+ceil16_kld   mean over videos 0.2250
+ceil32_cc    mean over videos 0.9867
+ceil32_nss   mean over videos 6.9631
+ceil32_sim   mean over videos 0.9029
+ceil32_kld   mean over videos 0.0391
+ceil64_cc    mean over videos 0.9989
+ceil64_nss   mean over videos 7.5802
+ceil64_sim   mean over videos 0.9712
+ceil64_kld   mean over videos 0.0051
+interp_cc    mean over videos 0.8921
+entropy      mean over videos 7.8497
+centre       mean over videos 0.3024
+change5      mean over videos 0.3709
+motion       mean over videos 0.0290

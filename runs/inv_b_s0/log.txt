@@ -1,0 +1,80 @@
+2026-11-16 00:17:50 variant L1: {'kind': 'probe', 'layer': 1, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L2: {'kind': 'probe', 'layer': 2, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L3: {'kind': 'probe', 'layer': 3, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L4: {'kind': 'probe', 'layer': 4, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L5: {'kind': 'probe', 'layer': 5, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L6: {'kind': 'probe', 'layer': 6, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L7: {'kind': 'probe', 'layer': 7, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L8: {'kind': 'probe', 'layer': 8, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L9: {'kind': 'probe', 'layer': 9, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L10: {'kind': 'probe', 'layer': 10, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L11: {'kind': 'probe', 'layer': 11, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L12: {'kind': 'probe', 'layer': 12, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L13: {'kind': 'probe', 'layer': 13, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L14: {'kind': 'probe', 'layer': 14, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L15: {'kind': 'probe', 'layer': 15, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L16: {'kind': 'probe', 'layer': 16, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L17: {'kind': 'probe', 'layer': 17, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L18: {'kind': 'probe', 'layer': 18, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L19: {'kind': 'probe', 'layer': 19, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L20: {'kind': 'probe', 'layer': 20, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L21: {'kind': 'probe', 'layer': 21, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L22: {'kind': 'probe', 'layer': 22, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L23: {'kind': 'probe', 'layer': 23, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L24: {'kind': 'probe', 'layer': 24, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L25: {'kind': 'probe', 'layer': 25, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L26: {'kind': 'probe', 'layer': 26, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L27: {'kind': 'probe', 'layer': 27, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L28: {'kind': 'probe', 'layer': 28, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L29: {'kind': 'probe', 'layer': 29, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L30: {'kind': 'probe', 'layer': 30, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L31: {'kind': 'probe', 'layer': 31, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L32: {'kind': 'probe', 'layer': 32, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L33: {'kind': 'probe', 'layer': 33, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L34: {'kind': 'probe', 'layer': 34, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L35: {'kind': 'probe', 'layer': 35, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L36: {'kind': 'probe', 'layer': 36, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L37: {'kind': 'probe', 'layer': 37, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L38: {'kind': 'probe', 'layer': 38, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L39: {'kind': 'probe', 'layer': 39, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant L40: {'kind': 'probe', 'layer': 40, 'dec': {}, 'train': {}} params 0.001M epochs 3 lr 0.001
+2026-11-16 00:17:50 variant P0: {'kind': 'prior_only', 'dec': {}, 'train': {}} params 0.000M epochs 3 lr 0.001
+2026-11-16 00:20:06 ep 0 step 50/1620 L1=2.8995 L2=2.9077 L3=2.8890 L4=2.9209 L5=2.9282 L6=2.8870 3.0 clips/s mem 8.0G
+2026-11-16 00:21:26 ep 0 step 100/1620 L1=2.8286 L2=2.8092 L3=2.7796 L4=2.7779 L5=2.7803 L6=2.7473 3.7 clips/s mem 8.0G
+2026-11-16 00:22:44 ep 0 step 150/1620 L1=2.7534 L2=2.7192 L3=2.6886 L4=2.6687 L5=2.6612 L6=2.6270 4.1 clips/s mem 8.0G
+2026-11-16 00:24:01 ep 0 step 200/1620 L1=2.7097 L2=2.6704 L3=2.6393 L4=2.6077 L5=2.5904 L6=2.5531 4.3 clips/s mem 8.0G
+2026-11-16 00:25:19 ep 0 step 250/1620 L1=2.6613 L2=2.6205 L3=2.5887 L4=2.5516 L5=2.5290 L6=2.4904 4.5 clips/s mem 8.0G
+2026-11-16 00:26:35 ep 0 step 300/1620 L1=2.6245 L2=2.5839 L3=2.5525 L4=2.5110 L5=2.4852 L6=2.4447 4.6 clips/s mem 8.0G
+2026-11-16 00:27:53 ep 0 step 350/1620 L1=2.5996 L2=2.5580 L3=2.5262 L4=2.4818 L5=2.4535 L6=2.4123 4.7 clips/s mem 8.0G
+2026-11-16 00:29:10 ep 0 step 400/1620 L1=2.5741 L2=2.5317 L3=2.5002 L4=2.4540 L5=2.4224 L6=2.3796 4.7 clips/s mem 8.0G
+2026-11-16 00:30:27 ep 0 step 450/1620 L1=2.5596 L2=2.5160 L3=2.4845 L4=2.4373 L5=2.4035 L6=2.3601 4.8 clips/s mem 8.0G
+2026-11-16 00:31:43 ep 0 step 500/1620 L1=2.5397 L2=2.4967 L3=2.4651 L4=2.4166 L5=2.3813 L6=2.3364 4.8 clips/s mem 8.0G
+2026-11-16 00:32:45 epoch 0 trained in 14.9 min (41 decoders)
+2026-11-16 00:55:36 epoch 0 holdout (22.8 min): L1=0.3321 L2=0.3395 L3=0.3455 L4=0.3548 L5=0.3639 L6=0.3727 L7=0.3747 L8=0.3780 L9=0.3801 L10=0.3941 L11=0.4002 L12=0.4044 L13=0.4074 L14=0.4111 L15=0.4172 L16=0.4258 L17=0.4361 L18=0.4420 L19=0.4554 L20=0.4625 L21=0.4670 L22=0.4780 L23=0.4821 L24=0.4882 L25=0.4921 L26=0.4945 L27=0.4979 L28=0.4998 L29=0.4986 L30=0.5018 L31=0.4984 L32=0.4962 L33=0.4980 L34=0.5002 L35=0.4946 L36=0.4925 L37=0.4925 L38=0.4922 L39=0.4909 L40=0.4906 P0=0.2942
+2026-11-16 00:55:54 ep 1 step 550/1620 L1=2.2824 L2=2.2361 L3=2.2240 L4=2.1810 L5=2.1510 L6=2.1066 4.4 clips/s mem 8.0G
+2026-11-16 00:57:13 ep 1 step 600/1620 L1=2.3305 L2=2.2769 L3=2.2525 L4=2.1997 L5=2.1576 L6=2.1120 4.9 clips/s mem 8.0G
+2026-11-16 00:58:37 ep 1 step 650/1620 L1=2.4025 L2=2.3542 L3=2.3254 L4=2.2673 L5=2.2208 L6=2.1733 4.8 clips/s mem 8.0G
+2026-11-16 00:59:49 ep 1 step 700/1620 L1=2.3816 L2=2.3351 L3=2.3064 L4=2.2491 L5=2.2032 L6=2.1561 5.1 clips/s mem 8.0G
+2026-11-16 01:01:02 ep 1 step 750/1620 L1=2.3634 L2=2.3182 L3=2.2902 L4=2.2345 L5=2.1890 L6=2.1425 5.1 clips/s mem 8.0G
+2026-11-16 01:02:14 ep 1 step 800/1620 L1=2.3469 L2=2.3011 L3=2.2722 L4=2.2160 L5=2.1696 L6=2.1223 5.2 clips/s mem 8.0G
+2026-11-16 01:03:39 ep 1 step 850/1620 L1=2.3446 L2=2.2988 L3=2.2698 L4=2.2148 L5=2.1689 L6=2.1205 5.1 clips/s mem 8.0G
+2026-11-16 01:05:00 ep 1 step 900/1620 L1=2.3417 L2=2.2954 L3=2.2659 L4=2.2105 L5=2.1640 L6=2.1153 5.1 clips/s mem 8.0G
+2026-11-16 01:06:20 ep 1 step 950/1620 L1=2.3444 L2=2.2989 L3=2.2701 L4=2.2161 L5=2.1692 L6=2.1206 5.1 clips/s mem 8.0G
+2026-11-16 01:07:46 ep 1 step 1000/1620 L1=2.3402 L2=2.2967 L3=2.2685 L4=2.2158 L5=2.1694 L6=2.1206 5.0 clips/s mem 8.0G
+2026-11-16 01:09:10 ep 1 step 1050/1620 L1=2.3438 L2=2.2992 L3=2.2707 L4=2.2165 L5=2.1692 L6=2.1192 5.0 clips/s mem 8.0G
+2026-11-16 01:09:59 epoch 1 trained in 14.4 min (41 decoders)
+2026-11-16 01:35:46 epoch 1 holdout (25.8 min): L1=0.3380 L2=0.3453 L3=0.3512 L4=0.3596 L5=0.3683 L6=0.3768 L7=0.3784 L8=0.3822 L9=0.3845 L10=0.3988 L11=0.4043 L12=0.4084 L13=0.4115 L14=0.4153 L15=0.4211 L16=0.4291 L17=0.4383 L18=0.4444 L19=0.4585 L20=0.4655 L21=0.4702 L22=0.4827 L23=0.4871 L24=0.4937 L25=0.4968 L26=0.5001 L27=0.5042 L28=0.5082 L29=0.5077 L30=0.5095 L31=0.5089 L32=0.5084 L33=0.5091 L34=0.5106 L35=0.5057 L36=0.5049 L37=0.5053 L38=0.5051 L39=0.5047 L40=0.5042 P0=0.2981
+2026-11-16 01:36:22 ep 2 step 1100/1620 L1=2.2168 L2=2.1823 L3=2.1475 L4=2.0779 L5=2.0317 L6=1.9777 4.5 clips/s mem 8.0G
+2026-11-16 01:37:46 ep 2 step 1150/1620 L1=2.3731 L2=2.3272 L3=2.2980 L4=2.2397 L5=2.1853 L6=2.1296 4.7 clips/s mem 8.0G
+2026-11-16 01:39:11 ep 2 step 1200/1620 L1=2.3550 L2=2.3078 L3=2.2795 L4=2.2237 L5=2.1732 L6=2.1206 4.7 clips/s mem 8.0G
+2026-11-16 01:40:38 ep 2 step 1250/1620 L1=2.3526 L2=2.3062 L3=2.2784 L4=2.2236 L5=2.1750 L6=2.1250 4.7 clips/s mem 8.0G
+2026-11-16 01:42:04 ep 2 step 1300/1620 L1=2.3403 L2=2.2914 L3=2.2635 L4=2.2079 L5=2.1585 L6=2.1082 4.7 clips/s mem 8.0G
+2026-11-16 01:43:21 ep 2 step 1350/1620 L1=2.3455 L2=2.2968 L3=2.2690 L4=2.2151 L5=2.1662 L6=2.1149 4.8 clips/s mem 8.0G
+2026-11-16 01:44:41 ep 2 step 1400/1620 L1=2.3392 L2=2.2914 L3=2.2636 L4=2.2092 L5=2.1602 L6=2.1082 4.8 clips/s mem 8.0G
+2026-11-16 01:46:03 ep 2 step 1450/1620 L1=2.3355 L2=2.2890 L3=2.2612 L4=2.2078 L5=2.1591 L6=2.1070 4.8 clips/s mem 8.0G
+2026-11-16 01:47:29 ep 2 step 1500/1620 L1=2.3368 L2=2.2895 L3=2.2621 L4=2.2087 L5=2.1608 L6=2.1095 4.8 clips/s mem 8.0G
+2026-11-16 01:48:55 ep 2 step 1550/1620 L1=2.3251 L2=2.2789 L3=2.2518 L4=2.1988 L5=2.1513 L6=2.1008 4.8 clips/s mem 8.0G
+2026-11-16 01:50:15 ep 2 step 1600/1620 L1=2.3321 L2=2.2855 L3=2.2584 L4=2.2060 L5=2.1592 L6=2.1093 4.8 clips/s mem 8.0G
+2026-11-16 01:50:50 epoch 2 trained in 15.1 min (41 decoders)
+2026-11-16 02:14:53 epoch 2 holdout (24.0 min): L1=0.3391 L2=0.3465 L3=0.3519 L4=0.3604 L5=0.3686 L6=0.3767 L7=0.3784 L8=0.3822 L9=0.3846 L10=0.3989 L11=0.4045 L12=0.4087 L13=0.4120 L14=0.4156 L15=0.4215 L16=0.4294 L17=0.4385 L18=0.4447 L19=0.4586 L20=0.4657 L21=0.4703 L22=0.4827 L23=0.4872 L24=0.4938 L25=0.4968 L26=0.5000 L27=0.5045 L28=0.5082 L29=0.5074 L30=0.5090 L31=0.5081 L32=0.5074 L33=0.5084 L34=0.5095 L35=0.5045 L36=0.5040 L37=0.5043 L38=0.5040 L39=0.5034 L40=0.5031 P0=0.2982
+2026-11-16 02:14:53 all variants finished

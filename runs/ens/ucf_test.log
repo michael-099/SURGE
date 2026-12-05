@@ -1,0 +1,52 @@
+2026-11-07T12:08:35+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/ucf_ft_s0 --run runs/ucf_ft_s1 --run runs/ucf_ft_s2 --dataset ucf --split val --metrics all --sigma 8.0 --out runs/ens/ucf_test.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 5/587 [00:00<00:11, 49.33it/s]Loading weights:   2%|▏         | 10/587 [00:00<00:13, 44.37it/s]Loading weights:   3%|▎         | 18/587 [00:00<00:10, 53.49it/s]Loading weights:   4%|▍         | 24/587 [00:00<00:12, 46.24it/s]Loading weights:   6%|▌         | 33/587 [00:00<00:10, 52.58it/s]Loading weights:   7%|▋         | 39/587 [00:00<00:10, 52.96it/s]Loading weights:   8%|▊         | 46/587 [00:00<00:10, 53.67it/s]Loading weights:  10%|▉         | 56/587 [00:01<00:08, 63.91it/s]Loading weights:  11%|█         | 63/587 [00:01<00:08, 59.01it/s]Loading weights:  12%|█▏        | 70/587 [00:01<00:09, 55.71it/s]Loading weights:  13%|█▎        | 78/587 [00:01<00:08, 60.05it/s]Loading weights:  14%|█▍        | 85/587 [00:01<00:08, 56.48it/s]Loading weights:  16%|█▌        | 91/587 [00:01<00:08, 55.76it/s]Loading weights:  18%|█▊        | 106/587 [00:01<00:06, 74.65it/s]Loading weights:  35%|███▍      | 204/587 [00:01<00:01, 297.04it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 306.91it/s]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 13/587 [00:00<00:06, 89.19it/s]Loading weights:   4%|▎         | 22/587 [00:00<00:11, 51.16it/s]Loading weights:   6%|▌         | 33/587 [00:00<00:09, 60.59it/s]Loading weights:   7%|▋         | 44/587 [00:00<00:07, 72.29it/s]Loading weights:   9%|▉         | 53/587 [00:00<00:08, 61.52it/s]Loading weights:  11%|█         | 63/587 [00:01<00:08, 58.26it/s]Loading weights:  13%|█▎        | 75/587 [00:01<00:07, 69.96it/s]Loading weights:  14%|█▍        | 85/587 [00:01<00:07, 69.97it/s]Loading weights:  16%|█▌        | 93/587 [00:01<00:07, 69.87it/s]Loading weights:  17%|█▋        | 102/587 [00:01<00:06, 72.73it/s]Loading weights:  20%|█▉        | 117/587 [00:01<00:05, 89.22it/s]Loading weights:  22%|██▏       | 128/587 [00:01<00:04, 93.94it/s]Loading weights:  24%|██▎       | 138/587 [00:01<00:04, 91.89it/s]Loading weights:  26%|██▌       | 150/587 [00:01<00:04, 98.53it/s]Loading weights:  32%|███▏      | 185/587 [00:02<00:02, 161.16it/s]Loading weights: 100%|██████████| 587/587 [00:02<00:00, 279.94it/s]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 4/587 [00:00<00:16, 36.06it/s]Loading weights:   2%|▏         | 10/587 [00:00<00:12, 46.51it/s]Loading weights:   3%|▎         | 18/587 [00:00<00:10, 52.55it/s]Loading weights:   4%|▍         | 24/587 [00:00<00:11, 49.33it/s]Loading weights:   6%|▌         | 34/587 [00:00<00:08, 64.14it/s]Loading weights:   7%|▋         | 41/587 [00:00<00:11, 49.01it/s]Loading weights:   9%|▉         | 54/587 [00:00<00:08, 64.71it/s]Loading weights:  11%|█         | 62/587 [00:01<00:08, 64.96it/s]Loading weights:  12%|█▏        | 69/587 [00:01<00:09, 52.93it/s]Loading weights:  13%|█▎        | 75/587 [00:01<00:09, 53.55it/s]Loading weights:  14%|█▍        | 81/587 [00:01<00:10, 48.30it/s]Loading weights:  15%|█▍        | 87/587 [00:01<00:10, 49.76it/s]Loading weights:  18%|█▊        | 104/587 [00:01<00:06, 77.45it/s]Loading weights:  25%|██▍       | 144/587 [00:01<00:02, 155.61it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 307.91it/s]
+[1/47] Diving-Side-001 cc=0.8517 nss=5.0989 sim=0.7009 kld=0.4322 auc_j=0.9730 sauc=0.8444
+[2/47] Diving-Side-002 cc=0.8804 nss=6.0246 sim=0.7182 kld=0.3255 auc_j=0.9862 sauc=0.9459
+[3/47] Diving-Side-003 cc=0.7882 nss=4.4115 sim=0.6412 kld=0.7010 auc_j=0.9620 sauc=0.8551
+[4/47] Diving-Side-004 cc=0.8635 nss=5.1161 sim=0.7081 kld=0.5216 auc_j=0.9673 sauc=0.9000
+[5/47] Golf-Swing-Back-001 cc=0.6283 nss=3.1020 sim=0.4855 kld=0.9190 auc_j=0.9394 sauc=0.8245
+[6/47] Golf-Swing-Back-002 cc=0.6067 nss=2.8214 sim=0.4990 kld=0.8834 auc_j=0.9323 sauc=0.8423
+[7/47] Golf-Swing-Back-003 cc=0.7692 nss=5.4775 sim=0.5352 kld=1.1693 auc_j=0.9206 sauc=0.7821
+[8/47] Golf-Swing-Back-004 cc=0.7155 nss=4.4832 sim=0.4682 kld=1.0684 auc_j=0.9392 sauc=0.8152
+[9/47] Golf-Swing-Back-005 cc=0.3747 nss=2.3365 sim=0.3375 kld=2.0786 auc_j=0.8011 sauc=0.6136
+[10/47] Golf-Swing-Front-001 cc=0.7460 nss=5.2024 sim=0.5721 kld=0.8277 auc_j=0.9565 sauc=0.8421
+[11/47] Kicking-Front-001 cc=0.6309 nss=2.8008 sim=0.5407 kld=0.7569 auc_j=0.9392 sauc=0.8700
+[12/47] Kicking-Front-002 cc=0.6299 nss=3.0692 sim=0.5268 kld=0.8142 auc_j=0.9380 sauc=0.7881
+[13/47] Kicking-Front-003 cc=0.7455 nss=5.4128 sim=0.5529 kld=0.6474 auc_j=0.9814 sauc=0.9230
+[14/47] Kicking-Front-004 cc=0.7168 nss=4.2206 sim=0.5526 kld=0.7131 auc_j=0.9684 sauc=0.8982
+[15/47] Kicking-Front-005 cc=0.5710 nss=2.9624 sim=0.4441 kld=1.1825 auc_j=0.9240 sauc=0.6966
+[16/47] Kicking-Front-006 cc=0.7465 nss=4.3684 sim=0.5623 kld=0.7560 auc_j=0.9604 sauc=0.8784
+[17/47] Lifting-001 cc=0.8781 nss=5.6361 sim=0.6536 kld=0.5442 auc_j=0.9602 sauc=0.8465
+[18/47] Lifting-002 cc=0.7738 nss=4.4926 sim=0.6012 kld=0.6872 auc_j=0.9456 sauc=0.7175
+[19/47] Riding-Horse-001 cc=0.7375 nss=3.2369 sim=0.5682 kld=0.7292 auc_j=0.9432 sauc=0.8918
+[20/47] Riding-Horse-002 cc=0.6536 nss=2.6534 sim=0.5415 kld=0.8014 auc_j=0.9266 sauc=0.8390
+[21/47] Riding-Horse-003 cc=0.7180 nss=3.1865 sim=0.5640 kld=0.7319 auc_j=0.9366 sauc=0.8307
+[22/47] Riding-Horse-004 cc=0.6223 nss=2.5844 sim=0.5207 kld=0.9061 auc_j=0.9139 sauc=0.8220
+[23/47] Run-Side-001 cc=0.8267 nss=5.1244 sim=0.5926 kld=0.8208 auc_j=0.9197 sauc=0.7900
+[24/47] Run-Side-002 cc=0.5957 nss=2.9102 sim=0.4950 kld=0.9518 auc_j=0.9370 sauc=0.7873
+[25/47] Run-Side-003 cc=0.6440 nss=3.0133 sim=0.5148 kld=0.9130 auc_j=0.9345 sauc=0.7057
+[26/47] Run-Side-004 cc=0.6825 nss=3.4742 sim=0.5411 kld=0.8478 auc_j=0.9449 sauc=0.7892
+[27/47] SkateBoarding-Front-001 cc=0.7465 nss=4.2583 sim=0.5890 kld=0.5759 auc_j=0.9625 sauc=0.8542
+[28/47] SkateBoarding-Front-002 cc=0.6831 nss=3.5902 sim=0.6059 kld=0.6188 auc_j=0.9427 sauc=0.8288
+[29/47] SkateBoarding-Front-003 cc=0.7460 nss=3.5361 sim=0.6328 kld=0.5203 auc_j=0.9571 sauc=0.8308
+[30/47] SkateBoarding-Front-004 cc=0.6799 nss=4.1449 sim=0.5730 kld=0.6608 auc_j=0.9635 sauc=0.8946
+[31/47] Swing-Bench-001 cc=0.8128 nss=3.5554 sim=0.6750 kld=0.4364 auc_j=0.9433 sauc=0.7909
+[32/47] Swing-Bench-002 cc=0.7734 nss=3.3561 sim=0.6443 kld=0.5146 auc_j=0.9447 sauc=0.7069
+[33/47] Swing-Bench-003 cc=0.7408 nss=3.1560 sim=0.6108 kld=0.6298 auc_j=0.9315 sauc=0.7079
+[34/47] Swing-Bench-004 cc=0.6467 nss=2.5464 sim=0.5755 kld=0.6690 auc_j=0.9216 sauc=0.6315
+[35/47] Swing-Bench-005 cc=0.6264 nss=2.4782 sim=0.5621 kld=0.7025 auc_j=0.9193 sauc=0.6983
+[36/47] Swing-Bench-006 cc=0.8158 nss=4.9080 sim=0.6379 kld=0.6153 auc_j=0.9624 sauc=0.8553
+[37/47] Swing-SideAngle-001 cc=0.8949 nss=5.4387 sim=0.7120 kld=0.3779 auc_j=0.9749 sauc=0.8637
+[38/47] Swing-SideAngle-002 cc=0.8654 nss=5.4188 sim=0.6896 kld=0.5143 auc_j=0.9647 sauc=0.8592
+[39/47] Swing-SideAngle-003 cc=0.8410 nss=5.2337 sim=0.6554 kld=0.6068 auc_j=0.9594 sauc=0.8399
+[40/47] Swing-SideAngle-004 cc=0.8489 nss=5.0108 sim=0.6594 kld=0.5924 auc_j=0.9560 sauc=0.8347
+[41/47] Walk-Front-001 cc=0.7099 nss=3.1206 sim=0.5946 kld=0.7398 auc_j=0.9259 sauc=0.7244
+[42/47] Walk-Front-002 cc=0.7933 nss=4.1987 sim=0.6202 kld=0.7214 auc_j=0.9374 sauc=0.8168
+[43/47] Walk-Front-003 cc=0.7152 nss=3.8574 sim=0.5634 kld=0.8152 auc_j=0.9351 sauc=0.8066
+[44/47] Walk-Front-004 cc=0.8310 nss=5.4784 sim=0.6380 kld=0.6796 auc_j=0.9468 sauc=0.8348
+[45/47] Walk-Front-005 cc=0.8545 nss=5.2136 sim=0.6679 kld=0.5188 auc_j=0.9672 sauc=0.8936
+[46/47] Walk-Front-006 cc=0.7492 nss=4.4354 sim=0.5126 kld=0.9662 auc_j=0.9442 sauc=0.8661
+[47/47] Walk-Front-007 cc=0.6852 nss=3.1356 sim=0.5588 kld=0.9853 auc_j=0.9108 sauc=0.8431
+MEAN cc=0.7331 nss=4.0275 sim=0.5833 kld=0.7487 auc_j=0.9430 sauc=0.8153

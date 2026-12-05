@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 7/587 [00:00<00:08, 66.54it/s]Loading weights:   3%|▎         | 16/587 [00:00<00:07, 75.68it/s]Loading weights:   4%|▍         | 24/587 [00:00<00:08, 67.46it/s]Loading weights:   5%|▌         | 31/587 [00:00<00:09, 59.27it/s]Loading weights:   7%|▋         | 41/587 [00:00<00:08, 63.05it/s]Loading weights:   8%|▊         | 48/587 [00:00<00:10, 51.53it/s]Loading weights:  10%|▉         | 56/587 [00:00<00:09, 57.11it/s]Loading weights:  12%|█▏        | 70/587 [00:01<00:06, 76.10it/s]Loading weights:  13%|█▎        | 79/587 [00:01<00:09, 52.60it/s]Loading weights:  15%|█▍        | 86/587 [00:01<00:10, 48.52it/s]Loading weights:  17%|█▋        | 97/587 [00:01<00:08, 60.00it/s]Loading weights:  18%|█▊        | 107/587 [00:01<00:07, 65.70it/s]Loading weights:  21%|██        | 121/587 [00:01<00:05, 82.61it/s]Loading weights:  44%|████▍     | 257/587 [00:01<00:00, 386.30it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 295.73it/s]
+2026-11-07 15:31:23 decoder initialized from runs/main_b1_s2/best.pt
+2026-11-07 15:31:23 params: decoder 6.99M, LoRA 0.00M, backbone 326.0M
+2026-11-07 15:32:49 ep 0 step 50/564 loss 1.7172 cc 0.6396 nss 3.443 4.7 clips/s mem 7.2G
+2026-11-07 15:33:15 ep 0 step 100/564 loss 1.5565 cc 0.6673 nss 3.641 7.2 clips/s mem 7.2G
+2026-11-07 15:33:41 ep 0 step 150/564 loss 1.4908 cc 0.6788 nss 3.724 8.7 clips/s mem 7.2G
+2026-11-07 15:34:01 epoch 0 done in 2.6 min
+2026-11-07 15:34:43 epoch 0 holdout cc=0.6736 nss=4.3021 sim=0.5186 kld=0.9778 (0.7 min)
+2026-11-07 15:34:43 new best holdout CC 0.6736 at epoch 0
+2026-11-07 15:34:51 ep 1 step 200/564 loss 1.1206 cc 0.7406 nss 4.154 12.0 clips/s mem 7.2G
+2026-11-07 15:35:18 ep 1 step 250/564 loss 1.2227 cc 0.7207 nss 4.034 14.5 clips/s mem 7.2G
+2026-11-07 15:35:44 ep 1 step 300/564 loss 1.2121 cc 0.7241 nss 4.057 14.7 clips/s mem 7.2G
+2026-11-07 15:36:11 ep 1 step 350/564 loss 1.2006 cc 0.7265 nss 4.091 14.8 clips/s mem 7.2G
+2026-11-07 15:36:24 epoch 1 done in 1.7 min
+2026-11-07 15:37:06 epoch 1 holdout cc=0.6756 nss=4.3151 sim=0.5188 kld=0.9709 (0.7 min)
+2026-11-07 15:37:06 new best holdout CC 0.6756 at epoch 1
+2026-11-07 15:37:20 ep 2 step 400/564 loss 1.0258 cc 0.7594 nss 4.303 13.6 clips/s mem 7.2G
+2026-11-07 15:37:47 ep 2 step 450/564 loss 1.0401 cc 0.7558 nss 4.312 14.7 clips/s mem 7.2G
+2026-11-07 15:38:13 ep 2 step 500/564 loss 1.0313 cc 0.7564 nss 4.322 14.9 clips/s mem 7.2G
+2026-11-07 15:38:40 ep 2 step 550/564 loss 1.0253 cc 0.7574 nss 4.339 14.9 clips/s mem 7.2G
+2026-11-07 15:38:47 epoch 2 done in 1.7 min
+2026-11-07 15:39:29 epoch 2 holdout cc=0.6631 nss=4.2837 sim=0.5180 kld=1.0167 (0.7 min)
+2026-11-07 15:39:29 training finished

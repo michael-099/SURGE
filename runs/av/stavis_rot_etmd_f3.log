@@ -1,0 +1,8 @@
+2026-11-08T17:25:57+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_etmd_f3 --dataset etmd_f3 --split val --metrics all --sigma 16.0 --audio-rotate --out runs/av/stavis_rot_etmd_f3.json
+audio rotated: [('DEP_1_color', 'DEP_2_color'), ('DEP_2_color', 'LOR_1_color'), ('LOR_1_color', 'LOR_2_color'), ('LOR_2_color', 'DEP_1_color')]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 13/587 [00:00<00:06, 82.97it/s]Loading weights:   4%|▎         | 22/587 [00:00<00:08, 63.61it/s]Loading weights:   6%|▌         | 34/587 [00:00<00:07, 71.48it/s]Loading weights:   7%|▋         | 42/587 [00:00<00:08, 64.61it/s]Loading weights:   8%|▊         | 49/587 [00:00<00:08, 62.49it/s]Loading weights:  10%|▉         | 56/587 [00:00<00:09, 54.24it/s]Loading weights:  11%|█         | 64/587 [00:01<00:09, 56.76it/s]Loading weights:  12%|█▏        | 73/587 [00:01<00:08, 63.26it/s]Loading weights:  14%|█▍        | 82/587 [00:01<00:07, 65.45it/s]Loading weights:  15%|█▌        | 89/587 [00:01<00:07, 62.37it/s]Loading weights:  19%|█▉        | 112/587 [00:01<00:04, 101.93it/s]Loading weights:  25%|██▌       | 148/587 [00:01<00:02, 163.94it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 348.93it/s]
+[1/4] DEP_1_color cc=0.7260 nss=4.0288 sim=0.5571 kld=0.8424 auc_j=0.9586 sauc=0.7890
+[2/4] DEP_2_color cc=0.6849 nss=3.4317 sim=0.5352 kld=0.9162 auc_j=0.9435 sauc=0.7105
+[3/4] LOR_1_color cc=0.6558 nss=3.9203 sim=0.4877 kld=1.0239 auc_j=0.9431 sauc=0.8231
+[4/4] LOR_2_color cc=0.6288 nss=3.3555 sim=0.4753 kld=1.0380 auc_j=0.9359 sauc=0.7595
+MEAN cc=0.6739 nss=3.6841 sim=0.5138 kld=0.9551 auc_j=0.9453 sauc=0.7705

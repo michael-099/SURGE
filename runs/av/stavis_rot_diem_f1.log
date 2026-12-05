@@ -1,0 +1,21 @@
+2026-11-08T14:56:29+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_diem_f1 --dataset diem_f1 --split val --metrics all --sigma 4.0 --audio-rotate --out runs/av/stavis_rot_diem_f1.json
+audio rotated: [('BBC_life_in_cold_blood_1278x710', 'BBC_wildlife_serpent_1280x704'), ('BBC_wildlife_serpent_1280x704', 'DIY_SOS_1280x712'), ('DIY_SOS_1280x712', 'advert_bbc4_bees_1024x576'), ('advert_bbc4_bees_1024x576', 'advert_bbc4_library_1024x576'), ('advert_bbc4_library_1024x576', 'advert_iphone_1272x720'), ('advert_iphone_1272x720', 'harry_potter_6_trailer_1280x544'), ('harry_potter_6_trailer_1280x544', 'music_gummybear_880x720'), ('music_gummybear_880x720', 'music_trailer_nine_inch_nails_1280x720'), ('music_trailer_nine_inch_nails_1280x720', 'nightlife_in_mozambique_1280x580'), ('nightlife_in_mozambique_1280x580', 'one_show_1280x712'), ('one_show_1280x712', 'pingpong_angle_shot_960x720'), ('pingpong_angle_shot_960x720', 'pingpong_no_bodies_960x720'), ('pingpong_no_bodies_960x720', 'sport_scramblers_1280x720'), ('sport_scramblers_1280x720', 'sport_wimbledon_federer_final_1280x704'), ('sport_wimbledon_federer_final_1280x704', 'tv_uni_challenge_final_1280x712'), ('tv_uni_challenge_final_1280x712', 'university_forum_construction_ionic_1280x720'), ('university_forum_construction_ionic_1280x720', 'BBC_life_in_cold_blood_1278x710')]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 7/587 [00:00<00:09, 62.88it/s]Loading weights:   2%|▏         | 14/587 [00:00<00:12, 46.15it/s]Loading weights:   3%|▎         | 20/587 [00:00<00:12, 46.58it/s]Loading weights:   4%|▍         | 25/587 [00:00<00:12, 46.14it/s]Loading weights:   5%|▌         | 31/587 [00:00<00:12, 45.23it/s]Loading weights:   6%|▌         | 36/587 [00:00<00:12, 45.04it/s]Loading weights:   7%|▋         | 44/587 [00:00<00:10, 53.31it/s]Loading weights:   9%|▊         | 50/587 [00:01<00:10, 51.34it/s]Loading weights:  10%|█         | 60/587 [00:01<00:08, 60.09it/s]Loading weights:  11%|█▏        | 67/587 [00:01<00:08, 60.97it/s]Loading weights:  13%|█▎        | 76/587 [00:01<00:08, 59.33it/s]Loading weights:  14%|█▍        | 85/587 [00:01<00:08, 62.68it/s]Loading weights:  16%|█▌        | 94/587 [00:01<00:07, 67.31it/s]Loading weights:  19%|█▊        | 109/587 [00:01<00:05, 86.40it/s]Loading weights:  43%|████▎     | 253/587 [00:01<00:00, 430.09it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 310.60it/s]
+[1/17] BBC_life_in_cold_blood_1278x710 cc=0.7274 nss=2.7150 sim=0.5871 kld=0.6269 auc_j=0.9310 sauc=0.7514
+[2/17] BBC_wildlife_serpent_1280x704 cc=0.7109 nss=2.4083 sim=0.5660 kld=0.7012 auc_j=0.9229 sauc=0.7335
+[3/17] DIY_SOS_1280x712 cc=0.7936 nss=3.3592 sim=0.6208 kld=0.5550 auc_j=0.9369 sauc=0.7642
+[4/17] advert_bbc4_bees_1024x576 cc=0.6968 nss=2.1655 sim=0.5558 kld=0.7585 auc_j=0.8787 sauc=0.6710
+[5/17] advert_bbc4_library_1024x576 cc=0.4330 nss=1.4753 sim=0.3995 kld=1.2563 auc_j=0.8543 sauc=0.5718
+[6/17] advert_iphone_1272x720 cc=0.7167 nss=2.9341 sim=0.5688 kld=0.6671 auc_j=0.9376 sauc=0.7471
+[7/17] harry_potter_6_trailer_1280x544 cc=0.8581 nss=3.7258 sim=0.6820 kld=0.4018 auc_j=0.9556 sauc=0.7761
+[8/17] music_gummybear_880x720 cc=0.4905 nss=1.9136 sim=0.4248 kld=1.1363 auc_j=0.9175 sauc=0.6153
+[9/17] music_trailer_nine_inch_nails_1280x720 cc=0.6654 nss=2.9957 sim=0.5151 kld=0.8555 auc_j=0.9474 sauc=0.7980
+[10/17] nightlife_in_mozambique_1280x580 cc=0.8042 nss=2.7506 sim=0.6595 kld=0.4470 auc_j=0.9363 sauc=0.7891
+[11/17] one_show_1280x712 cc=0.8913 nss=5.0131 sim=0.6891 kld=0.3997 auc_j=0.9618 sauc=0.8538
+[12/17] pingpong_angle_shot_960x720 cc=0.6383 nss=2.2933 sim=0.5296 kld=0.7517 auc_j=0.9127 sauc=0.6915
+[13/17] pingpong_no_bodies_960x720 cc=0.6500 nss=1.8888 sim=0.5235 kld=0.7500 auc_j=0.8846 sauc=0.6588
+[14/17] sport_scramblers_1280x720 cc=0.7859 nss=3.6195 sim=0.6041 kld=0.5687 auc_j=0.9491 sauc=0.7597
+[15/17] sport_wimbledon_federer_final_1280x704 cc=0.7059 nss=2.8581 sim=0.5311 kld=0.7894 auc_j=0.9150 sauc=0.7608
+[16/17] tv_uni_challenge_final_1280x712 cc=0.7488 nss=3.2594 sim=0.5942 kld=0.6506 auc_j=0.9176 sauc=0.7582
+[17/17] university_forum_construction_ionic_1280x720 cc=0.6887 nss=1.9754 sim=0.5735 kld=0.6956 auc_j=0.8818 sauc=0.6700
+MEAN cc=0.7062 nss=2.7853 sim=0.5661 kld=0.7065 auc_j=0.9200 sauc=0.7277

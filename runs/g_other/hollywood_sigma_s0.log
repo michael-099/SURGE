@@ -1,0 +1,91 @@
+2026-11-09T16:11:20+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/g_hollywood_s0 --dataset hollywood_vig --split holdout --frame-step 5 --out runs/g_other/hollywood_sigma_s0.json
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 9/843 [00:00<00:13, 62.75it/s]Loading weights:   2%|▏         | 16/843 [00:00<00:18, 45.63it/s]Loading weights:   3%|▎         | 23/843 [00:00<00:15, 52.31it/s]Loading weights:   4%|▎         | 30/843 [00:00<00:15, 52.82it/s]Loading weights:   4%|▍         | 36/843 [00:00<00:17, 46.82it/s]Loading weights:   5%|▍         | 41/843 [00:00<00:18, 44.54it/s]Loading weights:   5%|▌         | 46/843 [00:01<00:19, 41.31it/s]Loading weights:   6%|▌         | 52/843 [00:01<00:17, 44.72it/s]Loading weights:   7%|▋         | 59/843 [00:01<00:18, 42.87it/s]Loading weights:   8%|▊         | 64/843 [00:01<00:17, 44.19it/s]Loading weights:   8%|▊         | 71/843 [00:01<00:16, 46.74it/s]Loading weights:   9%|▉         | 77/843 [00:01<00:19, 38.41it/s]Loading weights:  10%|▉         | 82/843 [00:02<00:27, 27.88it/s]Loading weights:  10%|█         | 86/843 [00:02<00:25, 29.41it/s]Loading weights:  11%|█         | 90/843 [00:02<00:26, 28.24it/s]Loading weights:  11%|█▏        | 95/843 [00:02<00:24, 30.93it/s]Loading weights:  12%|█▏        | 99/843 [00:02<00:23, 31.09it/s]Loading weights:  12%|█▏        | 103/843 [00:02<00:26, 28.37it/s]Loading weights:  13%|█▎        | 107/843 [00:02<00:24, 30.09it/s]Loading weights:  14%|█▎        | 115/843 [00:03<00:18, 39.22it/s]Loading weights:  14%|█▍        | 120/843 [00:03<00:18, 39.25it/s]Loading weights:  15%|█▌        | 127/843 [00:03<00:16, 42.33it/s]Loading weights:  16%|█▌        | 134/843 [00:03<00:16, 43.07it/s]Loading weights:  16%|█▋        | 139/843 [00:03<00:18, 37.67it/s]Loading weights:  17%|█▋        | 143/843 [00:03<00:20, 34.35it/s]Loading weights:  17%|█▋        | 147/843 [00:03<00:20, 34.69it/s]Loading weights:  18%|█▊        | 151/843 [00:04<00:24, 28.69it/s]Loading weights:  18%|█▊        | 155/843 [00:04<00:30, 22.88it/s]Loading weights:  19%|█▉        | 159/843 [00:04<00:26, 25.38it/s]Loading weights:  19%|█▉        | 162/843 [00:04<00:28, 24.12it/s]Loading weights:  20%|██        | 169/843 [00:04<00:20, 32.27it/s]Loading weights:  21%|██        | 176/843 [00:04<00:17, 37.39it/s]Loading weights:  22%|██▏       | 186/843 [00:05<00:16, 40.09it/s]Loading weights:  23%|██▎       | 191/843 [00:05<00:16, 39.93it/s]Loading weights:  25%|██▌       | 212/843 [00:05<00:08, 74.58it/s]Loading weights:  41%|████      | 346/843 [00:05<00:01, 356.99it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 153.94it/s]
+predicted actioncliptrain00005
+predicted actioncliptrain00008
+predicted actioncliptrain00019
+predicted actioncliptrain00021
+predicted actioncliptrain00027
+predicted actioncliptrain00028
+predicted actioncliptrain00029
+predicted actioncliptrain00034
+predicted actioncliptrain00035
+predicted actioncliptrain00058
+predicted actioncliptrain00070
+predicted actioncliptrain00074
+predicted actioncliptrain00077
+predicted actioncliptrain00094
+predicted actioncliptrain00099
+predicted actioncliptrain00124
+predicted actioncliptrain00144
+predicted actioncliptrain00145
+predicted actioncliptrain00149
+predicted actioncliptrain00150
+predicted actioncliptrain00151
+predicted actioncliptrain00170
+predicted actioncliptrain00195
+predicted actioncliptrain00211
+predicted actioncliptrain00225
+predicted actioncliptrain00237
+predicted actioncliptrain00242
+predicted actioncliptrain00243
+predicted actioncliptrain00265
+predicted actioncliptrain00270
+predicted actioncliptrain00271
+predicted actioncliptrain00275
+predicted actioncliptrain00278
+predicted actioncliptrain00280
+predicted actioncliptrain00281
+predicted actioncliptrain00282
+predicted actioncliptrain00286
+predicted actioncliptrain00304
+predicted actioncliptrain00337
+predicted actioncliptrain00357
+predicted actioncliptrain00365
+predicted actioncliptrain00375
+predicted actioncliptrain00390
+predicted actioncliptrain00396
+predicted actioncliptrain00417
+predicted actioncliptrain00422
+predicted actioncliptrain00439
+predicted actioncliptrain00450
+predicted actioncliptrain00456
+predicted actioncliptrain00465
+predicted actioncliptrain00466
+predicted actioncliptrain00468
+predicted actioncliptrain00498
+predicted actioncliptrain00505
+predicted actioncliptrain00513
+predicted actioncliptrain00518
+predicted actioncliptrain00535
+predicted actioncliptrain00540
+predicted actioncliptrain00548
+predicted actioncliptrain00573
+predicted actioncliptrain00578
+predicted actioncliptrain00609
+predicted actioncliptrain00614
+predicted actioncliptrain00653
+predicted actioncliptrain00655
+predicted actioncliptrain00667
+predicted actioncliptrain00677
+predicted actioncliptrain00684
+predicted actioncliptrain00700
+predicted actioncliptrain00704
+predicted actioncliptrain00708
+predicted actioncliptrain00743
+predicted actioncliptrain00744
+predicted actioncliptrain00768
+predicted actioncliptrain00772
+predicted actioncliptrain00781
+predicted actioncliptrain00791
+predicted actioncliptrain00792
+predicted actioncliptrain00798
+predicted actioncliptrain00805
+predicted actioncliptrain00810
+predicted actioncliptrain00822
+sigma 0.0: cc=0.7103 nss=4.4687 sim=0.5552 kld=0.8253
+sigma 4.0: cc=0.7125 nss=4.4371 sim=0.5559 kld=0.8215
+sigma 8.0: cc=0.7167 nss=4.3449 sim=0.5562 kld=0.8144
+sigma 12.0: cc=0.7194 nss=4.2077 sim=0.5529 kld=0.8115
+sigma 16.0: cc=0.7179 nss=4.0430 sim=0.5435 kld=0.8190
+sigma 24.0: cc=0.7008 nss=3.6850 sim=0.5087 kld=0.8713
+BEST SIGMA 12.0

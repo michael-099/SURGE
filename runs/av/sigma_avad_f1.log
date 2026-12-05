@@ -1,0 +1,12 @@
+2026-11-08T17:39:16+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/stavis_av_avad_f1 --dataset avad_f1 --split holdout --frame-step 2 --out runs/av/sigma_avad_f1.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 13/587 [00:00<00:05, 102.00it/s]Loading weights:   4%|▍         | 24/587 [00:00<00:10, 51.30it/s] Loading weights:   6%|▌         | 34/587 [00:00<00:08, 62.55it/s]Loading weights:   7%|▋         | 42/587 [00:00<00:09, 57.95it/s]Loading weights:   8%|▊         | 49/587 [00:00<00:08, 60.21it/s]Loading weights:  10%|█         | 59/587 [00:00<00:07, 70.36it/s]Loading weights:  11%|█▏        | 67/587 [00:01<00:08, 60.72it/s]Loading weights:  13%|█▎        | 74/587 [00:01<00:09, 55.16it/s]Loading weights:  14%|█▎        | 80/587 [00:01<00:09, 55.52it/s]Loading weights:  15%|█▍        | 88/587 [00:01<00:08, 60.39it/s]Loading weights:  16%|█▌        | 95/587 [00:01<00:08, 57.77it/s]Loading weights:  18%|█▊        | 103/587 [00:01<00:07, 61.64it/s]Loading weights:  21%|██        | 123/587 [00:01<00:04, 93.30it/s]Loading weights:  60%|██████    | 354/587 [00:01<00:00, 654.84it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 301.97it/s]
+predicted V42_Violin2
+predicted V28_Dog1
+predicted V39_Guitar4
+sigma 0.0: cc=0.7599 nss=4.8867 sim=0.5916 kld=0.7347
+sigma 4.0: cc=0.7617 nss=4.8688 sim=0.5920 kld=0.7316
+sigma 8.0: cc=0.7650 nss=4.8087 sim=0.5918 kld=0.7254
+sigma 12.0: cc=0.7669 nss=4.7081 sim=0.5884 kld=0.7214
+sigma 16.0: cc=0.7654 nss=4.5744 sim=0.5800 kld=0.7244
+sigma 24.0: cc=0.7493 nss=4.2489 sim=0.5489 kld=0.7599
+BEST SIGMA 12.0

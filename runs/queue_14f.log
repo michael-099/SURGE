@@ -1,0 +1,7 @@
+2026-11-13T18:50:37+03:00 queue 14E ended: 2026-11-13T18:49:47+03:00 queue 14E done
+2026-11-13T18:53:10+03:00 smoke test passed
+| Dataset | Visual | Maps (matched) | Maps (rotated) | Maps - visual [95 % CI, videos] | Matched - rotated [95 % CI] | Helps? |
+|---|---|---|---|---|---|---|
+| coutrot2 | 0.8203 | 0.8220 | 0.8213 | +0.0017 [+0.0001, +0.0036] | +0.0007 [-0.0002, +0.0021] | no |
+STAGE1 FAIL
+2026-11-13T19:49:34+03:00 stage 1 did not pass (rule 14F); queue 14F done

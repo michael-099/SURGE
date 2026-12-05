@@ -1,0 +1,11 @@
+2026-11-08T18:52:03+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/stavis_av_summe_f2 --dataset summe_f2 --split holdout --frame-step 2 --out runs/av/sigma_summe_f2.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 7/587 [00:00<00:09, 63.11it/s]Loading weights:   2%|▏         | 14/587 [00:00<00:11, 50.33it/s]Loading weights:   4%|▍         | 25/587 [00:00<00:08, 70.00it/s]Loading weights:   6%|▌         | 33/587 [00:00<00:10, 52.01it/s]Loading weights:  10%|▉         | 57/587 [00:00<00:05, 97.09it/s]Loading weights:  12%|█▏        | 69/587 [00:00<00:06, 78.27it/s]Loading weights:  13%|█▎        | 79/587 [00:01<00:08, 62.01it/s]Loading weights:  15%|█▍        | 87/587 [00:01<00:10, 49.34it/s]Loading weights:  16%|█▌        | 95/587 [00:01<00:09, 53.58it/s]Loading weights:  19%|█▉        | 114/587 [00:01<00:05, 79.86it/s]Loading weights:  57%|█████▋    | 332/587 [00:01<00:00, 533.34it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 327.66it/s]
+predicted Car_railcrossing
+predicted Excavators_river_crossing
+sigma 0.0: cc=0.5330 nss=2.6514 sim=0.4230 kld=1.2842
+sigma 4.0: cc=0.5342 nss=2.6484 sim=0.4231 kld=1.2809
+sigma 8.0: cc=0.5369 nss=2.6361 sim=0.4229 kld=1.2730
+sigma 12.0: cc=0.5397 nss=2.6135 sim=0.4218 kld=1.2642
+sigma 16.0: cc=0.5415 nss=2.5818 sim=0.4192 kld=1.2578
+sigma 24.0: cc=0.5402 nss=2.4988 sim=0.4090 kld=1.2593
+BEST SIGMA 16.0

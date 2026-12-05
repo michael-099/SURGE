@@ -1,0 +1,18 @@
+2026-11-16T21:35:28+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/vitg_s0 --metrics cc,nss,sim,kld --dataset avad_f2 --split val --sigma 8 --frame-step 5 --save-small runs/inv/zs_small/stavis_avad_f2 --out runs/review/inv/zs_stavis_avad_f2.json
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   1%|          | 6/843 [00:00<00:24, 34.03it/s]Loading weights:   2%|▏         | 13/843 [00:00<00:19, 42.86it/s]Loading weights:   2%|▏         | 18/843 [00:00<00:19, 42.58it/s]Loading weights:   3%|▎         | 23/843 [00:00<00:38, 21.06it/s]Loading weights:   3%|▎         | 27/843 [00:01<00:42, 19.12it/s]Loading weights:   4%|▍         | 32/843 [00:01<00:40, 20.19it/s]Loading weights:   4%|▍         | 37/843 [00:01<00:35, 22.90it/s]Loading weights:   5%|▍         | 40/843 [00:01<00:38, 20.84it/s]Loading weights:   6%|▌         | 47/843 [00:01<00:28, 28.25it/s]Loading weights:   6%|▌         | 52/843 [00:01<00:25, 30.86it/s]Loading weights:   7%|▋         | 56/843 [00:02<00:32, 24.16it/s]Loading weights:   7%|▋         | 62/843 [00:02<00:26, 29.86it/s]Loading weights:   9%|▊         | 72/843 [00:02<00:19, 39.56it/s]Loading weights:   9%|▉         | 77/843 [00:02<00:25, 30.19it/s]Loading weights:  10%|▉         | 81/843 [00:03<00:30, 24.60it/s]Loading weights:  11%|█         | 90/843 [00:03<00:23, 31.42it/s]Loading weights:  11%|█         | 94/843 [00:03<00:26, 28.28it/s]Loading weights:  12%|█▏        | 103/843 [00:03<00:19, 37.15it/s]Loading weights:  13%|█▎        | 108/843 [00:03<00:24, 30.29it/s]Loading weights:  13%|█▎        | 112/843 [00:04<00:34, 21.17it/s]Loading weights:  14%|█▎        | 115/843 [00:04<00:38, 19.02it/s]Loading weights:  15%|█▍        | 124/843 [00:04<00:26, 26.70it/s]Loading weights:  17%|█▋        | 143/843 [00:04<00:13, 51.77it/s]Loading weights:  23%|██▎       | 195/843 [00:04<00:04, 134.46it/s]Loading weights:  45%|████▍     | 377/843 [00:04<00:00, 467.26it/s]Loading weights: 100%|██████████| 843/843 [00:04<00:00, 169.38it/s]
+[1/15] V22_Tap2 cc=0.5611 nss=3.1373 sim=0.4496 kld=1.4104
+[2/15] V34_Beat cc=0.6520 nss=3.0193 sim=0.5347 kld=0.8658
+[3/15] V35_Squirrel cc=0.7206 nss=3.3781 sim=0.5645 kld=1.1559
+[4/15] V3_Speech3 cc=0.8740 nss=7.4302 sim=0.6680 kld=0.5402
+[5/15] V11_News4 cc=0.6850 nss=4.8813 sim=0.5155 kld=0.9405
+[6/15] V45_Darbuka2 cc=0.7082 nss=4.1579 sim=0.5250 kld=0.7385
+[7/15] V38_Guitar3 cc=0.4886 nss=2.9021 sim=0.3973 kld=1.3352
+[8/15] V14_Conservation3 cc=0.7773 nss=5.0915 sim=0.5641 kld=0.8420
+[9/15] V8_News1 cc=0.7883 nss=5.8596 sim=0.5877 kld=0.6866
+[10/15] V44_Darbuka1 cc=0.4938 nss=3.0914 sim=0.4059 kld=1.1411
+[11/15] V1_Speech1 cc=0.8151 nss=5.6281 sim=0.5988 kld=0.6147
+[12/15] V36_Guitar1 cc=0.6280 nss=3.2445 sim=0.5090 kld=0.7961
+[13/15] V2_Speech2 cc=0.7373 nss=3.1655 sim=0.5853 kld=0.6714
+[14/15] V18_Soccer2 cc=0.6867 nss=2.9359 sim=0.5144 kld=0.8167
+[15/15] V39_Guitar4 cc=0.5904 nss=2.8987 sim=0.4465 kld=1.3558
+MEAN cc=0.6804 nss=4.0548 sim=0.5244 kld=0.9274

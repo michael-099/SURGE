@@ -1,0 +1,18 @@
+2026-11-08T17:40:24+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_avad_f1 --dataset avad_f1 --split val --metrics all --sigma 12.0 --out runs/av/stavis_avad_f1.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|▏         | 8/587 [00:00<00:07, 78.13it/s]Loading weights:   3%|▎         | 17/587 [00:00<00:09, 59.34it/s]Loading weights:   4%|▍         | 24/587 [00:00<00:11, 47.49it/s]Loading weights:   5%|▌         | 30/587 [00:00<00:11, 46.84it/s]Loading weights:   6%|▌         | 35/587 [00:00<00:12, 44.82it/s]Loading weights:   7%|▋         | 40/587 [00:00<00:12, 43.27it/s]Loading weights:   8%|▊         | 48/587 [00:00<00:10, 51.47it/s]Loading weights:   9%|▉         | 54/587 [00:01<00:10, 52.17it/s]Loading weights:  10%|█         | 60/587 [00:01<00:12, 42.86it/s]Loading weights:  11%|█▏        | 67/587 [00:01<00:10, 48.98it/s]Loading weights:  12%|█▏        | 73/587 [00:01<00:10, 51.37it/s]Loading weights:  13%|█▎        | 79/587 [00:01<00:09, 51.90it/s]Loading weights:  16%|█▌        | 95/587 [00:01<00:06, 80.29it/s]Loading weights:  20%|██        | 119/587 [00:01<00:03, 120.57it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 315.35it/s]
+[1/15] V32_Dancers cc=0.6009 nss=2.7752 sim=0.4807 kld=0.9913 auc_j=0.9230 sauc=0.7351
+[2/15] V6_Basketball1 cc=0.7201 nss=4.5075 sim=0.5660 kld=0.7164 auc_j=0.9622 sauc=0.8371
+[3/15] V33_Harp cc=0.6806 nss=2.9800 sim=0.4913 kld=1.0967 auc_j=0.9003 sauc=0.7103
+[4/15] V17_Soccer1 cc=0.7798 nss=4.7380 sim=0.5538 kld=0.6728 auc_j=0.9673 sauc=0.8751
+[5/15] V41_Violin1 cc=0.7273 nss=3.7691 sim=0.5691 kld=0.7518 auc_j=0.9441 sauc=0.7408
+[6/15] V29_Dog2 cc=0.7018 nss=3.2445 sim=0.5426 kld=0.9981 auc_j=0.9064 sauc=0.7090
+[7/15] V25_Piano1 cc=0.6528 nss=2.9634 sim=0.4600 kld=1.2231 auc_j=0.8892 sauc=0.7970
+[8/15] V31_Bird cc=0.8096 nss=5.6254 sim=0.6202 kld=0.4855 auc_j=0.9813 sauc=0.8858
+[9/15] V27_Piano3 cc=0.6594 nss=3.1001 sim=0.4814 kld=1.1116 auc_j=0.8878 sauc=0.7481
+[10/15] V15_Drummer1 cc=0.5609 nss=2.9271 sim=0.4412 kld=1.1305 auc_j=0.9001 sauc=0.6772
+[11/15] V23_Tap3 cc=0.4537 nss=1.8615 sim=0.4141 kld=1.2656 auc_j=0.9019 sauc=0.5323
+[12/15] V24_Tap4 cc=0.5457 nss=1.9560 sim=0.4890 kld=1.1728 auc_j=0.8844 sauc=0.5750
+[13/15] V13_Conservation2 cc=0.8445 nss=5.7334 sim=0.6264 kld=0.6507 auc_j=0.9596 sauc=0.8500
+[14/15] V9_News2 cc=0.8248 nss=6.2303 sim=0.6420 kld=0.5976 auc_j=0.9656 sauc=0.8969
+[15/15] V10_News3 cc=0.8486 nss=5.1124 sim=0.6400 kld=0.6092 auc_j=0.9586 sauc=0.7985
+MEAN cc=0.6940 nss=3.8349 sim=0.5345 kld=0.8982 auc_j=0.9288 sauc=0.7579

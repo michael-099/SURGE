@@ -1,0 +1,5 @@
+2026-11-15T23:23:40+03:00 queue 15l done; starting queue 15b
+2026-11-15T23:23:40+03:00 smoke tests passed
+2026-11-16T15:21:04+03:00 384 seed 0 holdout 0.5937722430819029 >= 0.5896: seeds 1 and 2
+A2 configuration identical to runs/vitg_s0 (except run_dir)
+2026-11-17T00:23:59+03:00 queue 15b done

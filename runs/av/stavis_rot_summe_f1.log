@@ -1,0 +1,12 @@
+2026-11-08T18:29:30+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_summe_f1 --dataset summe_f1 --split val --metrics all --sigma 12.0 --audio-rotate --out runs/av/stavis_rot_summe_f1.json
+audio rotated: [('Valparaiso_Downhill', 'Car_railcrossing'), ('Car_railcrossing', 'Bearpark_climbing'), ('Bearpark_climbing', 'Playing_on_water_slide'), ('Playing_on_water_slide', 'Fire_Domino'), ('Fire_Domino', 'Cockpit_Landing'), ('Cockpit_Landing', 'Saving_dolphines'), ('Saving_dolphines', 'Notre_Dame'), ('Notre_Dame', 'Valparaiso_Downhill')]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 11/587 [00:00<00:05, 106.13it/s]Loading weights:   4%|▎         | 22/587 [00:00<00:06, 86.58it/s] Loading weights:   5%|▌         | 31/587 [00:00<00:08, 63.49it/s]Loading weights:   6%|▋         | 38/587 [00:00<00:08, 61.70it/s]Loading weights:   8%|▊         | 45/587 [00:00<00:09, 57.38it/s]Loading weights:   9%|▉         | 54/587 [00:00<00:08, 59.35it/s]Loading weights:  11%|█         | 62/587 [00:00<00:08, 62.80it/s]Loading weights:  12%|█▏        | 69/587 [00:01<00:08, 58.17it/s]Loading weights:  13%|█▎        | 79/587 [00:01<00:07, 66.90it/s]Loading weights:  15%|█▍        | 86/587 [00:01<00:07, 63.31it/s]Loading weights:  17%|█▋        | 97/587 [00:01<00:06, 74.98it/s]Loading weights:  19%|█▊        | 109/587 [00:01<00:05, 85.91it/s]Loading weights:  22%|██▏       | 128/587 [00:01<00:04, 111.14it/s]Loading weights:  46%|████▌     | 268/587 [00:01<00:00, 452.20it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 327.60it/s]
+[1/8] Valparaiso_Downhill cc=0.6861 nss=4.2684 sim=0.4869 kld=0.9369 auc_j=0.9608 sauc=0.9033
+[2/8] Car_railcrossing cc=0.4419 nss=2.1432 sim=0.3617 kld=1.4950 auc_j=0.9006 sauc=0.7486
+[3/8] Bearpark_climbing cc=0.6594 nss=3.8060 sim=0.5040 kld=0.9993 auc_j=0.9513 sauc=0.8319
+[4/8] Playing_on_water_slide cc=0.5516 nss=2.6794 sim=0.4417 kld=1.1644 auc_j=0.9253 sauc=0.7726
+[5/8] Fire_Domino cc=0.5394 nss=2.2462 sim=0.4517 kld=1.0929 auc_j=0.9293 sauc=0.7015
+[6/8] Cockpit_Landing cc=0.5365 nss=2.3290 sim=0.4264 kld=1.2448 auc_j=0.8991 sauc=0.7062
+[7/8] Saving_dolphines cc=0.6187 nss=3.5031 sim=0.4581 kld=1.0096 auc_j=0.9537 sauc=0.8350
+[8/8] Notre_Dame cc=0.4441 nss=1.8586 sim=0.3637 kld=1.4425 auc_j=0.8754 sauc=0.7025
+MEAN cc=0.5597 nss=2.8542 sim=0.4368 kld=1.1732 auc_j=0.9244 sauc=0.7752

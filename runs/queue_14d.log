@@ -1,0 +1,25 @@
+2026-11-13T07:52:23+03:00 start runs/vitg_s3
+2026-11-13T08:43:58+03:00 end runs/vitg_s3 exit 0
+2026-11-13T08:43:58+03:00 start runs/xp_umt_l_s3
+2026-11-13T09:56:31+03:00 end runs/xp_umt_l_s3 exit 0
+2026-11-13T09:56:31+03:00 start runs/vitg_s4
+2026-11-13T10:45:36+03:00 end runs/vitg_s4 exit 0
+2026-11-13T10:45:36+03:00 start runs/xp_umt_l_s4
+2026-11-13T11:58:44+03:00 end runs/xp_umt_l_s4 exit 0
+2026-11-13T11:58:44+03:00 start runs/vitg_s5
+2026-11-13T12:48:02+03:00 end runs/vitg_s5 exit 0
+2026-11-13T12:48:02+03:00 start runs/xp_umt_l_s5
+2026-11-13T14:00:54+03:00 end runs/xp_umt_l_s5 exit 0
+2026-11-13T14:00:54+03:00 holdout vitg_s3
+2026-11-13T14:07:30+03:00 holdout vitg_s3 exit 0
+2026-11-13T14:07:30+03:00 holdout vitg_s4
+2026-11-13T14:14:08+03:00 holdout vitg_s4 exit 0
+2026-11-13T14:14:08+03:00 holdout vitg_s5
+2026-11-13T14:20:43+03:00 holdout vitg_s5 exit 0
+2026-11-13T14:20:43+03:00 holdout xp_umt_l_s3
+2026-11-13T14:29:57+03:00 holdout xp_umt_l_s3 exit 0
+2026-11-13T14:29:57+03:00 holdout xp_umt_l_s4
+2026-11-13T14:39:05+03:00 holdout xp_umt_l_s4 exit 0
+2026-11-13T14:39:05+03:00 holdout xp_umt_l_s5
+2026-11-13T14:48:12+03:00 holdout xp_umt_l_s5 exit 0
+2026-11-13T14:48:12+03:00 queue 14D done

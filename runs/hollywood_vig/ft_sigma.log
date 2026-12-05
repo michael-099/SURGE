@@ -1,0 +1,91 @@
+2026-11-06T16:13:46+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/hollywood_vig_ft --dataset hollywood_vig --split holdout --frame-step 5 --out runs/hollywood_vig/ft_sigma.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   2%|▏         | 10/587 [00:00<00:06, 92.15it/s]Loading weights:   4%|▍         | 26/587 [00:00<00:04, 119.45it/s]Loading weights:   6%|▋         | 38/587 [00:00<00:06, 88.59it/s] Loading weights:   8%|▊         | 48/587 [00:00<00:07, 75.38it/s]Loading weights:  10%|▉         | 57/587 [00:00<00:06, 76.17it/s]Loading weights:  11%|█         | 65/587 [00:00<00:07, 69.19it/s]Loading weights:  12%|█▏        | 73/587 [00:01<00:08, 61.19it/s]Loading weights:  14%|█▍        | 83/587 [00:01<00:07, 70.09it/s]Loading weights:  16%|█▌        | 91/587 [00:01<00:07, 65.51it/s]Loading weights:  18%|█▊        | 103/587 [00:01<00:06, 76.67it/s]Loading weights:  19%|█▉        | 112/587 [00:01<00:07, 65.15it/s]Loading weights:  20%|██        | 120/587 [00:01<00:07, 64.65it/s]Loading weights:  22%|██▏       | 127/587 [00:01<00:07, 64.25it/s]Loading weights:  26%|██▌       | 151/587 [00:01<00:04, 104.67it/s]Loading weights:  29%|██▉       | 172/587 [00:02<00:03, 128.35it/s]Loading weights: 100%|██████████| 587/587 [00:02<00:00, 284.92it/s]
+predicted actioncliptrain00005
+predicted actioncliptrain00008
+predicted actioncliptrain00019
+predicted actioncliptrain00021
+predicted actioncliptrain00027
+predicted actioncliptrain00028
+predicted actioncliptrain00029
+predicted actioncliptrain00034
+predicted actioncliptrain00035
+predicted actioncliptrain00058
+predicted actioncliptrain00070
+predicted actioncliptrain00074
+predicted actioncliptrain00077
+predicted actioncliptrain00094
+predicted actioncliptrain00099
+predicted actioncliptrain00124
+predicted actioncliptrain00144
+predicted actioncliptrain00145
+predicted actioncliptrain00149
+predicted actioncliptrain00150
+predicted actioncliptrain00151
+predicted actioncliptrain00170
+predicted actioncliptrain00195
+predicted actioncliptrain00211
+predicted actioncliptrain00225
+predicted actioncliptrain00237
+predicted actioncliptrain00242
+predicted actioncliptrain00243
+predicted actioncliptrain00265
+predicted actioncliptrain00270
+predicted actioncliptrain00271
+predicted actioncliptrain00275
+predicted actioncliptrain00278
+predicted actioncliptrain00280
+predicted actioncliptrain00281
+predicted actioncliptrain00282
+predicted actioncliptrain00286
+predicted actioncliptrain00304
+predicted actioncliptrain00337
+predicted actioncliptrain00357
+predicted actioncliptrain00365
+predicted actioncliptrain00375
+predicted actioncliptrain00390
+predicted actioncliptrain00396
+predicted actioncliptrain00417
+predicted actioncliptrain00422
+predicted actioncliptrain00439
+predicted actioncliptrain00450
+predicted actioncliptrain00456
+predicted actioncliptrain00465
+predicted actioncliptrain00466
+predicted actioncliptrain00468
+predicted actioncliptrain00498
+predicted actioncliptrain00505
+predicted actioncliptrain00513
+predicted actioncliptrain00518
+predicted actioncliptrain00535
+predicted actioncliptrain00540
+predicted actioncliptrain00548
+predicted actioncliptrain00573
+predicted actioncliptrain00578
+predicted actioncliptrain00609
+predicted actioncliptrain00614
+predicted actioncliptrain00653
+predicted actioncliptrain00655
+predicted actioncliptrain00667
+predicted actioncliptrain00677
+predicted actioncliptrain00684
+predicted actioncliptrain00700
+predicted actioncliptrain00704
+predicted actioncliptrain00708
+predicted actioncliptrain00743
+predicted actioncliptrain00744
+predicted actioncliptrain00768
+predicted actioncliptrain00772
+predicted actioncliptrain00781
+predicted actioncliptrain00791
+predicted actioncliptrain00792
+predicted actioncliptrain00798
+predicted actioncliptrain00805
+predicted actioncliptrain00810
+predicted actioncliptrain00822
+sigma 0.0: cc=0.7076 nss=4.4500 sim=0.5531 kld=0.8332
+sigma 4.0: cc=0.7100 nss=4.4187 sim=0.5539 kld=0.8288
+sigma 8.0: cc=0.7145 nss=4.3286 sim=0.5545 kld=0.8204
+sigma 12.0: cc=0.7176 nss=4.1945 sim=0.5516 kld=0.8160
+sigma 16.0: cc=0.7165 nss=4.0331 sim=0.5427 kld=0.8221
+sigma 24.0: cc=0.7002 nss=3.6801 sim=0.5084 kld=0.8726
+BEST SIGMA 12.0

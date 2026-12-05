@@ -1,0 +1,12 @@
+2026-11-17T03:48:37+03:00 env CUDA_VISIBLE_DEVICES= .venv/Scripts/python.exe -u scripts/inv_summary.py --part v3split
+seeds [0, 1, 2]
+V3                           cc 0.5617  diff -0.0247  95% [-0.0304, -0.0189]  90% [-0.0295, -0.0199]  -> effect  per seed -0.0269, -0.0260, -0.0212  NSS -0.178  best epochs [1, 1, 2]
+V3a                          cc 0.5635  diff -0.0229  95% [-0.0287, -0.0173]  90% [-0.0278, -0.0181]  -> effect  per seed -0.0229, -0.0259, -0.0199  NSS -0.170  best epochs [1, 1, 1]
+V3b                          cc 0.5862  diff -0.0002  95% [-0.0019, +0.0014]  90% [-0.0016, +0.0011]  -> equivalent  per seed +0.0001, +0.0002, -0.0010  NSS -0.001  best epochs [1, 1, 1]
+conv_with_clip_norms (R - V3a)         +0.0229  95% [+0.0173, +0.0287]  (descriptive)
+conv_with_frame_norms (V3b - V3)       +0.0245  95% [+0.0184, +0.0305]  (descriptive)
+clip_norms_with_conv (R - V3b)         +0.0002  95% [-0.0014, +0.0019]  (descriptive)
+clip_norms_without_conv (V3a - V3)     +0.0018  95% [-0.0011, +0.0045]  (descriptive)
+interaction (R - V3a) - (V3b - V3)     -0.0016  95% [-0.0049, +0.0018]  (descriptive)
+R of 15C2 - R of 15C (same seeds, identical stream): -0.0002 [-0.0009, +0.0004]  per seed -0.0007, -0.0003, +0.0003
+V3 of 15C2 - V3 of 15C (same seeds, identical stream): -0.0013 [-0.0036, +0.0015]  per seed -0.0032, -0.0011, +0.0005

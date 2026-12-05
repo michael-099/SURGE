@@ -1,0 +1,8 @@
+2026-11-08T15:53:34+03:00 .venv/Scripts/python.exe -u scripts/evaluate.py --run runs/stavis_av_coutrot2_f1 --dataset coutrot2_f1 --split val --metrics all --sigma 8.0 --out runs/av/stavis_coutrot2_f1.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 6/587 [00:00<00:10, 57.72it/s]Loading weights:   2%|▏         | 14/587 [00:00<00:08, 66.21it/s]Loading weights:   4%|▎         | 21/587 [00:00<00:09, 60.75it/s]Loading weights:   5%|▍         | 28/587 [00:00<00:13, 42.89it/s]Loading weights:   6%|▌         | 33/587 [00:00<00:12, 43.45it/s]Loading weights:   7%|▋         | 41/587 [00:00<00:11, 49.48it/s]Loading weights:   8%|▊         | 49/587 [00:00<00:09, 55.78it/s]Loading weights:  10%|█         | 59/587 [00:01<00:08, 62.90it/s]Loading weights:  12%|█▏        | 73/587 [00:01<00:06, 74.65it/s]Loading weights:  14%|█▍        | 81/587 [00:01<00:06, 73.97it/s]Loading weights:  15%|█▌        | 89/587 [00:01<00:07, 63.92it/s]Loading weights:  18%|█▊        | 103/587 [00:01<00:05, 81.87it/s]Loading weights:  20%|██        | 120/587 [00:01<00:04, 102.63it/s]Loading weights:  76%|███████▌  | 446/587 [00:01<00:00, 905.01it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 326.17it/s]
+[1/5] clip4 cc=0.8346 nss=7.6940 sim=0.5857 kld=0.7014 auc_j=0.9704 sauc=0.7798
+[2/5] clip15 cc=0.7948 nss=7.1274 sim=0.5766 kld=0.6920 auc_j=0.9737 sauc=0.7660
+[3/5] clip11 cc=0.7824 nss=6.3329 sim=0.5827 kld=0.7967 auc_j=0.9520 sauc=0.5762
+[4/5] clip14 cc=0.8327 nss=7.4208 sim=0.6178 kld=0.6362 auc_j=0.9747 sauc=0.7829
+[5/5] clip2 cc=0.8782 nss=7.2478 sim=0.6653 kld=0.5734 auc_j=0.9660 sauc=0.7679
+MEAN cc=0.8246 nss=7.1646 sim=0.6056 kld=0.6800 auc_j=0.9674 sauc=0.7346

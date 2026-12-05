@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/843 [00:00<?, ?it/s]Loading weights:   0%|          | 4/843 [00:00<00:26, 32.00it/s]Loading weights:   1%|          | 9/843 [00:00<00:23, 35.18it/s]Loading weights:   2%|▏         | 13/843 [00:00<00:27, 30.20it/s]Loading weights:   3%|▎         | 22/843 [00:00<00:19, 43.08it/s]Loading weights:   3%|▎         | 28/843 [00:00<00:19, 42.64it/s]Loading weights:   4%|▍         | 35/843 [00:00<00:16, 48.45it/s]Loading weights:   5%|▌         | 44/843 [00:00<00:13, 57.80it/s]Loading weights:   6%|▌         | 50/843 [00:01<00:19, 40.91it/s]Loading weights:   7%|▋         | 55/843 [00:01<00:21, 36.16it/s]Loading weights:   7%|▋         | 60/843 [00:01<00:25, 30.35it/s]Loading weights:   8%|▊         | 66/843 [00:01<00:25, 29.97it/s]Loading weights:   8%|▊         | 70/843 [00:02<00:30, 25.60it/s]Loading weights:   9%|▊         | 73/843 [00:02<00:34, 22.43it/s]Loading weights:   9%|▉         | 76/843 [00:02<00:35, 21.75it/s]Loading weights:  10%|▉         | 84/843 [00:02<00:23, 31.90it/s]Loading weights:  10%|█         | 88/843 [00:02<00:25, 29.05it/s]Loading weights:  11%|█         | 94/843 [00:02<00:21, 34.87it/s]Loading weights:  12%|█▏        | 99/843 [00:02<00:23, 32.31it/s]Loading weights:  12%|█▏        | 103/843 [00:03<00:23, 32.08it/s]Loading weights:  13%|█▎        | 107/843 [00:03<00:28, 25.98it/s]Loading weights:  13%|█▎        | 110/843 [00:03<00:29, 24.68it/s]Loading weights:  14%|█▍        | 118/843 [00:03<00:20, 34.93it/s]Loading weights:  14%|█▍        | 122/843 [00:03<00:24, 29.20it/s]Loading weights:  15%|█▍        | 126/843 [00:03<00:24, 28.84it/s]Loading weights:  15%|█▌        | 130/843 [00:04<00:25, 28.02it/s]Loading weights:  16%|█▋        | 138/843 [00:04<00:18, 39.07it/s]Loading weights:  17%|█▋        | 143/843 [00:04<00:18, 37.07it/s]Loading weights:  18%|█▊        | 148/843 [00:04<00:17, 39.02it/s]Loading weights:  18%|█▊        | 153/843 [00:04<00:20, 33.89it/s]Loading weights:  19%|█▊        | 157/843 [00:04<00:23, 28.78it/s]Loading weights:  19%|█▉        | 161/843 [00:04<00:23, 29.53it/s]Loading weights:  20%|█▉        | 168/843 [00:05<00:19, 35.10it/s]Loading weights:  22%|██▏       | 188/843 [00:05<00:09, 69.68it/s]Loading weights:  24%|██▍       | 206/843 [00:05<00:06, 93.10it/s]Loading weights:  56%|█████▋    | 476/843 [00:05<00:00, 720.60it/s]Loading weights: 100%|██████████| 843/843 [00:05<00:00, 153.72it/s]
+2026-11-08 23:50:00 decoder initialized from runs/vitg_s2/best.pt
+2026-11-08 23:50:00 params: decoder 7.39M, LoRA 0.00M, backbone 1034.6M
+2026-11-08 23:51:49 ep 0 step 50/567 loss 1.6447 cc 0.6506 nss 3.324 3.7 clips/s mem 10.0G
+2026-11-08 23:52:44 ep 0 step 100/567 loss 1.5469 cc 0.6718 nss 3.442 4.9 clips/s mem 10.0G
+2026-11-08 23:53:39 ep 0 step 150/567 loss 1.4538 cc 0.6876 nss 3.547 5.5 clips/s mem 10.0G
+2026-11-08 23:54:22 epoch 0 done in 4.4 min
+2026-11-08 23:54:47 epoch 0 holdout cc=0.7700 nss=4.5106 sim=0.5788 kld=0.6824 (0.4 min)
+2026-11-08 23:54:47 new best holdout CC 0.7700 at epoch 0
+2026-11-08 23:55:01 ep 1 step 200/567 loss 1.1907 cc 0.7290 nss 3.951 6.2 clips/s mem 10.0G
+2026-11-08 23:55:55 ep 1 step 250/567 loss 1.0939 cc 0.7490 nss 4.038 7.1 clips/s mem 10.0G
+2026-11-08 23:56:51 ep 1 step 300/567 loss 1.1110 cc 0.7472 nss 3.987 7.2 clips/s mem 10.0G
+2026-11-08 23:57:45 ep 1 step 350/567 loss 1.0886 cc 0.7505 nss 4.010 7.2 clips/s mem 10.0G
+2026-11-08 23:58:15 epoch 1 done in 3.5 min
+2026-11-08 23:58:41 epoch 1 holdout cc=0.7618 nss=4.5372 sim=0.5790 kld=0.6977 (0.4 min)
+2026-11-08 23:59:07 ep 2 step 400/567 loss 0.9123 cc 0.7813 nss 4.476 6.8 clips/s mem 10.0G
+2026-11-09 00:00:02 ep 2 step 450/567 loss 0.9212 cc 0.7784 nss 4.333 7.2 clips/s mem 10.0G
+2026-11-09 00:00:57 ep 2 step 500/567 loss 0.9361 cc 0.7775 nss 4.263 7.2 clips/s mem 10.0G
+2026-11-09 00:01:51 ep 2 step 550/567 loss 0.9327 cc 0.7776 nss 4.261 7.2 clips/s mem 10.0G
+2026-11-09 00:02:10 epoch 2 done in 3.5 min
+2026-11-09 00:02:36 epoch 2 holdout cc=0.7640 nss=4.5443 sim=0.5826 kld=0.6876 (0.4 min)
+2026-11-09 00:02:36 training finished

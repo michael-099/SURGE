@@ -1,0 +1,16 @@
+coutrot2 clip1 874 frames 35.0 s rot<-clip9
+coutrot2 clip10 624 frames 25.0 s rot<-clip7
+coutrot2 clip11 1249 frames 50.0 s rot<-clip14
+coutrot2 clip12 1474 frames 59.0 s rot<-clip13
+coutrot2 clip13 999 frames 40.0 s rot<-clip10
+coutrot2 clip14 1499 frames 60.0 s rot<-clip2
+coutrot2 clip15 999 frames 40.0 s rot<-clip11
+coutrot2 clip2 1124 frames 45.0 s rot<-clip4
+coutrot2 clip3 1999 frames 80.0 s rot<-clip1
+coutrot2 clip4 549 frames 22.0 s rot<-clip15
+coutrot2 clip5 874 frames 35.0 s rot<-clip12
+coutrot2 clip6 498 frames 19.9 s rot<-clip8
+coutrot2 clip7 1499 frames 60.0 s rot<-clip5
+coutrot2 clip8 1374 frames 55.0 s rot<-clip3
+coutrot2 clip9 1499 frames 60.0 s rot<-clip6
+coutrot2 done: 15 of 15 with audio

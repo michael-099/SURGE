@@ -1,0 +1,19 @@
+2026-11-10T21:13:00+03:00 train runs/causal_g_s0
+2026-11-10T22:11:00+03:00 train runs/causal_g_s1
+2026-11-10T23:08:52+03:00 train runs/causal_g_s2
+2026-11-11T02:27:33+03:00 12D ViT-g scored
+2026-11-11T02:27:33+03:00 SalFoM best sigma (12C): 16
+2026-11-11T02:31:50+03:00 12D ViT-g compared
+2026-11-11T03:15:27+03:00 train runs/abl_noprior_s1
+2026-11-11T03:40:07+03:00 train runs/abl_noprior_s2
+2026-11-11T04:04:26+03:00 train runs/abl_noaux_s1
+2026-11-11T04:28:52+03:00 train runs/abl_noaux_s2
+2026-11-11T04:53:07+03:00 train runs/abl_salicon_s1
+2026-11-11T05:50:36+03:00 train runs/abl_salicon_s2
+2026-11-11T06:48:01+03:00 train runs/abl_stride4_s1
+2026-11-11T07:08:50+03:00 train runs/abl_stride4_s2
+2026-11-11T08:20:51+03:00 12E done
+2026-11-11T08:20:51+03:00 train runs/causal_l_s0
+2026-11-11T08:49:00+03:00 train runs/causal_l_s1
+2026-11-11T09:16:58+03:00 train runs/causal_l_s2
+2026-11-11T10:56:34+03:00 queue B done

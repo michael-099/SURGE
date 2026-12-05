@@ -1,0 +1,12 @@
+2026-11-08T18:01:21+03:00 .venv/Scripts/python.exe -u scripts/tune_sigma.py --run runs/stavis_av_avad_f3 --dataset avad_f3 --split holdout --frame-step 2 --out runs/av/sigma_avad_f3.json
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:   1%|          | 4/587 [00:00<00:17, 33.55it/s]Loading weights:   2%|▏         | 11/587 [00:00<00:10, 52.38it/s]Loading weights:   3%|▎         | 17/587 [00:00<00:10, 53.25it/s]Loading weights:   4%|▍         | 23/587 [00:00<00:11, 48.11it/s]Loading weights:   5%|▍         | 28/587 [00:00<00:11, 47.12it/s]Loading weights:   6%|▋         | 37/587 [00:00<00:09, 55.52it/s]Loading weights:   7%|▋         | 43/587 [00:00<00:10, 52.68it/s]Loading weights:   9%|▉         | 52/587 [00:00<00:08, 60.27it/s]Loading weights:  10%|█         | 59/587 [00:01<00:10, 51.06it/s]Loading weights:  12%|█▏        | 70/587 [00:01<00:08, 61.26it/s]Loading weights:  13%|█▎        | 79/587 [00:01<00:07, 64.13it/s]Loading weights:  15%|█▍        | 86/587 [00:01<00:07, 63.74it/s]Loading weights:  16%|█▌        | 93/587 [00:01<00:07, 63.48it/s]Loading weights:  18%|█▊        | 107/587 [00:01<00:05, 81.02it/s]Loading weights:  22%|██▏       | 128/587 [00:01<00:04, 114.61it/s]Loading weights:  53%|█████▎    | 309/587 [00:01<00:00, 572.86it/s]Loading weights: 100%|██████████| 587/587 [00:01<00:00, 299.86it/s]
+predicted V34_Beat
+predicted V33_Harp
+predicted V44_Darbuka1
+sigma 0.0: cc=0.7035 nss=3.8175 sim=0.5391 kld=0.9088
+sigma 4.0: cc=0.7044 nss=3.8015 sim=0.5392 kld=0.9052
+sigma 8.0: cc=0.7061 nss=3.7513 sim=0.5385 kld=0.8973
+sigma 12.0: cc=0.7066 nss=3.6708 sim=0.5356 kld=0.8897
+sigma 16.0: cc=0.7048 nss=3.5690 sim=0.5295 kld=0.8866
+sigma 24.0: cc=0.6923 nss=3.3372 sim=0.5083 kld=0.9017
+BEST SIGMA 12.0
